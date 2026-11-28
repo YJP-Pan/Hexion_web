@@ -1951,3 +1951,6 @@ svg.edr-console { border-radius: 12px; box-shadow: var(--edge-stock), var(--cast
 @media (max-width: 600px) { .lionic-grid { grid-template-columns: minmax(0, 1fr); } }
 .lionic-card-img { aspect-ratio: auto; height: 220px; }
 .lionic-card-img img { height: 100%; width: auto; max-width: 100%; }
+.lionic-ds { font-size: 0.875rem; color: var(--color-muted); text-decoration: underline; text-underline-offset: 0.2em; margin-top: 0.5rem; }
+.lionic-ds:hover { color: var(--color-ink); }
+.lionic-note { font-size: 0.875rem; line-height: 1.6; color: var(--color-muted); margin-top: 0.75rem; max-width: 80ch; }
