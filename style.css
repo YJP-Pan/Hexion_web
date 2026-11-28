@@ -1913,3 +1913,5 @@ svg.cv { display: block; width: 100%; height: 100%; }
 @media (max-width: 640px) { .article-toc ol { columns: 1; } .article-related-grid { grid-template-columns: minmax(0, 1fr); } .article-summary, .article-cta { padding: 1.5rem; } .article-steps li { padding-left: 2.75rem; } }
 /* cover frames share the cover's paper, so a picture fitted inside never shows a band */
 .ins-img, .article-related-art, .article-cover { background: var(--color-paper-2); }
+/* homepage EDR console: framed like a card so it reads as a screen on the page */
+svg.edr-console { border-radius: 12px; box-shadow: var(--edge-stock), var(--cast-stock); }
