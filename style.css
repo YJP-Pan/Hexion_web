@@ -1146,7 +1146,7 @@ body { background: var(--color-paper); color: var(--color-ink); line-height: 1.5
 
 /* decoration the restyle retires: grain, loader, scan lines, grids, glows, particles, floating tags */
 body::before,
-#page-loader, .hero-bg, .hero-grid-lines, .hero-scan, .hero-scan-line, .hero-particle-canvas, #particleCanvas,
+.hero-bg, .hero-grid-lines, .hero-scan, .hero-scan-line, .hero-particle-canvas, #particleCanvas,
 .cyber-tag, .page-hero-glow, .page-hero-grid, .prod-hero-glow, .prod-hero-grid,
 .prod-card-glow, .prod-scan, .prod-img-glow, .prod-img-scan, .prod-img-corner,
 .utm-bg-glow, .utm-scan-line, .edr-card-glow,
@@ -1954,3 +1954,23 @@ svg.edr-console { border-radius: 12px; box-shadow: var(--edge-stock), var(--cast
 .lionic-ds { font-size: 0.875rem; color: var(--color-muted); text-decoration: underline; text-underline-offset: 0.2em; margin-top: 0.5rem; }
 .lionic-ds:hover { color: var(--color-ink); }
 .lionic-note { font-size: 0.875rem; line-height: 1.6; color: var(--color-muted); margin-top: 0.75rem; max-width: 80ch; }
+
+/* ── PAGE LOADER: paper, the wordmark, one orange line drawing across; gone on load, or by itself after ~1.6s ── */
+#page-loader {
+  display: flex; position: fixed; inset: 0; z-index: 99999; flex-direction: column; align-items: center; justify-content: center; gap: 1.5rem;
+  background: var(--color-paper); opacity: 1; transform: none;
+  transition: opacity 0.45s var(--ease-out);
+  animation: loaderAutoHide 0.45s var(--ease-out) 1.6s forwards;
+}
+#page-loader.out { opacity: 0; pointer-events: none; }
+#page-loader .loader-logo { height: 40px; width: auto; filter: none; opacity: 0; animation: loaderIn 0.4s var(--ease-out) 0.05s forwards; }
+#page-loader .loader-ring-wrap { display: block; position: relative; width: 140px; height: 2px; opacity: 1; animation: none; background: var(--color-rule); border-radius: 2px; overflow: hidden; }
+#page-loader .loader-ring, #page-loader .loader-dot { display: none; }
+#page-loader .loader-ring-wrap::after { content: ''; position: absolute; inset: 0; background: var(--color-accent); transform-origin: left center; transform: scaleX(0); animation: loaderLine 1.1s var(--ease-out) 0.1s forwards; }
+@keyframes loaderIn { to { opacity: 1; } }
+@keyframes loaderLine { to { transform: scaleX(1); } }
+@keyframes loaderAutoHide { to { opacity: 0; visibility: hidden; pointer-events: none; } }
+@media (prefers-reduced-motion: reduce) {
+  #page-loader .loader-ring-wrap::after { animation: none; transform: scaleX(1); }
+  #page-loader .loader-logo { animation: none; opacity: 1; }
+}

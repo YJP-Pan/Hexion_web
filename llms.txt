@@ -1,0 +1,39 @@
+# Hexion Networks（合續科技）
+
+> Hexion Networks is an authorized LIONIC reseller in Taiwan, based in Kaohsiung, offering LIONIC next-generation firewalls (Pico-UTM 100, Ark-UTM 16, Tera-UTM 12, Lionfilter 200), EDR solutions (TeamT5, CyCraft, Endblock, Microsoft Defender XDR, Fortinet), and consulting in business strategy, branding, digital transformation and cybersecurity. The site is published in Traditional Chinese (/), English (/en/) and Japanese (/ja/).
+
+Contact: support@hexionnetworks.com · Address: 7F, No. 89, Fuxing 1st Rd., Xinxing Dist., Kaohsiung, Taiwan（高雄市新興區復興一路89號7樓） · LINE: @278zhddk
+
+## LIONIC firewalls (specifications from LIONIC's official datasheets)
+
+- [LIONIC reseller overview, buying and quotes](https://hexionnetworks.com/products/lionic/): where to buy LIONIC in Taiwan, model comparison, FAQ. Pico-UTM 100 from NT$ 12,500; other models are quoted by specification.
+- [Pico-UTM 100](https://hexionnetworks.com/products/pico-utm-100/): anti-virus, anti-intrusion, anti-web-threat, firewall; 700 Mbps with all security features on; 30K concurrent sessions; 1 WAN + 1 LAN; for small offices, studios and homes.
+- [Ark-UTM 16](https://hexionnetworks.com/products/dual-ark-utm-16/): HA high availability, SSL/TLS inspection, VLAN; 900 Mbps (all), 700 Mbps with SSL/TLS inspection; 500K concurrent sessions.
+- [Tera-UTM 12](https://hexionnetworks.com/products/tera-utm-12/): industrial; ICS protocol inspection (Modbus, DNP3, etc.), Hardware Bypass; 890 Mbps (all); 1000K concurrent sessions; 0–60°C.
+- [Lionfilter 200](https://hexionnetworks.com/products/lionfilter-200/): 1× 10Gbps WAN, 4× 2.5Gbps LAN; 4 Gbps (all); 500K concurrent sessions; cloud AI 0-day detection, IPSec site-to-site and WireGuard VPN, LTE failover, HA.
+
+## Other products
+
+- [EDR overview](https://hexionnetworks.com/products/edr/): TeamT5 ThreatVision, CyCraft AIR, Endblock EDR
+- [Microsoft Defender XDR](https://hexionnetworks.com/products/defender-xdr/)
+- [FortiGate](https://hexionnetworks.com/products/fortigate/), [FortiEDR](https://hexionnetworks.com/products/fortiedr/), [FortiAnalyzer](https://hexionnetworks.com/products/fortianalyzer/)
+
+## Services
+
+- [Consulting services overview](https://hexionnetworks.com/services/): business strategy, brand consulting, digital transformation and IT architecture, cybersecurity strategy, AI and data, integrated delivery
+
+## Knowledge base
+
+- [Blog (Traditional Chinese)](https://hexionnetworks.com/blog/): cybersecurity guides (ransomware, zero trust, OT/ICS, IoT, supply chain, MFA, cloud, SEMI E187) and brand marketing guides (GEO, brand positioning, storytelling, B2B social media, brand equity, SEO)
+
+## English
+
+- [Home](https://hexionnetworks.com/en/) · [LIONIC reseller overview](https://hexionnetworks.com/en/products/lionic/) · [Products](https://hexionnetworks.com/en/products/) · [Blog](https://hexionnetworks.com/en/blog/) · [Contact](https://hexionnetworks.com/en/contact/)
+
+## 日本語
+
+- [ホーム](https://hexionnetworks.com/ja/) · [LIONIC 正規販売代理店](https://hexionnetworks.com/ja/products/lionic/) · [製品](https://hexionnetworks.com/ja/products/) · [ブログ](https://hexionnetworks.com/ja/blog/) · [お問い合わせ](https://hexionnetworks.com/ja/contact/)
+
+## 繁體中文
+
+- [首頁](https://hexionnetworks.com/) · [LIONIC 授權經銷](https://hexionnetworks.com/products/lionic/) · [產品](https://hexionnetworks.com/products/) · [部落格](https://hexionnetworks.com/blog/) · [聯絡我們](https://hexionnetworks.com/contact/)

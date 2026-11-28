@@ -19,6 +19,8 @@
   <meta property="og:description" content="エンタープライズ IoT デバイス数は爆発的に増加していますが、ほとんどのデバイスはセキュリティ設計が脆弱です。本記事は効果的なリスク低減のための実践的な IoT セキュリティ管理フレームワークを提供します。" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="ja_JP" />
+  <meta property="og:locale:alternate" content="zh_TW" />
+  <meta property="og:locale:alternate" content="en_US" />
   <meta property="og:url" content="https://hexionnetworks.com/ja/blog/iot-security-challenges/" />
   <meta property="og:image" content="https://hexionnetworks.com/brand_assets/logo.png" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -209,17 +211,17 @@
     <p style="color:var(--silver);line-height:1.8;margin-bottom:1rem">ネットワーク分離は IoT セキュリティにおいて最も効果的な技術的制御の一つです。コア原則：IoT デバイスが侵害されても、エンタープライズコアネットワークへの横移動ができないようにする。</p>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-bottom:1rem">
       <div style="background:var(--ink-2);border:1px solid var(--ink-4);border-radius:8px;padding:1rem">
-        <div style="font-family:var(--font-body);font-size:0.7rem;color:var(--color-accent-ink);margin-bottom:0.5rem">ZONE 1</div>
+        <div style="font-family:var(--font-body);font-size:0.7rem;color:var(--color-accent-ink);margin-bottom:0.5rem">ゾーン 1</div>
         <div style="font-weight:600;color:var(--white);margin-bottom:0.35rem">IoT 分離ゾーン</div>
         <p style="color:var(--silver);font-size:0.85rem">カメラ、センサー、プリンター、HVAC — 必要な管理トラフィックのみ許可、横方向通信は禁止。</p>
       </div>
       <div style="background:var(--ink-2);border:1px solid var(--ink-4);border-radius:8px;padding:1rem">
-        <div style="font-family:var(--font-body);font-size:0.7rem;color:var(--color-ink-2);margin-bottom:0.5rem">ZONE 2</div>
+        <div style="font-family:var(--font-body);font-size:0.7rem;color:var(--color-ink-2);margin-bottom:0.5rem">ゾーン 2</div>
         <div style="font-weight:600;color:var(--white);margin-bottom:0.35rem">エンタープライズコアゾーン</div>
         <p style="color:var(--silver);font-size:0.85rem">サーバー、ワークステーション、ERP、AD — IoT ゾーンからのトラフィックは厳格に制限。</p>
       </div>
       <div style="background:var(--ink-2);border:1px solid var(--ink-4);border-radius:8px;padding:1rem">
-        <div style="font-family:var(--font-body);font-size:0.7rem;color:var(--color-muted);margin-bottom:0.5rem">ZONE 3</div>
+        <div style="font-family:var(--font-body);font-size:0.7rem;color:var(--color-muted);margin-bottom:0.5rem">ゾーン 3</div>
         <div style="font-weight:600;color:var(--white);margin-bottom:0.35rem">ゲストネットワークゾーン</div>
         <p style="color:var(--silver);font-size:0.85rem">ゲスト WiFi および委託業者デバイス、すべての内部ネットワークから完全に分離。</p>
       </div>
@@ -255,7 +257,7 @@
 
   <!-- Section 7 - Info Box -->
   <div class="reveal" style="margin-bottom:2.5rem;background:color-mix(in oklch, var(--color-ink) 3%, transparent);border:1px solid color-mix(in oklch, var(--color-ink) 20%, transparent);border-radius:12px;padding:2rem">
-    <div style="font-family:var(--font-body);font-size:0.7rem;letter-spacing:0;color:var(--color-ink-2);margin-bottom:1rem">BEST PRACTICE</div>
+    <div style="font-family:var(--font-body);font-size:0.7rem;letter-spacing:0;color:var(--color-ink-2);margin-bottom:1rem">ベストプラクティス</div>
     <div style="font-family:var(--font-body);font-size:1.125rem;font-weight:600;margin-bottom:1.25rem">IoT セキュリティ管理の 5 ステップ</div>
     <ol style="color:var(--silver);line-height:1.8;padding-left:1.5rem">
       <li style="margin-bottom:0.75rem"><strong style="color:var(--white)">完全な資産インベントリ：</strong> パッシブ探索ツールを使用して、ファームウェアバージョンとリスクレベルを含む全 IoT デバイスの完全なインベントリを構築します。</li>

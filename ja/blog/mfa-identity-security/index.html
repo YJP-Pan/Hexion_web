@@ -20,6 +20,8 @@
   <meta property="og:description" content="MFA技術の進化・バイパス攻撃手法と、現代の脅威に対抗するための適切な認証戦略の選び方を解説します。" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="ja_JP" />
+  <meta property="og:locale:alternate" content="zh_TW" />
+  <meta property="og:locale:alternate" content="en_US" />
   <meta property="og:url" content="https://hexionnetworks.com/ja/blog/mfa-identity-security/" />
   <meta property="og:image" content="https://hexionnetworks.com/brand_assets/logo.png" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -220,15 +222,15 @@
       <p>すべてのアカウントが同じレベルの保護を必要とするわけではありません。リスクベースの階層型戦略が現実的なアプローチです：</p>
       <div style="display:flex;flex-direction:column;gap:0.75rem;margin-top:1.25rem">
         <div style="display:grid;grid-template-columns:160px 1fr;gap:1rem;align-items:start;background:color-mix(in oklch, var(--c-red) 4%, transparent);border:1px solid color-mix(in oklch, var(--c-red) 25%, transparent);border-radius:8px;padding:1rem">
-          <div><span style="font-family:var(--font-body);font-size:0.7rem;color:var(--c-red)">CRITICAL</span><br/><span style="font-size:0.85rem;color:var(--fog)">管理者、ドメインコントローラー、クラウドルートアカウント</span></div>
+          <div><span style="font-family:var(--font-body);font-size:0.7rem;color:var(--c-red)">最重要</span><br/><span style="font-size:0.85rem;color:var(--fog)">管理者、ドメインコントローラー、クラウドルートアカウント</span></div>
           <div style="font-size:0.9rem;color:var(--fog)">ハードウェアセキュリティキー（FIDO2）＋条件付きアクセスポリシー（管理対象デバイスのみ、特定IPレンジ）</div>
         </div>
         <div style="display:grid;grid-template-columns:160px 1fr;gap:1rem;align-items:start;background:color-mix(in oklch, var(--color-accent) 4%, transparent);border:1px solid color-mix(in oklch, var(--color-accent) 25%, transparent);border-radius:8px;padding:1rem">
-          <div><span style="font-family:var(--font-body);font-size:0.7rem;color:var(--color-accent-ink)">HIGH</span><br/><span style="font-size:0.85rem;color:var(--fog)">経営幹部、財務、HR、開発者</span></div>
+          <div><span style="font-family:var(--font-body);font-size:0.7rem;color:var(--color-accent-ink)">高</span><br/><span style="font-size:0.85rem;color:var(--fog)">経営幹部、財務、HR、開発者</span></div>
           <div style="font-size:0.9rem;color:var(--fog)">パスキーまたはハードウェアキーを優先；TOTPアプリをバックアップに；SMS OTPは無効化</div>
         </div>
         <div style="display:grid;grid-template-columns:160px 1fr;gap:1rem;align-items:start;background:color-mix(in oklch, var(--color-ink) 2%, transparent);border:1px solid color-mix(in oklch, var(--color-ink) 20%, transparent);border-radius:8px;padding:1rem">
-          <div><span style="font-family:var(--font-body);font-size:0.7rem;color:var(--color-ink-2)">STANDARD</span><br/><span style="font-size:0.85rem;color:var(--fog)">一般従業員アカウント</span></div>
+          <div><span style="font-family:var(--font-body);font-size:0.7rem;color:var(--color-ink-2)">標準</span><br/><span style="font-size:0.85rem;color:var(--fog)">一般従業員アカウント</span></div>
           <div style="font-size:0.9rem;color:var(--fog)">ナンバーマッチを有効にしたプッシュ通知またはTOTPアプリ；段階的にパスキーへ移行</div>
         </div>
       </div>
@@ -239,7 +241,7 @@
     <span style="background:var(--ink-2);border:1px solid var(--ink-4);border-radius:4px;padding:0.25rem 0.625rem;font-size:0.75rem;color:var(--silver)">MFA</span>
     <span style="background:var(--ink-2);border:1px solid var(--ink-4);border-radius:4px;padding:0.25rem 0.625rem;font-size:0.75rem;color:var(--silver)">FIDO2</span>
     <span style="background:var(--ink-2);border:1px solid var(--ink-4);border-radius:4px;padding:0.25rem 0.625rem;font-size:0.75rem;color:var(--silver)">Passkey</span>
-    <span style="background:var(--ink-2);border:1px solid var(--ink-4);border-radius:4px;padding:0.25rem 0.625rem;font-size:0.75rem;color:var(--silver)">Identity Security</span>
+    <span style="background:var(--ink-2);border:1px solid var(--ink-4);border-radius:4px;padding:0.25rem 0.625rem;font-size:0.75rem;color:var(--silver)">アイデンティティセキュリティ</span>
     <span style="background:var(--ink-2);border:1px solid var(--ink-4);border-radius:4px;padding:0.25rem 0.625rem;font-size:0.75rem;color:var(--silver)">AiTM Attack</span>
     <span style="background:var(--ink-2);border:1px solid var(--ink-4);border-radius:4px;padding:0.25rem 0.625rem;font-size:0.75rem;color:var(--silver)">Zero Trust</span>
   </div>

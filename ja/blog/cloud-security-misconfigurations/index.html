@@ -20,6 +20,8 @@
   <meta property="og:description" content="最も一般的なクラウドセキュリティ設定ミスを分析し、CSPMツールとクラウドセキュリティガバナンスの完全な戦略を提供します。" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="ja_JP" />
+  <meta property="og:locale:alternate" content="zh_TW" />
+  <meta property="og:locale:alternate" content="en_US" />
   <meta property="og:url" content="https://hexionnetworks.com/ja/blog/cloud-security-misconfigurations/" />
   <meta property="og:image" content="https://hexionnetworks.com/brand_assets/logo.png" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -176,42 +178,42 @@
       <div style="background:var(--ink-2);border:1px solid color-mix(in oklch, var(--c-red) 25%, transparent);border-radius:8px;padding:1.25rem">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
           <strong style="color:var(--white)">① オブジェクトストレージの公開アクセス（S3/Blob Public）</strong>
-          <span style="font-family:var(--font-body);font-size:0.65rem;color:var(--c-red);background:color-mix(in oklch, var(--c-red) 10%, transparent);padding:0.2rem 0.5rem;border-radius:3px">HIGH RISK</span>
+          <span style="font-family:var(--font-body);font-size:0.65rem;color:var(--c-red);background:color-mix(in oklch, var(--c-red) 10%, transparent);padding:0.2rem 0.5rem;border-radius:3px">高リスク</span>
         </div>
         <p style="font-size:0.9375rem;color:var(--fog)">S3バケットまたはAzure Blobをパブリック読み取りアクセスに設定すると、誰でもデータに匿名アクセスできます。よくある原因：開発者がテストの利便性のために開放し、本番移行前に閉じることを忘れるケースです。AWSはアカウントレベルの「パブリックアクセスブロック」スイッチを提供しており、すべての本番アカウントで有効化する必要があります。</p>
       </div>
       <div style="background:var(--ink-2);border:1px solid color-mix(in oklch, var(--c-red) 25%, transparent);border-radius:8px;padding:1.25rem">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
           <strong style="color:var(--white)">② 過剰権限IAM（最小権限原則の違反）</strong>
-          <span style="font-family:var(--font-body);font-size:0.65rem;color:var(--c-red);background:color-mix(in oklch, var(--c-red) 10%, transparent);padding:0.2rem 0.5rem;border-radius:3px">HIGH RISK</span>
+          <span style="font-family:var(--font-body);font-size:0.65rem;color:var(--c-red);background:color-mix(in oklch, var(--c-red) 10%, transparent);padding:0.2rem 0.5rem;border-radius:3px">高リスク</span>
         </div>
         <p style="font-size:0.9375rem;color:var(--fog)">利便性のためにAdministrator権限を付与したり、ワイルドカード <code style="background:var(--ink-3);padding:0 0.3em;border-radius:3px">*:*</code> IAMポリシーを使用したりするケースです。このような権限を持つIAMキーが漏洩すると、攻撃者はクラウドアカウント全体を完全に乗っ取ることができます。AWS IAM Access Analyzerを使用して未使用の権限を定期的に確認・削除してください。</p>
       </div>
       <div style="background:var(--ink-2);border:1px solid color-mix(in oklch, var(--color-accent) 25%, transparent);border-radius:8px;padding:1.25rem">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
           <strong style="color:var(--white)">③ コードリポジトリへの秘密情報の漏洩</strong>
-          <span style="font-family:var(--font-body);font-size:0.65rem;color:var(--color-accent-ink);background:color-mix(in oklch, var(--color-accent) 10%, transparent);padding:0.2rem 0.5rem;border-radius:3px">HIGH RISK</span>
+          <span style="font-family:var(--font-body);font-size:0.65rem;color:var(--color-accent-ink);background:color-mix(in oklch, var(--color-accent) 10%, transparent);padding:0.2rem 0.5rem;border-radius:3px">高リスク</span>
         </div>
         <p style="font-size:0.9375rem;color:var(--fog)">開発者がAWS アクセスキー、データベースパスワード、またはAPIトークンをソースコードに直接ハードコーディングし、パブリックまたはプライベートのGitHubリポジトリにプッシュするケースです。GitGuardianの統計によると、年間1000万件以上の秘密情報がGitHub上で検出されています。環境変数、AWS Secrets Manager、またはAzure Key Vaultを使用して秘密情報を管理してください。</p>
       </div>
       <div style="background:var(--ink-2);border:1px solid color-mix(in oklch, var(--color-accent) 25%, transparent);border-radius:8px;padding:1.25rem">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
           <strong style="color:var(--white)">④ 過剰に許可されたネットワークセキュリティグループルール</strong>
-          <span style="font-family:var(--font-body);font-size:0.65rem;color:var(--color-accent-ink);background:color-mix(in oklch, var(--color-accent) 10%, transparent);padding:0.2rem 0.5rem;border-radius:3px">MEDIUM-HIGH RISK</span>
+          <span style="font-family:var(--font-body);font-size:0.65rem;color:var(--color-accent-ink);background:color-mix(in oklch, var(--color-accent) 10%, transparent);padding:0.2rem 0.5rem;border-radius:3px">中〜高リスク</span>
         </div>
         <p style="font-size:0.9375rem;color:var(--fog)">データベースセキュリティグループがポート3306・5432またはSSH（22）・RDP（3389）への0.0.0.0/0（全IPアドレス）アクセスを許可し、インターネットに直接公開されているケースです。データベースアクセスはアプリケーションサーバーのIPのみに制限してください。管理者アクセスは必ずBastionホストまたはVPNを経由させてください。</p>
       </div>
       <div style="background:var(--ink-2);border:1px solid color-mix(in oklch, var(--color-ink) 20%, transparent);border-radius:8px;padding:1.25rem">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
           <strong style="color:var(--white)">⑤ ログ・モニタリングが有効化されていない</strong>
-          <span style="font-family:var(--font-body);font-size:0.65rem;color:var(--color-ink-2);background:color-mix(in oklch, var(--color-ink) 6%, transparent);padding:0.2rem 0.5rem;border-radius:3px">MEDIUM RISK</span>
+          <span style="font-family:var(--font-body);font-size:0.65rem;color:var(--color-ink-2);background:color-mix(in oklch, var(--color-ink) 6%, transparent);padding:0.2rem 0.5rem;border-radius:3px">中リスク</span>
         </div>
         <p style="font-size:0.9375rem;color:var(--fog)">AWS CloudTrail、Azure Monitor Logs、またはGCP Cloud Audit Logsを有効化していない場合、インシデント発生後に攻撃経路や影響範囲を追跡する手段がありません。また、侵害後に攻撃者が証跡を消去するのを防ぐため、監査ログは書き込み保護された別のストレージに保存する必要があります。</p>
       </div>
       <div style="background:var(--ink-2);border:1px solid color-mix(in oklch, var(--color-ink) 20%, transparent);border-radius:8px;padding:1.25rem">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
           <strong style="color:var(--white)">⑥ 保存データの暗号化なし</strong>
-          <span style="font-family:var(--font-body);font-size:0.65rem;color:var(--color-ink-2);background:color-mix(in oklch, var(--color-ink) 6%, transparent);padding:0.2rem 0.5rem;border-radius:3px">MEDIUM RISK</span>
+          <span style="font-family:var(--font-body);font-size:0.65rem;color:var(--color-ink-2);background:color-mix(in oklch, var(--color-ink) 6%, transparent);padding:0.2rem 0.5rem;border-radius:3px">中リスク</span>
         </div>
         <p style="font-size:0.9375rem;color:var(--fog)">データベースディスク（EBS、RDS）、オブジェクトストレージ（S3）、バックアップが暗号化されていない場合、クラウドプロバイダー内部者や物理アクセスシナリオからの漏洩リスクが生じます。現代のクラウド暗号化はほぼ無償かつ透過的です — デフォルトで有効化すべきです。</p>
       </div>
@@ -253,11 +255,11 @@
   </div>
 
   <div class="reveal" style="margin-top:3rem;padding-top:2rem;border-top:1px solid var(--ink-4);display:flex;gap:0.5rem;flex-wrap:wrap">
-    <span style="background:var(--ink-2);border:1px solid var(--ink-4);border-radius:4px;padding:0.25rem 0.625rem;font-size:0.75rem;color:var(--silver)">Cloud Security</span>
+    <span style="background:var(--ink-2);border:1px solid var(--ink-4);border-radius:4px;padding:0.25rem 0.625rem;font-size:0.75rem;color:var(--silver)">クラウドセキュリティ</span>
     <span style="background:var(--ink-2);border:1px solid var(--ink-4);border-radius:4px;padding:0.25rem 0.625rem;font-size:0.75rem;color:var(--silver)">CSPM</span>
     <span style="background:var(--ink-2);border:1px solid var(--ink-4);border-radius:4px;padding:0.25rem 0.625rem;font-size:0.75rem;color:var(--silver)">IAM</span>
     <span style="background:var(--ink-2);border:1px solid var(--ink-4);border-radius:4px;padding:0.25rem 0.625rem;font-size:0.75rem;color:var(--silver)">S3 Configuration</span>
-    <span style="background:var(--ink-2);border:1px solid var(--ink-4);border-radius:4px;padding:0.25rem 0.625rem;font-size:0.75rem;color:var(--silver)">Shared Responsibility</span>
+    <span style="background:var(--ink-2);border:1px solid var(--ink-4);border-radius:4px;padding:0.25rem 0.625rem;font-size:0.75rem;color:var(--silver)">責任共有モデル</span>
     <span style="background:var(--ink-2);border:1px solid var(--ink-4);border-radius:4px;padding:0.25rem 0.625rem;font-size:0.75rem;color:var(--silver)">Landing Zone</span>
   </div>
 

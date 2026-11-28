@@ -19,6 +19,8 @@
   <meta property="og:description" content="SolarWinds 事件はサプライチェーン攻撃の破壊力を明らかにしました。グローバルサプライチェーンの中核プレイヤーとして、組織はこれらの脅威を深く理解し防御する必要があります。" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="ja_JP" />
+  <meta property="og:locale:alternate" content="zh_TW" />
+  <meta property="og:locale:alternate" content="en_US" />
   <meta property="og:url" content="https://hexionnetworks.com/ja/blog/supply-chain-security/" />
   <meta property="og:image" content="https://hexionnetworks.com/brand_assets/logo.png" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -190,21 +192,21 @@
       <div style="background:var(--ink-2);border:1px solid var(--ink-4);border-radius:10px;padding:1.5rem">
         <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:0.75rem;flex-wrap:wrap;gap:0.5rem">
           <div style="font-family:var(--font-body);font-weight:600;color:var(--white)">SolarWinds Orion (2020)</div>
-          <span style="background:color-mix(in oklch, var(--color-accent) 15%, transparent);border:1px solid color-mix(in oklch, var(--color-accent) 30%, transparent);border-radius:4px;padding:0.2rem 0.6rem;font-size:0.75rem;color:var(--color-accent-ink)">Nation-State APT</span>
+          <span style="background:color-mix(in oklch, var(--color-accent) 15%, transparent);border:1px solid color-mix(in oklch, var(--color-accent) 30%, transparent);border-radius:4px;padding:0.2rem 0.6rem;font-size:0.75rem;color:var(--color-accent-ink)">国家支援型 APT</span>
         </div>
         <p style="color:var(--silver);line-height:1.75;font-size:0.9375rem">ロシアの APT29（Cozy Bear）が SolarWinds のソフトウェアビルド環境を侵害し、Orion プラットフォームのアップデート（DLL ファイル）に SUNBURST と呼ばれるバックドアを埋め込みました。アップデートが正規のデジタル署名を持っていたため、18,000 以上の組織が汚染されたアップデートをインストールしました — 被害者には米国財務省、商務省、NASA、数十の Fortune 500 企業が含まれます。攻撃者は 9 ヶ月間発見されることなく潜伏し、その間データを窃取し続けました。</p>
       </div>
       <div style="background:var(--ink-2);border:1px solid var(--ink-4);border-radius:10px;padding:1.5rem">
         <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:0.75rem;flex-wrap:wrap;gap:0.5rem">
           <div style="font-family:var(--font-body);font-weight:600;color:var(--white)">3CX Desktop App (2023)</div>
-          <span style="background:color-mix(in oklch, var(--color-accent) 15%, transparent);border:1px solid color-mix(in oklch, var(--color-accent) 30%, transparent);border-radius:4px;padding:0.2rem 0.6rem;font-size:0.75rem;color:var(--color-accent-ink)">Double Supply Chain</span>
+          <span style="background:color-mix(in oklch, var(--color-accent) 15%, transparent);border:1px solid color-mix(in oklch, var(--color-accent) 30%, transparent);border-radius:4px;padding:0.2rem 0.6rem;font-size:0.75rem;color:var(--color-accent-ink)">二重サプライチェーン</span>
         </div>
         <p style="color:var(--silver);line-height:1.75;font-size:0.9375rem">北朝鮮の Lazarus グループはまず金融ソフトウェア会社（Trading Technologies）を侵害し、その感染パッケージを使用してさらに 3CX のビルド環境を侵害し、3CX デスクトップ通信ソフトウェアのアップデートを汚染しました。これは歴史上初めて公式に確認された「サプライチェーンの中のサプライチェーン」攻撃で、世界中の 60 万以上のビジネスユーザーに影響を与えました。</p>
       </div>
       <div style="background:var(--ink-2);border:1px solid var(--ink-4);border-radius:10px;padding:1.5rem">
         <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:0.75rem;flex-wrap:wrap;gap:0.5rem">
           <div style="font-family:var(--font-body);font-weight:600;color:var(--white)">XZ Utils Backdoor (2024)</div>
-          <span style="background:color-mix(in oklch, var(--color-accent) 15%, transparent);border:1px solid color-mix(in oklch, var(--color-accent) 30%, transparent);border-radius:4px;padding:0.2rem 0.6rem;font-size:0.75rem;color:var(--color-accent-ink)">Open Source</span>
+          <span style="background:color-mix(in oklch, var(--color-accent) 15%, transparent);border:1px solid color-mix(in oklch, var(--color-accent) 30%, transparent);border-radius:4px;padding:0.2rem 0.6rem;font-size:0.75rem;color:var(--color-accent-ink)">オープンソース</span>
         </div>
         <p style="color:var(--silver);line-height:1.75;font-size:0.9375rem">攻撃者「JiaT75」は xz/liblzma 圧縮ライブラリの活発なコントリビューターを装い、2 年間をかけて信頼を構築してメンテナー権限を獲得し、最終的に公式リリースに SSH バックドアを埋め込みました。Microsoft のエンジニアによって偶然発見されなければ、このバックドアは世界中の Linux サーバーに広く展開されていた可能性があります。この事件はオープンソースソフトウェアサプライチェーンの脆弱性を深く露呈しました。</p>
       </div>
@@ -273,7 +275,7 @@
 
   <!-- Section 7 - Highlight Box: Checklist -->
   <div class="reveal" style="margin-bottom:2.5rem;background:color-mix(in oklch, var(--color-ink) 3%, transparent);border:1px solid color-mix(in oklch, var(--color-ink) 20%, transparent);border-radius:12px;padding:2rem">
-    <div style="font-family:var(--font-body);font-size:0.7rem;letter-spacing:0;color:var(--color-ink-2);margin-bottom:1rem">ASSESSMENT CHECKLIST</div>
+    <div style="font-family:var(--font-body);font-size:0.7rem;letter-spacing:0;color:var(--color-ink-2);margin-bottom:1rem">評価チェックリスト</div>
     <div style="font-family:var(--font-body);font-size:1.125rem;font-weight:600;margin-bottom:1.25rem">サプライチェーンセキュリティ評価チェックリスト（10 項目）</div>
     <ol style="color:var(--silver);line-height:1.8;padding-left:1.5rem">
       <li style="margin-bottom:0.5rem">サプライヤーは ISO 27001 または SOC 2 Type II 認証を保有していますか？</li>
