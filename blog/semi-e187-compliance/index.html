@@ -29,22 +29,23 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"SEMI E187 合規指南 | 半導體製造資安標準","description":"SEMI E187 半導體設備資安標準完整導入指南：涵蓋四大面向合規要求、常見缺口分析，以及系統性導入路線圖。","author":{"@type":"Organization","name":"Hexion Networks"},"publisher":{"@type":"Organization","name":"Hexion Networks","logo":{"@type":"ImageObject","url":"https://hexionnetworks.com/brand_assets/logo.png"}},"datePublished":"2026-01-01","inLanguage":"zh-TW"}</script>
   <link rel="icon" href="/brand_assets/favicon.png" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@700;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&display=swap" rel="stylesheet" />
+  <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/style.css" />
   <style>
     .article-meta{display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;margin-bottom:2rem;}
-    .article-meta-item{font-family:'Orbitron',monospace;font-size:0.75rem;color:var(--silver);}
+    .article-meta-item{font-family:var(--font-body);font-size:0.75rem;color:var(--silver);}
     .related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2rem;}
     @media(max-width:768px){.related-grid{grid-template-columns:1fr}}
-    .share-section{border-top:1px solid rgba(255,255,255,0.07);border-bottom:1px solid rgba(255,255,255,0.07);padding:2rem 0;margin:3rem 0;display:flex;gap:1.5rem;flex-wrap:wrap;align-items:center;}
-    .share-label{font-family:'Orbitron',monospace;font-size:0.75rem;color:var(--silver);text-transform:uppercase;letter-spacing:0.1em;}
+    .share-section{border-top:1px solid color-mix(in oklch, var(--color-ink) 11%, transparent);border-bottom:1px solid color-mix(in oklch, var(--color-ink) 11%, transparent);padding:2rem 0;margin:3rem 0;display:flex;gap:1.5rem;flex-wrap:wrap;align-items:center;}
+    .share-label{font-family:var(--font-body);font-size:0.75rem;color:var(--silver);text-transform:none;letter-spacing:0;}
     .compliance-table{width:100%;border-collapse:collapse;margin:1.5rem 0;}
-    .compliance-table th{background:rgba(0,200,200,0.1);border:1px solid rgba(255,255,255,0.08);padding:0.75rem 1rem;text-align:left;font-family:'Orbitron',monospace;font-size:0.7rem;color:var(--teal);letter-spacing:0.06em;}
-    .compliance-table td{border:1px solid rgba(255,255,255,0.06);padding:0.75rem 1rem;font-size:0.875rem;color:var(--fog);vertical-align:top;}
-    .compliance-table tr:hover td{background:rgba(0,200,200,0.03);}
-    .status-hi{color:#FA5822;font-weight:700;}
-    .status-mid{color:#FFB347;font-weight:700;}
-    .status-lo{color:#00C8C8;font-weight:700;}
+    .compliance-table th{background:color-mix(in oklch, var(--color-ink) 6%, transparent);border:1px solid color-mix(in oklch, var(--color-ink) 13%, transparent);padding:0.75rem 1rem;text-align:left;font-family:var(--font-body);font-size:0.7rem;color:var(--color-ink-2);letter-spacing:0;}
+    .compliance-table td{border:1px solid color-mix(in oklch, var(--color-ink) 10%, transparent);padding:0.75rem 1rem;font-size:0.875rem;color:var(--fog);vertical-align:top;}
+    .compliance-table tr:hover td{background:color-mix(in oklch, var(--color-ink) 2%, transparent);}
+    .status-hi{color:var(--color-accent-ink);font-weight:600;}
+    .status-mid{color:var(--color-accent-ink);font-weight:600;}
+    .status-lo{color:var(--color-ink-2);font-weight:600;}
   </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-78TQ277930"></script>
@@ -73,7 +74,7 @@
 <div id="page-loader"><img src="/brand_assets/logo.png" alt="" class="loader-logo" /><div class="loader-ring-wrap"><div class="loader-ring loader-ring-outer"></div><div class="loader-ring loader-ring-inner"></div><div class="loader-dot"></div></div></div>
 <div class="topbar">
   <div class="topbar-social-group"><a href="https://www.facebook.com/profile.php?id=61576794144217" target="_blank" rel="noopener noreferrer" class="topbar-social" aria-label="Facebook"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a><a href="https://www.instagram.com/tdb_lab/" target="_blank" rel="noopener noreferrer" class="topbar-social" aria-label="Instagram"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a></div><a href="/contact/">聯絡我們</a>
-  <a href="/blog/" class="topbar-highlight">最新資安報告 →</a>
+  <a href="/blog/" class="topbar-highlight">最新資安報告</a>
   <a href="#" id="lang-toggle" class="lang-btn">EN</a>
   <a href="#" id="ja-toggle" class="lang-btn">JA</a>
 </div>
@@ -84,59 +85,59 @@
     <div class="nav-item">
       <button>
         產品
-        <svg class="nav-chevron" viewBox="0 0 16 16" fill="currentColor"><path d="M8 11L3 6h10z"/></svg>
+        <svg aria-hidden="true" class="nav-chevron" viewBox="0 0 16 16" fill="currentColor"><path d="M8 11L3 6h10z"/></svg>
       </button>
       <div class="mega" style="width:840px;grid-template-columns:1fr 1fr 1fr">
-        <div class="mega-col" style="border-right:1px solid rgba(255,255,255,0.06)">
-          <div class="mega-label" style="color:var(--teal)">LIONIC NGFW 系列</div>
+        <div class="mega-col" style="border-right:1px solid color-mix(in oklch, var(--color-ink) 10%, transparent)">
+          <div class="mega-label" style="color:var(--color-ink-2)">LIONIC NGFW 系列</div>
           <a href="/products/pico-utm-100/" class="mega-link mega-link-product">
-            <span class="mega-prod-badge" style="background:rgba(250,88,34,0.15);color:var(--o)">IT</span>
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--color-accent) 15%, transparent);color:var(--color-accent-ink)">IT</span>
             Pico-UTM 100
           </a>
           <a href="/products/dual-ark-utm-16/" class="mega-link mega-link-product">
-            <span class="mega-prod-badge" style="background:rgba(0,200,200,0.12);color:var(--teal)">IoT</span>
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--color-ink) 7%, transparent);color:var(--color-ink-2)">IoT</span>
             Ark-UTM 16
           </a>
           <a href="/products/tera-utm-12/" class="mega-link mega-link-product">
-            <span class="mega-prod-badge" style="background:rgba(250,88,34,0.12);color:#FF7A45">OT</span>
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--color-accent) 12%, transparent);color:var(--color-accent-ink)">OT</span>
             Tera-UTM 12
           </a>
           <a href="/products/lionfilter-200/" class="mega-link mega-link-product">
-            <span class="mega-prod-badge" style="background:rgba(167,139,250,0.12);color:#A78BFA">NET</span>
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--c-violet) 12%, transparent);color:var(--c-violet)">NET</span>
             Lionfilter 200
           </a>
         </div>
-        <div class="mega-col" style="background:rgba(61,220,151,0.025)">
-          <div class="mega-label" style="color:#3DDC97">端點偵測回應</div>
+        <div class="mega-col" style="background:color-mix(in oklch, var(--c-green) 3%, transparent)">
+          <div class="mega-label" style="color:var(--c-green)">端點偵測回應</div>
           <a href="/products/endblock/" class="mega-link mega-link-product">
-            <span class="mega-prod-badge" style="background:rgba(61,220,151,0.15);color:#3DDC97">EDR</span>
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--c-green) 15%, transparent);color:var(--c-green)">EDR</span>
             Endblock
           </a>
           <a href="/products/teamt5/" class="mega-link mega-link-product">
-            <span class="mega-prod-badge" style="background:rgba(61,220,151,0.12);color:#3DDC97">TI</span>
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--c-green) 12%, transparent);color:var(--c-green)">TI</span>
             TeamT5
           </a>
           <a href="/products/cycraft/" class="mega-link mega-link-product">
-            <span class="mega-prod-badge" style="background:rgba(61,220,151,0.1);color:#3DDC97">AI</span>
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--c-green) 10%, transparent);color:var(--c-green)">AI</span>
             奧義智慧 CyCraft
           </a>
           <a href="/products/defender-xdr/" class="mega-link mega-link-product">
-            <span class="mega-prod-badge" style="background:rgba(0,120,212,0.15);color:#0078D4">XDR</span>
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--c-blue) 15%, transparent);color:var(--c-blue)">XDR</span>
             Microsoft Defender XDR
           </a>
         </div>
-        <div class="mega-col" style="background:rgba(238,49,36,0.025)">
-          <div class="mega-label" style="color:#EE3124">Fortinet 整合方案</div>
+        <div class="mega-col" style="background:color-mix(in oklch, var(--c-red) 3%, transparent)">
+          <div class="mega-label" style="color:var(--c-red)">Fortinet 整合方案</div>
           <a href="/products/fortigate/" class="mega-link mega-link-product">
-            <span class="mega-prod-badge" style="background:rgba(238,49,36,0.15);color:#EE3124">FW</span>
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--c-red) 15%, transparent);color:var(--c-red)">FW</span>
             FortiGate NGFW
           </a>
           <a href="/products/fortiedr/" class="mega-link mega-link-product">
-            <span class="mega-prod-badge" style="background:rgba(238,49,36,0.12);color:#EE3124">EDR</span>
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--c-red) 12%, transparent);color:var(--c-red)">EDR</span>
             FortiEDR
           </a>
           <a href="/products/fortianalyzer/" class="mega-link mega-link-product">
-            <span class="mega-prod-badge" style="background:rgba(238,49,36,0.1);color:#EE3124">SOC</span>
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--c-red) 10%, transparent);color:var(--c-red)">SOC</span>
             FortiAnalyzer
           </a>
         </div>
@@ -148,17 +149,17 @@
   </div>
   <div class="nav-cta">
     <a href="https://line.me/R/ti/p/@278zhddk" target="_blank" class="nav-line-btn">LINE 諮詢</a>
-    <a href="/contact/" class="btn btn-orange" style="padding:0.5rem 1.125rem;font-size:0.8125rem;">取得報價 →</a>
+    <a href="/contact/" class="btn btn-orange" style="padding:0.5rem 1.125rem;font-size:0.8125rem;">取得報價</a>
   </div>
 </nav>
 
 <section class="page-hero" style="padding-bottom:3rem;">
-  <div class="page-hero-glow" style="background:radial-gradient(ellipse 60% 60% at 50% 40%,rgba(0,200,200,0.1) 0%,transparent 70%);"></div>
-  <div class="page-hero-grid" style="background-image:linear-gradient(rgba(0,200,200,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,200,200,0.04) 1px,transparent 1px);background-size:48px 48px;"></div>
+  <div class="page-hero-glow" style="background:transparent;"></div>
+  <div class="page-hero-grid" style="background-image:none;background-size:48px 48px;"></div>
   <div class="page-hero-inner">
     <div class="breadcrumb reveal" style="text-align:center;margin-bottom:1rem;"><a href="/">首頁</a><span>/</span><a href="/blog/">部落格</a><span>/</span>SEMI E187 合規指南</div>
-    <span class="article-tag reveal" style="background:rgba(0,200,200,0.1);border-color:rgba(0,200,200,0.25);color:var(--teal);">合規指南</span>
-    <h1 class="reveal reveal-delay-1" style="font-size:clamp(2rem,5vw,3.25rem);margin-top:0.75rem;">SEMI E187 半導體資安標準<br /><span style="color:var(--teal);">完整導入流程</span></h1>
+    <span class="article-tag reveal" style="background:color-mix(in oklch, var(--color-ink) 6%, transparent);border-color:color-mix(in oklch, var(--color-ink) 25%, transparent);color:var(--color-ink-2);">合規指南</span>
+    <h1 class="reveal reveal-delay-1" style="font-size:clamp(2rem,5vw,3.25rem);margin-top:0.75rem;">SEMI E187 半導體資安標準<br /><span style="color:var(--color-ink-2);">完整導入流程</span></h1>
   </div>
 </section>
 
@@ -168,6 +169,7 @@
     <span class="article-meta-item" style="margin-left:1.5rem;">10 分鐘閱讀</span>
     <span class="article-meta-item" style="margin-left:1.5rem;">Hexion Networks OT 資安團隊</span>
   </div>
+  <div class="reveal" style="border-radius:12px;overflow:hidden;margin:2rem 0 2.5rem;aspect-ratio:16/7"><svg class="cv" aria-hidden="true" viewBox="0 0 800 350" preserveAspectRatio="xMidYMid meet"><rect class="cv-bg" width="800" height="350"/><g transform="translate(85.0 17.5) scale(1.5750)"><path class="cv-ln" d="M152 28v18M152 154v18M118 62h-18M282 62h18"/><path class="cv-ln" d="M168 28v18M168 154v18M118 75h-18M282 75h18"/><path class="cv-ln" d="M184 28v18M184 154v18M118 88h-18M282 88h18"/><path class="cv-ln" d="M200 28v18M200 154v18M118 101h-18M282 101h18"/><path class="cv-ln" d="M216 28v18M216 154v18M118 114h-18M282 114h18"/><path class="cv-ln" d="M232 28v18M232 154v18M118 127h-18M282 127h18"/><path class="cv-ln" d="M248 28v18M248 154v18M118 140h-18M282 140h18"/><rect class="cv-card" x="136" y="46" width="128" height="108" rx="6"/><rect class="cv-soft" x="160" y="68" width="80" height="64" rx="3"/><rect class="cv-acc" x="184" y="86" width="32" height="28" rx="2"/></g></svg></div>
 
   <p>SEMI E187 是半導體產業設備資安的重要標準，正式名稱為「Specification for Cybersecurity of Fab Equipment」。隨著台積電、三星等晶圓代工廠將 SEMI E187 合規列為供應商資格要求，台灣的半導體設備商與材料廠商面臨空前的合規壓力。本文提供從評估到導入的系統性指南，協助廠商有效規劃合規路線圖。</p>
 
@@ -278,34 +280,34 @@
 
 <div class="content-sec" style="padding-top:0;">
   <div class="sec-tag">相關文章</div>
-  <h3 style="font-family:'Inter', sans-serif;font-size:1.5rem;font-weight:800;color:var(--white);margin-bottom:0;">您可能也感興趣</h3>
+  <h3 style="font-family:var(--font-body);font-size:1.5rem;font-weight:600;color:var(--white);margin-bottom:0;">您可能也感興趣</h3>
   <div class="related-grid">
-    <a href="/blog/ot-ics-security-guide/" class="blog-card" style="text-decoration:none;"><div class="blog-body"><div class="blog-date">2025-10-08</div><div class="blog-title">OT/ICS 工控資安完全指南</div><div class="blog-excerpt">製造業 OT 環境的完整資安防護策略與實作方法。</div><span class="blog-read-more">閱讀全文 →</span></div></a>
-    <a href="/solutions/manufacturing/" class="blog-card" style="text-decoration:none;"><div class="blog-body"><div class="blog-date">解決方案</div><div class="blog-title">製造業 OT 資安解決方案</div><div class="blog-excerpt">符合 SEMI E187 與 IEC 62443 的完整防護方案。</div><span class="blog-read-more">了解更多 →</span></div></a>
-    <a href="/research/" class="blog-card" style="text-decoration:none;"><div class="blog-body"><div class="blog-date">研究報告</div><div class="blog-title">SEMI E187 合規現況調查</div><div class="blog-excerpt">台灣半導體廠商合規現況與缺口深度分析報告。</div><span class="blog-read-more">下載報告 →</span></div></a>
+    <a href="/blog/ot-ics-security-guide/" class="blog-card" style="text-decoration:none;"><div class="blog-body"><div class="blog-date">2025-10-08</div><div class="blog-title">OT/ICS 工控資安完全指南</div><div class="blog-excerpt">製造業 OT 環境的完整資安防護策略與實作方法。</div><span class="blog-read-more">閱讀全文</span></div></a>
+    <a href="/solutions/manufacturing/" class="blog-card" style="text-decoration:none;"><div class="blog-body"><div class="blog-date">解決方案</div><div class="blog-title">製造業 OT 資安解決方案</div><div class="blog-excerpt">符合 SEMI E187 與 IEC 62443 的完整防護方案。</div><span class="blog-read-more">了解更多</span></div></a>
+    <a href="/research/" class="blog-card" style="text-decoration:none;"><div class="blog-body"><div class="blog-date">研究報告</div><div class="blog-title">SEMI E187 合規現況調查</div><div class="blog-excerpt">台灣半導體廠商合規現況與缺口深度分析報告。</div><span class="blog-read-more">下載報告</span></div></a>
   </div>
 </div>
 
 <section class="cta-band reveal">
   <div><h2>需要 <span>SEMI E187</span> 合規協助？</h2><p>我們的 OT 資安專家提供完整的評估到導入服務，協助您通過客戶供應鏈稽核。</p></div>
-  <div class="cta-band-btns"><a href="/contact/" class="btn btn-teal">預約免費評估 →</a><a href="/solutions/manufacturing/" class="btn btn-ghost">製造業解決方案</a></div>
+  <div class="cta-band-btns"><a href="/contact/" class="btn btn-teal">預約免費評估</a><a href="/solutions/manufacturing/" class="btn btn-ghost">製造業解決方案</a></div>
 </section>
 <div style="background:var(--ink-2);border-top:1px solid var(--ink-4);padding:2.5rem var(--px) 3rem">
   <div class="reveal" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.25rem">
-    <span style="font-family:'Orbitron',monospace;font-size:0.7rem;color:var(--silver);letter-spacing:0.1em">所有文章</span>
-    <a href="/blog/" style="font-size:0.8rem;color:var(--teal);text-decoration:none">查看全部 →</a>
+    <span style="font-family:var(--font-body);font-size:0.7rem;color:var(--silver);letter-spacing:0">所有文章</span>
+    <a href="/blog/" style="font-size:0.8rem;color:var(--color-ink-2);text-decoration:none">查看全部</a>
   </div>
   <div class="reveal" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:0.75rem">
-      <a href="/blog/cybersecurity-trends-2026/" style="text-decoration:none;background:var(--ink-3);border:1px solid var(--ink-4);border-radius:8px;padding:0.875rem;display:block;transition:border-color 0.2s" onmouseover="this.style.borderColor='#FA582244'" onmouseout="this.style.borderColor='var(--ink-4)'"><div style="font-family:'Orbitron',monospace;font-size:0.575rem;color:#FA5822;letter-spacing:0.06em;margin-bottom:0.375rem">威脅報告</div><div style="font-size:0.8125rem;font-weight:600;color:var(--white);line-height:1.4">2026 年企業資安威脅趨勢全面分析</div><div style="font-size:0.7rem;color:var(--silver);margin-top:0.375rem">2026-01-15</div></a>
-      <a href="/blog/zero-trust-implementation/" style="text-decoration:none;background:var(--ink-3);border:1px solid var(--ink-4);border-radius:8px;padding:0.875rem;display:block;transition:border-color 0.2s" onmouseover="this.style.borderColor='#00C8C844'" onmouseout="this.style.borderColor='var(--ink-4)'"><div style="font-family:'Orbitron',monospace;font-size:0.575rem;color:#00C8C8;letter-spacing:0.06em;margin-bottom:0.375rem">技術指南</div><div style="font-size:0.8125rem;font-weight:600;color:var(--white);line-height:1.4">零信任架構實施路線圖：從規劃到落地</div><div style="font-size:0.7rem;color:var(--silver);margin-top:0.375rem">2025-12-10</div></a>
-      <a href="/blog/ransomware-defense/" style="text-decoration:none;background:var(--ink-3);border:1px solid var(--ink-4);border-radius:8px;padding:0.875rem;display:block;transition:border-color 0.2s" onmouseover="this.style.borderColor='#FF444444'" onmouseout="this.style.borderColor='var(--ink-4)'"><div style="font-family:'Orbitron',monospace;font-size:0.575rem;color:#FF4444;letter-spacing:0.06em;margin-bottom:0.375rem">威脅分析</div><div style="font-size:0.8125rem;font-weight:600;color:var(--white);line-height:1.4">2026 年勒索軟體防禦完整策略</div><div style="font-size:0.7rem;color:var(--silver);margin-top:0.375rem">2025-11-28</div></a>
-      <a href="/blog/semi-e187-compliance/" style="text-decoration:none;background:var(--ink-3);border:1px solid var(--ink-4);border-radius:8px;padding:0.875rem;display:block;transition:border-color 0.2s" onmouseover="this.style.borderColor='#3DDC9744'" onmouseout="this.style.borderColor='var(--ink-4)'"><div style="font-family:'Orbitron',monospace;font-size:0.575rem;color:#3DDC97;letter-spacing:0.06em;margin-bottom:0.375rem">合規</div><div style="font-size:0.8125rem;font-weight:600;color:var(--white);line-height:1.4">SEMI E187 半導體資安標準完整導入流程</div><div style="font-size:0.7rem;color:var(--silver);margin-top:0.375rem">2025-11-05</div></a>
-      <a href="/blog/social-engineering-attacks/" style="text-decoration:none;background:var(--ink-3);border:1px solid var(--ink-4);border-radius:8px;padding:0.875rem;display:block;transition:border-color 0.2s" onmouseover="this.style.borderColor='#FF444444'" onmouseout="this.style.borderColor='var(--ink-4)'"><div style="font-family:'Orbitron',monospace;font-size:0.575rem;color:#FF4444;letter-spacing:0.06em;margin-bottom:0.375rem">威脅分析</div><div style="font-size:0.8125rem;font-weight:600;color:var(--white);line-height:1.4">社交工程攻擊完全解析：AI 深偽新型威脅</div><div style="font-size:0.7rem;color:var(--silver);margin-top:0.375rem">2025-10-20</div></a>
-      <a href="/blog/ot-ics-security-guide/" style="text-decoration:none;background:var(--ink-3);border:1px solid var(--ink-4);border-radius:8px;padding:0.875rem;display:block;transition:border-color 0.2s" onmouseover="this.style.borderColor='#A78BFA44'" onmouseout="this.style.borderColor='var(--ink-4)'"><div style="font-family:'Orbitron',monospace;font-size:0.575rem;color:#A78BFA;letter-spacing:0.06em;margin-bottom:0.375rem">技術指南</div><div style="font-size:0.8125rem;font-weight:600;color:var(--white);line-height:1.4">OT/ICS 工控資安完全指南</div><div style="font-size:0.7rem;color:var(--silver);margin-top:0.375rem">2025-10-08</div></a>
-      <a href="/blog/iot-security-challenges/" style="text-decoration:none;background:var(--ink-3);border:1px solid var(--ink-4);border-radius:8px;padding:0.875rem;display:block;transition:border-color 0.2s" onmouseover="this.style.borderColor='#00C8C844'" onmouseout="this.style.borderColor='var(--ink-4)'"><div style="font-family:'Orbitron',monospace;font-size:0.575rem;color:#00C8C8;letter-spacing:0.06em;margin-bottom:0.375rem">技術指南</div><div style="font-size:0.8125rem;font-weight:600;color:var(--white);line-height:1.4">企業 IoT 資安挑戰與防禦策略</div><div style="font-size:0.7rem;color:var(--silver);margin-top:0.375rem">2025-09-15</div></a>
-      <a href="/blog/supply-chain-security/" style="text-decoration:none;background:var(--ink-3);border:1px solid var(--ink-4);border-radius:8px;padding:0.875rem;display:block;transition:border-color 0.2s" onmouseover="this.style.borderColor='#FF444444'" onmouseout="this.style.borderColor='var(--ink-4)'"><div style="font-family:'Orbitron',monospace;font-size:0.575rem;color:#FF4444;letter-spacing:0.06em;margin-bottom:0.375rem">威脅分析</div><div style="font-size:0.8125rem;font-weight:600;color:var(--white);line-height:1.4">軟體供應鏈攻擊：SolarWinds 到 XZ Utils</div><div style="font-size:0.7rem;color:var(--silver);margin-top:0.375rem">2025-09-02</div></a>
-      <a href="/blog/mfa-identity-security/" style="text-decoration:none;background:var(--ink-3);border:1px solid var(--ink-4);border-radius:8px;padding:0.875rem;display:block;transition:border-color 0.2s" onmouseover="this.style.borderColor='#00C8C844'" onmouseout="this.style.borderColor='var(--ink-4)'"><div style="font-family:'Orbitron',monospace;font-size:0.575rem;color:#00C8C8;letter-spacing:0.06em;margin-bottom:0.375rem">技術指南</div><div style="font-size:0.8125rem;font-weight:600;color:var(--white);line-height:1.4">多因素驗證（MFA）全解析：從 OTP 到無密碼</div><div style="font-size:0.7rem;color:var(--silver);margin-top:0.375rem">2025-08-18</div></a>
-      <a href="/blog/cloud-security-misconfigurations/" style="text-decoration:none;background:var(--ink-3);border:1px solid var(--ink-4);border-radius:8px;padding:0.875rem;display:block;transition:border-color 0.2s" onmouseover="this.style.borderColor='#3DDC9744'" onmouseout="this.style.borderColor='var(--ink-4)'"><div style="font-family:'Orbitron',monospace;font-size:0.575rem;color:#3DDC97;letter-spacing:0.06em;margin-bottom:0.375rem">技術指南</div><div style="font-size:0.8125rem;font-weight:600;color:var(--white);line-height:1.4">雲端資安治理：常見設定錯誤與防範指南</div><div style="font-size:0.7rem;color:var(--silver);margin-top:0.375rem">2025-08-05</div></a>
+      <a href="/blog/cybersecurity-trends-2026/" style="text-decoration:none;background:var(--ink-3);border:1px solid var(--ink-4);border-radius:8px;padding:0.875rem;display:block;transition:border-color 0.2s" onmouseover="this.style.borderColor='#FA582244'" onmouseout="this.style.borderColor='var(--ink-4)'"><div style="font-family:var(--font-body);font-size:0.575rem;color:var(--color-accent-ink);letter-spacing:0;margin-bottom:0.375rem">威脅報告</div><div style="font-size:0.8125rem;font-weight:600;color:var(--white);line-height:1.4">2026 年企業資安威脅趨勢全面分析</div><div style="font-size:0.7rem;color:var(--silver);margin-top:0.375rem">2026-01-15</div></a>
+      <a href="/blog/zero-trust-implementation/" style="text-decoration:none;background:var(--ink-3);border:1px solid var(--ink-4);border-radius:8px;padding:0.875rem;display:block;transition:border-color 0.2s" onmouseover="this.style.borderColor='#00C8C844'" onmouseout="this.style.borderColor='var(--ink-4)'"><div style="font-family:var(--font-body);font-size:0.575rem;color:var(--color-ink-2);letter-spacing:0;margin-bottom:0.375rem">技術指南</div><div style="font-size:0.8125rem;font-weight:600;color:var(--white);line-height:1.4">零信任架構實施路線圖：從規劃到落地</div><div style="font-size:0.7rem;color:var(--silver);margin-top:0.375rem">2025-12-10</div></a>
+      <a href="/blog/ransomware-defense/" style="text-decoration:none;background:var(--ink-3);border:1px solid var(--ink-4);border-radius:8px;padding:0.875rem;display:block;transition:border-color 0.2s" onmouseover="this.style.borderColor='#FF444444'" onmouseout="this.style.borderColor='var(--ink-4)'"><div style="font-family:var(--font-body);font-size:0.575rem;color:var(--c-red);letter-spacing:0;margin-bottom:0.375rem">威脅分析</div><div style="font-size:0.8125rem;font-weight:600;color:var(--white);line-height:1.4">2026 年勒索軟體防禦完整策略</div><div style="font-size:0.7rem;color:var(--silver);margin-top:0.375rem">2025-11-28</div></a>
+      <a href="/blog/semi-e187-compliance/" style="text-decoration:none;background:var(--ink-3);border:1px solid var(--ink-4);border-radius:8px;padding:0.875rem;display:block;transition:border-color 0.2s" onmouseover="this.style.borderColor='#3DDC9744'" onmouseout="this.style.borderColor='var(--ink-4)'"><div style="font-family:var(--font-body);font-size:0.575rem;color:var(--c-green);letter-spacing:0;margin-bottom:0.375rem">合規</div><div style="font-size:0.8125rem;font-weight:600;color:var(--white);line-height:1.4">SEMI E187 半導體資安標準完整導入流程</div><div style="font-size:0.7rem;color:var(--silver);margin-top:0.375rem">2025-11-05</div></a>
+      <a href="/blog/social-engineering-attacks/" style="text-decoration:none;background:var(--ink-3);border:1px solid var(--ink-4);border-radius:8px;padding:0.875rem;display:block;transition:border-color 0.2s" onmouseover="this.style.borderColor='#FF444444'" onmouseout="this.style.borderColor='var(--ink-4)'"><div style="font-family:var(--font-body);font-size:0.575rem;color:var(--c-red);letter-spacing:0;margin-bottom:0.375rem">威脅分析</div><div style="font-size:0.8125rem;font-weight:600;color:var(--white);line-height:1.4">社交工程攻擊完全解析：AI 深偽新型威脅</div><div style="font-size:0.7rem;color:var(--silver);margin-top:0.375rem">2025-10-20</div></a>
+      <a href="/blog/ot-ics-security-guide/" style="text-decoration:none;background:var(--ink-3);border:1px solid var(--ink-4);border-radius:8px;padding:0.875rem;display:block;transition:border-color 0.2s" onmouseover="this.style.borderColor='#A78BFA44'" onmouseout="this.style.borderColor='var(--ink-4)'"><div style="font-family:var(--font-body);font-size:0.575rem;color:var(--c-violet);letter-spacing:0;margin-bottom:0.375rem">技術指南</div><div style="font-size:0.8125rem;font-weight:600;color:var(--white);line-height:1.4">OT/ICS 工控資安完全指南</div><div style="font-size:0.7rem;color:var(--silver);margin-top:0.375rem">2025-10-08</div></a>
+      <a href="/blog/iot-security-challenges/" style="text-decoration:none;background:var(--ink-3);border:1px solid var(--ink-4);border-radius:8px;padding:0.875rem;display:block;transition:border-color 0.2s" onmouseover="this.style.borderColor='#00C8C844'" onmouseout="this.style.borderColor='var(--ink-4)'"><div style="font-family:var(--font-body);font-size:0.575rem;color:var(--color-ink-2);letter-spacing:0;margin-bottom:0.375rem">技術指南</div><div style="font-size:0.8125rem;font-weight:600;color:var(--white);line-height:1.4">企業 IoT 資安挑戰與防禦策略</div><div style="font-size:0.7rem;color:var(--silver);margin-top:0.375rem">2025-09-15</div></a>
+      <a href="/blog/supply-chain-security/" style="text-decoration:none;background:var(--ink-3);border:1px solid var(--ink-4);border-radius:8px;padding:0.875rem;display:block;transition:border-color 0.2s" onmouseover="this.style.borderColor='#FF444444'" onmouseout="this.style.borderColor='var(--ink-4)'"><div style="font-family:var(--font-body);font-size:0.575rem;color:var(--c-red);letter-spacing:0;margin-bottom:0.375rem">威脅分析</div><div style="font-size:0.8125rem;font-weight:600;color:var(--white);line-height:1.4">軟體供應鏈攻擊：SolarWinds 到 XZ Utils</div><div style="font-size:0.7rem;color:var(--silver);margin-top:0.375rem">2025-09-02</div></a>
+      <a href="/blog/mfa-identity-security/" style="text-decoration:none;background:var(--ink-3);border:1px solid var(--ink-4);border-radius:8px;padding:0.875rem;display:block;transition:border-color 0.2s" onmouseover="this.style.borderColor='#00C8C844'" onmouseout="this.style.borderColor='var(--ink-4)'"><div style="font-family:var(--font-body);font-size:0.575rem;color:var(--color-ink-2);letter-spacing:0;margin-bottom:0.375rem">技術指南</div><div style="font-size:0.8125rem;font-weight:600;color:var(--white);line-height:1.4">多因素驗證（MFA）全解析：從 OTP 到無密碼</div><div style="font-size:0.7rem;color:var(--silver);margin-top:0.375rem">2025-08-18</div></a>
+      <a href="/blog/cloud-security-misconfigurations/" style="text-decoration:none;background:var(--ink-3);border:1px solid var(--ink-4);border-radius:8px;padding:0.875rem;display:block;transition:border-color 0.2s" onmouseover="this.style.borderColor='#3DDC9744'" onmouseout="this.style.borderColor='var(--ink-4)'"><div style="font-family:var(--font-body);font-size:0.575rem;color:var(--c-green);letter-spacing:0;margin-bottom:0.375rem">技術指南</div><div style="font-size:0.8125rem;font-weight:600;color:var(--white);line-height:1.4">雲端資安治理：常見設定錯誤與防範指南</div><div style="font-size:0.7rem;color:var(--silver);margin-top:0.375rem">2025-08-05</div></a>
   </div>
 </div>
 
@@ -317,7 +319,7 @@
     <div><div class="f-col-title">公司</div><a href="/about/" class="f-link">關於我們</a><a href="/blog/" class="f-link">部落格</a><a href="/contact/" class="f-link">聯絡我們</a></div>
   </div>
   <div class="footer-bottom">
-    <span class="footer-copy">© 2026 HEXION NETWORKS.</span>
+    <span class="footer-copy">© 2026 Hexion Networks.</span>
     <div class="footer-legal"><a href="#">隱私政策</a><a href="#">服務條款</a></div>
   </div>
 </footer>

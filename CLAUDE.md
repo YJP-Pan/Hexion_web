@@ -45,7 +45,6 @@ Every zh page has a mirror under `/en/`. Both sets share the same `style.css`, `
 ### Shared assets
 - `style.css` — global design system (all pages link `/style.css`)
 - `lang.js` — zh↔en toggle logic (reads `window.location.pathname`)
-- `nav.js` — **legacy inject script** (not used by live pages; nav/footer is now inlined per-page)
 - `brand_assets/logo.png`, `brand_assets/favicon.png`
 
 ---

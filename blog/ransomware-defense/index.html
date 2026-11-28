@@ -27,7 +27,8 @@
   <meta name="twitter:image" content="https://hexionnetworks.com/brand_assets/logo.png" />
   <link rel="icon" href="/brand_assets/favicon.png" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@700;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&display=swap" rel="stylesheet" />
+  <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/style.css" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"勒索軟體防禦完整指南 | 企業防護策略 2026","datePublished":"2025-11-28","dateModified":"2025-11-28","author":{"@type":"Organization","name":"Hexion Networks"},"publisher":{"@type":"Organization","name":"Hexion Networks","url":"https://hexionnetworks.com"},"url":"https://hexionnetworks.com/blog/ransomware-defense/"}</script>
 <!-- Google tag (gtag.js) -->
@@ -57,7 +58,7 @@
 <div id="page-loader"><img src="/brand_assets/logo.png" alt="" class="loader-logo" /><div class="loader-ring-wrap"><div class="loader-ring loader-ring-outer"></div><div class="loader-ring loader-ring-inner"></div><div class="loader-dot"></div></div></div>
 <div class="topbar">
   <div class="topbar-social-group"><a href="https://www.facebook.com/profile.php?id=61576794144217" target="_blank" rel="noopener noreferrer" class="topbar-social" aria-label="Facebook"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a><a href="https://www.instagram.com/tdb_lab/" target="_blank" rel="noopener noreferrer" class="topbar-social" aria-label="Instagram"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a></div><a href="/contact/">聯絡我們</a>
-  <a href="/blog/" class="topbar-highlight">最新資安報告 →</a>
+  <a href="/blog/" class="topbar-highlight">最新資安報告</a>
   <a href="#" id="lang-toggle" class="lang-btn">EN</a>
   <a href="#" id="ja-toggle" class="lang-btn">JA</a>
 </div>
@@ -68,59 +69,59 @@
     <div class="nav-item">
       <button>
         產品
-        <svg class="nav-chevron" viewBox="0 0 16 16" fill="currentColor"><path d="M8 11L3 6h10z"/></svg>
+        <svg aria-hidden="true" class="nav-chevron" viewBox="0 0 16 16" fill="currentColor"><path d="M8 11L3 6h10z"/></svg>
       </button>
       <div class="mega" style="width:840px;grid-template-columns:1fr 1fr 1fr">
-        <div class="mega-col" style="border-right:1px solid rgba(255,255,255,0.06)">
-          <div class="mega-label" style="color:var(--teal)">LIONIC NGFW 系列</div>
+        <div class="mega-col" style="border-right:1px solid color-mix(in oklch, var(--color-ink) 10%, transparent)">
+          <div class="mega-label" style="color:var(--color-ink-2)">LIONIC NGFW 系列</div>
           <a href="/products/pico-utm-100/" class="mega-link mega-link-product">
-            <span class="mega-prod-badge" style="background:rgba(250,88,34,0.15);color:var(--o)">IT</span>
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--color-accent) 15%, transparent);color:var(--color-accent-ink)">IT</span>
             Pico-UTM 100
           </a>
           <a href="/products/dual-ark-utm-16/" class="mega-link mega-link-product">
-            <span class="mega-prod-badge" style="background:rgba(0,200,200,0.12);color:var(--teal)">IoT</span>
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--color-ink) 7%, transparent);color:var(--color-ink-2)">IoT</span>
             Ark-UTM 16
           </a>
           <a href="/products/tera-utm-12/" class="mega-link mega-link-product">
-            <span class="mega-prod-badge" style="background:rgba(250,88,34,0.12);color:#FF7A45">OT</span>
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--color-accent) 12%, transparent);color:var(--color-accent-ink)">OT</span>
             Tera-UTM 12
           </a>
           <a href="/products/lionfilter-200/" class="mega-link mega-link-product">
-            <span class="mega-prod-badge" style="background:rgba(167,139,250,0.12);color:#A78BFA">NET</span>
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--c-violet) 12%, transparent);color:var(--c-violet)">NET</span>
             Lionfilter 200
           </a>
         </div>
-        <div class="mega-col" style="background:rgba(61,220,151,0.025)">
-          <div class="mega-label" style="color:#3DDC97">端點偵測回應</div>
+        <div class="mega-col" style="background:color-mix(in oklch, var(--c-green) 3%, transparent)">
+          <div class="mega-label" style="color:var(--c-green)">端點偵測回應</div>
           <a href="/products/endblock/" class="mega-link mega-link-product">
-            <span class="mega-prod-badge" style="background:rgba(61,220,151,0.15);color:#3DDC97">EDR</span>
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--c-green) 15%, transparent);color:var(--c-green)">EDR</span>
             Endblock
           </a>
           <a href="/products/teamt5/" class="mega-link mega-link-product">
-            <span class="mega-prod-badge" style="background:rgba(61,220,151,0.12);color:#3DDC97">TI</span>
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--c-green) 12%, transparent);color:var(--c-green)">TI</span>
             TeamT5
           </a>
           <a href="/products/cycraft/" class="mega-link mega-link-product">
-            <span class="mega-prod-badge" style="background:rgba(61,220,151,0.1);color:#3DDC97">AI</span>
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--c-green) 10%, transparent);color:var(--c-green)">AI</span>
             奧義智慧 CyCraft
           </a>
           <a href="/products/defender-xdr/" class="mega-link mega-link-product">
-            <span class="mega-prod-badge" style="background:rgba(0,120,212,0.15);color:#0078D4">XDR</span>
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--c-blue) 15%, transparent);color:var(--c-blue)">XDR</span>
             Microsoft Defender XDR
           </a>
         </div>
-        <div class="mega-col" style="background:rgba(238,49,36,0.025)">
-          <div class="mega-label" style="color:#EE3124">Fortinet 整合方案</div>
+        <div class="mega-col" style="background:color-mix(in oklch, var(--c-red) 3%, transparent)">
+          <div class="mega-label" style="color:var(--c-red)">Fortinet 整合方案</div>
           <a href="/products/fortigate/" class="mega-link mega-link-product">
-            <span class="mega-prod-badge" style="background:rgba(238,49,36,0.15);color:#EE3124">FW</span>
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--c-red) 15%, transparent);color:var(--c-red)">FW</span>
             FortiGate NGFW
           </a>
           <a href="/products/fortiedr/" class="mega-link mega-link-product">
-            <span class="mega-prod-badge" style="background:rgba(238,49,36,0.12);color:#EE3124">EDR</span>
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--c-red) 12%, transparent);color:var(--c-red)">EDR</span>
             FortiEDR
           </a>
           <a href="/products/fortianalyzer/" class="mega-link mega-link-product">
-            <span class="mega-prod-badge" style="background:rgba(238,49,36,0.1);color:#EE3124">SOC</span>
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--c-red) 10%, transparent);color:var(--c-red)">SOC</span>
             FortiAnalyzer
           </a>
         </div>
@@ -132,7 +133,7 @@
   </div>
   <div class="nav-cta">
     <a href="https://line.me/R/ti/p/@278zhddk" target="_blank" class="nav-line-btn">LINE 諮詢</a>
-    <a href="/contact/" class="btn btn-orange" style="padding:0.5rem 1.125rem;font-size:0.8125rem;">取得報價 →</a>
+    <a href="/contact/" class="btn btn-orange" style="padding:0.5rem 1.125rem;font-size:0.8125rem;">取得報價</a>
   </div>
 </nav>
 
@@ -141,11 +142,11 @@
     <div class="reveal" style="display:flex;gap:0.5rem;margin-bottom:1.5rem;flex-wrap:wrap">
       <a href="/blog/" style="color:var(--silver);font-size:0.8rem;text-decoration:none">部落格</a>
       <span style="color:var(--silver);font-size:0.8rem">/</span>
-      <span style="color:var(--o);font-size:0.8rem">威脅分析</span>
+      <span style="color:var(--color-accent-ink);font-size:0.8rem">威脅分析</span>
     </div>
     <div class="reveal">
-      <div style="display:inline-flex;align-items:center;gap:0.5rem;background:rgba(250,88,34,0.1);border:1px solid rgba(250,88,34,0.3);border-radius:4px;padding:0.25rem 0.75rem;font-family:'Orbitron',monospace;font-size:0.65rem;color:#FA5822;letter-spacing:0.1em;margin-bottom:1.25rem">威脅分析</div>
-      <h1 style="font-family:'Inter', sans-serif;font-size:clamp(1.75rem,4vw,2.75rem);font-weight:800;letter-spacing:-0.025em;line-height:1.15;margin-bottom:1.25rem">勒索軟體防禦全攻略：從預防到快速恢復的完整策略</h1>
+      <div style="display:inline-flex;align-items:center;gap:0.5rem;background:color-mix(in oklch, var(--color-accent) 10%, transparent);border:1px solid color-mix(in oklch, var(--color-accent) 30%, transparent);border-radius:4px;padding:0.25rem 0.75rem;font-family:var(--font-body);font-size:0.65rem;color:var(--color-accent-ink);letter-spacing:0;margin-bottom:1.25rem">威脅分析</div>
+      <h1 style="font-family:var(--font-body);font-size:clamp(1.75rem,4vw,2.75rem);font-weight:600;letter-spacing:-0.025em;line-height:1.15;margin-bottom:1.25rem">勒索軟體防禦全攻略：從預防到快速恢復的完整策略</h1>
       <p style="color:var(--silver);font-size:1.0625rem;line-height:1.7;margin-bottom:2rem">RaaS 商業化讓任何人都能發動精密的勒索攻擊。本文深入解析攻擊手法演進，提供台灣企業從預防、偵測到快速業務恢復的完整防禦框架。</p>
       <div style="display:flex;align-items:center;gap:1.5rem;color:var(--silver);font-size:0.8125rem;border-top:1px solid var(--ink-4);padding-top:1.5rem;flex-wrap:wrap">
         <span>Hexion Networks 資安研究團隊</span>
@@ -160,64 +161,7 @@
 
 <div style="padding:3rem var(--px) 5rem">
   <div class="reveal" style="background:var(--ink-2);border:1px solid var(--ink-4);border-radius:12px;overflow:hidden;margin-bottom:3rem;aspect-ratio:16/7;display:flex;align-items:center;justify-content:center">
-    <svg viewBox="0 0 800 350" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
-      <defs>
-        <radialGradient id="rw-bg" cx="50%" cy="40%" r="60%"><stop offset="0%" stop-color="#FA5822" stop-opacity="0.1"/><stop offset="100%" stop-color="#0A0A14" stop-opacity="0"/></radialGradient>
-      </defs>
-      <rect width="800" height="350" fill="#0A0A14"/>
-      <rect width="800" height="350" fill="url(#rw-bg)"/>
-      <!-- Attack chain -->
-      <!-- Stage labels -->
-      <text x="400" y="30" text-anchor="middle" font-family="Orbitron,monospace" font-size="9" fill="#FA5822" letter-spacing="3">RANSOMWARE ATTACK CHAIN + DEFENSE LAYERS</text>
-      <!-- Chain nodes -->
-      <rect x="30" y="80" width="100" height="50" rx="6" fill="rgba(250,88,34,0.12)" stroke="#FA5822" stroke-width="1"/>
-      <text x="80" y="101" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" fill="#FA5822" font-weight="600">初始存取</text>
-      <text x="80" y="117" text-anchor="middle" font-family="Inter,sans-serif" font-size="7" fill="#8B8BA8">釣魚 / 漏洞</text>
-      <line x1="130" y1="105" x2="165" y2="105" stroke="#FA5822" stroke-width="1.5" marker-end="url(#arr)"/>
-      <rect x="165" y="80" width="100" height="50" rx="6" fill="rgba(250,88,34,0.12)" stroke="#FA5822" stroke-width="1"/>
-      <text x="215" y="101" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" fill="#FA5822" font-weight="600">建立據點</text>
-      <text x="215" y="117" text-anchor="middle" font-family="Inter,sans-serif" font-size="7" fill="#8B8BA8">後門 / C2</text>
-      <line x1="265" y1="105" x2="300" y2="105" stroke="#FA5822" stroke-width="1.5"/>
-      <rect x="300" y="80" width="100" height="50" rx="6" fill="rgba(250,88,34,0.12)" stroke="#FA5822" stroke-width="1"/>
-      <text x="350" y="101" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" fill="#FA5822" font-weight="600">橫向移動</text>
-      <text x="350" y="117" text-anchor="middle" font-family="Inter,sans-serif" font-size="7" fill="#8B8BA8">LotL / 竊取</text>
-      <line x1="400" y1="105" x2="435" y2="105" stroke="#FA5822" stroke-width="1.5"/>
-      <rect x="435" y="80" width="100" height="50" rx="6" fill="rgba(250,88,34,0.12)" stroke="#FA5822" stroke-width="1"/>
-      <text x="485" y="101" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" fill="#FA5822" font-weight="600">資料竊取</text>
-      <text x="485" y="117" text-anchor="middle" font-family="Inter,sans-serif" font-size="7" fill="#8B8BA8">雙重勒索</text>
-      <line x1="535" y1="105" x2="570" y2="105" stroke="#FA5822" stroke-width="1.5"/>
-      <rect x="570" y="80" width="100" height="50" rx="6" fill="rgba(250,88,34,0.2)" stroke="#FA5822" stroke-width="1.5"/>
-      <text x="620" y="101" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" fill="#FA5822" font-weight="700">加密部署</text>
-      <text x="620" y="117" text-anchor="middle" font-family="Inter,sans-serif" font-size="7" fill="#8B8BA8">所有設備</text>
-      <!-- Defense layers below -->
-      <rect x="30" y="175" width="100" height="45" rx="5" fill="rgba(0,200,200,0.08)" stroke="#00C8C8" stroke-width="1"/>
-      <text x="80" y="196" text-anchor="middle" font-family="Inter,sans-serif" font-size="7.5" fill="#00C8C8" font-weight="600">Email 安全</text>
-      <text x="80" y="210" text-anchor="middle" font-family="Inter,sans-serif" font-size="6.5" fill="#8B8BA8">Web 過濾 · MFA</text>
-      <rect x="165" y="175" width="100" height="45" rx="5" fill="rgba(0,200,200,0.08)" stroke="#00C8C8" stroke-width="1"/>
-      <text x="215" y="196" text-anchor="middle" font-family="Inter,sans-serif" font-size="7.5" fill="#00C8C8" font-weight="600">EDR 防護</text>
-      <text x="215" y="210" text-anchor="middle" font-family="Inter,sans-serif" font-size="6.5" fill="#8B8BA8">行為偵測</text>
-      <rect x="300" y="175" width="100" height="45" rx="5" fill="rgba(0,200,200,0.08)" stroke="#00C8C8" stroke-width="1"/>
-      <text x="350" y="196" text-anchor="middle" font-family="Inter,sans-serif" font-size="7.5" fill="#00C8C8" font-weight="600">微分段</text>
-      <text x="350" y="210" text-anchor="middle" font-family="Inter,sans-serif" font-size="6.5" fill="#8B8BA8">PAM · SIEM</text>
-      <rect x="435" y="175" width="100" height="45" rx="5" fill="rgba(0,200,200,0.08)" stroke="#00C8C8" stroke-width="1"/>
-      <text x="485" y="196" text-anchor="middle" font-family="Inter,sans-serif" font-size="7.5" fill="#00C8C8" font-weight="600">DLP 資料保護</text>
-      <text x="485" y="210" text-anchor="middle" font-family="Inter,sans-serif" font-size="6.5" fill="#8B8BA8">加密 · 分類</text>
-      <rect x="570" y="175" width="100" height="45" rx="5" fill="rgba(0,200,200,0.08)" stroke="#00C8C8" stroke-width="1"/>
-      <text x="620" y="196" text-anchor="middle" font-family="Inter,sans-serif" font-size="7.5" fill="#00C8C8" font-weight="600">3-2-1-1-0</text>
-      <text x="620" y="210" text-anchor="middle" font-family="Inter,sans-serif" font-size="6.5" fill="#8B8BA8">備份恢復</text>
-      <!-- Vertical connectors -->
-      <line x1="80" y1="130" x2="80" y2="175" stroke="#00C8C8" stroke-width="0.75" stroke-dasharray="3,2" opacity="0.5"/>
-      <line x1="215" y1="130" x2="215" y2="175" stroke="#00C8C8" stroke-width="0.75" stroke-dasharray="3,2" opacity="0.5"/>
-      <line x1="350" y1="130" x2="350" y2="175" stroke="#00C8C8" stroke-width="0.75" stroke-dasharray="3,2" opacity="0.5"/>
-      <line x1="485" y1="130" x2="485" y2="175" stroke="#00C8C8" stroke-width="0.75" stroke-dasharray="3,2" opacity="0.5"/>
-      <line x1="620" y1="130" x2="620" y2="175" stroke="#00C8C8" stroke-width="0.75" stroke-dasharray="3,2" opacity="0.5"/>
-      <!-- Labels -->
-      <text x="400" y="255" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" fill="#8B8BA8">▲ 攻擊鏈（上）　▼ 防禦層（下）</text>
-      <!-- IR section -->
-      <rect x="220" y="280" width="360" height="48" rx="7" fill="rgba(250,88,34,0.07)" stroke="rgba(250,88,34,0.3)" stroke-width="1"/>
-      <text x="400" y="302" text-anchor="middle" font-family="Orbitron,monospace" font-size="8" fill="#FA5822" font-weight="700">事件回應計畫 (IRP)</text>
-      <text x="400" y="318" text-anchor="middle" font-family="Inter,sans-serif" font-size="7" fill="#8B8BA8">隔離 · 鑑識 · 通報 · 恢復 · 事後改善</text>
-    </svg>
+    <svg class="cv" aria-hidden="true" viewBox="0 0 800 350" preserveAspectRatio="xMidYMid meet"><rect class="cv-bg" width="800" height="350"/><g transform="translate(85.0 17.5) scale(1.5750)"><rect class="cv-card" x="58" y="64" width="44" height="60" rx="3"/><path class="cv-mu" d="M67 80h26M67 90h26M67 100h18"/><rect class="cv-card" x="118" y="64" width="44" height="60" rx="3"/><path class="cv-mu" d="M127 80h26M127 90h26M127 100h18"/><rect class="cv-card" x="178" y="64" width="44" height="60" rx="3"/><path class="cv-mu" d="M187 80h26M187 90h26M187 100h18"/><rect class="cv-acc" x="238" y="54" width="44" height="60" rx="3"/><path class="cv-wh" d="M253 90v-7a7 7 0 0 1 14 0v7M249 90h22v18h-22z"/><rect class="cv-card" x="298" y="64" width="44" height="60" rx="3"/><path class="cv-mu" d="M307 80h26M307 90h26M307 100h18"/><path class="cv-mu" d="M30 150H370"/></g></svg>
   </div>
 
   <div class="reveal" style="font-size:1.0625rem;line-height:1.8;color:var(--fog)">
@@ -226,7 +170,7 @@
   </div>
 
   <div class="reveal" style="margin-top:2.5rem">
-    <h2 style="font-family:'Inter', sans-serif;font-size:1.5rem;font-weight:800;letter-spacing:-0.02em;margin-bottom:1rem;padding-bottom:0.75rem;border-bottom:1px solid var(--ink-4)"><span style="color:#FA5822">RaaS 攻擊生態系</span>與台灣受害現況</h2>
+    <h2 style="font-family:var(--font-body);font-size:1.5rem;font-weight:600;letter-spacing:-0.02em;margin-bottom:1rem;padding-bottom:0.75rem;border-bottom:1px solid var(--ink-4)"><span style="color:var(--color-accent-ink)">RaaS 攻擊生態系</span>與台灣受害現況</h2>
     <div style="font-size:1.0625rem;line-height:1.8;color:var(--fog)">
       <p>現代 RaaS 生態系統由三個主要角色組成：RaaS 開發者負責維護勒索軟體程式碼和受害者談判介面；存取經紀人（IAB）專門入侵企業網路並販售存取權限（通常在暗網論壇以 500 至 50,000 美元不等的價格出售）；附屬成員（Affiliates）購買存取權限，在受害者網路中橫向移動、竊取資料後部署勒索軟體，可獲得贖金的 70-80%。</p>
       <p style="margin-top:1rem">Hexion Networks 威脅情報顯示，2025 年多個 RaaS 組織針對台灣製造業採用特殊策略：攻擊時機選在重要客戶交貨期前，以最大化時間壓力；勒索信同時提供繁體中文版本；優先攻擊資安較弱的供應商，利用其對大型客戶的 VPN 或 RDP 存取權限橫向滲透。</p>
@@ -234,41 +178,41 @@
   </div>
 
   <div class="reveal" style="margin-top:2.5rem">
-    <h2 style="font-family:'Inter', sans-serif;font-size:1.5rem;font-weight:800;letter-spacing:-0.02em;margin-bottom:1rem;padding-bottom:0.75rem;border-bottom:1px solid var(--ink-4)">第一防線：<span style="color:#FA5822">阻止初始存取</span></h2>
+    <h2 style="font-family:var(--font-body);font-size:1.5rem;font-weight:600;letter-spacing:-0.02em;margin-bottom:1rem;padding-bottom:0.75rem;border-bottom:1px solid var(--ink-4)">第一防線：<span style="color:var(--color-accent-ink)">阻止初始存取</span></h2>
     <div style="font-size:1.0625rem;line-height:1.8;color:var(--fog)">
       <p>絕大多數勒索軟體攻擊從釣魚郵件、漏洞利用或 RDP 暴力破解開始。阻止初始存取是最具成本效益的防禦策略：</p>
       <ul style="margin-top:1rem;list-style:none;padding:0;display:flex;flex-direction:column;gap:0.75rem">
-        <li style="display:flex;gap:0.75rem"><span style="color:#00C8C8;flex-shrink:0;font-weight:700">→</span><div><strong style="color:var(--white)">電子郵件安全閘道：</strong>部署具備沙盒分析（Sandbox）能力的郵件安全閘道，對所有可執行附件和 URL 進行動態分析，而非僅依賴靜態特徵碼偵測。</div></li>
-        <li style="display:flex;gap:0.75rem"><span style="color:#00C8C8;flex-shrink:0;font-weight:700">→</span><div><strong style="color:var(--white)">漏洞管理：</strong>建立系統化的漏洞管理程序，對面向網際網路的服務（VPN、RDP、Exchange、Citrix）的高危漏洞在 72 小時內完成修補。</div></li>
-        <li style="display:flex;gap:0.75rem"><span style="color:#00C8C8;flex-shrink:0;font-weight:700">→</span><div><strong style="color:var(--white)">多因素驗證：</strong>對所有遠端存取入口（VPN、RDP、Web 應用程式）強制啟用 MFA，是阻止憑證竊取後的未授權登入最有效的控制措施。</div></li>
-        <li style="display:flex;gap:0.75rem"><span style="color:#00C8C8;flex-shrink:0;font-weight:700">→</span><div><strong style="color:var(--white)">攻擊面縮減：</strong>關閉不必要的面向網際網路服務，將 RDP 限制在 VPN 後方，使用非標準埠不足以提供保護。</div></li>
+        <li style="display:flex;gap:0.75rem"><span style="color:var(--color-ink-2);flex-shrink:0;font-weight:600">→</span><div><strong style="color:var(--white)">電子郵件安全閘道：</strong>部署具備沙盒分析（Sandbox）能力的郵件安全閘道，對所有可執行附件和 URL 進行動態分析，而非僅依賴靜態特徵碼偵測。</div></li>
+        <li style="display:flex;gap:0.75rem"><span style="color:var(--color-ink-2);flex-shrink:0;font-weight:600">→</span><div><strong style="color:var(--white)">漏洞管理：</strong>建立系統化的漏洞管理程序，對面向網際網路的服務（VPN、RDP、Exchange、Citrix）的高危漏洞在 72 小時內完成修補。</div></li>
+        <li style="display:flex;gap:0.75rem"><span style="color:var(--color-ink-2);flex-shrink:0;font-weight:600">→</span><div><strong style="color:var(--white)">多因素驗證：</strong>對所有遠端存取入口（VPN、RDP、Web 應用程式）強制啟用 MFA，是阻止憑證竊取後的未授權登入最有效的控制措施。</div></li>
+        <li style="display:flex;gap:0.75rem"><span style="color:var(--color-ink-2);flex-shrink:0;font-weight:600">→</span><div><strong style="color:var(--white)">攻擊面縮減：</strong>關閉不必要的面向網際網路服務，將 RDP 限制在 VPN 後方，使用非標準埠不足以提供保護。</div></li>
       </ul>
     </div>
   </div>
 
   <div class="reveal" style="margin-top:2.5rem">
-    <h2 style="font-family:'Inter', sans-serif;font-size:1.5rem;font-weight:800;letter-spacing:-0.02em;margin-bottom:1rem;padding-bottom:0.75rem;border-bottom:1px solid var(--ink-4)">第二防線：<span style="color:#FA5822">偵測並阻止橫向移動</span></h2>
+    <h2 style="font-family:var(--font-body);font-size:1.5rem;font-weight:600;letter-spacing:-0.02em;margin-bottom:1rem;padding-bottom:0.75rem;border-bottom:1px solid var(--ink-4)">第二防線：<span style="color:var(--color-accent-ink)">偵測並阻止橫向移動</span></h2>
     <div style="font-size:1.0625rem;line-height:1.8;color:var(--fog)">
       <p>即使初始存取防線失守，阻止攻擊者橫向移動和竊取資料仍能大幅降低損失。端點偵測與回應（EDR）是這個階段的核心工具，能夠偵測異常的進程執行、可疑的 PowerShell 腳本、異常的帳號登入行為，並在攻擊者部署勒索軟體前自動隔離受感染的端點。</p>
       <p style="margin-top:1rem">網路微分段能夠限制橫向移動的範圍，即使一個工作站被感染，也無法輕易擴散至伺服器區或 OT 環境。特權帳號管理（PAM）則能防止攻擊者取得域管理員（Domain Admin）權限——一旦失去 DA 權限，大規模部署勒索軟體的難度將呈指數級上升。</p>
-      <div style="background:rgba(250,88,34,0.06);border-left:3px solid #FA5822;border-radius:0 8px 8px 0;padding:1rem 1.25rem;margin-top:1.25rem">
-        <div style="font-family:'Inter', sans-serif;font-size:0.875rem;font-weight:700;color:#FA5822;margin-bottom:0.5rem">關鍵指標</div>
+      <div style="background:color-mix(in oklch, var(--color-accent) 6%, transparent);border-left:3px solid var(--color-accent);border-radius:0 8px 8px 0;padding:1rem 1.25rem;margin-top:1.25rem">
+        <div style="font-family:var(--font-body);font-size:0.875rem;font-weight:600;color:var(--color-accent-ink);margin-bottom:0.5rem">關鍵指標</div>
         <p style="font-size:0.9375rem;color:var(--fog)">研究顯示，勒索軟體攻擊者平均在初始存取後 4.5 天才部署加密工具。這意味著企業有足夠的時間窗口（若部署了適當的偵測工具）在加密發生前發現並遏制攻擊。EDR 的平均偵測時間（MTTD）是評估這個能力的關鍵指標。</p>
       </div>
     </div>
   </div>
 
   <div class="reveal" style="margin-top:2.5rem">
-    <h2 style="font-family:'Inter', sans-serif;font-size:1.5rem;font-weight:800;letter-spacing:-0.02em;margin-bottom:1rem;padding-bottom:0.75rem;border-bottom:1px solid var(--ink-4)">第三防線：<span style="color:#FA5822">3-2-1-1-0 備份策略</span></h2>
+    <h2 style="font-family:var(--font-body);font-size:1.5rem;font-weight:600;letter-spacing:-0.02em;margin-bottom:1rem;padding-bottom:0.75rem;border-bottom:1px solid var(--ink-4)">第三防線：<span style="color:var(--color-accent-ink)">3-2-1-1-0 備份策略</span></h2>
     <div style="font-size:1.0625rem;line-height:1.8;color:var(--fog)">
       <p>即使前兩道防線失守，良好的備份策略仍能確保業務快速恢復。現代備份最佳實踐已從傳統的 3-2-1 策略升級為 3-2-1-1-0 策略：</p>
       <div style="background:var(--ink-2);border:1px solid var(--ink-4);border-radius:8px;padding:1.25rem;margin-top:1rem">
         <div style="display:grid;grid-template-columns:auto 1fr;gap:0.5rem 1rem;font-size:0.9375rem">
-          <span style="font-family:'Orbitron',monospace;color:#FA5822;font-size:1.25rem;font-weight:700">3</span><div style="color:var(--fog);padding-top:0.2rem">份備份副本（包含原始資料）</div>
-          <span style="font-family:'Orbitron',monospace;color:#FA5822;font-size:1.25rem;font-weight:700">2</span><div style="color:var(--fog);padding-top:0.2rem">種不同的儲存媒體（例如磁碟陣列 + 磁帶/雲端）</div>
-          <span style="font-family:'Orbitron',monospace;color:#FA5822;font-size:1.25rem;font-weight:700">1</span><div style="color:var(--fog);padding-top:0.2rem">份離站備份（異地機房或雲端）</div>
-          <span style="font-family:'Orbitron',monospace;color:#FA5822;font-size:1.25rem;font-weight:700">1</span><div style="color:var(--fog);padding-top:0.2rem">份離線備份（Air-Gap，實體斷網防止勒索軟體感染備份）</div>
-          <span style="font-family:'Orbitron',monospace;color:#00C8C8;font-size:1.25rem;font-weight:700">0</span><div style="color:var(--fog);padding-top:0.2rem">個備份錯誤（定期驗證備份完整性和可恢復性）</div>
+          <span style="font-family:var(--font-body);color:var(--color-accent-ink);font-size:1.25rem;font-weight:600">3</span><div style="color:var(--fog);padding-top:0.2rem">份備份副本（包含原始資料）</div>
+          <span style="font-family:var(--font-body);color:var(--color-accent-ink);font-size:1.25rem;font-weight:600">2</span><div style="color:var(--fog);padding-top:0.2rem">種不同的儲存媒體（例如磁碟陣列 + 磁帶/雲端）</div>
+          <span style="font-family:var(--font-body);color:var(--color-accent-ink);font-size:1.25rem;font-weight:600">1</span><div style="color:var(--fog);padding-top:0.2rem">份離站備份（異地機房或雲端）</div>
+          <span style="font-family:var(--font-body);color:var(--color-accent-ink);font-size:1.25rem;font-weight:600">1</span><div style="color:var(--fog);padding-top:0.2rem">份離線備份（Air-Gap，實體斷網防止勒索軟體感染備份）</div>
+          <span style="font-family:var(--font-body);color:var(--color-ink-2);font-size:1.25rem;font-weight:600">0</span><div style="color:var(--fog);padding-top:0.2rem">個備份錯誤（定期驗證備份完整性和可恢復性）</div>
         </div>
       </div>
       <p style="margin-top:1rem">不可變備份（Immutable Backup）是防止勒索軟體感染備份的關鍵技術。主流雲端儲存服務（AWS S3 Object Lock、Azure Immutable Blob Storage）提供原生的不可變儲存功能。台灣企業應特別注意備份和主要系統使用相同 Active Directory 的問題——一旦 AD 遭入侵，備份管理平台也可能同時被感染。</p>
@@ -276,7 +220,7 @@
   </div>
 
   <div class="reveal" style="margin-top:2.5rem">
-    <h2 style="font-family:'Inter', sans-serif;font-size:1.5rem;font-weight:800;letter-spacing:-0.02em;margin-bottom:1rem;padding-bottom:0.75rem;border-bottom:1px solid var(--ink-4)">遭受攻擊後的<span style="color:#FA5822">事件回應步驟</span></h2>
+    <h2 style="font-family:var(--font-body);font-size:1.5rem;font-weight:600;letter-spacing:-0.02em;margin-bottom:1rem;padding-bottom:0.75rem;border-bottom:1px solid var(--ink-4)">遭受攻擊後的<span style="color:var(--color-accent-ink)">事件回應步驟</span></h2>
     <div style="font-size:1.0625rem;line-height:1.8;color:var(--fog)">
       <p>若不幸遭到勒索軟體攻擊，正確的初始回應至關重要。建議立即採取以下步驟：</p>
       <ol style="margin-top:1rem;padding-left:1.25rem;list-style:decimal;display:flex;flex-direction:column;gap:0.75rem">
@@ -287,7 +231,7 @@
         <li><strong style="color:var(--white)">依法向主管機關通報</strong>（金融業 72 小時、個資外洩 72 小時）</li>
         <li><strong style="color:var(--white)">在法律顧問建議下評估是否與攻擊者溝通</strong>——切勿未經諮詢直接支付贖金</li>
       </ol>
-      <div style="background:rgba(250,88,34,0.06);border-left:3px solid #FA5822;border-radius:0 8px 8px 0;padding:1rem 1.25rem;margin-top:1.25rem">
+      <div style="background:color-mix(in oklch, var(--color-accent) 6%, transparent);border-left:3px solid var(--color-accent);border-radius:0 8px 8px 0;padding:1rem 1.25rem;margin-top:1.25rem">
         <p style="font-size:0.9375rem;color:var(--fog)">「勒索軟體防禦的本質是韌性（Resilience），而非單純的阻止。假設最終可能被攻擊成功，更重要的是確保能在最短時間內以最小損失恢復業務運作。」</p>
       </div>
     </div>
@@ -302,8 +246,8 @@
     <span style="background:var(--ink-2);border:1px solid var(--ink-4);border-radius:4px;padding:0.25rem 0.625rem;font-size:0.75rem;color:var(--silver)">台灣製造業</span>
   </div>
 
-  <div class="reveal" style="margin-top:3rem;background:linear-gradient(135deg,rgba(250,88,34,0.08),rgba(0,200,200,0.04));border:1px solid rgba(250,88,34,0.2);border-radius:12px;padding:2rem">
-    <div style="font-family:'Inter', sans-serif;font-size:1.25rem;font-weight:700;margin-bottom:0.75rem">需要專業資安建議？</div>
+  <div class="reveal" style="margin-top:3rem;background:linear-gradient(135deg,color-mix(in oklch, var(--color-accent) 8%, transparent),color-mix(in oklch, var(--color-ink) 2%, transparent));border:1px solid color-mix(in oklch, var(--color-accent) 25%, transparent);border-radius:12px;padding:2rem">
+    <div style="font-family:var(--font-body);font-size:1.25rem;font-weight:600;margin-bottom:0.75rem">需要專業資安建議？</div>
     <p style="color:var(--silver);margin-bottom:1.5rem">立即聯絡 Hexion Networks，獲取針對貴公司量身訂製的資安評估與解決方案。</p>
     <div style="display:flex;gap:1rem;flex-wrap:wrap">
       <a href="/contact/" class="btn btn-orange">免費諮詢</a>
@@ -313,20 +257,20 @@
 </div>
 <div style="background:var(--ink-2);border-top:1px solid var(--ink-4);padding:2.5rem var(--px) 3rem">
   <div class="reveal" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.25rem">
-    <span style="font-family:'Orbitron',monospace;font-size:0.7rem;color:var(--silver);letter-spacing:0.1em">所有文章</span>
-    <a href="/blog/" style="font-size:0.8rem;color:var(--teal);text-decoration:none">查看全部 →</a>
+    <span style="font-family:var(--font-body);font-size:0.7rem;color:var(--silver);letter-spacing:0">所有文章</span>
+    <a href="/blog/" style="font-size:0.8rem;color:var(--color-ink-2);text-decoration:none">查看全部</a>
   </div>
   <div class="reveal" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:0.75rem">
-      <a href="/blog/cybersecurity-trends-2026/" style="text-decoration:none;background:var(--ink-3);border:1px solid var(--ink-4);border-radius:8px;padding:0.875rem;display:block;transition:border-color 0.2s" onmouseover="this.style.borderColor='#FA582244'" onmouseout="this.style.borderColor='var(--ink-4)'"><div style="font-family:'Orbitron',monospace;font-size:0.575rem;color:#FA5822;letter-spacing:0.06em;margin-bottom:0.375rem">威脅報告</div><div style="font-size:0.8125rem;font-weight:600;color:var(--white);line-height:1.4">2026 年企業資安威脅趨勢全面分析</div><div style="font-size:0.7rem;color:var(--silver);margin-top:0.375rem">2026-01-15</div></a>
-      <a href="/blog/zero-trust-implementation/" style="text-decoration:none;background:var(--ink-3);border:1px solid var(--ink-4);border-radius:8px;padding:0.875rem;display:block;transition:border-color 0.2s" onmouseover="this.style.borderColor='#00C8C844'" onmouseout="this.style.borderColor='var(--ink-4)'"><div style="font-family:'Orbitron',monospace;font-size:0.575rem;color:#00C8C8;letter-spacing:0.06em;margin-bottom:0.375rem">技術指南</div><div style="font-size:0.8125rem;font-weight:600;color:var(--white);line-height:1.4">零信任架構實施路線圖：從規劃到落地</div><div style="font-size:0.7rem;color:var(--silver);margin-top:0.375rem">2025-12-10</div></a>
-      <a href="/blog/ransomware-defense/" style="text-decoration:none;background:var(--ink-3);border:1px solid var(--ink-4);border-radius:8px;padding:0.875rem;display:block;transition:border-color 0.2s" onmouseover="this.style.borderColor='#FF444444'" onmouseout="this.style.borderColor='var(--ink-4)'"><div style="font-family:'Orbitron',monospace;font-size:0.575rem;color:#FF4444;letter-spacing:0.06em;margin-bottom:0.375rem">威脅分析</div><div style="font-size:0.8125rem;font-weight:600;color:var(--white);line-height:1.4">2026 年勒索軟體防禦完整策略</div><div style="font-size:0.7rem;color:var(--silver);margin-top:0.375rem">2025-11-28</div></a>
-      <a href="/blog/semi-e187-compliance/" style="text-decoration:none;background:var(--ink-3);border:1px solid var(--ink-4);border-radius:8px;padding:0.875rem;display:block;transition:border-color 0.2s" onmouseover="this.style.borderColor='#3DDC9744'" onmouseout="this.style.borderColor='var(--ink-4)'"><div style="font-family:'Orbitron',monospace;font-size:0.575rem;color:#3DDC97;letter-spacing:0.06em;margin-bottom:0.375rem">合規</div><div style="font-size:0.8125rem;font-weight:600;color:var(--white);line-height:1.4">SEMI E187 半導體資安標準完整導入流程</div><div style="font-size:0.7rem;color:var(--silver);margin-top:0.375rem">2025-11-05</div></a>
-      <a href="/blog/social-engineering-attacks/" style="text-decoration:none;background:var(--ink-3);border:1px solid var(--ink-4);border-radius:8px;padding:0.875rem;display:block;transition:border-color 0.2s" onmouseover="this.style.borderColor='#FF444444'" onmouseout="this.style.borderColor='var(--ink-4)'"><div style="font-family:'Orbitron',monospace;font-size:0.575rem;color:#FF4444;letter-spacing:0.06em;margin-bottom:0.375rem">威脅分析</div><div style="font-size:0.8125rem;font-weight:600;color:var(--white);line-height:1.4">社交工程攻擊完全解析：AI 深偽新型威脅</div><div style="font-size:0.7rem;color:var(--silver);margin-top:0.375rem">2025-10-20</div></a>
-      <a href="/blog/ot-ics-security-guide/" style="text-decoration:none;background:var(--ink-3);border:1px solid var(--ink-4);border-radius:8px;padding:0.875rem;display:block;transition:border-color 0.2s" onmouseover="this.style.borderColor='#A78BFA44'" onmouseout="this.style.borderColor='var(--ink-4)'"><div style="font-family:'Orbitron',monospace;font-size:0.575rem;color:#A78BFA;letter-spacing:0.06em;margin-bottom:0.375rem">技術指南</div><div style="font-size:0.8125rem;font-weight:600;color:var(--white);line-height:1.4">OT/ICS 工控資安完全指南</div><div style="font-size:0.7rem;color:var(--silver);margin-top:0.375rem">2025-10-08</div></a>
-      <a href="/blog/iot-security-challenges/" style="text-decoration:none;background:var(--ink-3);border:1px solid var(--ink-4);border-radius:8px;padding:0.875rem;display:block;transition:border-color 0.2s" onmouseover="this.style.borderColor='#00C8C844'" onmouseout="this.style.borderColor='var(--ink-4)'"><div style="font-family:'Orbitron',monospace;font-size:0.575rem;color:#00C8C8;letter-spacing:0.06em;margin-bottom:0.375rem">技術指南</div><div style="font-size:0.8125rem;font-weight:600;color:var(--white);line-height:1.4">企業 IoT 資安挑戰與防禦策略</div><div style="font-size:0.7rem;color:var(--silver);margin-top:0.375rem">2025-09-15</div></a>
-      <a href="/blog/supply-chain-security/" style="text-decoration:none;background:var(--ink-3);border:1px solid var(--ink-4);border-radius:8px;padding:0.875rem;display:block;transition:border-color 0.2s" onmouseover="this.style.borderColor='#FF444444'" onmouseout="this.style.borderColor='var(--ink-4)'"><div style="font-family:'Orbitron',monospace;font-size:0.575rem;color:#FF4444;letter-spacing:0.06em;margin-bottom:0.375rem">威脅分析</div><div style="font-size:0.8125rem;font-weight:600;color:var(--white);line-height:1.4">軟體供應鏈攻擊：SolarWinds 到 XZ Utils</div><div style="font-size:0.7rem;color:var(--silver);margin-top:0.375rem">2025-09-02</div></a>
-      <a href="/blog/mfa-identity-security/" style="text-decoration:none;background:var(--ink-3);border:1px solid var(--ink-4);border-radius:8px;padding:0.875rem;display:block;transition:border-color 0.2s" onmouseover="this.style.borderColor='#00C8C844'" onmouseout="this.style.borderColor='var(--ink-4)'"><div style="font-family:'Orbitron',monospace;font-size:0.575rem;color:#00C8C8;letter-spacing:0.06em;margin-bottom:0.375rem">技術指南</div><div style="font-size:0.8125rem;font-weight:600;color:var(--white);line-height:1.4">多因素驗證（MFA）全解析：從 OTP 到無密碼</div><div style="font-size:0.7rem;color:var(--silver);margin-top:0.375rem">2025-08-18</div></a>
-      <a href="/blog/cloud-security-misconfigurations/" style="text-decoration:none;background:var(--ink-3);border:1px solid var(--ink-4);border-radius:8px;padding:0.875rem;display:block;transition:border-color 0.2s" onmouseover="this.style.borderColor='#3DDC9744'" onmouseout="this.style.borderColor='var(--ink-4)'"><div style="font-family:'Orbitron',monospace;font-size:0.575rem;color:#3DDC97;letter-spacing:0.06em;margin-bottom:0.375rem">技術指南</div><div style="font-size:0.8125rem;font-weight:600;color:var(--white);line-height:1.4">雲端資安治理：常見設定錯誤與防範指南</div><div style="font-size:0.7rem;color:var(--silver);margin-top:0.375rem">2025-08-05</div></a>
+      <a href="/blog/cybersecurity-trends-2026/" style="text-decoration:none;background:var(--ink-3);border:1px solid var(--ink-4);border-radius:8px;padding:0.875rem;display:block;transition:border-color 0.2s" onmouseover="this.style.borderColor='#FA582244'" onmouseout="this.style.borderColor='var(--ink-4)'"><div style="font-family:var(--font-body);font-size:0.575rem;color:var(--color-accent-ink);letter-spacing:0;margin-bottom:0.375rem">威脅報告</div><div style="font-size:0.8125rem;font-weight:600;color:var(--white);line-height:1.4">2026 年企業資安威脅趨勢全面分析</div><div style="font-size:0.7rem;color:var(--silver);margin-top:0.375rem">2026-01-15</div></a>
+      <a href="/blog/zero-trust-implementation/" style="text-decoration:none;background:var(--ink-3);border:1px solid var(--ink-4);border-radius:8px;padding:0.875rem;display:block;transition:border-color 0.2s" onmouseover="this.style.borderColor='#00C8C844'" onmouseout="this.style.borderColor='var(--ink-4)'"><div style="font-family:var(--font-body);font-size:0.575rem;color:var(--color-ink-2);letter-spacing:0;margin-bottom:0.375rem">技術指南</div><div style="font-size:0.8125rem;font-weight:600;color:var(--white);line-height:1.4">零信任架構實施路線圖：從規劃到落地</div><div style="font-size:0.7rem;color:var(--silver);margin-top:0.375rem">2025-12-10</div></a>
+      <a href="/blog/ransomware-defense/" style="text-decoration:none;background:var(--ink-3);border:1px solid var(--ink-4);border-radius:8px;padding:0.875rem;display:block;transition:border-color 0.2s" onmouseover="this.style.borderColor='#FF444444'" onmouseout="this.style.borderColor='var(--ink-4)'"><div style="font-family:var(--font-body);font-size:0.575rem;color:var(--c-red);letter-spacing:0;margin-bottom:0.375rem">威脅分析</div><div style="font-size:0.8125rem;font-weight:600;color:var(--white);line-height:1.4">2026 年勒索軟體防禦完整策略</div><div style="font-size:0.7rem;color:var(--silver);margin-top:0.375rem">2025-11-28</div></a>
+      <a href="/blog/semi-e187-compliance/" style="text-decoration:none;background:var(--ink-3);border:1px solid var(--ink-4);border-radius:8px;padding:0.875rem;display:block;transition:border-color 0.2s" onmouseover="this.style.borderColor='#3DDC9744'" onmouseout="this.style.borderColor='var(--ink-4)'"><div style="font-family:var(--font-body);font-size:0.575rem;color:var(--c-green);letter-spacing:0;margin-bottom:0.375rem">合規</div><div style="font-size:0.8125rem;font-weight:600;color:var(--white);line-height:1.4">SEMI E187 半導體資安標準完整導入流程</div><div style="font-size:0.7rem;color:var(--silver);margin-top:0.375rem">2025-11-05</div></a>
+      <a href="/blog/social-engineering-attacks/" style="text-decoration:none;background:var(--ink-3);border:1px solid var(--ink-4);border-radius:8px;padding:0.875rem;display:block;transition:border-color 0.2s" onmouseover="this.style.borderColor='#FF444444'" onmouseout="this.style.borderColor='var(--ink-4)'"><div style="font-family:var(--font-body);font-size:0.575rem;color:var(--c-red);letter-spacing:0;margin-bottom:0.375rem">威脅分析</div><div style="font-size:0.8125rem;font-weight:600;color:var(--white);line-height:1.4">社交工程攻擊完全解析：AI 深偽新型威脅</div><div style="font-size:0.7rem;color:var(--silver);margin-top:0.375rem">2025-10-20</div></a>
+      <a href="/blog/ot-ics-security-guide/" style="text-decoration:none;background:var(--ink-3);border:1px solid var(--ink-4);border-radius:8px;padding:0.875rem;display:block;transition:border-color 0.2s" onmouseover="this.style.borderColor='#A78BFA44'" onmouseout="this.style.borderColor='var(--ink-4)'"><div style="font-family:var(--font-body);font-size:0.575rem;color:var(--c-violet);letter-spacing:0;margin-bottom:0.375rem">技術指南</div><div style="font-size:0.8125rem;font-weight:600;color:var(--white);line-height:1.4">OT/ICS 工控資安完全指南</div><div style="font-size:0.7rem;color:var(--silver);margin-top:0.375rem">2025-10-08</div></a>
+      <a href="/blog/iot-security-challenges/" style="text-decoration:none;background:var(--ink-3);border:1px solid var(--ink-4);border-radius:8px;padding:0.875rem;display:block;transition:border-color 0.2s" onmouseover="this.style.borderColor='#00C8C844'" onmouseout="this.style.borderColor='var(--ink-4)'"><div style="font-family:var(--font-body);font-size:0.575rem;color:var(--color-ink-2);letter-spacing:0;margin-bottom:0.375rem">技術指南</div><div style="font-size:0.8125rem;font-weight:600;color:var(--white);line-height:1.4">企業 IoT 資安挑戰與防禦策略</div><div style="font-size:0.7rem;color:var(--silver);margin-top:0.375rem">2025-09-15</div></a>
+      <a href="/blog/supply-chain-security/" style="text-decoration:none;background:var(--ink-3);border:1px solid var(--ink-4);border-radius:8px;padding:0.875rem;display:block;transition:border-color 0.2s" onmouseover="this.style.borderColor='#FF444444'" onmouseout="this.style.borderColor='var(--ink-4)'"><div style="font-family:var(--font-body);font-size:0.575rem;color:var(--c-red);letter-spacing:0;margin-bottom:0.375rem">威脅分析</div><div style="font-size:0.8125rem;font-weight:600;color:var(--white);line-height:1.4">軟體供應鏈攻擊：SolarWinds 到 XZ Utils</div><div style="font-size:0.7rem;color:var(--silver);margin-top:0.375rem">2025-09-02</div></a>
+      <a href="/blog/mfa-identity-security/" style="text-decoration:none;background:var(--ink-3);border:1px solid var(--ink-4);border-radius:8px;padding:0.875rem;display:block;transition:border-color 0.2s" onmouseover="this.style.borderColor='#00C8C844'" onmouseout="this.style.borderColor='var(--ink-4)'"><div style="font-family:var(--font-body);font-size:0.575rem;color:var(--color-ink-2);letter-spacing:0;margin-bottom:0.375rem">技術指南</div><div style="font-size:0.8125rem;font-weight:600;color:var(--white);line-height:1.4">多因素驗證（MFA）全解析：從 OTP 到無密碼</div><div style="font-size:0.7rem;color:var(--silver);margin-top:0.375rem">2025-08-18</div></a>
+      <a href="/blog/cloud-security-misconfigurations/" style="text-decoration:none;background:var(--ink-3);border:1px solid var(--ink-4);border-radius:8px;padding:0.875rem;display:block;transition:border-color 0.2s" onmouseover="this.style.borderColor='#3DDC9744'" onmouseout="this.style.borderColor='var(--ink-4)'"><div style="font-family:var(--font-body);font-size:0.575rem;color:var(--c-green);letter-spacing:0;margin-bottom:0.375rem">技術指南</div><div style="font-size:0.8125rem;font-weight:600;color:var(--white);line-height:1.4">雲端資安治理：常見設定錯誤與防範指南</div><div style="font-size:0.7rem;color:var(--silver);margin-top:0.375rem">2025-08-05</div></a>
   </div>
 </div>
 
@@ -338,7 +282,7 @@
     <div><div class="f-col-title">公司</div><a href="/about/" class="f-link">關於我們</a><a href="/blog/" class="f-link">部落格</a><a href="/contact/" class="f-link">聯絡我們</a></div>
   </div>
   <div class="footer-bottom">
-    <span class="footer-copy">© 2026 HEXION NETWORKS.</span>
+    <span class="footer-copy">© 2026 Hexion Networks.</span>
     <div class="footer-legal"><a href="#">隱私政策</a><a href="#">服務條款</a></div>
   </div>
 </footer>

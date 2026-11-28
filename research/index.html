@@ -28,71 +28,72 @@
   <meta name="twitter:image" content="https://hexionnetworks.com/brand_assets/logo.png" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Hexion Networks","alternateName":"合續科技","url":"https://hexionnetworks.com","logo":"https://hexionnetworks.com/brand_assets/logo.png","description":"台灣資安整合顧問公司，提供商業策略、品牌顧問、資安評估與 LIONIC NGFW 授權經銷服務。","address":{"@type":"PostalAddress","addressCountry":"TW","addressRegion":"Taiwan"},"sameAs":["https://hexionnetworks.com"]}</script>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@700;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&display=swap" rel="stylesheet" />
+  <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/style.css" />
   <style>
     .research-featured { display:grid; grid-template-columns:1fr 1fr; gap:2rem; margin-bottom:3rem; }
     @media(max-width:768px){ .research-featured{grid-template-columns:1fr} }
     .feat-report-card {
-      background: rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08);
+      background: var(--color-cotton); border:1px solid color-mix(in oklch, var(--color-ink) 13%, transparent);
       border-radius:16px; padding:2.5rem; position:relative; overflow:hidden;
       transition:border-color 0.25s, transform 0.25s;
     }
-    .feat-report-card:hover { border-color:rgba(250,88,34,0.4); transform:translateY(-4px); }
+    .feat-report-card:hover { border-color:color-mix(in oklch, var(--color-accent) 40%, transparent); transform:translateY(-4px); }
     .feat-report-card::before {
       content:''; position:absolute; top:0; left:0; right:0; height:3px;
       background:linear-gradient(90deg, var(--o), var(--o-lt));
     }
     .feat-report-glow {
       position:absolute; top:-80px; right:-80px; width:300px; height:300px;
-      background:radial-gradient(circle, rgba(250,88,34,0.08) 0%, transparent 70%);
+      background:transparent;
       pointer-events:none;
     }
     .report-cat {
       display:inline-flex; align-items:center; gap:5px;
       padding:0.2rem 0.75rem; border-radius:100px;
-      border:1px solid rgba(250,88,34,0.35); background:rgba(250,88,34,0.08);
-      color:var(--o); font-size:0.6875rem; font-family:'Orbitron',monospace;
-      font-weight:700; letter-spacing:0.08em; text-transform:uppercase;
+      border:1px solid color-mix(in oklch, var(--color-accent) 35%, transparent); background:color-mix(in oklch, var(--color-accent) 8%, transparent);
+      color:var(--color-accent-ink); font-size:0.6875rem; font-family:var(--font-body);
+      font-weight:600; letter-spacing:0; text-transform:none;
       margin-bottom:1rem;
     }
     .report-cat.teal {
-      border-color:rgba(0,200,200,0.35); background:rgba(0,200,200,0.08); color:var(--teal);
+      border-color:color-mix(in oklch, var(--color-ink) 35%, transparent); background:color-mix(in oklch, var(--color-ink) 5%, transparent); color:var(--color-ink-2);
     }
-    .feat-report-title { font-family:'Inter', sans-serif; font-size:1.625rem; font-weight:800; color:var(--white); line-height:1.2; margin-bottom:1rem; }
+    .feat-report-title { font-family:var(--font-body); font-size:1.625rem; font-weight:600; color:var(--white); line-height:1.2; margin-bottom:1rem; }
     .feat-report-desc { font-size:0.9375rem; color:var(--silver); line-height:1.75; margin-bottom:1.75rem; }
-    .report-meta-row { display:flex; align-items:center; gap:1.5rem; margin-bottom:1.5rem; font-size:0.8125rem; color:var(--silver); font-family:'Orbitron',monospace; }
+    .report-meta-row { display:flex; align-items:center; gap:1.5rem; margin-bottom:1.5rem; font-size:0.8125rem; color:var(--silver); font-family:var(--font-body); }
     .report-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; }
     @media(max-width:900px){ .report-grid{grid-template-columns:repeat(2,1fr)} }
     @media(max-width:600px){ .report-grid{grid-template-columns:1fr} }
     .report-card {
-      background:rgba(255,255,255,0.025); border:1px solid rgba(255,255,255,0.07);
+      background:var(--color-cotton); border:1px solid color-mix(in oklch, var(--color-ink) 11%, transparent);
       border-radius:12px; padding:1.75rem; position:relative; overflow:hidden;
       transition:border-color 0.25s, transform 0.25s;
       display:flex; flex-direction:column;
     }
-    .report-card:hover { border-color:rgba(250,88,34,0.3); transform:translateY(-4px); }
+    .report-card:hover { border-color:color-mix(in oklch, var(--color-accent) 30%, transparent); transform:translateY(-4px); }
     .report-card-top { display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:0.875rem; }
-    .report-title { font-family:'Inter', sans-serif; font-size:1.0625rem; font-weight:700; color:var(--white); line-height:1.35; margin-bottom:0.625rem; }
-    .report-date { font-family:'Orbitron',monospace; font-size:0.6875rem; color:var(--silver); margin-bottom:0.875rem; }
+    .report-title { font-family:var(--font-body); font-size:1.0625rem; font-weight:600; color:var(--white); line-height:1.35; margin-bottom:0.625rem; }
+    .report-date { font-family:var(--font-body); font-size:0.6875rem; color:var(--silver); margin-bottom:0.875rem; }
     .report-excerpt { font-size:0.875rem; color:var(--silver); line-height:1.65; flex:1; margin-bottom:1.25rem; }
     .download-btn {
       display:inline-flex; align-items:center; gap:6px;
-      padding:0.5rem 1.125rem; border:1px solid rgba(250,88,34,0.4);
+      padding:0.5rem 1.125rem; border:1px solid color-mix(in oklch, var(--color-accent) 40%, transparent);
       border-radius:6px; font-size:0.8125rem; font-weight:600;
-      color:var(--o); text-decoration:none; font-family:'Inter',sans-serif;
+      color:var(--color-accent-ink); text-decoration:none; font-family:var(--font-body);
       transition:background 0.2s, color 0.2s; width:fit-content;
     }
-    .download-btn:hover { background:var(--o); color:#fff; border-color:var(--o); }
+    .download-btn:hover { background:var(--o); color:var(--color-ink); border-color:var(--o); }
     .download-btn svg { width:15px; height:15px; flex-shrink:0; }
     .subscribe-box {
-      background:rgba(0,200,200,0.05); border:1px solid rgba(0,200,200,0.2);
+      background:color-mix(in oklch, var(--color-ink) 3%, transparent); border:1px solid color-mix(in oklch, var(--color-ink) 20%, transparent);
       border-radius:12px; padding:2rem; display:flex; gap:1rem; align-items:center; flex-wrap:wrap;
     }
     .subscribe-input {
-      flex:1; min-width:220px; background:rgba(255,255,255,0.05);
-      border:1px solid rgba(255,255,255,0.12); border-radius:6px;
-      padding:0.75rem 1rem; color:var(--white); font-family:'Inter',sans-serif;
+      flex:1; min-width:220px; background:var(--color-cotton);
+      border:1px solid color-mix(in oklch, var(--color-ink) 19%, transparent); border-radius:6px;
+      padding:0.75rem 1rem; color:var(--white); font-family:var(--font-body);
       font-size:0.875rem; outline:none;
     }
     .subscribe-input:focus { border-color:var(--teal); }
@@ -124,7 +125,7 @@
 <div id="page-loader"><img src="/brand_assets/logo.png" alt="" class="loader-logo" /><div class="loader-ring-wrap"><div class="loader-ring loader-ring-outer"></div><div class="loader-ring loader-ring-inner"></div><div class="loader-dot"></div></div></div>
 <div class="topbar">
   <div class="topbar-social-group"><a href="https://www.facebook.com/profile.php?id=61576794144217" target="_blank" rel="noopener noreferrer" class="topbar-social" aria-label="Facebook"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a><a href="https://www.instagram.com/tdb_lab/" target="_blank" rel="noopener noreferrer" class="topbar-social" aria-label="Instagram"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a></div><a href="/contact/">聯絡我們</a>
-  <a href="/blog/" class="topbar-highlight">最新資安報告 →</a>
+  <a href="/blog/" class="topbar-highlight">最新資安報告</a>
   <a href="#" id="lang-toggle" class="lang-btn">EN</a>
   <a href="#" id="ja-toggle" class="lang-btn">JA</a>
 </div>
@@ -135,59 +136,59 @@
     <div class="nav-item">
       <button>
         產品
-        <svg class="nav-chevron" viewBox="0 0 16 16" fill="currentColor"><path d="M8 11L3 6h10z"/></svg>
+        <svg aria-hidden="true" class="nav-chevron" viewBox="0 0 16 16" fill="currentColor"><path d="M8 11L3 6h10z"/></svg>
       </button>
       <div class="mega" style="width:840px;grid-template-columns:1fr 1fr 1fr">
-        <div class="mega-col" style="border-right:1px solid rgba(255,255,255,0.06)">
-          <div class="mega-label" style="color:var(--teal)">LIONIC NGFW 系列</div>
+        <div class="mega-col" style="border-right:1px solid color-mix(in oklch, var(--color-ink) 10%, transparent)">
+          <div class="mega-label" style="color:var(--color-ink-2)">LIONIC NGFW 系列</div>
           <a href="/products/pico-utm-100/" class="mega-link mega-link-product">
-            <span class="mega-prod-badge" style="background:rgba(250,88,34,0.15);color:var(--o)">IT</span>
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--color-accent) 15%, transparent);color:var(--color-accent-ink)">IT</span>
             Pico-UTM 100
           </a>
           <a href="/products/dual-ark-utm-16/" class="mega-link mega-link-product">
-            <span class="mega-prod-badge" style="background:rgba(0,200,200,0.12);color:var(--teal)">IoT</span>
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--color-ink) 7%, transparent);color:var(--color-ink-2)">IoT</span>
             Ark-UTM 16
           </a>
           <a href="/products/tera-utm-12/" class="mega-link mega-link-product">
-            <span class="mega-prod-badge" style="background:rgba(250,88,34,0.12);color:#FF7A45">OT</span>
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--color-accent) 12%, transparent);color:var(--color-accent-ink)">OT</span>
             Tera-UTM 12
           </a>
           <a href="/products/lionfilter-200/" class="mega-link mega-link-product">
-            <span class="mega-prod-badge" style="background:rgba(167,139,250,0.12);color:#A78BFA">NET</span>
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--c-violet) 12%, transparent);color:var(--c-violet)">NET</span>
             Lionfilter 200
           </a>
         </div>
-        <div class="mega-col" style="background:rgba(61,220,151,0.025)">
-          <div class="mega-label" style="color:#3DDC97">端點偵測回應</div>
+        <div class="mega-col" style="background:color-mix(in oklch, var(--c-green) 3%, transparent)">
+          <div class="mega-label" style="color:var(--c-green)">端點偵測回應</div>
           <a href="/products/endblock/" class="mega-link mega-link-product">
-            <span class="mega-prod-badge" style="background:rgba(61,220,151,0.15);color:#3DDC97">EDR</span>
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--c-green) 15%, transparent);color:var(--c-green)">EDR</span>
             Endblock
           </a>
           <a href="/products/teamt5/" class="mega-link mega-link-product">
-            <span class="mega-prod-badge" style="background:rgba(61,220,151,0.12);color:#3DDC97">TI</span>
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--c-green) 12%, transparent);color:var(--c-green)">TI</span>
             TeamT5
           </a>
           <a href="/products/cycraft/" class="mega-link mega-link-product">
-            <span class="mega-prod-badge" style="background:rgba(61,220,151,0.1);color:#3DDC97">AI</span>
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--c-green) 10%, transparent);color:var(--c-green)">AI</span>
             奧義智慧 CyCraft
           </a>
           <a href="/products/defender-xdr/" class="mega-link mega-link-product">
-            <span class="mega-prod-badge" style="background:rgba(0,120,212,0.15);color:#0078D4">XDR</span>
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--c-blue) 15%, transparent);color:var(--c-blue)">XDR</span>
             Microsoft Defender XDR
           </a>
         </div>
-        <div class="mega-col" style="background:rgba(238,49,36,0.025)">
-          <div class="mega-label" style="color:#EE3124">Fortinet 整合方案</div>
+        <div class="mega-col" style="background:color-mix(in oklch, var(--c-red) 3%, transparent)">
+          <div class="mega-label" style="color:var(--c-red)">Fortinet 整合方案</div>
           <a href="/products/fortigate/" class="mega-link mega-link-product">
-            <span class="mega-prod-badge" style="background:rgba(238,49,36,0.15);color:#EE3124">FW</span>
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--c-red) 15%, transparent);color:var(--c-red)">FW</span>
             FortiGate NGFW
           </a>
           <a href="/products/fortiedr/" class="mega-link mega-link-product">
-            <span class="mega-prod-badge" style="background:rgba(238,49,36,0.12);color:#EE3124">EDR</span>
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--c-red) 12%, transparent);color:var(--c-red)">EDR</span>
             FortiEDR
           </a>
           <a href="/products/fortianalyzer/" class="mega-link mega-link-product">
-            <span class="mega-prod-badge" style="background:rgba(238,49,36,0.1);color:#EE3124">SOC</span>
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--c-red) 10%, transparent);color:var(--c-red)">SOC</span>
             FortiAnalyzer
           </a>
         </div>
@@ -199,7 +200,7 @@
   </div>
   <div class="nav-cta">
     <a href="https://line.me/R/ti/p/@278zhddk" target="_blank" class="nav-line-btn">LINE 諮詢</a>
-    <a href="/contact/" class="btn btn-orange" style="padding:0.5rem 1.125rem;font-size:0.8125rem;">取得報價 →</a>
+    <a href="/contact/" class="btn btn-orange" style="padding:0.5rem 1.125rem;font-size:0.8125rem;">取得報價</a>
   </div>
 </nav>
 
@@ -208,7 +209,7 @@
   <div class="page-hero-grid"></div>
   <div class="page-hero-inner">
     <div class="sec-tag reveal">研究報告</div>
-    <h1 class="reveal reveal-delay-1">APT 威脅分析<br /><span style="color:var(--o);">台灣資安趨勢</span></h1>
+    <h1 class="reveal reveal-delay-1">APT 威脅分析<br /><span style="color:var(--color-accent-ink);">台灣資安趨勢</span></h1>
     <p class="reveal reveal-delay-2">Hexion Networks 研究團隊持續追蹤台灣及全球資安威脅態勢，發布深度研究報告，協助企業掌握最新威脅動態與合規要求。</p>
   </div>
 </section>
@@ -234,10 +235,10 @@
         <span>·</span>
         <span>繁體中文</span>
       </div>
-      <a href="/contact/" class="btn btn-orange">免費下載報告 →</a>
+      <a href="/contact/" class="btn btn-orange">免費下載報告</a>
     </div>
     <div class="feat-report-card reveal reveal-delay-1">
-      <div class="feat-report-glow" style="background:radial-gradient(circle,rgba(0,200,200,0.08) 0%,transparent 70%);"></div>
+      <div class="feat-report-glow" style="background:transparent;"></div>
       <div class="report-cat teal">OT / ICS 研究</div>
       <div class="feat-report-title">OT 資安現況<br />調查報告</div>
       <div class="feat-report-desc">針對台灣製造業與關鍵基礎設施的 OT 資安成熟度調查，涵蓋 SEMI E187 合規缺口分析、IT/OT 融合風險評估，以及最佳實踐建議。</div>
@@ -248,7 +249,7 @@
         <span>·</span>
         <span>繁體中文</span>
       </div>
-      <a href="/contact/" class="btn btn-teal">免費下載報告 →</a>
+      <a href="/contact/" class="btn btn-teal">免費下載報告</a>
     </div>
   </div>
 
@@ -268,7 +269,7 @@
       <div class="report-date">2026-02-10</div>
       <div class="report-excerpt">針對台灣 500 家製造業者進行的資安成熟度調查，揭露 IT/OT 融合的主要風險點、SEMI E187 合規現況，以及最常見的攻擊入侵路徑。</div>
       <a href="/contact/" class="download-btn">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15V3m0 12l-4-4m4 4l4-4M2 17l.621 2.485A2 2 0 004.561 21h14.878a2 2 0 001.94-1.515L22 17"/></svg>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15V3m0 12l-4-4m4 4l4-4M2 17l.621 2.485A2 2 0 004.561 21h14.878a2 2 0 001.94-1.515L22 17"/></svg>
         下載報告
       </a>
     </div>
@@ -281,7 +282,7 @@
       <div class="report-date">2025-12-20</div>
       <div class="report-excerpt">深度分析 2025 年針對台灣銀行、保險及證券業的 APT 攻擊，包括 BEC 詐騙進化、SWIFT 系統攻擊手法，以及金管會最新合規要求對應措施。</div>
       <a href="/contact/" class="download-btn">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15V3m0 12l-4-4m4 4l4-4M2 17l.621 2.485A2 2 0 004.561 21h14.878a2 2 0 001.94-1.515L22 17"/></svg>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15V3m0 12l-4-4m4 4l4-4M2 17l.621 2.485A2 2 0 004.561 21h14.878a2 2 0 001.94-1.515L22 17"/></svg>
         下載報告
       </a>
     </div>
@@ -294,7 +295,7 @@
       <div class="report-date">2025-11-05</div>
       <div class="report-excerpt">調查台灣半導體廠商對 SEMI E187 標準的導入進度，識別常見合規缺口，提供系統性的合規路線圖與技術對應建議，協助廠商達成供應商稽核要求。</div>
       <a href="/contact/" class="download-btn">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15V3m0 12l-4-4m4 4l4-4M2 17l.621 2.485A2 2 0 004.561 21h14.878a2 2 0 001.94-1.515L22 17"/></svg>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15V3m0 12l-4-4m4 4l4-4M2 17l.621 2.485A2 2 0 004.561 21h14.878a2 2 0 001.94-1.515L22 17"/></svg>
         下載報告
       </a>
     </div>
@@ -307,7 +308,7 @@
       <div class="report-date">2025-10-15</div>
       <div class="report-excerpt">對 200+ 種企業常用 IoT 設備進行安全漏洞分析，揭露最常見的韌體漏洞類型、通訊協議弱點，以及企業 IoT 網段隔離的最佳實踐架構。</div>
       <a href="/contact/" class="download-btn">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15V3m0 12l-4-4m4 4l4-4M2 17l.621 2.485A2 2 0 004.561 21h14.878a2 2 0 001.94-1.515L22 17"/></svg>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15V3m0 12l-4-4m4 4l4-4M2 17l.621 2.485A2 2 0 004.561 21h14.878a2 2 0 001.94-1.515L22 17"/></svg>
         下載報告
       </a>
     </div>
@@ -320,7 +321,7 @@
       <div class="report-date">2025-09-20</div>
       <div class="report-excerpt">針對台灣製造業供應鏈提出系統性的資安風險評估方法論，涵蓋廠商評級、合約要求、第三方稽核流程，以及事件回應協調機制的建立指南。</div>
       <a href="/contact/" class="download-btn">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15V3m0 12l-4-4m4 4l4-4M2 17l.621 2.485A2 2 0 004.561 21h14.878a2 2 0 001.94-1.515L22 17"/></svg>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15V3m0 12l-4-4m4 4l4-4M2 17l.621 2.485A2 2 0 004.561 21h14.878a2 2 0 001.94-1.515L22 17"/></svg>
         下載報告
       </a>
     </div>
@@ -333,7 +334,7 @@
       <div class="report-date">2025-08-30</div>
       <div class="report-excerpt">為台灣企業量身打造的零信任成熟度評估模型，提供從初始階段到進階實施的五級路線圖，並附有針對製造業、金融業的行業客製化建議。</div>
       <a href="/contact/" class="download-btn">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15V3m0 12l-4-4m4 4l4-4M2 17l.621 2.485A2 2 0 004.561 21h14.878a2 2 0 001.94-1.515L22 17"/></svg>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15V3m0 12l-4-4m4 4l4-4M2 17l.621 2.485A2 2 0 004.561 21h14.878a2 2 0 001.94-1.515L22 17"/></svg>
         下載報告
       </a>
     </div>
@@ -344,12 +345,12 @@
     <div class="subscribe-box">
       <div style="flex:1;min-width:260px;">
         <div class="sec-tag" style="margin-bottom:0.5rem;">訂閱研究報告</div>
-        <div style="font-family:'Inter', sans-serif;font-size:1.25rem;font-weight:800;color:var(--white);margin-bottom:0.375rem;">第一時間收到最新報告</div>
+        <div style="font-family:var(--font-body);font-size:1.25rem;font-weight:600;color:var(--white);margin-bottom:0.375rem;">第一時間收到最新報告</div>
         <div style="font-size:0.875rem;color:var(--silver);">每月一封精華摘要，不發廣告，隨時可取消訂閱。</div>
       </div>
       <div style="display:flex;gap:0.75rem;flex-wrap:wrap;align-items:center;flex:1;min-width:300px;">
         <input type="email" class="subscribe-input" placeholder="your@company.com" />
-        <a href="/contact/" class="btn btn-teal">訂閱 →</a>
+        <a href="/contact/" class="btn btn-teal">訂閱</a>
       </div>
     </div>
   </div>
@@ -362,7 +363,7 @@
     <p>我們的研究團隊可協助您進行針對性的威脅情報分析與資安現況評估。</p>
   </div>
   <div class="cta-band-btns">
-    <a href="/contact/" class="btn btn-orange">立即聯絡我們 →</a>
+    <a href="/contact/" class="btn btn-orange">立即聯絡我們</a>
     <a href="/blog/" class="btn btn-ghost">閱讀部落格文章</a>
   </div>
 </section>
@@ -375,7 +376,7 @@
     <div><div class="f-col-title">公司</div><a href="/about/" class="f-link">關於我們</a><a href="/blog/" class="f-link">部落格</a><a href="/contact/" class="f-link">聯絡我們</a></div>
   </div>
   <div class="footer-bottom">
-    <span class="footer-copy">© 2026 HEXION NETWORKS.</span>
+    <span class="footer-copy">© 2026 Hexion Networks.</span>
     <div class="footer-legal"><a href="#">隱私政策</a><a href="#">服務條款</a></div>
   </div>
 </footer>

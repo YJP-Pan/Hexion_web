@@ -28,33 +28,34 @@
   <meta name="twitter:image" content="https://hexionnetworks.com/brand_assets/logo.png" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Hexion Networks","alternateName":"合續科技","url":"https://hexionnetworks.com","logo":"https://hexionnetworks.com/brand_assets/logo.png","description":"台灣資安整合顧問公司，提供商業策略、品牌顧問、資安評估與 LIONIC NGFW 授權經銷服務。","address":{"@type":"PostalAddress","addressCountry":"TW","addressRegion":"Taiwan"},"sameAs":["https://hexionnetworks.com"]}</script>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@700;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&display=swap" rel="stylesheet" />
+  <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/style.css" />
   <style>
     .about-hero{position:relative;padding:9rem var(--px) 5rem;background:var(--ink);overflow:hidden}
-    .about-hero-glow{position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 50% 30%,rgba(250,88,34,0.1) 0%,transparent 70%);pointer-events:none}
-    .about-hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(250,88,34,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(250,88,34,0.04) 1px,transparent 1px);background-size:56px 56px;pointer-events:none}
+    .about-hero-glow{position:absolute;inset:0;background:transparent;pointer-events:none}
+    .about-hero-grid{position:absolute;inset:0;background-image:none;background-size:56px 56px;pointer-events:none}
     .mission-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;margin-top:3rem}
-    .mission-card{background:rgba(255,255,255,0.025);border:1px solid rgba(255,255,255,0.07);border-radius:14px;padding:2rem;transition:border-color 0.3s,transform 0.3s}
-    .mission-card:hover{border-color:rgba(250,88,34,0.3);transform:translateY(-4px)}
-    .mission-icon{width:52px;height:52px;border-radius:14px;background:rgba(250,88,34,0.1);border:1px solid rgba(250,88,34,0.2);display:flex;align-items:center;justify-content:center;margin-bottom:1.25rem}
-    .mission-title{font-family:'Inter', sans-serif;font-size:1.125rem;font-weight:700;color:#fff;margin-bottom:0.625rem}
+    .mission-card{background:var(--color-cotton);border:1px solid color-mix(in oklch, var(--color-ink) 11%, transparent);border-radius:14px;padding:2rem;transition:border-color 0.3s,transform 0.3s}
+    .mission-card:hover{border-color:color-mix(in oklch, var(--color-accent) 30%, transparent);transform:translateY(-4px)}
+    .mission-icon{width:52px;height:52px;border-radius:14px;background:color-mix(in oklch, var(--color-accent) 10%, transparent);border:1px solid color-mix(in oklch, var(--color-accent) 25%, transparent);display:flex;align-items:center;justify-content:center;margin-bottom:1.25rem}
+    .mission-title{font-family:var(--font-body);font-size:1.125rem;font-weight:600;color:var(--color-ink);margin-bottom:0.625rem}
     .mission-desc{font-size:0.875rem;color:var(--silver);line-height:1.7}
     .values-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-top:3rem}
     @media(max-width:900px){.values-grid{grid-template-columns:repeat(2,1fr)}}
     @media(max-width:500px){.values-grid{grid-template-columns:1fr}}
-    .value-card{background:rgba(255,255,255,0.025);border:1px solid rgba(255,255,255,0.07);border-radius:14px;padding:2rem;text-align:center}
-    .value-num{font-family:'Orbitron',monospace;font-size:2rem;font-weight:900;color:rgba(250,88,34,0.15);line-height:1;margin-bottom:0.5rem}
-    .value-title{font-family:'Inter', sans-serif;font-size:1rem;font-weight:700;color:#fff;margin-bottom:0.5rem}
+    .value-card{background:var(--color-cotton);border:1px solid color-mix(in oklch, var(--color-ink) 11%, transparent);border-radius:14px;padding:2rem;text-align:center}
+    .value-num{font-family:var(--font-body);font-size:2rem;font-weight:600;color:var(--color-accent-ink);line-height:1;margin-bottom:0.5rem}
+    .value-title{font-family:var(--font-body);font-size:1rem;font-weight:600;color:var(--color-ink);margin-bottom:0.5rem}
     .value-desc{font-size:0.8125rem;color:var(--silver);line-height:1.65}
     .why-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem;margin-top:3rem}
     @media(max-width:768px){.why-grid{grid-template-columns:1fr}}
     /* Partner eco animation */
     @keyframes partnerFlow{to{stroke-dashoffset:-28}}
     @keyframes partnerPulse{0%,100%{opacity:0.5;transform:scale(1)}50%{opacity:1;transform:scale(1.15)}}
-    @keyframes partnerNodeGlow{0%,100%{filter:drop-shadow(0 0 4px currentColor)}50%{filter:drop-shadow(0 0 14px currentColor)}}
-    .partner-dash{animation:partnerFlow 2.5s linear infinite}
-    .partner-node{transform-box:fill-box;transform-origin:center;animation:partnerPulse 2.5s ease-in-out infinite}
+    @keyframes partnerNodeGlow{0%,100%{filter:none}50%{filter:none}}
+    .partner-dash{animation:none}
+    .partner-node{transform-box:fill-box;transform-origin:center;animation:none}
   </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-78TQ277930"></script>
@@ -82,7 +83,7 @@
 <div id="page-loader"><img src="/brand_assets/logo.png" alt="" class="loader-logo" /><div class="loader-ring-wrap"><div class="loader-ring loader-ring-outer"></div><div class="loader-ring loader-ring-inner"></div><div class="loader-dot"></div></div></div>
 <div class="topbar">
   <div class="topbar-social-group"><a href="https://www.facebook.com/profile.php?id=61576794144217" target="_blank" rel="noopener noreferrer" class="topbar-social" aria-label="Facebook"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a><a href="https://www.instagram.com/tdb_lab/" target="_blank" rel="noopener noreferrer" class="topbar-social" aria-label="Instagram"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a></div><a href="/contact/">聯絡我們</a>
-  <a href="/blog/" class="topbar-highlight">最新資安報告 →</a>
+  <a href="/blog/" class="topbar-highlight">最新資安報告</a>
   <a href="#" id="lang-toggle" class="lang-btn">EN</a>
   <a href="#" id="ja-toggle" class="lang-btn">JA</a>
 </div>
@@ -93,59 +94,59 @@
     <div class="nav-item">
       <button>
         產品
-        <svg class="nav-chevron" viewBox="0 0 16 16" fill="currentColor"><path d="M8 11L3 6h10z"/></svg>
+        <svg aria-hidden="true" class="nav-chevron" viewBox="0 0 16 16" fill="currentColor"><path d="M8 11L3 6h10z"/></svg>
       </button>
       <div class="mega" style="width:840px;grid-template-columns:1fr 1fr 1fr">
-        <div class="mega-col" style="border-right:1px solid rgba(255,255,255,0.06)">
-          <div class="mega-label" style="color:var(--teal)">LIONIC NGFW 系列</div>
+        <div class="mega-col" style="border-right:1px solid color-mix(in oklch, var(--color-ink) 10%, transparent)">
+          <div class="mega-label" style="color:var(--color-ink-2)">LIONIC NGFW 系列</div>
           <a href="/products/pico-utm-100/" class="mega-link mega-link-product">
-            <span class="mega-prod-badge" style="background:rgba(250,88,34,0.15);color:var(--o)">IT</span>
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--color-accent) 15%, transparent);color:var(--color-accent-ink)">IT</span>
             Pico-UTM 100
           </a>
           <a href="/products/dual-ark-utm-16/" class="mega-link mega-link-product">
-            <span class="mega-prod-badge" style="background:rgba(0,200,200,0.12);color:var(--teal)">IoT</span>
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--color-ink) 7%, transparent);color:var(--color-ink-2)">IoT</span>
             Ark-UTM 16
           </a>
           <a href="/products/tera-utm-12/" class="mega-link mega-link-product">
-            <span class="mega-prod-badge" style="background:rgba(250,88,34,0.12);color:#FF7A45">OT</span>
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--color-accent) 12%, transparent);color:var(--color-accent-ink)">OT</span>
             Tera-UTM 12
           </a>
           <a href="/products/lionfilter-200/" class="mega-link mega-link-product">
-            <span class="mega-prod-badge" style="background:rgba(167,139,250,0.12);color:#A78BFA">NET</span>
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--c-violet) 12%, transparent);color:var(--c-violet)">NET</span>
             Lionfilter 200
           </a>
         </div>
-        <div class="mega-col" style="background:rgba(61,220,151,0.025)">
-          <div class="mega-label" style="color:#3DDC97">端點偵測回應</div>
+        <div class="mega-col" style="background:color-mix(in oklch, var(--c-green) 3%, transparent)">
+          <div class="mega-label" style="color:var(--c-green)">端點偵測回應</div>
           <a href="/products/endblock/" class="mega-link mega-link-product">
-            <span class="mega-prod-badge" style="background:rgba(61,220,151,0.15);color:#3DDC97">EDR</span>
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--c-green) 15%, transparent);color:var(--c-green)">EDR</span>
             Endblock
           </a>
           <a href="/products/teamt5/" class="mega-link mega-link-product">
-            <span class="mega-prod-badge" style="background:rgba(61,220,151,0.12);color:#3DDC97">TI</span>
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--c-green) 12%, transparent);color:var(--c-green)">TI</span>
             TeamT5
           </a>
           <a href="/products/cycraft/" class="mega-link mega-link-product">
-            <span class="mega-prod-badge" style="background:rgba(61,220,151,0.1);color:#3DDC97">AI</span>
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--c-green) 10%, transparent);color:var(--c-green)">AI</span>
             奧義智慧 CyCraft
           </a>
           <a href="/products/defender-xdr/" class="mega-link mega-link-product">
-            <span class="mega-prod-badge" style="background:rgba(0,120,212,0.15);color:#0078D4">XDR</span>
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--c-blue) 15%, transparent);color:var(--c-blue)">XDR</span>
             Microsoft Defender XDR
           </a>
         </div>
-        <div class="mega-col" style="background:rgba(238,49,36,0.025)">
-          <div class="mega-label" style="color:#EE3124">Fortinet 整合方案</div>
+        <div class="mega-col" style="background:color-mix(in oklch, var(--c-red) 3%, transparent)">
+          <div class="mega-label" style="color:var(--c-red)">Fortinet 整合方案</div>
           <a href="/products/fortigate/" class="mega-link mega-link-product">
-            <span class="mega-prod-badge" style="background:rgba(238,49,36,0.15);color:#EE3124">FW</span>
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--c-red) 15%, transparent);color:var(--c-red)">FW</span>
             FortiGate NGFW
           </a>
           <a href="/products/fortiedr/" class="mega-link mega-link-product">
-            <span class="mega-prod-badge" style="background:rgba(238,49,36,0.12);color:#EE3124">EDR</span>
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--c-red) 12%, transparent);color:var(--c-red)">EDR</span>
             FortiEDR
           </a>
           <a href="/products/fortianalyzer/" class="mega-link mega-link-product">
-            <span class="mega-prod-badge" style="background:rgba(238,49,36,0.1);color:#EE3124">SOC</span>
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--c-red) 10%, transparent);color:var(--c-red)">SOC</span>
             FortiAnalyzer
           </a>
         </div>
@@ -157,7 +158,7 @@
   </div>
   <div class="nav-cta">
     <a href="https://line.me/R/ti/p/@278zhddk" target="_blank" class="nav-line-btn">LINE 諮詢</a>
-    <a href="/contact/" class="btn btn-orange" style="padding:0.5rem 1.125rem;font-size:0.8125rem;">取得報價 →</a>
+    <a href="/contact/" class="btn btn-orange" style="padding:0.5rem 1.125rem;font-size:0.8125rem;">取得報價</a>
   </div>
 </nav>
 
@@ -165,14 +166,14 @@
 <section class="about-hero">
   <div class="about-hero-glow"></div>
   <div class="about-hero-grid"></div>
-  <canvas id="aboutPC" class="hero-particle-canvas"></canvas>
+  <canvas aria-hidden="true" id="aboutPC" class="hero-particle-canvas"></canvas>
   <div class="hero-scan-line"></div>
   <div style="max-width:800px;margin:0 auto;text-align:center;position:relative;z-index:2">
     <div class="sec-tag reveal" style="justify-content:center">關於我們</div>
-    <h1 class="reveal reveal-delay-1" style="font-family:'Inter', sans-serif;font-size:clamp(2.5rem,5vw,4rem);font-weight:800;color:#fff;letter-spacing:-0.03em;margin-bottom:1.25rem;line-height:1.1">
-      商業策略遇見<br><span style="background:linear-gradient(90deg,#FA5822,#FF9A5C);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">資安防護</span>的交叉點
+    <h1 class="reveal reveal-delay-1" style="font-family:var(--font-body);font-size:clamp(2.5rem,5vw,4rem);font-weight:600;color:var(--color-ink);letter-spacing:-0.03em;margin-bottom:1.25rem;line-height:1.1">
+      商業策略遇見<br><span style="background:linear-gradient(90deg,var(--color-accent),var(--color-accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">資安防護</span>的交叉點
     </h1>
-    <p class="reveal reveal-delay-2" style="font-size:1.125rem;color:rgba(255,255,255,0.55);line-height:1.7;max-width:580px;margin:0 auto">
+    <p class="reveal reveal-delay-2" style="font-size:1.125rem;color:var(--color-muted);line-height:1.7;max-width:580px;margin:0 auto">
       Hexion Networks 成立於 2024 年，我們相信真正的數位韌性來自於商業思維與技術防禦的深度整合，而非單純的設備堆疊。
     </p>
   </div>
@@ -189,36 +190,36 @@
   @keyframes textFade{0%,100%{opacity:0.3}50%{opacity:0.8}}
 </style>
 <section class="manifesto-section">
-  <div style="position:absolute;inset:0;background:radial-gradient(ellipse 60% 60% at 30% 50%,rgba(250,88,34,0.05) 0%,transparent 70%);pointer-events:none"></div>
+  <div style="position:absolute;inset:0;background:transparent;pointer-events:none"></div>
 
   <!-- Left: Text -->
   <div class="reveal" style="position:relative;z-index:2">
     <div class="sec-tag">我們的信念</div>
-    <p style="font-family:'Inter', sans-serif;font-size:clamp(1.75rem,3.5vw,2.75rem);font-weight:800;color:#fff;letter-spacing:-0.03em;line-height:1.2;margin-bottom:1.75rem">
-      我們不只賣設備，<br>我們打造<span style="background:linear-gradient(90deg,#FA5822,#FF9A5C);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">數位韌性</span>。
+    <p style="font-family:var(--font-body);font-size:clamp(1.75rem,3.5vw,2.75rem);font-weight:600;color:var(--color-ink);letter-spacing:-0.03em;line-height:1.2;margin-bottom:1.75rem">
+      我們不只賣設備，<br>我們打造<span style="background:linear-gradient(90deg,var(--color-accent),var(--color-accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">數位韌性</span>。
     </p>
-    <p style="font-size:1rem;color:rgba(255,255,255,0.5);line-height:1.85;max-width:480px">
+    <p style="font-size:1rem;color:var(--color-muted);line-height:1.85;max-width:480px">
       在這個攻擊者有 AI、有組織、有耐心的時代，企業不能只靠設備來防禦。Hexion Networks 相信，真正的資安能力來自於策略清晰、架構完整、與組織文化三者的深度整合——而這正是我們存在的意義。
     </p>
     <div style="display:flex;flex-direction:column;gap:0.875rem;margin-top:2rem">
       <div style="display:flex;align-items:center;gap:0.75rem">
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="#FA5822" stroke-width="1.5"/><path d="M5 8l2 2 4-4" stroke="#FA5822" stroke-width="1.5" stroke-linecap="round"/></svg>
-        <span style="font-size:0.875rem;color:rgba(255,255,255,0.6)">策略清晰 — 每個決策都與業務目標對齊</span>
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="#FA5822" stroke-width="1.5"/><path d="M5 8l2 2 4-4" stroke="#FA5822" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <span style="font-size:0.875rem;color:var(--color-ink-2)">策略清晰 — 每個決策都與業務目標對齊</span>
       </div>
       <div style="display:flex;align-items:center;gap:0.75rem">
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="#FA5822" stroke-width="1.5"/><path d="M5 8l2 2 4-4" stroke="#FA5822" stroke-width="1.5" stroke-linecap="round"/></svg>
-        <span style="font-size:0.875rem;color:rgba(255,255,255,0.6)">架構完整 — 從邊界到端點，無縫防禦</span>
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="#FA5822" stroke-width="1.5"/><path d="M5 8l2 2 4-4" stroke="#FA5822" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <span style="font-size:0.875rem;color:var(--color-ink-2)">架構完整 — 從邊界到端點，無縫防禦</span>
       </div>
       <div style="display:flex;align-items:center;gap:0.75rem">
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="#FA5822" stroke-width="1.5"/><path d="M5 8l2 2 4-4" stroke="#FA5822" stroke-width="1.5" stroke-linecap="round"/></svg>
-        <span style="font-size:0.875rem;color:rgba(255,255,255,0.6)">組織文化 — 資安意識融入每個環節</span>
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="#FA5822" stroke-width="1.5"/><path d="M5 8l2 2 4-4" stroke="#FA5822" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <span style="font-size:0.875rem;color:var(--color-ink-2)">組織文化 — 資安意識融入每個環節</span>
       </div>
     </div>
   </div>
 
   <!-- Right: Animated SVG -->
   <div class="reveal reveal-delay-1" style="position:relative;z-index:2;display:flex;align-items:center;justify-content:center">
-    <svg viewBox="0 0 360 360" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:520px">
+    <svg aria-hidden="true" viewBox="0 0 360 360" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:520px">
       <defs>
         <radialGradient id="mfGlow" cx="50%" cy="50%" r="50%">
           <stop offset="0%" stop-color="#FA5822" stop-opacity="0.18"/>
@@ -232,7 +233,7 @@
       <ellipse cx="180" cy="180" rx="160" ry="160" fill="url(#mfGlow)" filter="url(#mfBlur)"/>
 
       <!-- Outer orbit ring (rotating) -->
-      <g style="transform-origin:180px 180px;animation:orbitRing 18s linear infinite">
+      <g style="transform-origin:180px 180px;animation:none">
         <circle cx="180" cy="180" r="140" stroke="rgba(250,88,34,0.12)" stroke-width="1" stroke-dasharray="6 6"/>
         <!-- Nodes on outer ring -->
         <circle cx="180" cy="40" r="5" fill="rgba(250,88,34,0.6)" filter="url(#mfSoftGlow)"/>
@@ -241,7 +242,7 @@
       </g>
 
       <!-- Middle orbit ring (reverse) -->
-      <g style="transform-origin:180px 180px;animation:orbitRingRev 12s linear infinite">
+      <g style="transform-origin:180px 180px;animation:none">
         <circle cx="180" cy="180" r="96" stroke="rgba(250,88,34,0.18)" stroke-width="1" stroke-dasharray="3 5"/>
         <circle cx="180" cy="84" r="5" fill="#FA5822" opacity="0.7" filter="url(#mfSoftGlow)"/>
         <circle cx="263" cy="228" r="4" fill="#FA5822" opacity="0.5" filter="url(#mfSoftGlow)"/>
@@ -252,19 +253,19 @@
       <circle cx="180" cy="180" r="56" stroke="rgba(250,88,34,0.3)" stroke-width="1.5"/>
 
       <!-- Core -->
-      <circle cx="180" cy="180" r="38" fill="rgba(250,88,34,0.08)" stroke="rgba(250,88,34,0.5)" stroke-width="1.5" style="transform-origin:180px 180px;animation:coreBreath 3s ease-in-out infinite" filter="url(#mfSoftGlow)"/>
+      <circle cx="180" cy="180" r="38" fill="rgba(250,88,34,0.08)" stroke="rgba(250,88,34,0.5)" stroke-width="1.5" style="transform-origin:180px 180px;animation:none" filter="url(#mfSoftGlow)"/>
       <text x="180" y="176" text-anchor="middle" font-family="Orbitron,monospace" font-size="7.5" fill="#FA5822" font-weight="700" opacity="0.9">DIGITAL</text>
       <text x="180" y="189" text-anchor="middle" font-family="Orbitron,monospace" font-size="7.5" fill="#FA5822" font-weight="700" opacity="0.9">RESILIENCE</text>
 
       <!-- Labels -->
       <rect x="100" y="26" width="60" height="20" rx="4" fill="rgba(250,88,34,0.08)" stroke="rgba(250,88,34,0.25)" stroke-width="0.75"/>
-      <text x="130" y="39" text-anchor="middle" font-family="Inter,sans-serif" font-size="6.5" fill="rgba(250,88,34,0.85)" font-weight="600" style="animation:textFade 4s ease-in-out infinite">策略清晰</text>
+      <text x="130" y="39" text-anchor="middle" font-family="Inter,sans-serif" font-size="6.5" fill="rgba(250,88,34,0.85)" font-weight="600" style="animation:none">策略清晰</text>
 
       <rect x="300" y="250" width="52" height="20" rx="4" fill="rgba(250,88,34,0.08)" stroke="rgba(250,88,34,0.25)" stroke-width="0.75"/>
-      <text x="326" y="263" text-anchor="middle" font-family="Inter,sans-serif" font-size="6.5" fill="rgba(250,88,34,0.85)" font-weight="600" style="animation:textFade 4s ease-in-out infinite;animation-delay:1.3s">架構完整</text>
+      <text x="326" y="263" text-anchor="middle" font-family="Inter,sans-serif" font-size="6.5" fill="rgba(250,88,34,0.85)" font-weight="600" style="animation:none;animation-delay:1.3s">架構完整</text>
 
       <rect x="8" y="250" width="52" height="20" rx="4" fill="rgba(250,88,34,0.08)" stroke="rgba(250,88,34,0.25)" stroke-width="0.75"/>
-      <text x="34" y="263" text-anchor="middle" font-family="Inter,sans-serif" font-size="6.5" fill="rgba(250,88,34,0.85)" font-weight="600" style="animation:textFade 4s ease-in-out infinite;animation-delay:2.6s">組織文化</text>
+      <text x="34" y="263" text-anchor="middle" font-family="Inter,sans-serif" font-size="6.5" fill="rgba(250,88,34,0.85)" font-weight="600" style="animation:none;animation-delay:2.6s">組織文化</text>
 
       <!-- Connecting lines to core -->
       <line x1="180" y1="60" x2="180" y2="124" stroke="rgba(250,88,34,0.2)" stroke-width="0.75" stroke-dasharray="3 3"/>
@@ -275,7 +276,7 @@
 </section>
 
 <!-- SERVICES OVERVIEW -->
-<section style="padding:5rem var(--px);background:var(--ink-2);border-top:1px solid rgba(255,255,255,0.04)">
+<section style="padding:5rem var(--px);background:var(--ink-2);border-top:1px solid color-mix(in oklch, var(--color-ink) 10%, transparent)">
   <div class="reveal" style="text-align:center;max-width:600px;margin:0 auto 3rem">
     <div class="sec-tag" style="justify-content:center">我們的服務</div>
     <h2 class="sec-h">整合型顧問服務，<span class="accent">一站到位</span></h2>
@@ -283,54 +284,54 @@
   </div>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem">
     <div class="reveal mission-card">
-      <div class="mission-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FA5822" stroke-width="1.8"><path d="M2 20h20M6 20V10M10 20V4M14 20v-8M18 20v-6"/></svg></div>
+      <div class="mission-icon"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FA5822" stroke-width="1.8"><path d="M2 20h20M6 20V10M10 20V4M14 20v-8M18 20v-6"/></svg></div>
       <div class="mission-title">商業策略 · 成長顧問</div>
       <p class="mission-desc">市場定位、營收模型優化、數位轉型路線圖，協助企業找到差異化優勢並快速落地。</p>
-      <a href="/services/" style="font-size:0.8rem;color:var(--o);text-decoration:none;margin-top:1rem;display:inline-block">了解更多 →</a>
+      <a href="/services/" style="font-size:0.8rem;color:var(--color-accent-ink);text-decoration:none;margin-top:1rem;display:inline-block">了解更多</a>
     </div>
     <div class="reveal mission-card" style="transition-delay:.07s">
-      <div class="mission-icon" style="background:rgba(0,200,200,0.1);border-color:rgba(0,200,200,0.2)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00C8C8" stroke-width="1.8"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+      <div class="mission-icon" style="background:color-mix(in oklch, var(--color-ink) 6%, transparent);border-color:color-mix(in oklch, var(--color-ink) 20%, transparent)"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00C8C8" stroke-width="1.8"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
       <div class="mission-title">品牌重塑 · 市場定位</div>
       <p class="mission-desc">品牌識別設計、訊息架構、視覺系統重建，讓品牌在競爭激烈的市場中脫穎而出。</p>
-      <a href="/services/" style="font-size:0.8rem;color:var(--teal);text-decoration:none;margin-top:1rem;display:inline-block">了解更多 →</a>
+      <a href="/services/" style="font-size:0.8rem;color:var(--color-ink-2);text-decoration:none;margin-top:1rem;display:inline-block">了解更多</a>
     </div>
     <div class="reveal mission-card" style="transition-delay:.14s">
-      <div class="mission-icon" style="background:rgba(255,102,102,0.1);border-color:rgba(255,102,102,0.2)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FF6666" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+      <div class="mission-icon" style="background:color-mix(in oklch, var(--c-red) 10%, transparent);border-color:color-mix(in oklch, var(--c-red) 25%, transparent)"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FF6666" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
       <div class="mission-title">資安策略 · IT 架構 · 合規</div>
       <p class="mission-desc">零信任架構設計、SEMI E187 合規輔導、資安評估，從策略到落地的完整防禦規劃。</p>
-      <a href="/services/" style="font-size:0.8rem;color:#FF6666;text-decoration:none;margin-top:1rem;display:inline-block">了解更多 →</a>
+      <a href="/services/" style="font-size:0.8rem;color:var(--c-red);text-decoration:none;margin-top:1rem;display:inline-block">了解更多</a>
     </div>
     <div class="reveal mission-card" style="transition-delay:.21s">
-      <div class="mission-icon" style="background:rgba(61,220,151,0.1);border-color:rgba(61,220,151,0.2)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3DDC97" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><circle cx="12" cy="10" r="3"/></svg></div>
+      <div class="mission-icon" style="background:color-mix(in oklch, var(--c-green) 10%, transparent);border-color:color-mix(in oklch, var(--c-green) 25%, transparent)"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3DDC97" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><circle cx="12" cy="10" r="3"/></svg></div>
       <div class="mission-title">資安代管 · 檢診報告</div>
       <p class="mission-desc">專業團隊代為監控設備運作狀態，定期提供資安健診報告，協助掌握威脅趨勢與防護建議。</p>
-      <a href="/contact/" style="font-size:0.8rem;color:#3DDC97;text-decoration:none;margin-top:1rem;display:inline-block">諮詢服務 →</a>
+      <a href="/contact/" style="font-size:0.8rem;color:var(--c-green);text-decoration:none;margin-top:1rem;display:inline-block">諮詢服務</a>
     </div>
   </div>
 </section>
 
 <!-- BY THE NUMBERS -->
-<!-- <section style="padding:5rem var(--px);background:var(--ink-2);border-top:1px solid rgba(255,255,255,0.04);border-bottom:1px solid rgba(255,255,255,0.04)">
+<!-- <section style="padding:5rem var(--px);background:var(--ink-2);border-top:1px solid color-mix(in oklch, var(--color-ink) 10%, transparent);border-bottom:1px solid color-mix(in oklch, var(--color-ink) 10%, transparent)">
   <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;text-align:center">
     <div class="reveal">
-      <div style="font-family:'Orbitron',monospace;font-size:clamp(1.75rem,3vw,2.5rem);font-weight:900;color:var(--o);line-height:1;margin-bottom:0.5rem">2024</div>
-      <div style="font-size:0.8125rem;color:#fff;font-weight:600;margin-bottom:0.25rem">成立年份</div>
-      <div style="font-size:0.75rem;color:rgba(255,255,255,0.3)">Founded in Taiwan</div>
+      <div style="font-family:var(--font-body);font-size:clamp(1.75rem,3vw,2.5rem);font-weight:600;color:var(--color-accent-ink);line-height:1;margin-bottom:0.5rem">2024</div>
+      <div style="font-size:0.8125rem;color:var(--color-ink);font-weight:600;margin-bottom:0.25rem">成立年份</div>
+      <div style="font-size:0.75rem;color:var(--color-muted)">Founded in Taiwan</div>
     </div>
-    <div class="reveal" style="border-left:1px solid rgba(255,255,255,0.06)">
-      <div style="font-family:'Orbitron',monospace;font-size:clamp(1.75rem,3vw,2.5rem);font-weight:900;color:var(--teal);line-height:1;margin-bottom:0.5rem">7+</div>
-      <div style="font-size:0.8125rem;color:#fff;font-weight:600;margin-bottom:0.25rem">代理產品線</div>
-      <div style="font-size:0.75rem;color:rgba(255,255,255,0.3)">Product portfolio</div>
+    <div class="reveal" style="border-left:1px solid color-mix(in oklch, var(--color-ink) 10%, transparent)">
+      <div style="font-family:var(--font-body);font-size:clamp(1.75rem,3vw,2.5rem);font-weight:600;color:var(--color-ink-2);line-height:1;margin-bottom:0.5rem">7+</div>
+      <div style="font-size:0.8125rem;color:var(--color-ink);font-weight:600;margin-bottom:0.25rem">代理產品線</div>
+      <div style="font-size:0.75rem;color:var(--color-muted)">Product portfolio</div>
     </div>
-    <div class="reveal" style="border-left:1px solid rgba(255,255,255,0.06)">
-      <div style="font-family:'Orbitron',monospace;font-size:clamp(1.75rem,3vw,2.5rem);font-weight:900;color:#A78BFA;line-height:1;margin-bottom:0.5rem">100%</div>
-      <div style="font-size:0.8125rem;color:#fff;font-weight:600;margin-bottom:0.25rem">合規達成率</div>
-      <div style="font-size:0.75rem;color:rgba(255,255,255,0.3)">Compliance success rate</div>
+    <div class="reveal" style="border-left:1px solid color-mix(in oklch, var(--color-ink) 10%, transparent)">
+      <div style="font-family:var(--font-body);font-size:clamp(1.75rem,3vw,2.5rem);font-weight:600;color:var(--c-violet);line-height:1;margin-bottom:0.5rem">100%</div>
+      <div style="font-size:0.8125rem;color:var(--color-ink);font-weight:600;margin-bottom:0.25rem">合規達成率</div>
+      <div style="font-size:0.75rem;color:var(--color-muted)">Compliance success rate</div>
     </div>
-    <div class="reveal" style="border-left:1px solid rgba(255,255,255,0.06)">
-      <div style="font-family:'Orbitron',monospace;font-size:clamp(1.75rem,3vw,2.5rem);font-weight:900;color:#3DDC97;line-height:1;margin-bottom:0.5rem">24/7</div>
-      <div style="font-size:0.8125rem;color:#fff;font-weight:600;margin-bottom:0.25rem">支援服務</div>
-      <div style="font-size:0.75rem;color:rgba(255,255,255,0.3)">Always-on support</div>
+    <div class="reveal" style="border-left:1px solid color-mix(in oklch, var(--color-ink) 10%, transparent)">
+      <div style="font-family:var(--font-body);font-size:clamp(1.75rem,3vw,2.5rem);font-weight:600;color:var(--c-green);line-height:1;margin-bottom:0.5rem">24/7</div>
+      <div style="font-size:0.8125rem;color:var(--color-ink);font-weight:600;margin-bottom:0.25rem">支援服務</div>
+      <div style="font-size:0.75rem;color:var(--color-muted)">Always-on support</div>
     </div>
   </div>
 </section> -->
@@ -343,7 +344,7 @@
     <p class="sec-p">我們精選與台灣資安生態系最具代表性的品牌深度合作，為每個客戶場景整合最適切的解決方案。</p>
   </div>
   <div class="reveal" style="display:flex;justify-content:center">
-    <svg viewBox="0 0 560 340" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:680px">
+    <svg aria-hidden="true" viewBox="0 0 560 340" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:680px">
       <defs>
         <radialGradient id="ecoGlow" cx="50%" cy="50%" r="50%">
           <stop offset="0%" stop-color="#FA5822" stop-opacity="0.1"/>
@@ -361,7 +362,7 @@
       <ellipse cx="280" cy="170" rx="200" ry="140" fill="url(#ecoGlow)" filter="url(#ecoBlur)"/>
 
       <!-- Center: HEXION hub -->
-      <circle cx="280" cy="170" r="46" fill="rgba(250,88,34,0.08)" stroke="rgba(250,88,34,0.35)" stroke-width="1.5" style="transform-box:fill-box;transform-origin:center;animation:coreBreath 3s ease-in-out infinite"/>
+      <circle cx="280" cy="170" r="46" fill="rgba(250,88,34,0.08)" stroke="rgba(250,88,34,0.35)" stroke-width="1.5" style="transform-box:fill-box;transform-origin:center;animation:none"/>
       <circle cx="280" cy="170" r="32" fill="rgba(250,88,34,0.12)" stroke="rgba(250,88,34,0.5)" stroke-width="1"/>
       <text x="280" y="166" text-anchor="middle" font-family="Orbitron,monospace" font-size="8" fill="#FA5822" font-weight="700">HEXION</text>
       <text x="280" y="179" text-anchor="middle" font-family="Orbitron,monospace" font-size="7" fill="rgba(250,88,34,0.7)">NETWORKS</text>
@@ -411,31 +412,31 @@
     <h2 class="sec-h">Hexion Networks 的<span class="accent">獨特優勢</span></h2>
   </div>
   <div class="why-grid">
-    <div class="reveal" style="display:flex;gap:1rem;align-items:flex-start;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);border-radius:12px;padding:1.5rem">
-      <div style="font-family:'Orbitron',monospace;font-size:1.5rem;font-weight:700;color:var(--o);flex-shrink:0;line-height:1">01</div>
+    <div class="reveal" style="display:flex;gap:1rem;align-items:flex-start;background:var(--color-cotton);border:1px solid color-mix(in oklch, var(--color-ink) 10%, transparent);border-radius:12px;padding:1.5rem">
+      <div style="font-family:var(--font-body);font-size:1.5rem;font-weight:600;color:var(--color-accent-ink);flex-shrink:0;line-height:1">01</div>
       <div>
-        <div style="font-family:'Inter', sans-serif;font-size:1rem;font-weight:700;color:#fff;margin-bottom:0.375rem">策略與技術雙軌並行</div>
+        <div style="font-family:var(--font-body);font-size:1rem;font-weight:600;color:var(--color-ink);margin-bottom:0.375rem">策略與技術雙軌並行</div>
         <p style="font-size:0.875rem;color:var(--silver);line-height:1.65">我們不只提供技術建議，更深入理解您的業務目標。每個方案從策略定義到執行落地，確保每一分投入都轉化為真實的競爭優勢。</p>
       </div>
     </div>
-    <div class="reveal svc-s1" style="display:flex;gap:1rem;align-items:flex-start;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);border-radius:12px;padding:1.5rem">
-      <div style="font-family:'Orbitron',monospace;font-size:1.5rem;font-weight:700;color:var(--o);flex-shrink:0;line-height:1">02</div>
+    <div class="reveal svc-s1" style="display:flex;gap:1rem;align-items:flex-start;background:var(--color-cotton);border:1px solid color-mix(in oklch, var(--color-ink) 10%, transparent);border-radius:12px;padding:1.5rem">
+      <div style="font-family:var(--font-body);font-size:1.5rem;font-weight:600;color:var(--color-accent-ink);flex-shrink:0;line-height:1">02</div>
       <div>
-        <div style="font-family:'Inter', sans-serif;font-size:1rem;font-weight:700;color:#fff;margin-bottom:0.375rem">嚴謹的顧問方法論</div>
+        <div style="font-family:var(--font-body);font-size:1rem;font-weight:600;color:var(--color-ink);margin-bottom:0.375rem">嚴謹的顧問方法論</div>
         <p style="font-size:0.875rem;color:var(--silver);line-height:1.65">從需求診斷、現況評估到方案設計，每個步驟都有可追蹤的里程碑與可驗證的成效，讓您的投資透明可控。</p>
       </div>
     </div>
-    <div class="reveal svc-s2" style="display:flex;gap:1rem;align-items:flex-start;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);border-radius:12px;padding:1.5rem">
-      <div style="font-family:'Orbitron',monospace;font-size:1.5rem;font-weight:700;color:var(--o);flex-shrink:0;line-height:1">03</div>
+    <div class="reveal svc-s2" style="display:flex;gap:1rem;align-items:flex-start;background:var(--color-cotton);border:1px solid color-mix(in oklch, var(--color-ink) 10%, transparent);border-radius:12px;padding:1.5rem">
+      <div style="font-family:var(--font-body);font-size:1.5rem;font-weight:600;color:var(--color-accent-ink);flex-shrink:0;line-height:1">03</div>
       <div>
-        <div style="font-family:'Inter', sans-serif;font-size:1rem;font-weight:700;color:#fff;margin-bottom:0.375rem">深度產業洞察</div>
+        <div style="font-family:var(--font-body);font-size:1rem;font-weight:600;color:var(--color-ink);margin-bottom:0.375rem">深度產業洞察</div>
         <p style="font-size:0.875rem;color:var(--silver);line-height:1.65">深入製造、金融、醫療等多個產業的法規環境與威脅態勢，提供真正符合產業情境的方案，而非套用通用模板。</p>
       </div>
     </div>
-    <div class="reveal svc-s3" style="display:flex;gap:1rem;align-items:flex-start;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);border-radius:12px;padding:1.5rem">
-      <div style="font-family:'Orbitron',monospace;font-size:1.5rem;font-weight:700;color:var(--o);flex-shrink:0;line-height:1">04</div>
+    <div class="reveal svc-s3" style="display:flex;gap:1rem;align-items:flex-start;background:var(--color-cotton);border:1px solid color-mix(in oklch, var(--color-ink) 10%, transparent);border-radius:12px;padding:1.5rem">
+      <div style="font-family:var(--font-body);font-size:1.5rem;font-weight:600;color:var(--color-accent-ink);flex-shrink:0;line-height:1">04</div>
       <div>
-        <div style="font-family:'Inter', sans-serif;font-size:1rem;font-weight:700;color:#fff;margin-bottom:0.375rem">在地化快速響應</div>
+        <div style="font-family:var(--font-body);font-size:1rem;font-weight:600;color:var(--color-ink);margin-bottom:0.375rem">在地化快速響應</div>
         <p style="font-size:0.875rem;color:var(--silver);line-height:1.65">台灣本地團隊，中文支援、現場回應不拖延。熟悉台灣法規環境與企業文化，讓顧問服務真正落地，而非停在報告層次。</p>
       </div>
     </div>
@@ -508,7 +509,7 @@
     <div><div class="f-col-title">公司</div><a href="/about/" class="f-link">關於我們</a><a href="/blog/" class="f-link">部落格</a><a href="/contact/" class="f-link">聯絡我們</a></div>
   </div>
   <div class="footer-bottom">
-    <span class="footer-copy">© 2026 HEXION NETWORKS.</span>
+    <span class="footer-copy">© 2026 Hexion Networks.</span>
     <div class="footer-legal"><a href="#">隱私政策</a><a href="#">服務條款</a></div>
   </div>
 </footer>

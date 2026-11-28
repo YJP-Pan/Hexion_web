@@ -27,7 +27,8 @@
   <meta name="twitter:image" content="https://hexionnetworks.com/brand_assets/logo.png" />
   <link rel="icon" href="/brand_assets/favicon.png" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@700;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&display=swap" rel="stylesheet" />
+  <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/style.css" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"IoT 資安挑戰 | OT/IT 融合防護策略 2026","datePublished":"2025-09-15","dateModified":"2025-09-15","author":{"@type":"Organization","name":"Hexion Networks"},"publisher":{"@type":"Organization","name":"Hexion Networks","url":"https://hexionnetworks.com"},"url":"https://hexionnetworks.com/blog/iot-security-challenges/"}</script>
 <!-- Google tag (gtag.js) -->
@@ -57,7 +58,7 @@
 <div id="page-loader"><img src="/brand_assets/logo.png" alt="" class="loader-logo" /><div class="loader-ring-wrap"><div class="loader-ring loader-ring-outer"></div><div class="loader-ring loader-ring-inner"></div><div class="loader-dot"></div></div></div>
 <div class="topbar">
   <div class="topbar-social-group"><a href="https://www.facebook.com/profile.php?id=61576794144217" target="_blank" rel="noopener noreferrer" class="topbar-social" aria-label="Facebook"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a><a href="https://www.instagram.com/tdb_lab/" target="_blank" rel="noopener noreferrer" class="topbar-social" aria-label="Instagram"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a></div><a href="/contact/">聯絡我們</a>
-  <a href="/blog/" class="topbar-highlight">最新資安報告 →</a>
+  <a href="/blog/" class="topbar-highlight">最新資安報告</a>
   <a href="#" id="lang-toggle" class="lang-btn">EN</a>
   <a href="#" id="ja-toggle" class="lang-btn">JA</a>
 </div>
@@ -68,59 +69,59 @@
     <div class="nav-item">
       <button>
         產品
-        <svg class="nav-chevron" viewBox="0 0 16 16" fill="currentColor"><path d="M8 11L3 6h10z"/></svg>
+        <svg aria-hidden="true" class="nav-chevron" viewBox="0 0 16 16" fill="currentColor"><path d="M8 11L3 6h10z"/></svg>
       </button>
       <div class="mega" style="width:840px;grid-template-columns:1fr 1fr 1fr">
-        <div class="mega-col" style="border-right:1px solid rgba(255,255,255,0.06)">
-          <div class="mega-label" style="color:var(--teal)">LIONIC NGFW 系列</div>
+        <div class="mega-col" style="border-right:1px solid color-mix(in oklch, var(--color-ink) 10%, transparent)">
+          <div class="mega-label" style="color:var(--color-ink-2)">LIONIC NGFW 系列</div>
           <a href="/products/pico-utm-100/" class="mega-link mega-link-product">
-            <span class="mega-prod-badge" style="background:rgba(250,88,34,0.15);color:var(--o)">IT</span>
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--color-accent) 15%, transparent);color:var(--color-accent-ink)">IT</span>
             Pico-UTM 100
           </a>
           <a href="/products/dual-ark-utm-16/" class="mega-link mega-link-product">
-            <span class="mega-prod-badge" style="background:rgba(0,200,200,0.12);color:var(--teal)">IoT</span>
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--color-ink) 7%, transparent);color:var(--color-ink-2)">IoT</span>
             Ark-UTM 16
           </a>
           <a href="/products/tera-utm-12/" class="mega-link mega-link-product">
-            <span class="mega-prod-badge" style="background:rgba(250,88,34,0.12);color:#FF7A45">OT</span>
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--color-accent) 12%, transparent);color:var(--color-accent-ink)">OT</span>
             Tera-UTM 12
           </a>
           <a href="/products/lionfilter-200/" class="mega-link mega-link-product">
-            <span class="mega-prod-badge" style="background:rgba(167,139,250,0.12);color:#A78BFA">NET</span>
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--c-violet) 12%, transparent);color:var(--c-violet)">NET</span>
             Lionfilter 200
           </a>
         </div>
-        <div class="mega-col" style="background:rgba(61,220,151,0.025)">
-          <div class="mega-label" style="color:#3DDC97">端點偵測回應</div>
+        <div class="mega-col" style="background:color-mix(in oklch, var(--c-green) 3%, transparent)">
+          <div class="mega-label" style="color:var(--c-green)">端點偵測回應</div>
           <a href="/products/endblock/" class="mega-link mega-link-product">
-            <span class="mega-prod-badge" style="background:rgba(61,220,151,0.15);color:#3DDC97">EDR</span>
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--c-green) 15%, transparent);color:var(--c-green)">EDR</span>
             Endblock
           </a>
           <a href="/products/teamt5/" class="mega-link mega-link-product">
-            <span class="mega-prod-badge" style="background:rgba(61,220,151,0.12);color:#3DDC97">TI</span>
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--c-green) 12%, transparent);color:var(--c-green)">TI</span>
             TeamT5
           </a>
           <a href="/products/cycraft/" class="mega-link mega-link-product">
-            <span class="mega-prod-badge" style="background:rgba(61,220,151,0.1);color:#3DDC97">AI</span>
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--c-green) 10%, transparent);color:var(--c-green)">AI</span>
             奧義智慧 CyCraft
           </a>
           <a href="/products/defender-xdr/" class="mega-link mega-link-product">
-            <span class="mega-prod-badge" style="background:rgba(0,120,212,0.15);color:#0078D4">XDR</span>
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--c-blue) 15%, transparent);color:var(--c-blue)">XDR</span>
             Microsoft Defender XDR
           </a>
         </div>
-        <div class="mega-col" style="background:rgba(238,49,36,0.025)">
-          <div class="mega-label" style="color:#EE3124">Fortinet 整合方案</div>
+        <div class="mega-col" style="background:color-mix(in oklch, var(--c-red) 3%, transparent)">
+          <div class="mega-label" style="color:var(--c-red)">Fortinet 整合方案</div>
           <a href="/products/fortigate/" class="mega-link mega-link-product">
-            <span class="mega-prod-badge" style="background:rgba(238,49,36,0.15);color:#EE3124">FW</span>
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--c-red) 15%, transparent);color:var(--c-red)">FW</span>
             FortiGate NGFW
           </a>
           <a href="/products/fortiedr/" class="mega-link mega-link-product">
-            <span class="mega-prod-badge" style="background:rgba(238,49,36,0.12);color:#EE3124">EDR</span>
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--c-red) 12%, transparent);color:var(--c-red)">EDR</span>
             FortiEDR
           </a>
           <a href="/products/fortianalyzer/" class="mega-link mega-link-product">
-            <span class="mega-prod-badge" style="background:rgba(238,49,36,0.1);color:#EE3124">SOC</span>
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--c-red) 10%, transparent);color:var(--c-red)">SOC</span>
             FortiAnalyzer
           </a>
         </div>
@@ -132,7 +133,7 @@
   </div>
   <div class="nav-cta">
     <a href="https://line.me/R/ti/p/@278zhddk" target="_blank" class="nav-line-btn">LINE 諮詢</a>
-    <a href="/contact/" class="btn btn-orange" style="padding:0.5rem 1.125rem;font-size:0.8125rem;">取得報價 →</a>
+    <a href="/contact/" class="btn btn-orange" style="padding:0.5rem 1.125rem;font-size:0.8125rem;">取得報價</a>
   </div>
 </nav>
 
@@ -141,11 +142,11 @@
     <div class="reveal" style="display:flex;gap:0.5rem;margin-bottom:1.5rem">
       <a href="/blog/" style="color:var(--silver);font-size:0.8rem;text-decoration:none">部落格</a>
       <span style="color:var(--silver);font-size:0.8rem">/</span>
-      <span style="color:var(--o);font-size:0.8rem">技術指南</span>
+      <span style="color:var(--color-accent-ink);font-size:0.8rem">技術指南</span>
     </div>
     <div class="reveal">
-      <div style="display:inline-flex;align-items:center;gap:0.5rem;background:rgba(250,88,34,0.1);border:1px solid rgba(250,88,34,0.3);border-radius:4px;padding:0.25rem 0.75rem;font-family:'Orbitron',monospace;font-size:0.65rem;color:#FA5822;letter-spacing:0.1em;margin-bottom:1.25rem">技術指南</div>
-      <h1 style="font-family:'Inter', sans-serif;font-size:clamp(1.75rem,4vw,2.75rem);font-weight:800;letter-spacing:-0.025em;line-height:1.15;margin-bottom:1.25rem">IoT 裝置資安管理：如何保護企業中的萬物聯網設備</h1>
+      <div style="display:inline-flex;align-items:center;gap:0.5rem;background:color-mix(in oklch, var(--color-accent) 10%, transparent);border:1px solid color-mix(in oklch, var(--color-accent) 30%, transparent);border-radius:4px;padding:0.25rem 0.75rem;font-family:var(--font-body);font-size:0.65rem;color:var(--color-accent-ink);letter-spacing:0;margin-bottom:1.25rem">技術指南</div>
+      <h1 style="font-family:var(--font-body);font-size:clamp(1.75rem,4vw,2.75rem);font-weight:600;letter-spacing:-0.025em;line-height:1.15;margin-bottom:1.25rem">IoT 裝置資安管理：如何保護企業中的萬物聯網設備</h1>
       <p style="color:var(--silver);font-size:1.0625rem;line-height:1.7;margin-bottom:2rem">企業內 IoT 設備數量爆炸性成長，但多數設備安全設計薄弱。本文提供實務的 IoT 資安管理框架，協助企業有效降低風險。</p>
       <div style="display:flex;align-items:center;gap:1.5rem;color:var(--silver);font-size:0.8125rem;border-top:1px solid var(--ink-4);padding-top:1.5rem">
         <span>Hexion Networks 資安研究團隊</span><span>·</span><span>2025 年 9 月 15 日</span><span>·</span><span>6 分鐘閱讀</span>
@@ -158,71 +159,12 @@
 
   <!-- SVG Banner -->
   <div class="reveal" style="background:var(--ink-2);border:1px solid var(--ink-4);border-radius:12px;overflow:hidden;margin-bottom:3rem;aspect-ratio:16/7;display:flex;align-items:center;justify-content:center">
-    <svg viewBox="0 0 800 350" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
-      <defs>
-        <linearGradient id="iot-bg" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#0A0A14"/>
-          <stop offset="100%" stop-color="#11111E"/>
-        </linearGradient>
-      </defs>
-      <rect width="800" height="350" fill="url(#iot-bg)"/>
-      <!-- IoT Zone -->
-      <rect x="20" y="50" width="175" height="250" rx="10" fill="rgba(250,88,34,0.05)" stroke="rgba(250,88,34,0.3)" stroke-width="1" stroke-dasharray="5,3"/>
-      <text x="107" y="75" text-anchor="middle" font-family="'Orbitron',monospace" font-size="9" fill="#FA5822" letter-spacing="1">IoT ZONE</text>
-      <!-- IoT device icons -->
-      <rect x="35" y="90" width="55" height="22" rx="3" fill="#1A1A2C" stroke="#2E2E46"/>
-      <text x="62" y="105" text-anchor="middle" font-family="monospace" font-size="8" fill="#8B8BA8">IP Camera</text>
-      <rect x="105" y="90" width="55" height="22" rx="3" fill="#1A1A2C" stroke="#2E2E46"/>
-      <text x="132" y="105" text-anchor="middle" font-family="monospace" font-size="8" fill="#8B8BA8">Sensor</text>
-      <rect x="35" y="130" width="55" height="22" rx="3" fill="#1A1A2C" stroke="#2E2E46"/>
-      <text x="62" y="145" text-anchor="middle" font-family="monospace" font-size="8" fill="#8B8BA8">Printer</text>
-      <rect x="105" y="130" width="55" height="22" rx="3" fill="#1A1A2C" stroke="#2E2E46"/>
-      <text x="132" y="145" text-anchor="middle" font-family="monospace" font-size="8" fill="#8B8BA8">HVAC</text>
-      <rect x="35" y="170" width="55" height="22" rx="3" fill="#1A1A2C" stroke="#FA5822" stroke-width="1"/>
-      <text x="62" y="185" text-anchor="middle" font-family="monospace" font-size="8" fill="#FA5822">Badge Rdr</text>
-      <rect x="105" y="170" width="55" height="22" rx="3" fill="#1A1A2C" stroke="#2E2E46"/>
-      <text x="132" y="185" text-anchor="middle" font-family="monospace" font-size="8" fill="#8B8BA8">PLC</text>
-      <rect x="70" y="220" width="60" height="22" rx="3" fill="#1A1A2C" stroke="#2E2E46"/>
-      <text x="100" y="235" text-anchor="middle" font-family="monospace" font-size="8" fill="#8B8BA8">Smart TV</text>
-      <!-- NGFW center -->
-      <rect x="240" y="120" width="120" height="110" rx="10" fill="#11111E" stroke="#FA5822" stroke-width="1.5"/>
-      <text x="300" y="148" text-anchor="middle" font-family="'Orbitron',monospace" font-size="10" fill="#FA5822">NGFW</text>
-      <text x="300" y="166" text-anchor="middle" font-family="monospace" font-size="8" fill="#8B8BA8">Segmentation</text>
-      <text x="300" y="182" text-anchor="middle" font-family="monospace" font-size="8" fill="#8B8BA8">Policy Enforce</text>
-      <text x="300" y="198" text-anchor="middle" font-family="monospace" font-size="8" fill="#00C8C8">Anomaly Detect</text>
-      <text x="300" y="214" text-anchor="middle" font-family="monospace" font-size="8" fill="#00C8C8">DPI + IPS</text>
-      <!-- Arrows IoT → NGFW -->
-      <line x1="195" y1="175" x2="240" y2="175" stroke="#FA5822" stroke-width="1.5" stroke-dasharray="4,2" opacity="0.7"/>
-      <!-- Corp Zone -->
-      <rect x="410" y="50" width="175" height="100" rx="10" fill="rgba(0,200,200,0.05)" stroke="rgba(0,200,200,0.3)" stroke-width="1" stroke-dasharray="5,3"/>
-      <text x="497" y="73" text-anchor="middle" font-family="'Orbitron',monospace" font-size="9" fill="#00C8C8" letter-spacing="1">CORP ZONE</text>
-      <rect x="425" y="82" width="65" height="18" rx="3" fill="#1A1A2C" stroke="#2E2E46"/>
-      <text x="457" y="95" text-anchor="middle" font-family="monospace" font-size="8" fill="#C4C4D8">Servers</text>
-      <rect x="505" y="82" width="65" height="18" rx="3" fill="#1A1A2C" stroke="#2E2E46"/>
-      <text x="537" y="95" text-anchor="middle" font-family="monospace" font-size="8" fill="#C4C4D8">Workstns</text>
-      <rect x="425" y="112" width="145" height="18" rx="3" fill="#1A1A2C" stroke="#2E2E46"/>
-      <text x="497" y="125" text-anchor="middle" font-family="monospace" font-size="8" fill="#C4C4D8">ERP / AD / Database</text>
-      <!-- Guest Zone -->
-      <rect x="410" y="200" width="175" height="100" rx="10" fill="rgba(139,139,168,0.05)" stroke="rgba(139,139,168,0.25)" stroke-width="1" stroke-dasharray="5,3"/>
-      <text x="497" y="223" text-anchor="middle" font-family="'Orbitron',monospace" font-size="9" fill="#8B8BA8" letter-spacing="1">GUEST ZONE</text>
-      <rect x="430" y="235" width="135" height="18" rx="3" fill="#1A1A2C" stroke="#2E2E46"/>
-      <text x="497" y="248" text-anchor="middle" font-family="monospace" font-size="8" fill="#8B8BA8">Mobile / Visitor WiFi</text>
-      <rect x="430" y="265" width="135" height="18" rx="3" fill="#1A1A2C" stroke="#2E2E46"/>
-      <text x="497" y="278" text-anchor="middle" font-family="monospace" font-size="8" fill="#8B8BA8">Contractor Devices</text>
-      <!-- Arrows NGFW → Zones -->
-      <line x1="360" y1="155" x2="410" y2="105" stroke="#00C8C8" stroke-width="1.5" opacity="0.7"/>
-      <line x1="360" y1="195" x2="410" y2="248" stroke="#8B8BA8" stroke-width="1" stroke-dasharray="3,2" opacity="0.5"/>
-      <!-- Isolated label -->
-      <rect x="610" y="155" width="110" height="30" rx="5" fill="rgba(250,88,34,0.15)" stroke="#FA5822" stroke-width="1.5"/>
-      <text x="665" y="174" text-anchor="middle" font-family="'Orbitron',monospace" font-size="9" fill="#FA5822">ISOLATED ✗</text>
-      <line x1="585" y1="170" x2="610" y2="170" stroke="#FA5822" stroke-width="1.5" stroke-dasharray="3,2" opacity="0.7"/>
-      <text x="400" y="325" text-anchor="middle" font-family="'Orbitron',monospace" font-size="9" fill="#2E2E46" letter-spacing="2">IoT NETWORK SEGMENTATION — ZERO TRUST MODEL</text>
-    </svg>
+    <svg class="cv" aria-hidden="true" viewBox="0 0 800 350" preserveAspectRatio="xMidYMid meet"><rect class="cv-bg" width="800" height="350"/><g transform="translate(85.0 17.5) scale(1.5750)"><circle class="cv-dot" cx="24" cy="24" r="1.6"/><circle class="cv-dot" cx="46" cy="24" r="1.6"/><circle class="cv-dot" cx="68" cy="24" r="1.6"/><circle class="cv-dot" cx="90" cy="24" r="1.6"/><circle class="cv-dot" cx="112" cy="24" r="1.6"/><circle class="cv-dot" cx="134" cy="24" r="1.6"/><circle class="cv-dot" cx="156" cy="24" r="1.6"/><circle class="cv-dot" cx="178" cy="24" r="1.6"/><circle class="cv-dot" cx="200" cy="24" r="1.6"/><circle class="cv-dot" cx="222" cy="24" r="1.6"/><circle class="cv-dot" cx="244" cy="24" r="1.6"/><circle class="cv-dot" cx="266" cy="24" r="1.6"/><circle class="cv-dot" cx="288" cy="24" r="1.6"/><circle class="cv-dot" cx="310" cy="24" r="1.6"/><circle class="cv-dot" cx="332" cy="24" r="1.6"/><circle class="cv-dot" cx="354" cy="24" r="1.6"/><circle class="cv-dot" cx="376" cy="24" r="1.6"/><circle class="cv-dot" cx="398" cy="24" r="1.6"/><circle class="cv-dot" cx="24" cy="46" r="1.6"/><circle class="cv-dot" cx="46" cy="46" r="1.6"/><circle class="cv-dot" cx="68" cy="46" r="1.6"/><circle class="cv-dot" cx="90" cy="46" r="1.6"/><circle class="cv-dot" cx="112" cy="46" r="1.6"/><circle class="cv-dot" cx="134" cy="46" r="1.6"/><circle class="cv-dot" cx="156" cy="46" r="1.6"/><circle class="cv-dot" cx="178" cy="46" r="1.6"/><circle class="cv-dot" cx="200" cy="46" r="1.6"/><circle class="cv-dot" cx="222" cy="46" r="1.6"/><circle class="cv-dot" cx="244" cy="46" r="1.6"/><circle class="cv-dot" cx="266" cy="46" r="1.6"/><circle class="cv-dot" cx="288" cy="46" r="1.6"/><circle class="cv-dot" cx="310" cy="46" r="1.6"/><circle class="cv-dot" cx="332" cy="46" r="1.6"/><circle class="cv-dot" cx="354" cy="46" r="1.6"/><circle class="cv-dot" cx="376" cy="46" r="1.6"/><circle class="cv-dot" cx="398" cy="46" r="1.6"/><circle class="cv-dot" cx="24" cy="68" r="1.6"/><circle class="cv-dot" cx="46" cy="68" r="1.6"/><circle class="cv-dot" cx="68" cy="68" r="1.6"/><circle class="cv-dot" cx="90" cy="68" r="1.6"/><circle class="cv-dot" cx="112" cy="68" r="1.6"/><circle class="cv-dot" cx="134" cy="68" r="1.6"/><circle class="cv-dot" cx="156" cy="68" r="1.6"/><circle class="cv-dot" cx="178" cy="68" r="1.6"/><circle class="cv-dot" cx="200" cy="68" r="1.6"/><circle class="cv-dot" cx="222" cy="68" r="1.6"/><circle class="cv-dot" cx="244" cy="68" r="1.6"/><circle class="cv-dot" cx="266" cy="68" r="1.6"/><circle class="cv-dot" cx="288" cy="68" r="1.6"/><circle class="cv-dot" cx="310" cy="68" r="1.6"/><circle class="cv-dot" cx="332" cy="68" r="1.6"/><circle class="cv-dot" cx="354" cy="68" r="1.6"/><circle class="cv-dot" cx="376" cy="68" r="1.6"/><circle class="cv-dot" cx="398" cy="68" r="1.6"/><circle class="cv-dot" cx="24" cy="90" r="1.6"/><circle class="cv-dot" cx="46" cy="90" r="1.6"/><circle class="cv-dot" cx="68" cy="90" r="1.6"/><circle class="cv-dot" cx="90" cy="90" r="1.6"/><circle class="cv-dot" cx="112" cy="90" r="1.6"/><circle class="cv-dot" cx="134" cy="90" r="1.6"/><circle class="cv-dot" cx="156" cy="90" r="1.6"/><circle class="cv-dot" cx="178" cy="90" r="1.6"/><circle class="cv-dot" cx="200" cy="90" r="1.6"/><circle class="cv-dot" cx="222" cy="90" r="1.6"/><circle class="cv-dot" cx="244" cy="90" r="1.6"/><circle class="cv-dot" cx="266" cy="90" r="1.6"/><circle class="cv-dot" cx="288" cy="90" r="1.6"/><circle class="cv-dot" cx="310" cy="90" r="1.6"/><circle class="cv-dot" cx="332" cy="90" r="1.6"/><circle class="cv-dot" cx="354" cy="90" r="1.6"/><circle class="cv-dot" cx="376" cy="90" r="1.6"/><circle class="cv-dot" cx="398" cy="90" r="1.6"/><circle class="cv-dot" cx="24" cy="112" r="1.6"/><circle class="cv-dot" cx="46" cy="112" r="1.6"/><circle class="cv-dot" cx="68" cy="112" r="1.6"/><circle class="cv-dot" cx="90" cy="112" r="1.6"/><circle class="cv-dot" cx="112" cy="112" r="1.6"/><circle class="cv-dot" cx="134" cy="112" r="1.6"/><circle class="cv-dot" cx="156" cy="112" r="1.6"/><circle class="cv-dot" cx="178" cy="112" r="1.6"/><circle class="cv-dot" cx="200" cy="112" r="1.6"/><circle class="cv-dot" cx="222" cy="112" r="1.6"/><circle class="cv-dot" cx="244" cy="112" r="1.6"/><circle class="cv-dot" cx="266" cy="112" r="1.6"/><circle class="cv-dot" cx="288" cy="112" r="1.6"/><circle class="cv-dot" cx="310" cy="112" r="1.6"/><circle class="cv-dot" cx="332" cy="112" r="1.6"/><circle class="cv-dot" cx="354" cy="112" r="1.6"/><circle class="cv-dot" cx="376" cy="112" r="1.6"/><circle class="cv-dot" cx="398" cy="112" r="1.6"/><circle class="cv-dot" cx="24" cy="134" r="1.6"/><circle class="cv-dot" cx="46" cy="134" r="1.6"/><circle class="cv-dot" cx="68" cy="134" r="1.6"/><circle class="cv-dot" cx="90" cy="134" r="1.6"/><circle class="cv-dot" cx="112" cy="134" r="1.6"/><circle class="cv-dot" cx="134" cy="134" r="1.6"/><circle class="cv-dot" cx="156" cy="134" r="1.6"/><circle class="cv-dot" cx="178" cy="134" r="1.6"/><circle class="cv-dot" cx="200" cy="134" r="1.6"/><circle class="cv-dot" cx="222" cy="134" r="1.6"/><circle class="cv-dot" cx="244" cy="134" r="1.6"/><circle class="cv-dot" cx="266" cy="134" r="1.6"/><circle class="cv-dot" cx="288" cy="134" r="1.6"/><circle class="cv-dot" cx="310" cy="134" r="1.6"/><circle class="cv-dot" cx="332" cy="134" r="1.6"/><circle class="cv-dot" cx="354" cy="134" r="1.6"/><circle class="cv-dot" cx="376" cy="134" r="1.6"/><circle class="cv-dot" cx="398" cy="134" r="1.6"/><circle class="cv-dot" cx="24" cy="156" r="1.6"/><circle class="cv-dot" cx="46" cy="156" r="1.6"/><circle class="cv-dot" cx="68" cy="156" r="1.6"/><circle class="cv-dot" cx="90" cy="156" r="1.6"/><circle class="cv-dot" cx="112" cy="156" r="1.6"/><circle class="cv-dot" cx="134" cy="156" r="1.6"/><circle class="cv-dot" cx="156" cy="156" r="1.6"/><circle class="cv-dot" cx="178" cy="156" r="1.6"/><circle class="cv-dot" cx="200" cy="156" r="1.6"/><circle class="cv-dot" cx="222" cy="156" r="1.6"/><circle class="cv-dot" cx="244" cy="156" r="1.6"/><circle class="cv-dot" cx="266" cy="156" r="1.6"/><circle class="cv-dot" cx="288" cy="156" r="1.6"/><circle class="cv-dot" cx="310" cy="156" r="1.6"/><circle class="cv-dot" cx="332" cy="156" r="1.6"/><circle class="cv-dot" cx="354" cy="156" r="1.6"/><circle class="cv-dot" cx="376" cy="156" r="1.6"/><circle class="cv-dot" cx="398" cy="156" r="1.6"/><circle class="cv-dot" cx="24" cy="178" r="1.6"/><circle class="cv-dot" cx="46" cy="178" r="1.6"/><circle class="cv-dot" cx="68" cy="178" r="1.6"/><circle class="cv-dot" cx="90" cy="178" r="1.6"/><circle class="cv-dot" cx="112" cy="178" r="1.6"/><circle class="cv-dot" cx="134" cy="178" r="1.6"/><circle class="cv-dot" cx="156" cy="178" r="1.6"/><circle class="cv-dot" cx="178" cy="178" r="1.6"/><circle class="cv-dot" cx="200" cy="178" r="1.6"/><circle class="cv-dot" cx="222" cy="178" r="1.6"/><circle class="cv-dot" cx="244" cy="178" r="1.6"/><circle class="cv-dot" cx="266" cy="178" r="1.6"/><circle class="cv-dot" cx="288" cy="178" r="1.6"/><circle class="cv-dot" cx="310" cy="178" r="1.6"/><circle class="cv-dot" cx="332" cy="178" r="1.6"/><circle class="cv-dot" cx="354" cy="178" r="1.6"/><circle class="cv-dot" cx="376" cy="178" r="1.6"/><circle class="cv-dot" cx="398" cy="178" r="1.6"/><path class="cv-ln" d="M112 68L178 134L244 68L310 112"/><rect class="cv-card" x="99" y="55" width="26" height="26" rx="5"/><rect class="cv-card" x="165" y="121" width="26" height="26" rx="5"/><rect class="cv-acc" x="231" y="55" width="26" height="26" rx="5"/><rect class="cv-card" x="297" y="99" width="26" height="26" rx="5"/></g></svg>
   </div>
 
   <!-- Section 1 -->
   <div class="reveal" style="margin-bottom:2.5rem">
-    <h2 style="font-family:'Inter', sans-serif;font-size:1.5rem;font-weight:700;margin-bottom:1rem;color:var(--white)">企業 IoT 資安現況</h2>
+    <h2 style="font-family:var(--font-body);font-size:1.5rem;font-weight:600;margin-bottom:1rem;color:var(--white)">企業 IoT 資安現況</h2>
     <p style="color:var(--silver);line-height:1.8;margin-bottom:1rem">根據 Gartner 預測，2025 年全球聯網 IoT 設備數量已突破 300 億台。台灣企業同樣面臨 IoT 設備急速擴張的挑戰：工廠的感測器與 PLC、醫院的醫療器材、辦公室的 IP 攝影機與智慧門禁、零售業的 POS 機與數位看板，這些設備正以前所未有的速度接入企業網路。</p>
     <p style="color:var(--silver);line-height:1.8;margin-bottom:1rem">問題在於，IoT 設備的安全設計往往遠遠落後於 IT 設備。許多廠商的優先考量是縮短上市時間與降低成本，資安常常是事後才想到的功能。這造成了一個矛盾的局面：企業最難防護的設備，卻擁有最直接的實體存取能力（攝影機、門禁）或最敏感的資料（醫療監控器、工業感測器）。</p>
     <p style="color:var(--silver);line-height:1.8">2021 年的 Oldsmar 自來水廠駭客攻擊事件、2023 年台灣半導體廠供應商 IoT 入侵事件，都清楚說明了 IoT 資安不是可選項，而是企業安全的關鍵環節。</p>
@@ -230,17 +172,17 @@
 
   <!-- Section 2 -->
   <div class="reveal" style="margin-bottom:2.5rem">
-    <h2 style="font-family:'Inter', sans-serif;font-size:1.5rem;font-weight:700;margin-bottom:1rem;color:var(--white)">IoT 設備三大結構性弱點</h2>
+    <h2 style="font-family:var(--font-body);font-size:1.5rem;font-weight:600;margin-bottom:1rem;color:var(--white)">IoT 設備三大結構性弱點</h2>
     <div style="display:flex;flex-direction:column;gap:1rem">
-      <div style="background:var(--ink-2);border-left:3px solid #FA5822;padding:1.25rem 1.5rem;border-radius:0 8px 8px 0">
+      <div style="background:var(--ink-2);border-left:3px solid var(--color-accent);padding:1.25rem 1.5rem;border-radius:0 8px 8px 0">
         <div style="font-weight:600;color:var(--white);margin-bottom:0.5rem">預設憑證從未變更</div>
         <p style="color:var(--silver);line-height:1.75;font-size:0.9375rem">大量 IoT 設備出廠時使用相同的預設帳號密碼（如 admin/admin、root/1234），而 IT 部門往往未將這些設備納入密碼管理政策。Shodan 搜尋引擎可輕易找到數以萬計暴露在網際網路上、仍使用預設憑證的台灣企業設備。</p>
       </div>
-      <div style="background:var(--ink-2);border-left:3px solid #FA5822;padding:1.25rem 1.5rem;border-radius:0 8px 8px 0">
+      <div style="background:var(--ink-2);border-left:3px solid var(--color-accent);padding:1.25rem 1.5rem;border-radius:0 8px 8px 0">
         <div style="font-weight:600;color:var(--white);margin-bottom:0.5rem">韌體無法更新或廠商不再支援</div>
         <p style="color:var(--silver);line-height:1.75;font-size:0.9375rem">許多 IoT 設備的更新機制設計不良，或廠商已停止提供安全補丁（End of Life）。一旦發現漏洞，這些設備只能繼續暴露在風險中，直到被替換。在預算有限的中小企業環境中，替換週期往往長達 5-10 年。</p>
       </div>
-      <div style="background:var(--ink-2);border-left:3px solid #FA5822;padding:1.25rem 1.5rem;border-radius:0 8px 8px 0">
+      <div style="background:var(--ink-2);border-left:3px solid var(--color-accent);padding:1.25rem 1.5rem;border-radius:0 8px 8px 0">
         <div style="font-weight:600;color:var(--white);margin-bottom:0.5rem">明文通訊與弱加密</div>
         <p style="color:var(--silver);line-height:1.75;font-size:0.9375rem">部分 IoT 設備仍使用 Telnet、HTTP、FTP 等明文協議進行管理與資料傳輸，或使用已知弱演算法（如 MD5、RC4）。攻擊者只需在網路上進行封包擷取（Packet Capture），即可獲取完整的管理憑證與業務資料。</p>
       </div>
@@ -249,7 +191,7 @@
 
   <!-- Section 3 -->
   <div class="reveal" style="margin-bottom:2.5rem">
-    <h2 style="font-family:'Inter', sans-serif;font-size:1.5rem;font-weight:700;margin-bottom:1rem;color:var(--white)">資產盤點與識別：不知道存在，就無法保護</h2>
+    <h2 style="font-family:var(--font-body);font-size:1.5rem;font-weight:600;margin-bottom:1rem;color:var(--white)">資產盤點與識別：不知道存在，就無法保護</h2>
     <p style="color:var(--silver);line-height:1.8;margin-bottom:1rem">IoT 資安管理的第一步是知道網路上有什麼。這聽起來簡單，但在實務中往往是最大的挑戰。影子 IT（Shadow IT）現象在 IoT 領域尤為嚴重，部門主管常在未通報 IT 的情況下自行購買並連接智慧設備。</p>
     <p style="color:var(--silver);line-height:1.8;margin-bottom:1rem">有效的資產盤點方法包括：</p>
     <ul style="color:var(--silver);line-height:1.8;padding-left:1.5rem;margin-bottom:1rem">
@@ -263,21 +205,21 @@
 
   <!-- Section 4 -->
   <div class="reveal" style="margin-bottom:2.5rem">
-    <h2 style="font-family:'Inter', sans-serif;font-size:1.5rem;font-weight:700;margin-bottom:1rem;color:var(--white)">網路分段策略：隔離而非信任</h2>
+    <h2 style="font-family:var(--font-body);font-size:1.5rem;font-weight:600;margin-bottom:1rem;color:var(--white)">網路分段策略：隔離而非信任</h2>
     <p style="color:var(--silver);line-height:1.8;margin-bottom:1rem">網路分段（Network Segmentation）是 IoT 安全最有效的技術控制措施之一。核心原則是：即使 IoT 設備被入侵，也無法橫向移動（Lateral Movement）到企業核心網路。</p>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-bottom:1rem">
       <div style="background:var(--ink-2);border:1px solid var(--ink-4);border-radius:8px;padding:1rem">
-        <div style="font-family:'Orbitron',monospace;font-size:0.7rem;color:#FA5822;margin-bottom:0.5rem">ZONE 1</div>
+        <div style="font-family:var(--font-body);font-size:0.7rem;color:var(--color-accent-ink);margin-bottom:0.5rem">ZONE 1</div>
         <div style="font-weight:600;color:var(--white);margin-bottom:0.35rem">IoT 隔離區</div>
         <p style="color:var(--silver);font-size:0.85rem">攝影機、感測器、印表機、HVAC，僅允許必要的管理流量，禁止橫向通訊</p>
       </div>
       <div style="background:var(--ink-2);border:1px solid var(--ink-4);border-radius:8px;padding:1rem">
-        <div style="font-family:'Orbitron',monospace;font-size:0.7rem;color:#00C8C8;margin-bottom:0.5rem">ZONE 2</div>
+        <div style="font-family:var(--font-body);font-size:0.7rem;color:var(--color-ink-2);margin-bottom:0.5rem">ZONE 2</div>
         <div style="font-weight:600;color:var(--white);margin-bottom:0.35rem">企業核心區</div>
         <p style="color:var(--silver);font-size:0.85rem">伺服器、工作站、ERP、AD，嚴格限制來自 IoT 區的流量</p>
       </div>
       <div style="background:var(--ink-2);border:1px solid var(--ink-4);border-radius:8px;padding:1rem">
-        <div style="font-family:'Orbitron',monospace;font-size:0.7rem;color:#8B8BA8;margin-bottom:0.5rem">ZONE 3</div>
+        <div style="font-family:var(--font-body);font-size:0.7rem;color:var(--color-muted);margin-bottom:0.5rem">ZONE 3</div>
         <div style="font-weight:600;color:var(--white);margin-bottom:0.35rem">訪客網路區</div>
         <p style="color:var(--silver);font-size:0.85rem">訪客 WiFi、承包商設備，與所有內部網路完全隔離</p>
       </div>
@@ -287,7 +229,7 @@
 
   <!-- Section 5 -->
   <div class="reveal" style="margin-bottom:2.5rem">
-    <h2 style="font-family:'Inter', sans-serif;font-size:1.5rem;font-weight:700;margin-bottom:1rem;color:var(--white)">醫療院所 IoT 的特殊挑戰</h2>
+    <h2 style="font-family:var(--font-body);font-size:1.5rem;font-weight:600;margin-bottom:1rem;color:var(--white)">醫療院所 IoT 的特殊挑戰</h2>
     <p style="color:var(--silver);line-height:1.8;margin-bottom:1rem">醫療環境的 IoT 安全（通常稱為 IoMT，Internet of Medical Things）面臨比一般企業更嚴峻的挑戰：</p>
     <ul style="color:var(--silver);line-height:1.8;padding-left:1.5rem;margin-bottom:1rem">
       <li style="margin-bottom:0.75rem"><strong style="color:var(--white)">設備可用性優先於安全性：</strong>心臟監視器、呼吸器等生命維持設備不能輕易重啟或進行安全更新，任何干擾都可能危及患者生命。資安措施必須在不影響醫療功能的前提下實施。</li>
@@ -299,7 +241,7 @@
 
   <!-- Section 6 -->
   <div class="reveal" style="margin-bottom:2.5rem">
-    <h2 style="font-family:'Inter', sans-serif;font-size:1.5rem;font-weight:700;margin-bottom:1rem;color:var(--white)">異常行為偵測：IoT 威脅的最後防線</h2>
+    <h2 style="font-family:var(--font-body);font-size:1.5rem;font-weight:600;margin-bottom:1rem;color:var(--white)">異常行為偵測：IoT 威脅的最後防線</h2>
     <p style="color:var(--silver);line-height:1.8;margin-bottom:1rem">即使做好分段與存取控制，IoT 設備仍可能被用作發動攻擊的跳板。異常行為偵測是識別已受入侵設備的關鍵機制。</p>
     <p style="color:var(--silver);line-height:1.8;margin-bottom:1rem">IoT 設備的行為通常高度可預測：一台 IP 攝影機應該只與 NVR（網路錄影機）通訊；一台溫濕度感測器只應將資料回傳給固定的收集伺服器。任何偏離這個「正常行為基線」的活動都應觸發告警，例如：</p>
     <ul style="color:var(--silver);line-height:1.8;padding-left:1.5rem;margin-bottom:1rem">
@@ -312,9 +254,9 @@
   </div>
 
   <!-- Section 7 - Info Box -->
-  <div class="reveal" style="margin-bottom:2.5rem;background:rgba(0,200,200,0.05);border:1px solid rgba(0,200,200,0.2);border-radius:12px;padding:2rem">
-    <div style="font-family:'Orbitron',monospace;font-size:0.7rem;letter-spacing:0.1em;color:var(--teal);margin-bottom:1rem">BEST PRACTICE</div>
-    <div style="font-family:'Inter', sans-serif;font-size:1.125rem;font-weight:700;margin-bottom:1.25rem">IoT 安全管理 5 步驟</div>
+  <div class="reveal" style="margin-bottom:2.5rem;background:color-mix(in oklch, var(--color-ink) 3%, transparent);border:1px solid color-mix(in oklch, var(--color-ink) 20%, transparent);border-radius:12px;padding:2rem">
+    <div style="font-family:var(--font-body);font-size:0.7rem;letter-spacing:0;color:var(--color-ink-2);margin-bottom:1rem">BEST PRACTICE</div>
+    <div style="font-family:var(--font-body);font-size:1.125rem;font-weight:600;margin-bottom:1.25rem">IoT 安全管理 5 步驟</div>
     <ol style="color:var(--silver);line-height:1.8;padding-left:1.5rem">
       <li style="margin-bottom:0.75rem"><strong style="color:var(--white)">完整資產盤點：</strong>使用被動發現工具建立所有 IoT 設備清單，包含韌體版本與風險等級</li>
       <li style="margin-bottom:0.75rem"><strong style="color:var(--white)">網路分段隔離：</strong>依照設備功能與風險等級建立獨立 VLAN，透過 NGFW 嚴格控制跨區流量</li>
@@ -335,8 +277,8 @@
   </div>
 
   <!-- CTA -->
-  <div class="reveal" style="margin-top:3rem;background:linear-gradient(135deg,rgba(250,88,34,0.08),rgba(0,200,200,0.04));border:1px solid rgba(250,88,34,0.2);border-radius:12px;padding:2rem">
-    <div style="font-family:'Inter', sans-serif;font-size:1.25rem;font-weight:700;margin-bottom:0.75rem">需要專業資安建議？</div>
+  <div class="reveal" style="margin-top:3rem;background:linear-gradient(135deg,color-mix(in oklch, var(--color-accent) 8%, transparent),color-mix(in oklch, var(--color-ink) 2%, transparent));border:1px solid color-mix(in oklch, var(--color-accent) 25%, transparent);border-radius:12px;padding:2rem">
+    <div style="font-family:var(--font-body);font-size:1.25rem;font-weight:600;margin-bottom:0.75rem">需要專業資安建議？</div>
     <p style="color:var(--silver);margin-bottom:1.5rem">立即聯絡 Hexion Networks，獲取針對貴公司量身訂製的資安評估與解決方案。</p>
     <div style="display:flex;gap:1rem;flex-wrap:wrap">
       <a href="/contact/" class="btn btn-orange">免費諮詢</a>
@@ -346,20 +288,20 @@
 </div>
 <div style="background:var(--ink-2);border-top:1px solid var(--ink-4);padding:2.5rem var(--px) 3rem">
   <div class="reveal" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.25rem">
-    <span style="font-family:'Orbitron',monospace;font-size:0.7rem;color:var(--silver);letter-spacing:0.1em">所有文章</span>
-    <a href="/blog/" style="font-size:0.8rem;color:var(--teal);text-decoration:none">查看全部 →</a>
+    <span style="font-family:var(--font-body);font-size:0.7rem;color:var(--silver);letter-spacing:0">所有文章</span>
+    <a href="/blog/" style="font-size:0.8rem;color:var(--color-ink-2);text-decoration:none">查看全部</a>
   </div>
   <div class="reveal" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:0.75rem">
-      <a href="/blog/cybersecurity-trends-2026/" style="text-decoration:none;background:var(--ink-3);border:1px solid var(--ink-4);border-radius:8px;padding:0.875rem;display:block;transition:border-color 0.2s" onmouseover="this.style.borderColor='#FA582244'" onmouseout="this.style.borderColor='var(--ink-4)'"><div style="font-family:'Orbitron',monospace;font-size:0.575rem;color:#FA5822;letter-spacing:0.06em;margin-bottom:0.375rem">威脅報告</div><div style="font-size:0.8125rem;font-weight:600;color:var(--white);line-height:1.4">2026 年企業資安威脅趨勢全面分析</div><div style="font-size:0.7rem;color:var(--silver);margin-top:0.375rem">2026-01-15</div></a>
-      <a href="/blog/zero-trust-implementation/" style="text-decoration:none;background:var(--ink-3);border:1px solid var(--ink-4);border-radius:8px;padding:0.875rem;display:block;transition:border-color 0.2s" onmouseover="this.style.borderColor='#00C8C844'" onmouseout="this.style.borderColor='var(--ink-4)'"><div style="font-family:'Orbitron',monospace;font-size:0.575rem;color:#00C8C8;letter-spacing:0.06em;margin-bottom:0.375rem">技術指南</div><div style="font-size:0.8125rem;font-weight:600;color:var(--white);line-height:1.4">零信任架構實施路線圖：從規劃到落地</div><div style="font-size:0.7rem;color:var(--silver);margin-top:0.375rem">2025-12-10</div></a>
-      <a href="/blog/ransomware-defense/" style="text-decoration:none;background:var(--ink-3);border:1px solid var(--ink-4);border-radius:8px;padding:0.875rem;display:block;transition:border-color 0.2s" onmouseover="this.style.borderColor='#FF444444'" onmouseout="this.style.borderColor='var(--ink-4)'"><div style="font-family:'Orbitron',monospace;font-size:0.575rem;color:#FF4444;letter-spacing:0.06em;margin-bottom:0.375rem">威脅分析</div><div style="font-size:0.8125rem;font-weight:600;color:var(--white);line-height:1.4">2026 年勒索軟體防禦完整策略</div><div style="font-size:0.7rem;color:var(--silver);margin-top:0.375rem">2025-11-28</div></a>
-      <a href="/blog/semi-e187-compliance/" style="text-decoration:none;background:var(--ink-3);border:1px solid var(--ink-4);border-radius:8px;padding:0.875rem;display:block;transition:border-color 0.2s" onmouseover="this.style.borderColor='#3DDC9744'" onmouseout="this.style.borderColor='var(--ink-4)'"><div style="font-family:'Orbitron',monospace;font-size:0.575rem;color:#3DDC97;letter-spacing:0.06em;margin-bottom:0.375rem">合規</div><div style="font-size:0.8125rem;font-weight:600;color:var(--white);line-height:1.4">SEMI E187 半導體資安標準完整導入流程</div><div style="font-size:0.7rem;color:var(--silver);margin-top:0.375rem">2025-11-05</div></a>
-      <a href="/blog/social-engineering-attacks/" style="text-decoration:none;background:var(--ink-3);border:1px solid var(--ink-4);border-radius:8px;padding:0.875rem;display:block;transition:border-color 0.2s" onmouseover="this.style.borderColor='#FF444444'" onmouseout="this.style.borderColor='var(--ink-4)'"><div style="font-family:'Orbitron',monospace;font-size:0.575rem;color:#FF4444;letter-spacing:0.06em;margin-bottom:0.375rem">威脅分析</div><div style="font-size:0.8125rem;font-weight:600;color:var(--white);line-height:1.4">社交工程攻擊完全解析：AI 深偽新型威脅</div><div style="font-size:0.7rem;color:var(--silver);margin-top:0.375rem">2025-10-20</div></a>
-      <a href="/blog/ot-ics-security-guide/" style="text-decoration:none;background:var(--ink-3);border:1px solid var(--ink-4);border-radius:8px;padding:0.875rem;display:block;transition:border-color 0.2s" onmouseover="this.style.borderColor='#A78BFA44'" onmouseout="this.style.borderColor='var(--ink-4)'"><div style="font-family:'Orbitron',monospace;font-size:0.575rem;color:#A78BFA;letter-spacing:0.06em;margin-bottom:0.375rem">技術指南</div><div style="font-size:0.8125rem;font-weight:600;color:var(--white);line-height:1.4">OT/ICS 工控資安完全指南</div><div style="font-size:0.7rem;color:var(--silver);margin-top:0.375rem">2025-10-08</div></a>
-      <a href="/blog/iot-security-challenges/" style="text-decoration:none;background:var(--ink-3);border:1px solid var(--ink-4);border-radius:8px;padding:0.875rem;display:block;transition:border-color 0.2s" onmouseover="this.style.borderColor='#00C8C844'" onmouseout="this.style.borderColor='var(--ink-4)'"><div style="font-family:'Orbitron',monospace;font-size:0.575rem;color:#00C8C8;letter-spacing:0.06em;margin-bottom:0.375rem">技術指南</div><div style="font-size:0.8125rem;font-weight:600;color:var(--white);line-height:1.4">企業 IoT 資安挑戰與防禦策略</div><div style="font-size:0.7rem;color:var(--silver);margin-top:0.375rem">2025-09-15</div></a>
-      <a href="/blog/supply-chain-security/" style="text-decoration:none;background:var(--ink-3);border:1px solid var(--ink-4);border-radius:8px;padding:0.875rem;display:block;transition:border-color 0.2s" onmouseover="this.style.borderColor='#FF444444'" onmouseout="this.style.borderColor='var(--ink-4)'"><div style="font-family:'Orbitron',monospace;font-size:0.575rem;color:#FF4444;letter-spacing:0.06em;margin-bottom:0.375rem">威脅分析</div><div style="font-size:0.8125rem;font-weight:600;color:var(--white);line-height:1.4">軟體供應鏈攻擊：SolarWinds 到 XZ Utils</div><div style="font-size:0.7rem;color:var(--silver);margin-top:0.375rem">2025-09-02</div></a>
-      <a href="/blog/mfa-identity-security/" style="text-decoration:none;background:var(--ink-3);border:1px solid var(--ink-4);border-radius:8px;padding:0.875rem;display:block;transition:border-color 0.2s" onmouseover="this.style.borderColor='#00C8C844'" onmouseout="this.style.borderColor='var(--ink-4)'"><div style="font-family:'Orbitron',monospace;font-size:0.575rem;color:#00C8C8;letter-spacing:0.06em;margin-bottom:0.375rem">技術指南</div><div style="font-size:0.8125rem;font-weight:600;color:var(--white);line-height:1.4">多因素驗證（MFA）全解析：從 OTP 到無密碼</div><div style="font-size:0.7rem;color:var(--silver);margin-top:0.375rem">2025-08-18</div></a>
-      <a href="/blog/cloud-security-misconfigurations/" style="text-decoration:none;background:var(--ink-3);border:1px solid var(--ink-4);border-radius:8px;padding:0.875rem;display:block;transition:border-color 0.2s" onmouseover="this.style.borderColor='#3DDC9744'" onmouseout="this.style.borderColor='var(--ink-4)'"><div style="font-family:'Orbitron',monospace;font-size:0.575rem;color:#3DDC97;letter-spacing:0.06em;margin-bottom:0.375rem">技術指南</div><div style="font-size:0.8125rem;font-weight:600;color:var(--white);line-height:1.4">雲端資安治理：常見設定錯誤與防範指南</div><div style="font-size:0.7rem;color:var(--silver);margin-top:0.375rem">2025-08-05</div></a>
+      <a href="/blog/cybersecurity-trends-2026/" style="text-decoration:none;background:var(--ink-3);border:1px solid var(--ink-4);border-radius:8px;padding:0.875rem;display:block;transition:border-color 0.2s" onmouseover="this.style.borderColor='#FA582244'" onmouseout="this.style.borderColor='var(--ink-4)'"><div style="font-family:var(--font-body);font-size:0.575rem;color:var(--color-accent-ink);letter-spacing:0;margin-bottom:0.375rem">威脅報告</div><div style="font-size:0.8125rem;font-weight:600;color:var(--white);line-height:1.4">2026 年企業資安威脅趨勢全面分析</div><div style="font-size:0.7rem;color:var(--silver);margin-top:0.375rem">2026-01-15</div></a>
+      <a href="/blog/zero-trust-implementation/" style="text-decoration:none;background:var(--ink-3);border:1px solid var(--ink-4);border-radius:8px;padding:0.875rem;display:block;transition:border-color 0.2s" onmouseover="this.style.borderColor='#00C8C844'" onmouseout="this.style.borderColor='var(--ink-4)'"><div style="font-family:var(--font-body);font-size:0.575rem;color:var(--color-ink-2);letter-spacing:0;margin-bottom:0.375rem">技術指南</div><div style="font-size:0.8125rem;font-weight:600;color:var(--white);line-height:1.4">零信任架構實施路線圖：從規劃到落地</div><div style="font-size:0.7rem;color:var(--silver);margin-top:0.375rem">2025-12-10</div></a>
+      <a href="/blog/ransomware-defense/" style="text-decoration:none;background:var(--ink-3);border:1px solid var(--ink-4);border-radius:8px;padding:0.875rem;display:block;transition:border-color 0.2s" onmouseover="this.style.borderColor='#FF444444'" onmouseout="this.style.borderColor='var(--ink-4)'"><div style="font-family:var(--font-body);font-size:0.575rem;color:var(--c-red);letter-spacing:0;margin-bottom:0.375rem">威脅分析</div><div style="font-size:0.8125rem;font-weight:600;color:var(--white);line-height:1.4">2026 年勒索軟體防禦完整策略</div><div style="font-size:0.7rem;color:var(--silver);margin-top:0.375rem">2025-11-28</div></a>
+      <a href="/blog/semi-e187-compliance/" style="text-decoration:none;background:var(--ink-3);border:1px solid var(--ink-4);border-radius:8px;padding:0.875rem;display:block;transition:border-color 0.2s" onmouseover="this.style.borderColor='#3DDC9744'" onmouseout="this.style.borderColor='var(--ink-4)'"><div style="font-family:var(--font-body);font-size:0.575rem;color:var(--c-green);letter-spacing:0;margin-bottom:0.375rem">合規</div><div style="font-size:0.8125rem;font-weight:600;color:var(--white);line-height:1.4">SEMI E187 半導體資安標準完整導入流程</div><div style="font-size:0.7rem;color:var(--silver);margin-top:0.375rem">2025-11-05</div></a>
+      <a href="/blog/social-engineering-attacks/" style="text-decoration:none;background:var(--ink-3);border:1px solid var(--ink-4);border-radius:8px;padding:0.875rem;display:block;transition:border-color 0.2s" onmouseover="this.style.borderColor='#FF444444'" onmouseout="this.style.borderColor='var(--ink-4)'"><div style="font-family:var(--font-body);font-size:0.575rem;color:var(--c-red);letter-spacing:0;margin-bottom:0.375rem">威脅分析</div><div style="font-size:0.8125rem;font-weight:600;color:var(--white);line-height:1.4">社交工程攻擊完全解析：AI 深偽新型威脅</div><div style="font-size:0.7rem;color:var(--silver);margin-top:0.375rem">2025-10-20</div></a>
+      <a href="/blog/ot-ics-security-guide/" style="text-decoration:none;background:var(--ink-3);border:1px solid var(--ink-4);border-radius:8px;padding:0.875rem;display:block;transition:border-color 0.2s" onmouseover="this.style.borderColor='#A78BFA44'" onmouseout="this.style.borderColor='var(--ink-4)'"><div style="font-family:var(--font-body);font-size:0.575rem;color:var(--c-violet);letter-spacing:0;margin-bottom:0.375rem">技術指南</div><div style="font-size:0.8125rem;font-weight:600;color:var(--white);line-height:1.4">OT/ICS 工控資安完全指南</div><div style="font-size:0.7rem;color:var(--silver);margin-top:0.375rem">2025-10-08</div></a>
+      <a href="/blog/iot-security-challenges/" style="text-decoration:none;background:var(--ink-3);border:1px solid var(--ink-4);border-radius:8px;padding:0.875rem;display:block;transition:border-color 0.2s" onmouseover="this.style.borderColor='#00C8C844'" onmouseout="this.style.borderColor='var(--ink-4)'"><div style="font-family:var(--font-body);font-size:0.575rem;color:var(--color-ink-2);letter-spacing:0;margin-bottom:0.375rem">技術指南</div><div style="font-size:0.8125rem;font-weight:600;color:var(--white);line-height:1.4">企業 IoT 資安挑戰與防禦策略</div><div style="font-size:0.7rem;color:var(--silver);margin-top:0.375rem">2025-09-15</div></a>
+      <a href="/blog/supply-chain-security/" style="text-decoration:none;background:var(--ink-3);border:1px solid var(--ink-4);border-radius:8px;padding:0.875rem;display:block;transition:border-color 0.2s" onmouseover="this.style.borderColor='#FF444444'" onmouseout="this.style.borderColor='var(--ink-4)'"><div style="font-family:var(--font-body);font-size:0.575rem;color:var(--c-red);letter-spacing:0;margin-bottom:0.375rem">威脅分析</div><div style="font-size:0.8125rem;font-weight:600;color:var(--white);line-height:1.4">軟體供應鏈攻擊：SolarWinds 到 XZ Utils</div><div style="font-size:0.7rem;color:var(--silver);margin-top:0.375rem">2025-09-02</div></a>
+      <a href="/blog/mfa-identity-security/" style="text-decoration:none;background:var(--ink-3);border:1px solid var(--ink-4);border-radius:8px;padding:0.875rem;display:block;transition:border-color 0.2s" onmouseover="this.style.borderColor='#00C8C844'" onmouseout="this.style.borderColor='var(--ink-4)'"><div style="font-family:var(--font-body);font-size:0.575rem;color:var(--color-ink-2);letter-spacing:0;margin-bottom:0.375rem">技術指南</div><div style="font-size:0.8125rem;font-weight:600;color:var(--white);line-height:1.4">多因素驗證（MFA）全解析：從 OTP 到無密碼</div><div style="font-size:0.7rem;color:var(--silver);margin-top:0.375rem">2025-08-18</div></a>
+      <a href="/blog/cloud-security-misconfigurations/" style="text-decoration:none;background:var(--ink-3);border:1px solid var(--ink-4);border-radius:8px;padding:0.875rem;display:block;transition:border-color 0.2s" onmouseover="this.style.borderColor='#3DDC9744'" onmouseout="this.style.borderColor='var(--ink-4)'"><div style="font-family:var(--font-body);font-size:0.575rem;color:var(--c-green);letter-spacing:0;margin-bottom:0.375rem">技術指南</div><div style="font-size:0.8125rem;font-weight:600;color:var(--white);line-height:1.4">雲端資安治理：常見設定錯誤與防範指南</div><div style="font-size:0.7rem;color:var(--silver);margin-top:0.375rem">2025-08-05</div></a>
   </div>
 </div>
 
@@ -371,7 +313,7 @@
     <div><div class="f-col-title">公司</div><a href="/about/" class="f-link">關於我們</a><a href="/blog/" class="f-link">部落格</a><a href="/contact/" class="f-link">聯絡我們</a></div>
   </div>
   <div class="footer-bottom">
-    <span class="footer-copy">© 2026 HEXION NETWORKS.</span>
+    <span class="footer-copy">© 2026 Hexion Networks.</span>
     <div class="footer-legal"><a href="#">隱私政策</a><a href="#">服務條款</a></div>
   </div>
 </footer>

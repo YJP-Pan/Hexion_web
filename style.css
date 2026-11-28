@@ -1,32 +1,56 @@
-/* ============================================================
-   HEXION NETWORKS — Global Design System
-   Brand: #FA5822 orange primary · #00C8C8 teal accent
-   Dark theme: #0A0A14 base
-   ============================================================ */
+/* Hallmark · shape: kept · genre: modern-minimal · theme: Coral (deal 1/3, seed taiwan-cybersecurity-distributor-consultancy-3048·75501c5d·2026-11-28·r0) · redesign: restyle
+ * hero: kept · nav: kept · footer: kept · imagery: the product (LIONIC hardware photographs) · signature: the hardware set on cotton stock under one daylight from the left
+ * axes: light/grotesk-sans/warm · posture: restrained · brand: #FA5822 kept as the one accent, teal and Orbitron retired · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P3 H4 E4 S3 R4 V3 · weakest: S, the layout is kept so the page still reads as a category template; the system now carries one orange, one face and paper surfaces instead of neon on black */
+/* Hallmark · dropped the eyebrows (.sec-tag, .hero-pill, .feature-badge, .prod-hero-badge, .edr-badge) from view · 54 names them; the headings already say it and the text stays in the markup */
 
 :root {
-  --o:      #FA5822;
-  --o-h:    #E04A18;
-  --o-lt:   #FF9A3C;
-  --o-glow: rgba(250,88,34,0.28);
-  --teal:   #00C8C8;
-  --teal-d: #009F9F;
-  --ink:    #0A0A14;
-  --ink-2:  #0F0F1C;
-  --ink-3:  #1A1A30;
-  --ink-4:  #24243E;
-  --ink-5:  #32324E;
-  --silver: #8B8BAC;
-  --fog:    #C8C8E0;
-  --white:  #F4F4FC;
-  --red:    #FF4444;
-  --px:     clamp(2rem, 11vw, 14rem);
+  color-scheme: light;
+  /* Coral paper, brand orange as the accent */
+  --color-paper: oklch(97% 0.006 55); --color-paper-2: oklch(94.5% 0.007 55); --color-paper-3: oklch(91.5% 0.009 55);
+  --color-ink: oklch(21% 0.012 38); --color-ink-2: oklch(29% 0.013 40); --color-muted: oklch(47% 0.013 45);
+  --color-rule: oklch(87% 0.009 55); --color-rule-2: oklch(81% 0.011 55);
+  --color-accent: #FA5822; --color-accent-hover: oklch(60% 0.2 38); --color-accent-ink: oklch(51% 0.17 38);
+  --color-focus: oklch(50% 0.17 38);
+  --color-accent-strong: #D2400E; --color-accent-strong-hover: #B8370B; /* the brand orange, deepened so white labels pass 4.5:1 */
+  --color-on-dark: var(--color-cotton);
+  --color-cotton: oklch(98.8% 0.0045 80); --color-desk: oklch(94.3% 0.008 64);
+  --color-board: oklch(22% 0.011 40); --color-board-type: oklch(96.5% 0.006 70);
+  --color-shadow: oklch(32% 0.03 50);
+  /* product hues, deepened for paper */
+  --c-red: var(--color-accent-ink); --c-green: oklch(50% 0.12 158); --c-blue: var(--color-ink-2); --c-violet: var(--color-ink-2);
+  --c-line: oklch(50% 0.14 150);
+  --font-display: "General Sans", "PingFang TC", "Microsoft JhengHei", "Hiragino Sans", "Yu Gothic", ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-display);
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+  --radius-card: 8px; --radius-input: 6px;
+  --shade: 32% 0.03 50; --lit: 100% 0.005 80;
+  --edge-stock: inset 0 1px 0 oklch(var(--lit) / 0.9), inset 0 -1px 0 oklch(var(--shade) / 0.07), 0 0 0 0.5px oklch(var(--shade) / 0.22), 0 1px 0 oklch(var(--shade) / 0.12);
+  --cast-stock: 6px 5px 10px -6px oklch(var(--shade) / 0.3); --cast-stock-lift: 12px 10px 18px -8px oklch(var(--shade) / 0.3);
+  --dur-short: 220ms; --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  /* legacy names, re-pointed so every existing rule follows the paper */
+  --o:      var(--color-accent);
+  --o-h:    var(--color-accent-hover);
+  --o-lt:   var(--color-accent);
+  --o-glow: transparent;
+  --teal:   var(--color-ink-2);
+  --teal-d: var(--color-ink);
+  --ink:    var(--color-paper);
+  --ink-2:  var(--color-paper-2);
+  --ink-3:  var(--color-cotton);
+  --ink-4:  var(--color-paper-3);
+  --ink-5:  var(--color-rule-2);
+  --silver: var(--color-muted);
+  --fog:    var(--color-ink-2);
+  --white:  var(--color-ink);
+  --red:    var(--c-red);
+  --px:     max(clamp(1.5rem, 6vw, 5rem), calc((100% - 1280px) / 2));
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
 body {
-  font-family: 'Inter', system-ui, sans-serif;
+  font-family: var(--font-body);
   background: var(--ink);
   color: var(--white);
   line-height: 1.5;
@@ -36,12 +60,9 @@ body {
 /* ── PAGE LOADER ── */
 #page-loader {
   position: fixed; inset: 0; z-index: 99999;
-  background: #060610;
+  background: var(--color-paper);
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2rem;
   transition: opacity 0.5s cubic-bezier(0.22,1,0.36,1), transform 0.5s cubic-bezier(0.22,1,0.36,1);
-}
-#page-loader.out {
-  opacity: 0; transform: scale(1.03); pointer-events: none;
 }
 .loader-logo { height: 48px; opacity: 0; animation: loaderFadeIn 0.4s 0.1s forwards; filter: brightness(0) invert(1); }
 .loader-ring-wrap {
@@ -53,22 +74,22 @@ body {
   border: 1.5px solid transparent;
 }
 .loader-ring-outer {
-  border-top-color: #FA5822; border-right-color: rgba(250,88,34,0.2);
-  border-bottom-color: rgba(250,88,34,0.1); border-left-color: rgba(250,88,34,0.15);
-  animation: loaderSpin 0.9s linear infinite;
+  border-top-color: var(--color-accent); border-right-color: color-mix(in oklch, var(--color-accent) 25%, transparent);
+  border-bottom-color: color-mix(in oklch, var(--color-accent) 25%, transparent); border-left-color: color-mix(in oklch, var(--color-accent) 25%, transparent);
+  animation: none;
 }
 .loader-ring-inner {
   inset: 14px;
-  border-top-color: transparent; border-right-color: rgba(250,88,34,0.5);
+  border-top-color: transparent; border-right-color: color-mix(in oklch, var(--color-accent) 50%, transparent);
   border-bottom-color: transparent; border-left-color: transparent;
-  animation: loaderSpin 0.6s linear infinite reverse;
+  animation: none;
 }
 .loader-dot {
   position: absolute; top: 50%; left: 50%;
   width: 8px; height: 8px; border-radius: 50%;
-  background: #FA5822; box-shadow: 0 0 18px #FA5822;
+  background: var(--color-accent); box-shadow: none;
   transform: translate(-50%,-50%);
-  animation: loaderPulse 0.9s ease-in-out infinite;
+  animation: none;
 }
 @keyframes loaderSpin { to { transform: rotate(360deg); } }
 @keyframes loaderFadeIn { to { opacity: 1; } }
@@ -87,48 +108,48 @@ body::before {
 ::-webkit-scrollbar-thumb { background: var(--o); border-radius: 3px; }
 
 /* ── TYPOGRAPHY ── */
-h1,h2,h3,h4 { font-family: 'Inter', sans-serif; letter-spacing:-0.025em; }
+h1,h2,h3,h4 { font-family: var(--font-body); letter-spacing:-0.025em; }
 .orb, code, .stat-n, .utm-model, .blog-date, .spec-val, .feature-num,
 .hero-trust strong, .nav-item>a, .nav-item>button, .btn, .sec-tag,
 .mega-label, .topbar a, .ins-tag, .ins-meta, .utm-badge,
-.prod-name, .prod-type, .prod-badge-top { font-family: 'Orbitron', monospace; }
+.prod-name, .prod-type, .prod-badge-top { font-family: var(--font-body); }
 
 /* ── TOPBAR ── */
 .topbar {
   background: var(--ink-2);
-  border-bottom: 1px solid rgba(255,255,255,0.05);
+  border-bottom: 1px solid color-mix(in oklch, var(--color-ink) 10%, transparent);
   height: 34px; display: flex; align-items: center;
   padding: 0 var(--px); justify-content: flex-end; gap: 1.75rem;
-  font-size: 0.75rem; font-family: 'Orbitron', monospace;
+  font-size: 0.75rem; font-family: var(--font-body);
 }
 .topbar a { color: var(--silver); text-decoration: none; transition: color 0.15s; }
 .topbar a:hover { color: var(--white); }
-.topbar-highlight { color: var(--o) !important; font-weight: 600; }
+.topbar-highlight { color: var(--color-accent-ink) !important; font-weight: 600; }
 .topbar-social-group { display:flex; align-items:center; gap:0.6rem; }
 .topbar-social { display:flex; align-items:center; color:var(--silver); opacity:0.7; transition:opacity 0.2s, color 0.2s; }
 .topbar-social:hover { opacity:1 !important; color:var(--white) !important; }
 .topbar-social svg { display:block; }
 .topbar-line {
   display: inline-flex; align-items: center; gap: 6px;
-  color: var(--teal) !important; font-weight: 600;
+  color: var(--color-ink-2) !important; font-weight: 600;
 }
 .lang-btn {
-  color: rgba(255,255,255,0.4) !important;
-  font-size: 0.68rem; letter-spacing: 0.1em;
-  border: 1px solid rgba(255,255,255,0.1);
+  color: var(--color-muted) !important;
+  font-size: 0.68rem; letter-spacing: 0;
+  border: 1px solid color-mix(in oklch, var(--color-ink) 16%, transparent);
   padding: 0.1rem 0.45rem; border-radius: 3px;
   text-decoration: none;
   transition: color 0.15s, border-color 0.15s;
 }
-.lang-btn:hover { color: var(--white) !important; border-color: rgba(255,255,255,0.3); }
+.lang-btn:hover { color: var(--white) !important; border-color: color-mix(in oklch, var(--color-ink) 35%, transparent); }
 
 /* ── NAV ── */
 nav {
   position: sticky; top: 0; z-index: 100;
-  background: rgba(9,9,18,0.93);
-  backdrop-filter: blur(24px) saturate(1.6);
-  -webkit-backdrop-filter: blur(24px) saturate(1.6);
-  border-bottom: 1px solid rgba(255,255,255,0.06);
+  background: var(--color-paper);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom: 1px solid color-mix(in oklch, var(--color-ink) 10%, transparent);
   height: 64px; display: flex; align-items: center;
   padding: 0 var(--px); gap: 0;
 }
@@ -142,11 +163,11 @@ nav {
   height: 100%; padding: 0 1rem;
   font-size: 0.8125rem; font-weight: 600; color: var(--fog);
   text-decoration: none; background: none; border: none; cursor: pointer;
-  font-family: 'Inter', sans-serif; white-space: nowrap;
+  font-family: var(--font-body); white-space: nowrap;
   transition: color 0.2s; position: relative;
 }
 .nav-item > a:hover, .nav-item > button:hover { color: var(--white); }
-.nav-item.active > a { color: var(--o); }
+.nav-item.active > a { color: var(--color-accent-ink); }
 
 /* Nav underline glide */
 .nav-item > a::after, .nav-item > button::after {
@@ -164,29 +185,29 @@ nav {
 .mega {
   position: absolute; top: 100%; left: 0;
   background: var(--ink-2);
-  border: 1px solid rgba(255,255,255,0.08);
+  border: 1px solid color-mix(in oklch, var(--color-ink) 13%, transparent);
   border-top: 2px solid var(--o);
-  box-shadow: 0 28px 70px rgba(0,0,0,0.7), 0 0 0 1px rgba(250,88,34,0.06);
+  box-shadow: 0 28px 70px color-mix(in oklch, var(--color-shadow) 15%, transparent);
   width: 760px; display: none; grid-template-columns: 1fr 1fr 1fr 1.2fr;
   z-index: 200;
 }
 .nav-item:hover .mega { display: grid; }
 .mega-col { padding: 1.625rem; }
 .mega-label {
-  font-size: 0.625rem; font-weight: 700; text-transform: uppercase;
-  letter-spacing: 0.14em; color: var(--o); margin-bottom: 0.875rem;
+  font-size: 0.625rem; font-weight: 600; text-transform: none;
+  letter-spacing: 0; color: var(--color-accent-ink); margin-bottom: 0.875rem;
 }
 .mega-link {
   display: block; padding: 0.375rem 0; font-size: 0.8125rem; color: var(--silver);
   text-decoration: none; transition: color 0.15s; border-left: 2px solid transparent;
-  padding-left: 0.5rem; margin-left: -0.5rem; font-family: 'Inter', sans-serif;
+  padding-left: 0.5rem; margin-left: -0.5rem; font-family: var(--font-body);
 }
 .mega-link:hover { color: var(--white); border-left-color: var(--o); }
 .mega-link-product { display: flex; align-items: center; gap: 0.5rem; }
 .mega-prod-badge {
   display: inline-block; padding: 0.1rem 0.4rem; font-size: 0.5625rem;
-  font-weight: 700; letter-spacing: 0.06em; border-radius: 3px; flex-shrink: 0;
-  font-family: 'Orbitron', monospace;
+  font-weight: 600; letter-spacing: 0; border-radius: 3px; flex-shrink: 0;
+  font-family: var(--font-body);
 }
 
 .nav-cta { margin-left: auto; display: flex; align-items: center; gap: 0.75rem; }
@@ -195,57 +216,57 @@ nav {
 .nav-line-btn {
   display: inline-flex; align-items: center; gap: 6px;
   padding: 0.45rem 1rem; border-radius: 6px;
-  background: rgba(0,200,50,0.12); border: 1px solid rgba(0,200,50,0.3);
-  color: #06C755; font-size: 0.75rem; font-weight: 700; font-family: 'Orbitron', monospace;
+  background: color-mix(in oklch, var(--c-green) 12%, transparent); border: 1px solid color-mix(in oklch, var(--c-green) 30%, transparent);
+  color: var(--c-green); font-size: 0.75rem; font-weight: 600; font-family: var(--font-body);
   text-decoration: none; transition: background 0.2s, border-color 0.2s;
 }
-.nav-line-btn:hover { background: rgba(0,200,50,0.22); border-color: rgba(0,200,50,0.55); }
+.nav-line-btn:hover { background: color-mix(in oklch, var(--c-green) 22%, transparent); border-color: color-mix(in oklch, var(--c-green) 55%, transparent); }
 
 /* ── BUTTONS ── */
 .btn {
   display: inline-flex; align-items: center; gap: 7px;
   padding: 0.65rem 1.5rem;
-  font-size: 0.875rem; font-weight: 600; font-family: 'Inter', sans-serif;
+  font-size: 0.875rem; font-weight: 600; font-family: var(--font-body);
   text-decoration: none; border: none; cursor: pointer; border-radius: 6px;
   transition: background 0.2s, box-shadow 0.2s, transform 0.18s;
 }
 .btn:active { transform: scale(0.97) !important; }
 .btn-orange {
-  background: var(--o); color: #fff;
-  box-shadow: 0 2px 14px rgba(250,88,34,0.2);
+  background: var(--o); color: var(--color-ink);
+  box-shadow: none;
 }
 .btn-orange:hover {
   background: var(--o-h);
-  box-shadow: 0 4px 32px rgba(250,88,34,0.4);
+  box-shadow: none;
   transform: translateY(-2px);
 }
-.btn-orange:focus-visible { outline: 2px solid var(--o); outline-offset: 2px; }
+
 .btn-ghost {
   background: transparent; color: var(--fog);
-  border: 1px solid rgba(255,255,255,0.15);
+  border: 1px solid color-mix(in oklch, var(--color-ink) 24%, transparent);
 }
 .btn-ghost:hover {
-  border-color: rgba(250,88,34,0.6);
+  border-color: color-mix(in oklch, var(--color-accent) 60%, transparent);
   color: var(--white);
-  background: rgba(250,88,34,0.07);
+  background: color-mix(in oklch, var(--color-accent) 7%, transparent);
   transform: translateY(-1px);
 }
-.btn-ghost:focus-visible { outline: 2px solid var(--o); outline-offset: 2px; }
+
 .btn-teal {
-  background: var(--teal); color: #0A0A14;
-  box-shadow: 0 2px 14px rgba(0,200,200,0.2);
+  background: var(--teal); color: var(--color-ink);
+  box-shadow: none;
 }
 .btn-teal:hover {
   background: var(--teal-d);
-  box-shadow: 0 4px 28px rgba(0,200,200,0.35);
+  box-shadow: none;
   transform: translateY(-2px);
 }
 .btn-line {
-  background: #06C755; color: #fff;
+  background: var(--c-green); color: var(--color-ink);
 }
 .btn-line:hover {
-  background: #05a845;
-  box-shadow: 0 4px 24px rgba(6,199,85,0.4);
+  background: var(--c-green);
+  box-shadow: none;
   transform: translateY(-1px);
 }
 
@@ -258,16 +279,12 @@ nav {
 .hero-bg {
   position: absolute; inset: 0; pointer-events: none;
   background:
-    radial-gradient(ellipse 55% 60% at 75% 50%, rgba(250,88,34,0.09) 0%, transparent 65%),
-    radial-gradient(ellipse 40% 50% at 20% 80%, rgba(0,200,200,0.05) 0%, transparent 55%),
-    radial-gradient(ellipse 80% 40% at 50% 0%, rgba(250,88,34,0.05) 0%, transparent 60%),
-    radial-gradient(ellipse 30% 40% at 10% 20%, rgba(100,80,200,0.03) 0%, transparent 50%);
+    transparent;
 }
 .hero-grid-lines {
   position: absolute; inset: 0; opacity: 0.035;
   background-image:
-    linear-gradient(rgba(255,255,255,0.8) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,0.8) 1px, transparent 1px);
+    none;
   background-size: 64px 64px;
 }
 .hero-scan {
@@ -275,11 +292,10 @@ nav {
 }
 .hero-scan::after {
   content: ''; position: absolute; left: 0; right: 0; height: 1px;
-  background: linear-gradient(90deg, transparent 0%, rgba(250,88,34,0.4) 30%, rgba(250,88,34,0.75) 50%, rgba(250,88,34,0.4) 70%, transparent 100%);
-  animation: scanDown 6s linear infinite;
-  box-shadow: 0 0 14px 3px rgba(250,88,34,0.25);
+  background: linear-gradient(90deg, transparent 0%, color-mix(in oklch, var(--color-accent) 40%, transparent) 30%, color-mix(in oklch, var(--color-accent) 75%, transparent) 50%, color-mix(in oklch, var(--color-accent) 40%, transparent) 70%, transparent 100%);
+  animation: none;
+  box-shadow: none;
 }
-@keyframes scanDown { 0%{top:-2px} 100%{top:100%} }
 
 .hero-content {
   padding: 7rem 2rem 6rem var(--px);
@@ -288,35 +304,35 @@ nav {
 .hero-pill {
   display: inline-flex; align-items: center; gap: 7px;
   padding: 0.375rem 1.125rem;
-  background: rgba(250,88,34,0.14); border: 1px solid rgba(250,88,34,0.38);
+  background: color-mix(in oklch, var(--color-accent) 14%, transparent); border: 1px solid color-mix(in oklch, var(--color-accent) 38%, transparent);
   border-radius: 100px; font-size: 0.75rem; font-weight: 600;
-  color: var(--o-lt); margin-bottom: 1.75rem; width: fit-content;
-  font-family: 'Orbitron', monospace; letter-spacing: 0.04em;
-  box-shadow: 0 0 24px rgba(250,88,34,0.12), inset 0 1px 0 rgba(255,255,255,0.05);
+  color: var(--color-accent-ink); margin-bottom: 1.75rem; width: fit-content;
+  font-family: var(--font-body); letter-spacing: 0;
+  box-shadow: none;
 }
 .hero-pill-dot {
   width: 7px; height: 7px; border-radius: 50%;
-  background: var(--o); box-shadow: 0 0 8px var(--o);
-  animation: pulse 2s infinite;
+  background: var(--o); box-shadow: none;
+  animation: none;
 }
 @keyframes pulse {
-  0%,100%{opacity:1;transform:scale(0.85);box-shadow:0 0 6px var(--o)}
-  50%{opacity:0.7;transform:scale(1.25);box-shadow:0 0 14px var(--o)}
+  0%,100%{opacity:1;transform:scale(0.85);box-shadow:none}
+  50%{opacity:0.7;transform:scale(1.25);box-shadow:none}
 }
 
 .hero h1 {
-  font-size: clamp(2.75rem, 4.5vw, 4.25rem); font-weight: 800;
+  font-size: clamp(2.75rem, 4.5vw, 4.25rem); font-weight: 600;
   color: var(--white); line-height: 1.06; margin-bottom: 1.5rem;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-body);
 }
 .hero h1 .type-cursor { display: inline-block; min-height: 1.1em; }
 .hero h1 .grad {
-  background: linear-gradient(95deg, var(--o) 0%, var(--o-lt) 50%, #FFB870 100%);
+  background: linear-gradient(95deg, var(--o) 0%, var(--o-lt) 50%, var(--color-accent) 100%);
   -webkit-background-clip: text; -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 .hero h1 .grad-teal {
-  background: linear-gradient(95deg, var(--teal) 0%, #00E5E5 60%, #7FFFEE 100%);
+  background: linear-gradient(95deg, var(--teal) 0%, var(--color-paper-3) 60%, var(--color-paper-3) 100%);
   -webkit-background-clip: text; -webkit-text-fill-color: transparent;
   background-clip: text;
 }
@@ -349,14 +365,14 @@ nav {
 /* Cyber floating tags */
 .cyber-tag {
   position: absolute; z-index: 2; pointer-events: none;
-  padding: 0.3rem 0.75rem; border: 1px solid rgba(250,88,34,0.38);
-  background: rgba(9,9,26,0.85); backdrop-filter: blur(8px);
-  font-size: 0.625rem; font-family: 'Orbitron', monospace; color: rgba(250,88,34,0.9);
-  letter-spacing: 0.1em; text-transform: uppercase; border-radius: 4px;
-  animation: floatTag 6s ease-in-out infinite;
-  box-shadow: 0 0 12px rgba(250,88,34,0.1);
+  padding: 0.3rem 0.75rem; border: 1px solid color-mix(in oklch, var(--color-accent) 38%, transparent);
+  background: var(--color-paper); backdrop-filter: none;
+  font-size: 0.625rem; font-family: var(--font-body); color: var(--color-accent-ink);
+  letter-spacing: 0; text-transform: none; border-radius: 4px;
+  animation: none;
+  box-shadow: none;
 }
-.cyber-tag::before { content:''; display:inline-block; width:5px; height:5px; border-radius:50%; background:var(--o); margin-right:6px; animation:pulse 1.5s infinite; }
+.cyber-tag::before { content:''; display:inline-block; width:5px; height:5px; border-radius:50%; background:var(--o); margin-right:6px; animation:none; }
 @keyframes floatTag {
   0%,100%{transform:translateY(0) translateX(0)} 33%{transform:translateY(-9px) translateX(3px)} 66%{transform:translateY(5px) translateX(-2px)}
 }
@@ -365,25 +381,25 @@ nav {
 /* ── STATS BAND ── */
 .stats-band {
   background: var(--ink-2);
-  border-top: 1px solid rgba(255,255,255,0.05);
-  border-bottom: 1px solid rgba(255,255,255,0.05);
+  border-top: 1px solid color-mix(in oklch, var(--color-ink) 10%, transparent);
+  border-bottom: 1px solid color-mix(in oklch, var(--color-ink) 10%, transparent);
   display: grid; grid-template-columns: repeat(4,1fr);
 }
 .stat {
-  padding: 2.75rem var(--px); border-right: 1px solid rgba(255,255,255,0.05);
+  padding: 2.75rem var(--px); border-right: 1px solid color-mix(in oklch, var(--color-ink) 10%, transparent);
   position: relative; overflow: hidden;
   display: flex; flex-direction: column; gap: 0;
   transition: background 0.3s;
 }
-.stat:hover { background: rgba(250,88,34,0.045); }
+.stat:hover { background: color-mix(in oklch, var(--color-accent) 5%, transparent); }
 .stat-icon-wrap {
   width: 36px; height: 36px; border-radius: 10px;
-  background: rgba(250,88,34,0.12);
+  background: color-mix(in oklch, var(--color-accent) 12%, transparent);
   display: flex; align-items: center; justify-content: center;
   margin-bottom: 1.25rem; flex-shrink: 0;
   transition: background 0.3s, box-shadow 0.3s;
 }
-.stat:hover .stat-icon-wrap { background: rgba(250,88,34,0.22); box-shadow: 0 0 18px rgba(250,88,34,0.2); }
+.stat:hover .stat-icon-wrap { background: color-mix(in oklch, var(--color-accent) 22%, transparent); box-shadow: none; }
 .stat-icon-wrap svg { width: 16px; height: 16px; stroke: var(--o); fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 .stat::after {
   content: ''; position: absolute;
@@ -397,28 +413,28 @@ nav {
 .stat:nth-child(3).visible::after { transition-delay: 0.24s; }
 .stat:nth-child(4).visible::after { transition-delay: 0.36s; }
 .stat:last-child { border-right: none; }
-.stat-n { font-size: 2.625rem; font-weight: 900; font-family: 'Orbitron', monospace; color: var(--white); line-height: 1; margin-bottom: 0.5rem; letter-spacing: 0.02em; }
-.stat-n span { color: var(--o); font-size: 1.25rem; font-weight: 700; }
-.stat-l { font-size: 0.9375rem; color: #fff; font-weight: 600; margin-bottom: 0.3rem; }
+.stat-n { font-size: 2.625rem; font-weight: 600; font-family: var(--font-body); color: var(--white); line-height: 1; margin-bottom: 0.5rem; letter-spacing: 0; }
+.stat-n span { color: var(--color-accent-ink); font-size: 1.25rem; font-weight: 600; }
+.stat-l { font-size: 0.9375rem; color: var(--color-ink); font-weight: 600; margin-bottom: 0.3rem; }
 .stat-sub { font-size: 0.6875rem; color: var(--silver); line-height: 1.55; margin-top: 0.1rem; }
 
 /* ── SECTION COMMON ── */
 .sec-tag {
   display: inline-flex; align-items: center; gap: 7px;
-  font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.13em;
-  text-transform: uppercase; color: var(--o); margin-bottom: 1rem;
-  font-family: 'Orbitron', monospace;
-  background: rgba(250,88,34,0.09); border: 1px solid rgba(250,88,34,0.25);
+  font-size: 0.6875rem; font-weight: 600; letter-spacing: 0;
+  text-transform: none; color: var(--color-accent-ink); margin-bottom: 1rem;
+  font-family: var(--font-body);
+  background: color-mix(in oklch, var(--color-accent) 9%, transparent); border: 1px solid color-mix(in oklch, var(--color-accent) 25%, transparent);
   padding: 0.3rem 0.875rem; border-radius: 100px;
-  box-shadow: 0 0 16px rgba(250,88,34,0.07);
+  box-shadow: none;
 }
-.sec-tag::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--o); box-shadow: 0 0 6px var(--o); flex-shrink: 0; }
+.sec-tag::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--o); box-shadow: none; flex-shrink: 0; }
 .sec-h {
-  font-size: clamp(1.875rem, 3.2vw, 2.75rem); font-weight: 800; color: var(--white);
-  line-height: 1.1; margin-bottom: 1.125rem; font-family: 'Inter', sans-serif;
+  font-size: clamp(1.875rem, 3.2vw, 2.75rem); font-weight: 600; color: var(--white);
+  line-height: 1.1; margin-bottom: 1.125rem; font-family: var(--font-body);
 }
-.sec-h .accent { color: var(--o); }
-.sec-h .accent-teal { color: var(--teal); }
+.sec-h .accent { color: var(--color-accent-ink); }
+.sec-h .accent-teal { color: var(--color-ink-2); }
 .sec-p { font-size: 1.0625rem; color: var(--silver); line-height: 1.8; max-width: 52ch; }
 
 /* ── PLATFORM CARDS ── */
@@ -429,14 +445,14 @@ nav {
   margin-top: 3.5rem;
 }
 .p-card {
-  background: rgba(255,255,255,0.025);
-  border: 1px solid rgba(255,255,255,0.08);
+  background: var(--color-cotton);
+  border: 1px solid color-mix(in oklch, var(--color-ink) 13%, transparent);
   border-radius: 18px;
   padding: 2.625rem 2.25rem;
   cursor: pointer; position: relative; overflow: hidden;
   transition: background 0.3s, border-color 0.3s, box-shadow 0.38s, transform 0.3s;
   display: flex; flex-direction: column;
-  backdrop-filter: blur(6px);
+  backdrop-filter: none;
 }
 .p-card::after {
   content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
@@ -446,91 +462,88 @@ nav {
   border-radius: 18px 18px 0 0;
 }
 .p-card:hover {
-  background: rgba(250,88,34,0.05);
-  border-color: rgba(250,88,34,0.3);
-  box-shadow: 0 10px 48px rgba(0,0,0,0.45), 0 0 0 1px rgba(250,88,34,0.18), 0 0 32px rgba(250,88,34,0.07);
+  background: color-mix(in oklch, var(--color-accent) 5%, transparent);
+  border-color: color-mix(in oklch, var(--color-accent) 30%, transparent);
+  box-shadow: 0 10px 48px color-mix(in oklch, var(--color-shadow) 14%, transparent);
   transform: translateY(-5px);
 }
 .p-card:hover::after { transform: scaleX(1); }
 .p-card:active { background: var(--ink-4); transform: translateY(-2px); }
-.p-card:focus-visible { outline: 2px solid var(--o); outline-offset: -2px; }
+
 .p-icon {
   width: 54px; height: 54px; border-radius: 14px;
   display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem;
 }
 .p-icon svg { width: 28px; height: 28px; }
-.p-card:hover .p-icon { filter: drop-shadow(0 0 10px currentColor); }
-.p-title { font-size: 1.0625rem; font-weight: 700; color: var(--white); margin-bottom: 0.3rem; font-family: 'Inter', sans-serif; }
-.p-subtitle { font-size: 0.75rem; color: var(--o); font-family: 'Orbitron', monospace; letter-spacing: 0.02em; margin-bottom: 1rem; opacity: 0.8; }
+.p-card:hover .p-icon { filter: none; }
+.p-title { font-size: 1.0625rem; font-weight: 600; color: var(--white); margin-bottom: 0.3rem; font-family: var(--font-body); }
+.p-subtitle { font-size: 0.75rem; color: var(--color-accent-ink); font-family: var(--font-body); letter-spacing: 0; margin-bottom: 1rem; opacity: 0.8; }
 .p-desc { font-size: 0.875rem; color: var(--silver); line-height: 1.7; margin-bottom: 0.875rem; }
-.p-badge { font-size: 0.775rem; color: rgba(255,255,255,0.38); line-height: 1.55; border-left: 2px solid rgba(250,88,34,0.3); padding-left: 0.75rem; margin-top: auto; }
+.p-badge { font-size: 0.775rem; color: var(--color-muted); line-height: 1.55; border-left: 2px solid color-mix(in oklch, var(--color-accent) 30%, transparent); padding-left: 0.75rem; margin-top: auto; }
 .p-link {
   display: inline-flex; align-items: center; gap: 4px;
-  margin-top: 1.5rem; font-size: 0.8125rem; font-weight: 600; color: var(--o);
-  text-decoration: none; transition: gap 0.22s; font-family: 'Inter', sans-serif;
+  margin-top: 1.5rem; font-size: 0.8125rem; font-weight: 600; color: var(--color-accent-ink);
+  text-decoration: none; transition: gap 0.22s; font-family: var(--font-body);
 }
 .p-link:hover { gap: 9px; }
 .p-link svg { width: 14px; height: 14px; }
 
 /* ── PRODUCT SHOWCASE ── */
 .prod-showcase {
-  display: grid; grid-template-columns: repeat(4,1fr);
+  display: grid; grid-template-columns: repeat(4,minmax(0,1fr));
   gap: 1.5rem; margin-top: 3rem;
 }
 .prod-card {
-  position: relative; background: rgba(255,255,255,0.03);
-  border: 1px solid rgba(255,255,255,0.08); border-radius: 18px;
+  position: relative; background: var(--color-cotton);
+  border: 1px solid color-mix(in oklch, var(--color-ink) 13%, transparent); border-radius: 18px;
   padding: 1.875rem 1.625rem 1.625rem; overflow: hidden;
   transition: border-color 0.3s, transform 0.38s, box-shadow 0.38s; cursor: pointer;
 }
 .prod-card:hover {
-  border-color: rgba(250,88,34,0.42);
+  border-color: color-mix(in oklch, var(--color-accent) 42%, transparent);
   transform: translateY(-6px);
-  box-shadow: 0 16px 48px rgba(0,0,0,0.5), 0 0 24px rgba(250,88,34,0.1);
+  box-shadow: 0 16px 48px color-mix(in oklch, var(--color-shadow) 15%, transparent);
 }
 .prod-card-glow {
   position: absolute; top: -60px; left: 50%; transform: translateX(-50%);
   width: 200px; height: 200px;
-  background: radial-gradient(circle, var(--gc,#FA5822) 0%, transparent 70%);
+  background: transparent;
   opacity: 0.08; pointer-events: none; transition: opacity 0.35s;
 }
 .prod-card:hover .prod-card-glow { opacity: 0.22; }
 .prod-scan {
   position: absolute; top: 0; left: -100%; width: 60%; height: 1.5px;
-  background: linear-gradient(90deg, transparent, rgba(250,88,34,0.6), transparent);
-  animation: prodScanAnim 4s ease-in-out infinite;
+  background: linear-gradient(90deg, transparent, color-mix(in oklch, var(--color-accent) 60%, transparent), transparent);
+  animation: none;
 }
 .prod-card:nth-child(2) .prod-scan { animation-delay: 1s; }
 .prod-card:nth-child(3) .prod-scan { animation-delay: 2s; }
 .prod-card:nth-child(4) .prod-scan { animation-delay: 3s; }
-@keyframes prodScanAnim {
-  0%{left:-60%;opacity:0} 20%{opacity:1} 80%{opacity:1} 100%{left:160%;opacity:0}
-}
 .prod-device-img {
   position: relative; height: 140px; margin-bottom: 1rem;
   display: flex; align-items: center; justify-content: center; overflow: hidden;
 }
 .prod-device-img img {
   max-width: 100%; max-height: 100%; object-fit: contain;
-  filter: drop-shadow(0 2px 14px rgba(0,0,0,0.5));
+  filter: drop-shadow(0 2px 14px color-mix(in oklch, var(--color-shadow) 15%, transparent));
   position: relative; z-index: 1;
 }
 .prod-img-glow {
   position: absolute; inset: 0; pointer-events: none; z-index: 0;
-  background: radial-gradient(ellipse 70% 60% at 50% 55%, var(--gc,#FA5822) 0%, transparent 70%);
-  opacity: 0.12; animation: prodGlowPulse 3s ease-in-out infinite;
+  background: transparent;
+  opacity: 0.12; animation: none;
 }
 .prod-img-scan {
   position: absolute; left: 0; right: 0; height: 1.5px; z-index: 2;
-  background: linear-gradient(90deg, transparent, var(--gc,#FA5822), transparent);
+  background: linear-gradient(90deg, transparent, var(--gc,var(--color-accent)), transparent);
   opacity: 0.7; pointer-events: none;
-  animation: prodImgScan 3.5s ease-in-out infinite;
+  animation: none;
 }
 .prod-img-corner {
   position: absolute; width: 10px; height: 10px;
-  border-color: var(--gc,#FA5822); border-style: solid; opacity: 0.5;
+  border-color: var(--gc,var(--color-accent)); border-style: solid; opacity: 0.5;
   pointer-events: none; z-index: 2;
-  animation: prodCornerBlink 2.5s ease-in-out infinite;
+  animation: none;
 }
 .prod-img-corner.tl { top:2px; left:2px; border-width:1.5px 0 0 1.5px; }
 .prod-img-corner.tr { top:2px; right:2px; border-width:1.5px 1.5px 0 0; animation-delay:.6s; }
@@ -539,12 +552,6 @@ nav {
 @keyframes prodGlowPulse {
   0%,100% { opacity:0.10; transform:scale(1); }
   50% { opacity:0.24; transform:scale(1.06); }
-}
-@keyframes prodImgScan {
-  0% { top:5%; opacity:0; }
-  8% { opacity:0.7; }
-  92% { opacity:0.7; }
-  100% { top:95%; opacity:0; }
 }
 @keyframes prodCornerBlink {
   0%,100% { opacity:0.4; }
@@ -559,74 +566,74 @@ nav {
 [data-prod="lion"] .prod-device-img img { height:65%; width:auto; max-width:100%; }
 .prod-badge-top {
   display: inline-block; padding: 0.15rem 0.625rem;
-  font-size: 0.5625rem; font-weight: 700; letter-spacing: 0.1em;
+  font-size: 0.5625rem; font-weight: 600; letter-spacing: 0;
   border: 1px solid; border-radius: 4px; margin-bottom: 0.75rem;
-  font-family: 'Orbitron', monospace;
+  font-family: var(--font-body);
 }
 .prod-name {
-  font-family: 'Orbitron', monospace; font-size: 1.125rem; font-weight: 700;
-  color: var(--o); margin-bottom: 0.25rem; letter-spacing: 0.01em;
+  font-family: var(--font-body); font-size: 1.125rem; font-weight: 600;
+  color: var(--color-accent-ink); margin-bottom: 0.25rem; letter-spacing: 0;
 }
 .prod-type {
   font-size: 0.75rem; color: var(--silver); margin-bottom: 0.75rem;
-  font-family: 'Orbitron', monospace; letter-spacing: 0.05em;
+  font-family: var(--font-body); letter-spacing: 0;
 }
 .prod-desc { font-size: 0.8125rem; color: var(--fog); line-height: 1.65; margin-bottom: 1rem; }
 .prod-feats { list-style: none; display: flex; flex-direction: column; gap: 0.375rem; margin-bottom: 1.25rem; }
 .prod-feats li { font-size: 0.75rem; color: var(--silver); padding-left: 1rem; position: relative; }
-.prod-feats li::before { content: '›'; position: absolute; left: 0; color: var(--o); font-weight: 700; }
+.prod-feats li::before { content: '›'; position: absolute; left: 0; color: var(--color-accent-ink); font-weight: 600; }
 .prod-link {
   display: inline-flex; align-items: center; gap: 0.375rem;
   font-size: 0.8125rem; font-weight: 600; text-decoration: none;
   padding: 0.5rem 1.125rem; border: 1px solid; border-radius: 6px;
-  transition: background 0.2s, color 0.2s, box-shadow 0.2s, transform 0.18s; font-family: 'Inter', sans-serif;
+  transition: background 0.2s, color 0.2s, box-shadow 0.2s, transform 0.18s; font-family: var(--font-body);
 }
-.prod-link:hover { background: rgba(255,255,255,0.07); box-shadow: 0 0 16px rgba(250,88,34,0.18); transform: translateY(-1px); }
+.prod-link:hover { background: var(--color-cotton); box-shadow: none; transform: translateY(-1px); }
 
 /* ── EDR PRODUCTS ── */
 .edr-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; margin-top: 3rem; }
 .edr-card {
-  background: rgba(255,255,255,0.025); border: 1px solid rgba(255,255,255,0.07);
+  background: var(--color-cotton); border: 1px solid color-mix(in oklch, var(--color-ink) 11%, transparent);
   border-radius: 20px; padding: 2.375rem; position: relative; overflow: hidden;
   transition: border-color 0.3s, transform 0.38s, box-shadow 0.38s;
-  backdrop-filter: blur(6px);
+  backdrop-filter: none;
 }
 .edr-card:hover {
-  border-color: rgba(0,200,200,0.42);
+  border-color: color-mix(in oklch, var(--color-ink) 40%, transparent);
   transform: translateY(-6px);
-  box-shadow: 0 16px 48px rgba(0,0,0,0.5), 0 0 28px rgba(0,200,200,0.12);
+  box-shadow: 0 16px 48px color-mix(in oklch, var(--color-shadow) 15%, transparent);
 }
 .edr-card-glow {
   position: absolute; top: -80px; left: 50%; transform: translateX(-50%);
   width: 280px; height: 280px;
-  background: radial-gradient(circle, rgba(0,200,200,0.1) 0%, transparent 70%);
+  background: transparent;
   pointer-events: none;
 }
 .edr-badge {
   display: inline-flex; align-items: center; gap: 6px;
   padding: 0.325rem 0.875rem; border-radius: 100px; margin-bottom: 1.25rem;
-  border: 1px solid rgba(0,200,200,0.38); background: rgba(0,200,200,0.1);
-  color: var(--teal); font-size: 0.6875rem; font-family: 'Orbitron', monospace;
-  font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
-  box-shadow: 0 0 18px rgba(0,200,200,0.1), inset 0 1px 0 rgba(255,255,255,0.05);
+  border: 1px solid color-mix(in oklch, var(--color-ink) 38%, transparent); background: color-mix(in oklch, var(--color-ink) 6%, transparent);
+  color: var(--color-ink-2); font-size: 0.6875rem; font-family: var(--font-body);
+  font-weight: 600; letter-spacing: 0; text-transform: none;
+  box-shadow: none;
 }
-.edr-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 6px var(--teal); animation: pulse 1.5s infinite; }
-.edr-title { font-family: 'Inter', sans-serif; font-size: 1.4375rem; font-weight: 800; color: var(--white); margin-bottom: 0.4rem; }
-.edr-subtitle { font-size: 0.8125rem; color: var(--teal); margin-bottom: 1rem; font-family: 'Orbitron', monospace; letter-spacing: 0.04em; }
+.edr-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--teal); box-shadow: none; animation: none; }
+.edr-title { font-family: var(--font-body); font-size: 1.4375rem; font-weight: 600; color: var(--white); margin-bottom: 0.4rem; }
+.edr-subtitle { font-size: 0.8125rem; color: var(--color-ink-2); margin-bottom: 1rem; font-family: var(--font-body); letter-spacing: 0; }
 .edr-desc { font-size: 0.875rem; color: var(--silver); line-height: 1.78; margin-bottom: 1.375rem; }
 .edr-feats { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1.625rem; }
 .edr-feats li { font-size: 0.8125rem; color: var(--fog); display: flex; align-items: center; gap: 0.5rem; }
-.edr-check { color: var(--teal); font-weight: 700; flex-shrink: 0; }
+.edr-check { color: var(--color-ink-2); font-weight: 600; flex-shrink: 0; }
 
 /* ── UTM PRODUCTS SECTION ── */
 .utm-sec {
   position: relative; overflow: hidden;
   padding: 6.5rem var(--px) 5.5rem;
-  background: var(--ink); border-top: 1px solid rgba(255,255,255,0.05);
+  background: var(--ink); border-top: 1px solid color-mix(in oklch, var(--color-ink) 10%, transparent);
 }
 .utm-bg-glow {
   position: absolute; top: -200px; right: -200px; width: 700px; height: 700px;
-  background: radial-gradient(circle, rgba(250,88,34,0.06) 0%, transparent 70%);
+  background: transparent;
   pointer-events: none;
 }
 .utm-tab-row {
@@ -635,21 +642,21 @@ nav {
 .utm-tab {
   display: flex; align-items: center; gap: 0.5rem;
   padding: 0.625rem 1.375rem; border-radius: 8px; cursor: pointer;
-  font-size: 0.8125rem; font-weight: 600; font-family: 'Orbitron', monospace;
-  background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+  font-size: 0.8125rem; font-weight: 600; font-family: var(--font-body);
+  background: var(--color-cotton); border: 1px solid color-mix(in oklch, var(--color-ink) 13%, transparent);
   color: var(--silver); white-space: nowrap;
   transition: background 0.2s, border-color 0.2s, color 0.2s;
-  letter-spacing: 0.04em;
+  letter-spacing: 0;
 }
-.utm-tab:hover { color: var(--white); background: rgba(255,255,255,0.07); }
+.utm-tab:hover { color: var(--white); background: var(--color-cotton); }
 .utm-tab.active {
-  background: rgba(250,88,34,0.12); border-color: rgba(250,88,34,0.45); color: var(--white);
-  box-shadow: 0 0 16px rgba(250,88,34,0.1);
+  background: color-mix(in oklch, var(--color-accent) 12%, transparent); border-color: color-mix(in oklch, var(--color-accent) 45%, transparent); color: var(--white);
+  box-shadow: none;
 }
 .utm-tab-badge {
   display: inline-block; padding: 0.1rem 0.4rem; font-size: 0.5625rem;
-  font-weight: 700; letter-spacing: 0.06em; border-radius: 3px;
-  font-family: 'Orbitron', monospace;
+  font-weight: 600; letter-spacing: 0; border-radius: 3px;
+  font-family: var(--font-body);
 }
 .utm-panel { display: none; margin-top: 2rem; }
 .utm-panel.active { display: block; }
@@ -659,65 +666,62 @@ nav {
 .utm-badge-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.375rem; }
 .utm-badge {
   display: inline-block; padding: 0.2rem 0.65rem; font-size: 0.6875rem;
-  font-weight: 600; letter-spacing: 0.06em; border-radius: 5px;
-  border: 1px solid rgba(250,88,34,0.3); color: var(--o);
-  background: rgba(250,88,34,0.08); font-family: 'Orbitron', monospace;
+  font-weight: 600; letter-spacing: 0; border-radius: 5px;
+  border: 1px solid color-mix(in oklch, var(--color-accent) 30%, transparent); color: var(--color-accent-ink);
+  background: color-mix(in oklch, var(--color-accent) 8%, transparent); font-family: var(--font-body);
 }
 .utm-model {
-  font-family: 'Inter', sans-serif; font-size: 2.125rem; font-weight: 800;
-  color: var(--o); letter-spacing: -0.02em; margin-bottom: 0.375rem;
+  font-family: var(--font-body); font-size: 2.125rem; font-weight: 600;
+  color: var(--color-accent-ink); letter-spacing: -0.02em; margin-bottom: 0.375rem;
 }
 .utm-sub { font-size: 0.9375rem; color: var(--silver); margin-bottom: 1.875rem; line-height: 1.7; }
 .utm-feat-list { list-style: none; display: flex; flex-direction: column; gap: 0.65rem; margin-bottom: 1.875rem; }
 .utm-feat-list li { font-size: 0.875rem; color: var(--fog); display: flex; align-items: center; gap: 0.5rem; }
-.utm-check { color: var(--o); font-weight: 700; font-size: 1rem; flex-shrink: 0; }
+.utm-check { color: var(--color-accent-ink); font-weight: 600; font-size: 1rem; flex-shrink: 0; }
 .utm-use-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2rem; }
-.utm-use-tag { padding: 0.3rem 0.875rem; font-size: 0.75rem; border-radius: 20px; border: 1px solid rgba(250,88,34,0.25); color: var(--silver); }
+.utm-use-tag { padding: 0.3rem 0.875rem; font-size: 0.75rem; border-radius: 20px; border: 1px solid color-mix(in oklch, var(--color-accent) 25%, transparent); color: var(--silver); }
 .utm-cta {
   display: inline-flex; align-items: center; gap: 0.5rem;
   padding: 0.7rem 1.625rem; font-size: 0.875rem; font-weight: 600;
-  border: 1px solid var(--o); color: var(--o); border-radius: 6px;
-  text-decoration: none; font-family: 'Inter', sans-serif;
+  border: 1px solid var(--o); color: var(--color-accent-ink); border-radius: 6px;
+  text-decoration: none; font-family: var(--font-body);
   transition: background 0.2s, color 0.2s, transform 0.18s, box-shadow 0.2s;
 }
-.utm-cta:hover { background: var(--o); color: #fff; transform: translateY(-2px); box-shadow: 0 6px 24px rgba(250,88,34,0.3); }
+.utm-cta:hover { background: var(--o); color: var(--color-ink); transform: translateY(-2px); box-shadow: none; }
 .utm-device-wrap {
   position: relative; border-radius: 16px;
-  background: rgba(14,14,28,0.85); border: 1px solid rgba(255,255,255,0.08);
+  background: var(--color-paper); border: 1px solid color-mix(in oklch, var(--color-ink) 13%, transparent);
   padding: 2.25rem; overflow: hidden;
-  box-shadow: 0 10px 40px rgba(0,0,0,0.5);
-  backdrop-filter: blur(4px);
+  box-shadow: 0 10px 40px color-mix(in oklch, var(--color-shadow) 15%, transparent);
+  backdrop-filter: none;
 }
 .utm-scan-line {
   position: absolute; top: 0; left: -100%; width: 50%; height: 2px;
-  background: linear-gradient(90deg, transparent, rgba(250,88,34,0.5), transparent);
-  animation: utmScan 3.5s ease-in-out infinite;
-}
-@keyframes utmScan {
-  0%{left:-50%;opacity:0} 20%{opacity:1} 80%{opacity:1} 100%{left:150%;opacity:0}
+  background: linear-gradient(90deg, transparent, color-mix(in oklch, var(--color-accent) 50%, transparent), transparent);
+  animation: none;
 }
 
 /* ── FEATURE SECTION (2-col) ── */
 .feature-sec {
   background: var(--ink-2);
-  border-top: 1px solid rgba(255,255,255,0.05);
-  border-bottom: 1px solid rgba(255,255,255,0.05);
+  border-top: 1px solid color-mix(in oklch, var(--color-ink) 10%, transparent);
+  border-bottom: 1px solid color-mix(in oklch, var(--color-ink) 10%, transparent);
   padding: 6.5rem var(--px);
 }
 .feature-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
 .feature-visual {
   position: relative; border-radius: 18px; overflow: hidden;
-  background: var(--ink-3); border: 1px solid rgba(255,255,255,0.09);
-  box-shadow: 0 0 0 1px rgba(250,88,34,0.12), 0 28px 72px rgba(0,0,0,0.65), 0 0 90px rgba(250,88,34,0.07);
+  background: var(--ink-3); border: 1px solid color-mix(in oklch, var(--color-ink) 14%, transparent);
+  box-shadow:  0 28px 72px color-mix(in oklch, var(--color-shadow) 15%, transparent);
 }
 .feature-badge {
   display: inline-flex; align-items: center; gap: 7px;
   padding: 0.375rem 1.125rem;
-  background: rgba(250,88,34,0.12); border: 1px solid rgba(250,88,34,0.32);
-  border-radius: 100px; font-size: 0.6875rem; font-weight: 700;
-  text-transform: uppercase; letter-spacing: 0.08em; color: var(--o);
-  margin-bottom: 1.5rem; font-family: 'Orbitron', monospace;
-  box-shadow: 0 0 20px rgba(250,88,34,0.12), inset 0 1px 0 rgba(255,255,255,0.04);
+  background: color-mix(in oklch, var(--color-accent) 12%, transparent); border: 1px solid color-mix(in oklch, var(--color-accent) 32%, transparent);
+  border-radius: 100px; font-size: 0.6875rem; font-weight: 600;
+  text-transform: none; letter-spacing: 0; color: var(--color-accent-ink);
+  margin-bottom: 1.5rem; font-family: var(--font-body);
+  box-shadow: none;
 }
 .check-list { list-style: none; display: flex; flex-direction: column; gap: 0.875rem; margin: 1.625rem 0 2.125rem; }
 .check-list li {
@@ -729,34 +733,34 @@ nav {
 /* ── SOLUTIONS TABS ── */
 .sol-sec { padding: 6.5rem var(--px); background: var(--ink); }
 .tab-row {
-  display: flex; gap: 0; border-bottom: 1px solid rgba(255,255,255,0.08);
+  display: flex; gap: 0; border-bottom: 1px solid color-mix(in oklch, var(--color-ink) 13%, transparent);
   margin: 3rem 0 2rem; overflow-x: auto;
 }
 .tab-btn {
   padding: 0.9375rem 1.625rem; font-size: 0.875rem; font-weight: 500;
   color: var(--silver); background: none; border: none;
   border-bottom: 2px solid transparent; cursor: pointer;
-  font-family: 'Inter', sans-serif; white-space: nowrap;
+  font-family: var(--font-body); white-space: nowrap;
   transition: color 0.2s, border-color 0.2s; margin-bottom: -1px;
 }
 .tab-btn:hover { color: var(--white); }
-.tab-btn.active { color: var(--o); border-bottom-color: var(--o); font-weight: 600; }
-.tab-btn:focus-visible { outline: 2px solid var(--o); outline-offset: 2px; }
+.tab-btn.active { color: var(--color-accent-ink); border-bottom-color: var(--o); font-weight: 600; }
+
 .tab-panel { display: none; }
 .tab-panel.active { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; background: transparent; }
 .sol-card {
-  background: rgba(255,255,255,0.025); border: 1px solid rgba(255,255,255,0.07);
+  background: var(--color-cotton); border: 1px solid color-mix(in oklch, var(--color-ink) 11%, transparent);
   border-radius: 16px; padding: 2.125rem; cursor: pointer;
   transition: background 0.28s, border-color 0.28s, transform 0.28s, box-shadow 0.32s;
 }
 .sol-card:hover {
-  background: rgba(250,88,34,0.04);
-  border-color: rgba(250,88,34,0.28);
+  background: color-mix(in oklch, var(--color-accent) 4%, transparent);
+  border-color: color-mix(in oklch, var(--color-accent) 28%, transparent);
   transform: translateY(-4px);
-  box-shadow: 0 10px 30px rgba(0,0,0,0.35), 0 0 16px rgba(250,88,34,0.06);
+  box-shadow: 0 10px 30px color-mix(in oklch, var(--color-shadow) 11%, transparent);
 }
-.sol-num { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.1em; color: var(--o); margin-bottom: 0.875rem; font-family: 'Orbitron', monospace; }
-.sol-title { font-size: 1.0625rem; font-weight: 700; color: var(--white); margin-bottom: 0.5rem; font-family: 'Inter', sans-serif; }
+.sol-num { font-size: 0.6875rem; font-weight: 600; letter-spacing: 0; color: var(--color-accent-ink); margin-bottom: 0.875rem; font-family: var(--font-body); }
+.sol-title { font-size: 1.0625rem; font-weight: 600; color: var(--white); margin-bottom: 0.5rem; font-family: var(--font-body); }
 .sol-desc { font-size: 0.875rem; color: var(--silver); line-height: 1.72; }
 
 /* ── INSIGHTS / BLOG ── */
@@ -766,34 +770,28 @@ nav {
   gap: 1.5rem; margin-top: 3rem;
 }
 .ins-card {
-  background: var(--ink-3); border: 1px solid rgba(255,255,255,0.07);
+  background: var(--ink-3); border: 1px solid color-mix(in oklch, var(--color-ink) 11%, transparent);
   border-radius: 16px; overflow: hidden; cursor: pointer; position: relative;
   transition: border-color 0.3s, box-shadow 0.38s, transform 0.32s cubic-bezier(0.22,1,0.36,1);
-  backdrop-filter: blur(4px);
+  backdrop-filter: none;
 }
 .ins-card:hover {
-  border-color: rgba(250,88,34,0.4);
-  box-shadow: 0 14px 48px rgba(0,0,0,0.5), 0 0 28px rgba(250,88,34,0.08);
+  border-color: color-mix(in oklch, var(--color-accent) 40%, transparent);
+  box-shadow: 0 14px 48px color-mix(in oklch, var(--color-shadow) 15%, transparent);
   transform: translateY(-6px);
 }
-.ins-card::before {
-  content: ''; position: absolute; top: -100%; left: 0; right: 0; height: 100%;
-  background: linear-gradient(to bottom, transparent 0%, rgba(250,88,34,0.04) 50%, transparent 100%);
-  transition: top 0.55s ease; pointer-events: none;
-}
-.ins-card:hover::before { top: 100%; }
 .ins-img { width: 100%; overflow: hidden; }
 .blog-grid .ins-img { aspect-ratio: 2/1; overflow: hidden; }
 .blog-grid .ins-img svg { width: 100%; height: 100%; display: block; }
 .ins-body { padding: 1.625rem; }
 .ins-tag {
-  display: inline-block; font-size: 0.6875rem; font-weight: 700;
-  letter-spacing: 0.08em; text-transform: uppercase;
-  color: var(--o); margin-bottom: 0.625rem; font-family: 'Orbitron', monospace;
+  display: inline-block; font-size: 0.6875rem; font-weight: 600;
+  letter-spacing: 0; text-transform: none;
+  color: var(--color-accent-ink); margin-bottom: 0.625rem; font-family: var(--font-body);
 }
-.ins-title { font-size: 1rem; font-weight: 700; color: var(--white); line-height: 1.42; margin-bottom: 0.5rem; font-family: 'Inter', sans-serif; }
+.ins-title { font-size: 1rem; font-weight: 600; color: var(--white); line-height: 1.42; margin-bottom: 0.5rem; font-family: var(--font-body); }
 .ins-title.lg { font-size: 1.25rem; }
-.ins-meta { font-size: 0.75rem; color: var(--silver); font-family: 'Orbitron', monospace; }
+.ins-meta { font-size: 0.75rem; color: var(--silver); font-family: var(--font-body); }
 
 /* ── CTA BAND ── */
 .cta-band {
@@ -801,25 +799,23 @@ nav {
   background: var(--ink-3); padding: 5.5rem var(--px);
   display: grid; grid-template-columns: 1fr auto;
   align-items: center; gap: 2rem;
-  border-top: 1px solid rgba(255,255,255,0.06);
-  border-bottom: 1px solid rgba(255,255,255,0.06);
+  border-top: 1px solid color-mix(in oklch, var(--color-ink) 10%, transparent);
+  border-bottom: 1px solid color-mix(in oklch, var(--color-ink) 10%, transparent);
 }
 .cta-band::before {
   content: ''; position: absolute; inset: 0;
   background:
-    radial-gradient(ellipse 50% 110% at 92% 50%, rgba(250,88,34,0.1) 0%, transparent 60%),
-    radial-gradient(ellipse 30% 80% at 0% 50%, rgba(0,200,200,0.05) 0%, transparent 60%),
-    radial-gradient(ellipse 20% 60% at 50% 100%, rgba(100,80,200,0.03) 0%, transparent 60%);
+    transparent;
   pointer-events: none;
 }
 .cta-band::after {
   content: ''; position: absolute; bottom: 0; left: var(--px); right: var(--px); height: 1px;
   background: linear-gradient(90deg, transparent, var(--o), var(--o-lt), transparent);
-  animation: shimmer 3s ease infinite;
+  animation: none;
 }
 @keyframes shimmer { 0%,100%{opacity:0.3;transform:scaleX(0.5)} 50%{opacity:1;transform:scaleX(1)} }
-.cta-band h2 { font-size: clamp(1.75rem,2.75vw,2.375rem); font-weight: 800; color: var(--white); font-family: 'Inter', sans-serif; }
-.cta-band h2 span { color: var(--o); }
+.cta-band h2 { font-size: clamp(1.75rem,2.75vw,2.375rem); font-weight: 600; color: var(--white); font-family: var(--font-body); }
+.cta-band h2 span { color: var(--color-accent-ink); }
 .cta-band p { font-size: 1rem; color: var(--silver); margin-top: 0.625rem; line-height: 1.75; }
 .cta-band-btns { display: flex; flex-direction: column; gap: 0.75rem; align-items: flex-end; }
 
@@ -827,24 +823,24 @@ nav {
 .line-float {
   position: fixed; bottom: 2rem; right: 2rem; z-index: 500;
   width: 56px; height: 56px; border-radius: 50%;
-  background: #06C755;
-  box-shadow: 0 4px 20px rgba(6,199,85,0.4), 0 0 0 0 rgba(6,199,85,0.3);
+  background: var(--c-green);
+  box-shadow: none;
   display: flex; align-items: center; justify-content: center;
   text-decoration: none; cursor: pointer;
-  animation: linePulse 2.5s ease-in-out infinite;
+  animation: none;
   transition: transform 0.22s;
 }
 .line-float:hover { transform: scale(1.12); }
 @keyframes linePulse {
-  0%,100%{box-shadow:0 4px 20px rgba(6,199,85,0.4),0 0 0 0 rgba(6,199,85,0.3)}
-  50%{box-shadow:0 4px 20px rgba(6,199,85,0.4),0 0 0 14px rgba(6,199,85,0)}
+  0%,100%{box-shadow:none}
+  50%{box-shadow:none}
 }
 .line-float svg { width: 32px; height: 32px; }
 .line-float-tooltip {
   position: absolute; right: calc(100% + 12px); top: 50%; transform: translateY(-50%);
-  background: var(--ink-2); border: 1px solid rgba(255,255,255,0.1);
+  background: var(--ink-2); border: 1px solid color-mix(in oklch, var(--color-ink) 16%, transparent);
   border-radius: 6px; padding: 0.375rem 0.75rem; white-space: nowrap;
-  font-size: 0.75rem; font-family: 'Orbitron', monospace; color: var(--white);
+  font-size: 0.75rem; font-family: var(--font-body); color: var(--white);
   opacity: 0; pointer-events: none; transition: opacity 0.2s;
 }
 .line-float:hover .line-float-tooltip { opacity: 1; }
@@ -852,99 +848,97 @@ nav {
 /* ── PARTNERS ── */
 .partners-sec {
   padding: 3.25rem var(--px); background: var(--ink);
-  border-bottom: 1px solid rgba(255,255,255,0.05);
+  border-bottom: 1px solid color-mix(in oklch, var(--color-ink) 10%, transparent);
 }
-.partners-label { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--silver); margin-bottom: 1.875rem; font-family: 'Orbitron', monospace; }
+.partners-label { font-size: 0.6875rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--silver); margin-bottom: 1.875rem; font-family: var(--font-body); }
 .partners-row { display: flex; align-items: center; gap: 2.5rem; flex-wrap: wrap; }
 .partner {
-  font-size: 0.9375rem; font-weight: 700; letter-spacing: -0.02em;
-  color: var(--ink-5); transition: color 0.2s; font-family: 'Inter', sans-serif;
+  font-size: 0.9375rem; font-weight: 600; letter-spacing: -0.02em;
+  color: var(--ink-5); transition: color 0.2s; font-family: var(--font-body);
   cursor: default;
 }
 .partner:hover { color: var(--silver); }
 
 /* ── PAGE HERO (sub-pages) ── */
 /* ── Shared hero scan line + particle canvas ── */
-@keyframes heroScan{0%{top:-4px}100%{top:100%}}
-.hero-scan-line{position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,rgba(250,88,34,0.38),transparent);top:-4px;animation:heroScan 5s linear infinite;pointer-events:none;z-index:3}
+.hero-scan-line{position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,color-mix(in oklch, var(--color-accent) 38%, transparent),transparent);top:-4px;animation:none;pointer-events:none;z-index:3}
 .hero-particle-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;opacity:0.65}
 
 .page-hero { position: relative; padding: 8.5rem 2rem 5.5rem; background: var(--ink); overflow: hidden; }
-.page-hero-glow { position: absolute; inset: 0; background: radial-gradient(ellipse 60% 60% at 50% 40%, rgba(250,88,34,0.12) 0%, transparent 70%); pointer-events: none; }
+.page-hero-glow { position: absolute; inset: 0; background: transparent; pointer-events: none; }
 .page-hero-grid {
   position: absolute; inset: 0;
-  background-image: linear-gradient(rgba(250,88,34,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(250,88,34,0.04) 1px,transparent 1px);
+  background-image: none;
   background-size: 48px 48px; pointer-events: none;
 }
 .page-hero-inner { max-width: 780px; margin: 0 auto; text-align: center; position: relative; z-index: 2; }
-.page-hero h1 { font-family: 'Inter', sans-serif; font-size: clamp(2.5rem,6vw,4rem); font-weight: 800; color: #fff; letter-spacing: -0.03em; margin-bottom: 1.125rem; }
-.page-hero p { font-family: 'Inter', sans-serif; font-size: 1.125rem; color: rgba(255,255,255,0.55); line-height: 1.78; }
+.page-hero h1 { font-family: var(--font-body); font-size: clamp(2.5rem,6vw,4rem); font-weight: 600; color: var(--color-ink); letter-spacing: -0.03em; margin-bottom: 1.125rem; }
+.page-hero p { font-family: var(--font-body); font-size: 1.125rem; color: var(--color-muted); line-height: 1.78; }
 .content-sec { padding: 5rem var(--px); }
 
 /* ── PRODUCT HERO ── */
 .prod-hero { position: relative; min-height: 580px; display: grid; grid-template-columns: 1fr 1fr; align-items: center; background: var(--ink); overflow: hidden; padding: 7rem var(--px) 4rem; gap: 3rem; }
-.prod-hero-glow { position: absolute; inset: 0; background: radial-gradient(ellipse 60% 50% at 60% 40%,rgba(250,88,34,0.12) 0%,transparent 70%),radial-gradient(ellipse 40% 40% at 20% 70%,rgba(0,200,200,0.06) 0%,transparent 60%); pointer-events: none; }
-.prod-hero-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(250,88,34,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(250,88,34,0.03) 1px,transparent 1px); background-size: 48px 48px; pointer-events: none; }
+.prod-hero-glow { position: absolute; inset: 0; background: transparent; pointer-events: none; }
+.prod-hero-grid { position: absolute; inset: 0; background-image: none; background-size: 48px 48px; pointer-events: none; }
 .prod-hero-content { position: relative; z-index: 2; }
-.prod-breadcrumb { font-family: 'Inter', sans-serif; font-size: 0.8125rem; color: rgba(255,255,255,0.4); margin-bottom: 1.5rem; }
-.prod-breadcrumb a { color: rgba(255,255,255,0.5); text-decoration: none; }
-.prod-breadcrumb a:hover { color: var(--o); }
-.prod-hero-badge { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.35rem 0.95rem; border-radius: 999px; border: 1px solid rgba(250,88,34,0.42); background: rgba(250,88,34,0.12); color: var(--o); font-size: 0.75rem; font-family: 'Orbitron', monospace; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 0.875rem; box-shadow: 0 0 18px rgba(250,88,34,0.12); }
-.prod-hero-badge-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--o); box-shadow: 0 0 8px var(--o); animation: pulse 2s ease-in-out infinite; }
-.prod-hero-title { font-family: 'Inter', sans-serif; font-size: clamp(2.75rem, 4.5vw, 4.25rem); font-weight: 800; line-height: 1.06; letter-spacing: -0.03em; color: #fff; margin-bottom: 1rem; margin-top: 1rem; }
-.prod-hero-title .accent { color: var(--o); }
-.prod-hero-tagline { font-family: 'Inter', sans-serif; font-size: 1.125rem; color: rgba(255,255,255,0.62); line-height: 1.75; margin-bottom: 1.625rem; }
-.prod-hero-desc { font-family: 'Inter', sans-serif; font-size: 1.0625rem; color: rgba(255,255,255,0.5); line-height: 1.82; }
+.prod-breadcrumb { font-family: var(--font-body); font-size: 0.8125rem; color: var(--color-muted); margin-bottom: 1.5rem; }
+.prod-breadcrumb a { color: var(--color-muted); text-decoration: none; }
+.prod-breadcrumb a:hover { color: var(--color-accent-ink); }
+.prod-hero-badge { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.35rem 0.95rem; border-radius: 999px; border: 1px solid color-mix(in oklch, var(--color-accent) 42%, transparent); background: color-mix(in oklch, var(--color-accent) 12%, transparent); color: var(--color-accent-ink); font-size: 0.75rem; font-family: var(--font-body); font-weight: 600; letter-spacing: 0; text-transform: none; margin-bottom: 0.875rem; box-shadow: none; }
+.prod-hero-badge-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--o); box-shadow: none; animation: none; }
+.prod-hero-title { font-family: var(--font-body); font-size: clamp(2.75rem, 4.5vw, 4.25rem); font-weight: 600; line-height: 1.06; letter-spacing: -0.03em; color: var(--color-ink); margin-bottom: 1rem; margin-top: 1rem; }
+.prod-hero-title .accent { color: var(--color-accent-ink); }
+.prod-hero-tagline { font-family: var(--font-body); font-size: 1.125rem; color: var(--color-ink-2); line-height: 1.75; margin-bottom: 1.625rem; }
+.prod-hero-desc { font-family: var(--font-body); font-size: 1.0625rem; color: var(--color-muted); line-height: 1.82; }
 .prod-hero-visual { position: relative; z-index: 2; display: flex; align-items: center; justify-content: center; width: 100%; }
 .prod-hero-visual svg { width: 100%; max-width: 520px; }
 @media (max-width:900px) { .prod-hero { grid-template-columns: 1fr; } .prod-hero-visual { display:none; } }
 .feat-sec { background: var(--ink); padding: 5.5rem var(--px); }
 .feat-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(280px,1fr)); gap: 1.5rem; margin: 3rem 0 0; }
 .feat-card {
-  background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);
+  background: var(--color-cotton); border: 1px solid color-mix(in oklch, var(--color-ink) 13%, transparent);
   border-radius: 18px; padding: 2.125rem;
   transition: border-color 0.3s, transform 0.32s, box-shadow 0.38s;
-  backdrop-filter: blur(8px);
+  backdrop-filter: none;
 }
 .feat-card:hover {
-  border-color: rgba(250,88,34,0.35);
+  border-color: color-mix(in oklch, var(--color-accent) 35%, transparent);
   transform: translateY(-5px);
-  box-shadow: 0 12px 40px rgba(0,0,0,0.45), 0 0 24px rgba(250,88,34,0.08);
+  box-shadow: 0 12px 40px color-mix(in oklch, var(--color-shadow) 14%, transparent);
 }
-.feat-icon { width: 46px; height: 46px; border-radius: 13px; display: flex; align-items: center; justify-content: center; margin-bottom: 1.25rem; background: rgba(250,88,34,0.1); border: 1px solid rgba(250,88,34,0.22); transition: background 0.3s, box-shadow 0.3s; }
-.feat-card:hover .feat-icon { background: rgba(250,88,34,0.18); box-shadow: 0 0 18px rgba(250,88,34,0.22); }
-.feat-title { font-family: 'Orbitron', monospace; font-size: 0.875rem; color: #fff; font-weight: 700; margin-bottom: 0.6rem; letter-spacing: 0.02em; }
-.feat-desc { font-family: 'Inter', sans-serif; font-size: 0.875rem; color: rgba(255,255,255,0.5); line-height: 1.72; }
-.spec-sec { background: var(--ink-2); padding: 4.5rem var(--px); border-top: 1px solid rgba(255,255,255,0.05); }
+.feat-icon { width: 46px; height: 46px; border-radius: 13px; display: flex; align-items: center; justify-content: center; margin-bottom: 1.25rem; background: color-mix(in oklch, var(--color-accent) 10%, transparent); border: 1px solid color-mix(in oklch, var(--color-accent) 25%, transparent); transition: background 0.3s, box-shadow 0.3s; }
+.feat-card:hover .feat-icon { background: color-mix(in oklch, var(--color-accent) 18%, transparent); box-shadow: none; }
+.feat-title { font-family: var(--font-body); font-size: 0.875rem; color: var(--color-ink); font-weight: 600; margin-bottom: 0.6rem; letter-spacing: 0; }
+.feat-desc { font-family: var(--font-body); font-size: 0.875rem; color: var(--color-muted); line-height: 1.72; }
+.spec-sec { background: var(--ink-2); padding: 4.5rem var(--px); border-top: 1px solid color-mix(in oklch, var(--color-ink) 10%, transparent); }
 .spec-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(200px,1fr)); gap: 1rem; margin: 2.5rem 0 0; }
-.spec-item { border-radius: 14px; padding: 1.5rem 1.625rem; border: 1px solid rgba(250,88,34,0.18); background: rgba(250,88,34,0.05); transition: border-color 0.25s, background 0.25s, box-shadow 0.25s; }
-.spec-item:hover { border-color: rgba(250,88,34,0.38); background: rgba(250,88,34,0.09); box-shadow: 0 0 20px rgba(250,88,34,0.07); }
-.spec-label { font-family: 'Orbitron', monospace; font-size: 0.6875rem; color: rgba(250,88,34,0.6); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
-.spec-val { font-family: 'Orbitron', monospace; font-size: 1.375rem; color: var(--o); font-weight: 700; }
-.spec-sub { font-family: 'Inter', sans-serif; font-size: 0.75rem; color: rgba(255,255,255,0.35); margin-top: 0.25rem; }
+.spec-item { border-radius: 14px; padding: 1.5rem 1.625rem; border: 1px solid color-mix(in oklch, var(--color-accent) 25%, transparent); background: color-mix(in oklch, var(--color-accent) 5%, transparent); transition: border-color 0.25s, background 0.25s, box-shadow 0.25s; }
+.spec-item:hover { border-color: color-mix(in oklch, var(--color-accent) 38%, transparent); background: color-mix(in oklch, var(--color-accent) 9%, transparent); box-shadow: none; }
+.spec-label { font-family: var(--font-body); font-size: 0.6875rem; color: var(--color-accent-ink); letter-spacing: 0; text-transform: none; margin-bottom: 0.4rem; }
+.spec-val { font-family: var(--font-body); font-size: 1.375rem; color: var(--color-accent-ink); font-weight: 600; }
+.spec-sub { font-family: var(--font-body); font-size: 0.75rem; color: var(--color-muted); margin-top: 0.25rem; }
 
 /* ── CONTACT FORM ── */
 .contact-form { display: flex; flex-direction: column; gap: 1.125rem; }
 .form-group { display: flex; flex-direction: column; gap: 0.375rem; }
-.form-label { font-size: 0.8125rem; color: var(--silver); font-family: 'Orbitron', monospace; letter-spacing: 0.04em; }
+.form-label { font-size: 0.8125rem; color: var(--silver); font-family: var(--font-body); letter-spacing: 0; }
 .form-input, .form-select, .form-textarea {
-  background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1);
+  background: var(--color-cotton); border: 1px solid color-mix(in oklch, var(--color-ink) 16%, transparent);
   border-radius: 8px; padding: 0.8rem 1.125rem; color: var(--white);
-  font-family: 'Inter', sans-serif; font-size: 0.875rem;
-  transition: border-color 0.2s, box-shadow 0.2s;
+  font-family: var(--font-body); font-size: 0.875rem;
+  transition: border-color 0.2s;
 }
-.form-input:focus, .form-select:focus, .form-textarea:focus { outline: none; border-color: var(--o); box-shadow: 0 0 0 3px rgba(250,88,34,0.13); }
+.form-input:focus, .form-select:focus, .form-textarea:focus { outline: none; border-color: var(--o); box-shadow: none; }
 .form-textarea { resize: vertical; min-height: 130px; }
 .form-select option { background: var(--ink-2); }
 
 /* ── CARD SVG SCAN & NODE ANIMATIONS ── */
 .ins-img { position: relative; }
-@keyframes insScanLine { 0%{top:-3px} 100%{top:100%} }
 .ins-img::after {
   content:''; position:absolute; left:0; right:0; height:2px;
-  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.22),transparent);
+  background:linear-gradient(90deg,transparent,var(--color-paper-3),transparent);
   top:-3px; pointer-events:none;
-  animation: insScanLine 4.5s linear infinite;
+  animation: none;
 }
 /* stagger for blog grid cards */
 .blog-grid .ins-card:nth-child(1) .ins-img::after{animation-delay:0s}
@@ -961,43 +955,43 @@ nav {
 
 /* SVG dashed line flow */
 @keyframes svgFlow { to { stroke-dashoffset: -28; } }
-.svg-flow { animation: svgFlow 3s linear infinite; }
+.svg-flow { animation: none; }
 /* SVG node/circle pulse */
 @keyframes svgPulse { 0%,100%{transform:scale(1);opacity:0.6} 50%{transform:scale(1.35);opacity:1} }
-.svg-pulse { transform-box:fill-box; transform-origin:center; animation:svgPulse 2.5s ease-in-out infinite; }
+.svg-pulse { transform-box:fill-box; transform-origin:center; animation:none; }
 .svg-pulse-2{animation-delay:0.8s} .svg-pulse-3{animation-delay:1.6s} .svg-pulse-4{animation-delay:2.4s} .svg-pulse-5{animation-delay:3.2s}
 /* SVG ring slow spin */
 @keyframes svgSpin { to { transform: rotate(360deg); } }
-.svg-spin { transform-box:fill-box; transform-origin:center; animation: svgSpin 22s linear infinite; }
+.svg-spin { transform-box:fill-box; transform-origin:center; animation: none; }
 /* SVG LED blink */
 @keyframes svgBlink { 0%,100%{opacity:0.9} 45%,55%{opacity:0.15} }
-.svg-blink  { animation: svgBlink 2s ease-in-out infinite; }
-.svg-blink-2{ animation: svgBlink 2s ease-in-out infinite 0.65s; }
-.svg-blink-3{ animation: svgBlink 2s ease-in-out infinite 1.3s; }
+.svg-blink  { animation: none; }
+.svg-blink-2{ animation: none; }
+.svg-blink-3{ animation: none; }
 /* SVG element float */
 @keyframes svgFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-5px)} }
-.svg-float  { transform-box:fill-box; transform-origin:center; animation: svgFloat 3.5s ease-in-out infinite; }
-.svg-float-2{ animation: svgFloat 3.5s ease-in-out infinite 1.2s; }
-.svg-float-3{ animation: svgFloat 3.5s ease-in-out infinite 2.4s; }
+.svg-float  { transform-box:fill-box; transform-origin:center; animation: none; }
+.svg-float-2{ animation: none; }
+.svg-float-3{ animation: none; }
 
 /* ── BLOG ── */
 .blog-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; }
 .blog-card {
-  background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);
+  background: var(--color-cotton); border: 1px solid color-mix(in oklch, var(--color-ink) 13%, transparent);
   border-radius: 16px; overflow: hidden;
   transition: border-color 0.3s, transform 0.32s cubic-bezier(0.22,1,0.36,1), box-shadow 0.38s;
 }
 .blog-card:hover {
-  border-color: rgba(250,88,34,0.35);
+  border-color: color-mix(in oklch, var(--color-accent) 35%, transparent);
   transform: translateY(-6px);
-  box-shadow: 0 14px 44px rgba(0,0,0,0.45), 0 0 18px rgba(250,88,34,0.07);
+  box-shadow: 0 14px 44px color-mix(in oklch, var(--color-shadow) 14%, transparent);
 }
 .blog-img { width: 100%; height: 185px; object-fit: cover; display: block; }
 .blog-body { padding: 1.625rem; }
-.blog-date { font-size: 0.75rem; color: var(--silver); margin-bottom: 0.5rem; font-family: 'Orbitron', monospace; }
-.blog-title { font-family: 'Inter', sans-serif; font-size: 1.0625rem; color: var(--white); margin-bottom: 0.75rem; line-height: 1.42; }
+.blog-date { font-size: 0.75rem; color: var(--silver); margin-bottom: 0.5rem; font-family: var(--font-body); }
+.blog-title { font-family: var(--font-body); font-size: 1.0625rem; color: var(--white); margin-bottom: 0.75rem; line-height: 1.42; }
 .blog-excerpt { font-size: 0.875rem; color: var(--silver); line-height: 1.68; margin-bottom: 1rem; }
-.blog-read-more { font-size: 0.8125rem; color: var(--o); text-decoration: none; font-weight: 600; font-family: 'Inter', sans-serif; display: inline-flex; align-items: center; gap: 4px; transition: gap 0.22s; }
+.blog-read-more { font-size: 0.8125rem; color: var(--color-accent-ink); text-decoration: none; font-weight: 600; font-family: var(--font-body); display: inline-flex; align-items: center; gap: 4px; transition: gap 0.22s; }
 .blog-read-more:hover { gap: 9px; }
 
 /* ── GLITCH EFFECT ── */
@@ -1007,14 +1001,14 @@ nav {
   font-family: inherit; font-size: inherit; font-weight: inherit; line-height: inherit;
   pointer-events: none;
 }
-.glitch::before { color: #FA5822; opacity: 0; text-shadow: 2px 0 #FA5822; animation: glitch-clip1 0.12s steps(1) infinite, glitch-burst 6s ease infinite; }
-.glitch::after  { color: #00C8C8; opacity: 0; text-shadow: -2px 0 #00C8C8; animation: glitch-clip2 0.12s steps(1) infinite 0.04s, glitch-burst 6s ease infinite 0.5s; }
+.glitch::before { color: var(--color-accent-ink); opacity: 0; text-shadow: none; animation: none; }
+.glitch::after  { color: var(--color-ink-2); opacity: 0; text-shadow: none; animation: none; }
 @keyframes glitch-clip1 { 0%{clip-path:inset(40% 0 50% 0)} 20%{clip-path:inset(10% 0 80% 0)} 40%{clip-path:inset(60% 0 20% 0)} 60%{clip-path:inset(80% 0 5% 0)} 80%{clip-path:inset(20% 0 70% 0)} 100%{clip-path:inset(40% 0 50% 0)} }
 @keyframes glitch-clip2 { 0%{clip-path:inset(50% 0 30% 0)} 25%{clip-path:inset(70% 0 10% 0)} 50%{clip-path:inset(5% 0 85% 0)} 75%{clip-path:inset(30% 0 60% 0)} 100%{clip-path:inset(50% 0 30% 0)} }
 @keyframes glitch-burst { 0%,85%,100%{opacity:0} 86%,99%{opacity:0.5} }
 
 /* ── REVEAL ANIMATION ── */
-.reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.65s cubic-bezier(0.22,1,0.36,1), transform 0.65s cubic-bezier(0.22,1,0.36,1); }
+.reveal { opacity: 1; }
 .reveal.visible { opacity: 1; transform: translateY(0); }
 .reveal-delay-1 { transition-delay: 0.1s; }
 .reveal-delay-2 { transition-delay: 0.2s; }
@@ -1023,16 +1017,16 @@ nav {
 /* ── FOOTER ── */
 footer { background: var(--ink-2); padding: 5rem var(--px) 2.25rem; }
 .footer-top {
-  display: grid; grid-template-columns: 2.5fr 1fr 1fr 1fr 1fr;
+  display: grid; grid-template-columns: minmax(0,2.5fr) repeat(4,minmax(0,1fr));
   gap: 3rem; padding-bottom: 3rem;
-  border-bottom: 1px solid rgba(255,255,255,0.06);
+  border-bottom: 1px solid color-mix(in oklch, var(--color-ink) 10%, transparent);
 }
 .footer-brand-desc { font-size: 0.9rem; color: var(--silver); line-height: 1.78; margin-top: 1rem; max-width: 30ch; }
-.f-col-title { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--fog); margin-bottom: 1.125rem; font-family: 'Orbitron', monospace; }
+.f-col-title { font-size: 0.6875rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--fog); margin-bottom: 1.125rem; font-family: var(--font-body); }
 .f-link { display: block; font-size: 0.875rem; color: var(--silver); text-decoration: none; padding: 0.3rem 0; transition: color 0.18s; }
-.f-link:hover { color: var(--o); }
+.f-link:hover { color: var(--color-accent-ink); }
 .footer-bottom { padding-top: 1.625rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
-.footer-copy { font-size: 0.75rem; color: var(--ink-5); font-family: 'Orbitron', monospace; }
+.footer-copy { font-size: 0.75rem; color: var(--ink-5); font-family: var(--font-body); }
 .footer-legal { display: flex; gap: 1.5rem; }
 .footer-legal a { font-size: 0.75rem; color: var(--silver); text-decoration: none; transition: color 0.18s; }
 .footer-legal a:hover { color: var(--white); }
@@ -1045,12 +1039,12 @@ footer { background: var(--ink-2); padding: 5rem var(--px) 2.25rem; }
   .feature-inner{grid-template-columns:1fr}
   .insights-grid{grid-template-columns:1fr 1fr}
   .tab-panel.active{grid-template-columns:1fr 1fr}
-  .footer-top{grid-template-columns:1fr 1fr}
+  .footer-top{grid-template-columns:repeat(2,minmax(0,1fr))}
   .stats-band{grid-template-columns:repeat(2,1fr)}
   .stat:nth-child(2){border-right:none}
-  .stat:nth-child(3){border-top:1px solid rgba(255,255,255,0.05)}
+  .stat:nth-child(3){border-top:1px solid color-mix(in oklch, var(--color-ink) 10%, transparent)}
   .edr-grid{grid-template-columns:1fr}
-  .prod-showcase{grid-template-columns:repeat(2,1fr)}
+  .prod-showcase{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:768px){
   :root{--px:1.5rem}
@@ -1060,71 +1054,71 @@ footer { background: var(--ink-2); padding: 5rem var(--px) 2.25rem; }
   .insights-grid{grid-template-columns:1fr}
   .cta-band{grid-template-columns:1fr}
   .cta-band-btns{align-items:flex-start}
-  .footer-top{grid-template-columns:1fr}
+  .footer-top{grid-template-columns:minmax(0,1fr)}
   .nav-links{display:none}
   .utm-inner{grid-template-columns:1fr;gap:2rem}
   .blog-grid{grid-template-columns:1fr}
 }
 @media(max-width:768px){
-  .edr-sec-inner{grid-template-columns:1fr!important;gap:2.5rem!important}
+  .edr-sec-inner{grid-template-columns:1fr !important;gap:2.5rem !important}
 }
 @media(max-width:600px){
-  .prod-showcase{grid-template-columns:1fr}
+  .prod-showcase{grid-template-columns:minmax(0,1fr)}
   .stats-band{grid-template-columns:1fr}
 }
 .edr-sec-inner{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;position:relative;z-index:2;}
 
 /* ── MARKETING SECTION (homepage) ── */
 @media(max-width:1024px){
-  .mktg-head{flex-direction:column!important;align-items:center!important;justify-content:center!important;text-align:center;margin-bottom:2.5rem}
-  .mktg-head h2,.mktg-head .sec-h{text-align:center;max-width:100%!important}
-  .mktg-head>div:first-child>div:first-child{justify-content:center!important}
-  .mktg-cols{grid-template-columns:1fr!important}
-  .mktg-col{border-right:none!important;padding:2.5rem 0!important;border-bottom:1px solid rgba(255,255,255,0.07)}
+  .mktg-head{flex-direction:column !important;align-items:center !important;justify-content:center !important;text-align:center;margin-bottom:2.5rem}
+  .mktg-head h2,.mktg-head .sec-h{text-align:center;max-width:100% !important}
+  .mktg-head>div:first-child>div:first-child{justify-content:center !important}
+  .mktg-cols{grid-template-columns:1fr !important}
+  .mktg-col{border-right:none !important;padding:2.5rem 0 !important;border-bottom:1px solid color-mix(in oklch, var(--color-ink) 11%, transparent)}
   .mktg-col:last-child{border-bottom:none}
-  .mktg-num{font-size:3.5rem!important;margin-bottom:1.25rem!important}
+  .mktg-num{font-size:3.5rem !important;margin-bottom:1.25rem !important}
 }
 
 /* ── SERVICES GRID ── */
 .svc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 3rem; }
 @media(max-width:768px){ .svc-grid{grid-template-columns:1fr} }
 .svc-card {
-  background: rgba(255,255,255,0.025); border: 1px solid rgba(255,255,255,0.08);
+  background: var(--color-cotton); border: 1px solid color-mix(in oklch, var(--color-ink) 13%, transparent);
   border-radius: 18px; padding: 2.375rem;
   transition: border-color 0.3s, transform 0.35s, box-shadow 0.38s;
-  backdrop-filter: blur(6px);
+  backdrop-filter: none;
 }
 .svc-card:hover {
-  border-color: rgba(250,88,34,0.35);
+  border-color: color-mix(in oklch, var(--color-accent) 35%, transparent);
   transform: translateY(-5px);
-  box-shadow: 0 12px 40px rgba(0,0,0,0.45), 0 0 22px rgba(250,88,34,0.09);
+  box-shadow: 0 12px 40px color-mix(in oklch, var(--color-shadow) 14%, transparent);
 }
-.svc-icon { width: 54px; height: 54px; border-radius: 15px; display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem; background: rgba(250,88,34,0.1); border: 1px solid rgba(250,88,34,0.22); transition: background 0.3s, box-shadow 0.3s; }
-.svc-card:hover .svc-icon { background: rgba(250,88,34,0.18); box-shadow: 0 0 20px rgba(250,88,34,0.22); }
-.svc-title { font-family: 'Inter', sans-serif; font-size: 1.1875rem; font-weight: 700; color: var(--white); margin-bottom: 0.75rem; }
+.svc-icon { width: 54px; height: 54px; border-radius: 15px; display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem; background: color-mix(in oklch, var(--color-accent) 10%, transparent); border: 1px solid color-mix(in oklch, var(--color-accent) 25%, transparent); transition: background 0.3s, box-shadow 0.3s; }
+.svc-card:hover .svc-icon { background: color-mix(in oklch, var(--color-accent) 18%, transparent); box-shadow: none; }
+.svc-title { font-family: var(--font-body); font-size: 1.1875rem; font-weight: 600; color: var(--white); margin-bottom: 0.75rem; }
 .svc-desc { font-size: 0.9375rem; color: var(--silver); line-height: 1.78; }
 
 /* ── BREADCRUMB ── */
 .breadcrumb { font-size: 0.8125rem; color: var(--silver); margin-bottom: 1.5rem; }
 .breadcrumb a { color: var(--silver); text-decoration: none; }
-.breadcrumb a:hover { color: var(--o); }
+.breadcrumb a:hover { color: var(--color-accent-ink); }
 .breadcrumb span { margin: 0 0.5rem; }
 
 /* ── ARTICLE / BLOG POST ── */
 .article-body { padding: 4.5rem var(--px) 6.5rem; }
-.article-body h2 { font-family: 'Inter', sans-serif; font-size: 1.5rem; color: var(--white); margin: 2.75rem 0 1rem; }
-.article-body h3 { font-family: 'Inter', sans-serif; font-size: 1.125rem; color: var(--white); margin: 2rem 0 0.75rem; }
+.article-body h2 { font-family: var(--font-body); font-size: 1.5rem; color: var(--white); margin: 2.75rem 0 1rem; }
+.article-body h3 { font-family: var(--font-body); font-size: 1.125rem; color: var(--white); margin: 2rem 0 0.75rem; }
 .article-body p { font-size: 0.9375rem; color: var(--fog); line-height: 1.82; margin-bottom: 1.375rem; }
 .article-body ul, .article-body ol { padding-left: 1.5rem; margin-bottom: 1.375rem; }
 .article-body li { font-size: 0.9375rem; color: var(--fog); line-height: 1.75; margin-bottom: 0.45rem; }
-.article-body blockquote { border-left: 3px solid var(--o); padding: 0.5rem 0 0.5rem 1.375rem; margin: 1.75rem 0; color: var(--silver); font-style: italic; background: rgba(250,88,34,0.03); border-radius: 0 6px 6px 0; }
-.article-tag { display: inline-block; padding: 0.225rem 0.75rem; background: rgba(250,88,34,0.1); border: 1px solid rgba(250,88,34,0.28); border-radius: 5px; font-size: 0.6875rem; color: var(--o); font-family: 'Orbitron', monospace; letter-spacing: 0.06em; margin-bottom: 0.5rem; }
+.article-body blockquote { border-left: 3px solid var(--o); padding: 0.5rem 0 0.5rem 1.375rem; margin: 1.75rem 0; color: var(--silver); font-style: italic; background: color-mix(in oklch, var(--color-accent) 3%, transparent); border-radius: 0 6px 6px 0; }
+.article-tag { display: inline-block; padding: 0.225rem 0.75rem; background: color-mix(in oklch, var(--color-accent) 10%, transparent); border: 1px solid color-mix(in oklch, var(--color-accent) 28%, transparent); border-radius: 5px; font-size: 0.6875rem; color: var(--color-accent-ink); font-family: var(--font-body); letter-spacing: 0; margin-bottom: 0.5rem; }
 
 /* ── NETWORK VISUALIZATION SVG ── */
 .network-node { fill: var(--ink-3); stroke: var(--o); stroke-width: 1.5; transition: fill 0.3s; }
-.network-node:hover { fill: rgba(250,88,34,0.2); }
-.network-line { stroke: rgba(250,88,34,0.2); stroke-width: 1; }
-.data-flow { stroke: var(--o); stroke-width: 1.5; stroke-dasharray: 4 4; animation: flowAnim 2s linear infinite; }
+.network-node:hover { fill: var(--color-accent-ink); }
+.network-line { stroke: color-mix(in oklch, var(--color-accent) 25%, transparent); stroke-width: 1; }
+.data-flow { stroke: var(--o); stroke-width: 1.5; stroke-dasharray: 4 4; animation: none; }
 @keyframes flowAnim { to{stroke-dashoffset:-16} }
 
 /* ── ANIMATED COUNTER ── */
@@ -1135,7 +1129,787 @@ footer { background: var(--ink-2); padding: 5rem var(--px) 2.25rem; }
 .timeline { position: relative; padding-left: 2rem; }
 .timeline::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: linear-gradient(to bottom, var(--o), transparent); }
 .tl-item { position: relative; margin-bottom: 2.625rem; }
-.tl-item::before { content: ''; position: absolute; left: -2rem; top: 4px; width: 10px; height: 10px; border-radius: 50%; background: var(--o); box-shadow: 0 0 12px var(--o-glow); transform: translateX(-4px); }
-.tl-year { font-family: 'Orbitron', monospace; font-size: 0.75rem; color: var(--o); margin-bottom: 0.375rem; }
-.tl-title { font-family: 'Inter', sans-serif; font-size: 1.125rem; font-weight: 700; color: var(--white); margin-bottom: 0.375rem; }
+.tl-item::before { content: ''; position: absolute; left: -2rem; top: 4px; width: 10px; height: 10px; border-radius: 50%; background: var(--o); box-shadow: none; transform: translateX(-4px); }
+.tl-year { font-family: var(--font-body); font-size: 0.75rem; color: var(--color-accent-ink); margin-bottom: 0.375rem; }
+.tl-title { font-family: var(--font-body); font-size: 1.125rem; font-weight: 600; color: var(--white); margin-bottom: 0.375rem; }
 .tl-desc { font-size: 0.875rem; color: var(--silver); line-height: 1.68; }
+
+/* ============================================================
+   HALLMARK RESTYLE LAYER · Coral paper, brand orange
+   ============================================================ */
+html, body { overflow-x: clip; }
+body { background: var(--color-paper); color: var(--color-ink); line-height: 1.55; -webkit-font-smoothing: antialiased; }
+::selection { background: color-mix(in oklch, var(--color-accent) 22%, transparent); color: var(--color-ink); }
+::-webkit-scrollbar-track { background: var(--color-paper); }
+::-webkit-scrollbar-thumb { background: var(--color-rule-2); }
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; transition: none; }
+
+/* decoration the restyle retires: grain, loader, scan lines, grids, glows, particles, floating tags */
+body::before,
+#page-loader, .hero-bg, .hero-grid-lines, .hero-scan, .hero-scan-line, .hero-particle-canvas, #particleCanvas,
+.cyber-tag, .page-hero-glow, .page-hero-grid, .prod-hero-glow, .prod-hero-grid,
+.prod-card-glow, .prod-scan, .prod-img-glow, .prod-img-scan, .prod-img-corner,
+.utm-bg-glow, .utm-scan-line, .edr-card-glow,
+.ins-img::after, .ins-card::before, .glitch::before, .glitch::after,
+.cta-band::before, .cta-band::after, .stat::after, .p-card::after,
+.nav-item > a::after, .nav-item > button::after { display: none !important; content: none; }
+
+/* looping motion stops; the page keeps still */
+.svg-pulse, .svg-spin, .svg-blink, .svg-blink-2, .svg-blink-3, .svg-float, .svg-float-2, .svg-float-3, .svg-flow, .data-flow,
+.line-float, .hero-pill-dot, .edr-dot, .prod-hero-badge-dot, .stat-n.counting, .glitch, .grad { animation: none !important; }
+.reveal, .reveal.visible { opacity: 1; transform: none; transition: none; }
+
+/* type: one face, one weight for heads, sentence-case labels */
+h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.02em; line-height: 1.08; text-wrap: balance; overflow-wrap: break-word; min-width: 0; color: var(--color-ink); }
+:is(h1, h2, h3, h4) :is(span, em, strong, .accent, .accent-teal, .grad, .grad-teal) {
+  color: inherit !important; background: none !important; -webkit-text-fill-color: currentColor !important; font-style: normal;
+}
+.hero h1, .prod-hero-title, .page-hero h1 { font-weight: 600; letter-spacing: -0.03em; color: var(--color-ink); }
+.hero-desc, .sec-p, .prod-hero-tagline, .prod-hero-desc, .page-hero p { color: var(--color-muted); }
+.sec-h, .cta-band h2, .edr-title, .p-title, .svc-title, .sol-title, .ins-title, .blog-title, .tl-title, .feat-title { font-weight: 600; color: var(--color-ink); }
+.stat-n, .spec-val, .mktg-num, .hero-svc-num, .utm-model { font-family: var(--font-display); font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.stat-n span { color: var(--color-accent-ink); }
+.stat-l { color: var(--color-ink); }
+
+/* eyebrows leave the view (see stamp); other labels go body face, a step smaller, untracked */
+.sec-tag, .hero-pill, .feature-badge, .prod-hero-badge, .edr-badge { display: none !important; }
+.mega-label, .f-col-title, .partners-label, .ins-tag, .spec-label, .article-tag, .utm-badge, .prod-badge-top,
+.mega-prod-badge, .utm-tab-badge, .sol-num, .p-subtitle, .edr-subtitle, .prod-type, .blog-date, .ins-meta,
+.form-label, .lang-btn, .topbar, .topbar a, .footer-copy, .tl-year, .prod-name, .utm-tab {
+  font-family: var(--font-body); letter-spacing: 0; text-transform: none; text-shadow: none;
+}
+.mega-label, .f-col-title, .partners-label { font-size: 0.875rem; font-weight: 500; color: var(--color-muted); }
+.ins-tag, .article-tag, .sol-num, .p-subtitle, .edr-subtitle, .tl-year { font-size: 0.8125rem; font-weight: 500; color: var(--color-accent-ink); background: none; border: 0; padding: 0; box-shadow: none; opacity: 1; }
+.utm-badge, .prod-badge-top, .mega-prod-badge, .utm-tab-badge { font-size: 0.75rem; font-weight: 500; background: transparent !important; border: 1px solid var(--color-rule-2) !important; color: var(--color-ink-2) !important; border-radius: 4px; box-shadow: none; }
+.spec-label { font-size: 0.8125rem; color: var(--color-muted); }
+.prod-name { color: var(--color-ink); font-weight: 600; }
+.prod-type, .blog-date, .ins-meta { font-size: 0.8125rem; color: var(--color-muted); }
+.p-badge { color: var(--color-muted); border-left: 0; padding-left: 0; }
+
+/* chrome */
+.topbar { background: var(--color-paper-2); border-bottom: 1px solid var(--color-rule); }
+.topbar a, .topbar-social { color: var(--color-muted); }
+.topbar a:hover, .topbar-social:hover { color: var(--color-ink) !important; }
+.topbar-highlight { color: var(--color-accent-ink) !important; }
+.topbar-line { color: var(--c-line) !important; gap: 4px; }
+.lang-btn { color: var(--color-muted) !important; border-color: var(--color-rule-2); font-size: 0.75rem; }
+nav { background: var(--color-paper); backdrop-filter: none; -webkit-backdrop-filter: none; border-bottom: 1px solid var(--color-rule); }
+.nav-logo img, .loader-logo { filter: none; }
+.nav-item > a, .nav-item > button { color: var(--color-ink-2); font-weight: 500; font-size: 0.9375rem; gap: 4px; }
+.nav-item > a:hover, .nav-item > button:hover { color: var(--color-ink); }
+.nav-item.active > a { color: var(--color-accent-ink); }
+.mega { background: var(--color-cotton); border: 1px solid var(--color-rule); border-top: 1px solid var(--color-rule); border-radius: 0 0 var(--radius-card) var(--radius-card); box-shadow: var(--cast-stock-lift); }
+.mega-link { color: var(--color-ink-2); border-left: 0; padding-left: 0; margin-left: 0; }
+.mega-link:hover { color: var(--color-accent-ink); }
+.nav-line-btn { background: transparent; border: 1px solid color-mix(in oklch, var(--c-line) 45%, transparent); color: var(--c-line); font-family: var(--font-body); font-weight: 500; min-height: 40px; gap: 8px; border-radius: var(--radius-card); }
+.nav-line-btn:hover { background: color-mix(in oklch, var(--c-line) 8%, transparent); border-color: var(--c-line); }
+
+/* controls: letterpress cards, 48px */
+.btn { min-height: 48px; padding: 0 1.5rem; gap: 8px; border-radius: var(--radius-card); font-family: var(--font-body); font-weight: 500; font-size: 0.9375rem; white-space: nowrap; transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out); }
+.btn:active { transform: translateY(1px) !important; }
+.btn-orange { background: var(--color-accent); color: var(--color-ink); box-shadow: var(--cast-stock); }
+.btn-orange:hover { background: var(--color-accent-hover); color: var(--color-ink); box-shadow: var(--cast-stock-lift); transform: translateY(-1px); }
+.btn-ghost, .btn-teal { background: var(--color-cotton); color: var(--color-ink); border: 0; box-shadow: var(--edge-stock), var(--cast-stock); }
+.btn-ghost:hover, .btn-teal:hover { background: var(--color-cotton); color: var(--color-ink); box-shadow: var(--edge-stock), var(--cast-stock-lift); transform: translateY(-1px); }
+.btn-line { background: var(--c-line); color: var(--color-board-type); box-shadow: var(--cast-stock); }
+.btn-line:hover { background: var(--c-line); box-shadow: var(--cast-stock-lift); transform: translateY(-1px); }
+.btn:disabled, .btn[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
+.utm-cta, .prod-link { min-height: 44px; border: 0 !important; border-radius: var(--radius-card); background: var(--color-cotton); color: var(--color-ink) !important; box-shadow: var(--edge-stock), var(--cast-stock); font-family: var(--font-body); font-weight: 500; }
+.utm-cta:hover, .prod-link:hover { background: var(--color-cotton); color: var(--color-ink) !important; box-shadow: var(--edge-stock), var(--cast-stock-lift); transform: translateY(-1px); }
+.p-link, .blog-read-more { color: var(--color-accent-ink); gap: 8px; text-decoration: underline; text-decoration-color: color-mix(in oklch, var(--color-accent) 50%, transparent); text-underline-offset: 0.2em; }
+.p-link:hover, .blog-read-more:hover { gap: 8px; text-decoration-color: var(--color-accent); }
+.utm-tab { background: transparent; border: 1px solid var(--color-rule); color: var(--color-muted); box-shadow: none; }
+.utm-tab:hover { background: var(--color-paper-2); color: var(--color-ink); }
+.utm-tab.active { background: var(--color-cotton); border-color: var(--color-rule-2); color: var(--color-ink); box-shadow: var(--edge-stock), var(--cast-stock); }
+.tab-btn { color: var(--color-muted); }
+.tab-btn:hover { color: var(--color-ink); }
+.tab-btn.active { color: var(--color-ink); border-bottom-color: var(--color-accent); }
+.tab-row { border-bottom-color: var(--color-rule); }
+
+/* surfaces: the hero is a desk lit from the left, records are cotton stock */
+.hero, .page-hero, .prod-hero {
+  background-color: var(--color-desk);
+  background-image: radial-gradient(90% 120% at 0% 30%, var(--color-cotton), transparent 62%);
+  color: var(--color-ink);
+}
+.platform-sec, .utm-sec, .sol-sec, .feat-sec, .partners-sec { background: var(--color-paper); border-color: var(--color-rule); }
+.feature-sec, .insights-sec, .spec-sec, .stats-band, .cta-band { background: var(--color-paper-2); border-color: var(--color-rule); color: var(--color-ink); }
+.cta-band { border-top: 1px solid var(--color-rule); border-bottom: 1px solid var(--color-rule); }
+.stat { border-color: var(--color-rule); }
+.stat:hover { background: transparent; }
+.stat-icon-wrap, .stat:hover .stat-icon-wrap { background: var(--color-cotton); box-shadow: var(--edge-stock); }
+.p-card, .prod-card, .edr-card, .feat-card, .svc-card, .sol-card, .ins-card, .blog-card, .hero-svc-card, .spec-item, .utm-device-wrap, .feature-visual {
+  background: var(--color-cotton); border: 0; border-radius: var(--radius-card);
+  box-shadow: var(--edge-stock), var(--cast-stock);
+  backdrop-filter: none; -webkit-backdrop-filter: none;
+  transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+}
+.p-card:hover, .prod-card:hover, .edr-card:hover, .feat-card:hover, .svc-card:hover, .sol-card:hover, .ins-card:hover, .blog-card:hover, .hero-svc-card:hover, .spec-item:hover {
+  background: var(--color-cotton); border-color: transparent; box-shadow: var(--edge-stock), var(--cast-stock-lift); transform: translateY(-1px);
+}
+.p-card:active { background: var(--color-cotton); transform: translateY(1px); }
+.p-card:hover .p-icon { filter: none; }
+.feat-icon, .svc-icon, .feat-card:hover .feat-icon, .svc-card:hover .svc-icon { background: var(--color-paper-2); border: 1px solid var(--color-rule); box-shadow: none; border-radius: var(--radius-card); }
+.prod-device-img img { filter: drop-shadow(6px 5px 8px oklch(var(--shade) / 0.25)); }
+.partner { color: var(--color-muted); }
+.partner:hover { color: var(--color-ink); }
+.article-body blockquote { border: 1px solid var(--color-rule); border-radius: var(--radius-card); background: var(--color-cotton); font-style: normal; padding: 1rem 1.375rem; }
+.article-body p, .article-body li { color: var(--color-ink-2); font-size: 1rem; max-width: 70ch; }
+.timeline::before { background: var(--color-rule-2); }
+.tl-item::before { box-shadow: none; }
+.line-float { background: var(--c-line); box-shadow: var(--cast-stock); }
+.line-float:hover { transform: translateY(-1px); }
+.line-float-tooltip { background: var(--color-cotton); border-color: var(--color-rule); color: var(--color-ink); font-family: var(--font-body); }
+
+/* forms */
+.form-input, .form-select, .form-textarea { background: var(--color-cotton); border: 1px solid var(--color-muted); border-radius: var(--radius-input); color: var(--color-ink); min-height: 48px; font-family: var(--font-body); font-size: 1rem; }
+.form-input:focus-visible, .form-select:focus-visible, .form-textarea:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 1px; border-color: var(--color-focus); box-shadow: none; }
+.form-input:disabled, .form-select:disabled, .form-textarea:disabled { opacity: 0.5; cursor: not-allowed; }
+.form-select option { background: var(--color-cotton); }
+
+/* footer: quiet paper, the wordmark over the links */
+footer { background: var(--color-paper-2); border-top: 1px solid var(--color-rule); color: var(--color-ink); }
+.footer-top { border-bottom-color: var(--color-rule); }
+.f-link, .footer-legal a, .footer-brand-desc { color: var(--color-muted); }
+.f-link:hover, .footer-legal a:hover { color: var(--color-ink); }
+.footer-copy { color: var(--color-muted); }
+
+/* grids that hold images never blow out */
+.prod-showcase { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.footer-top { grid-template-columns: minmax(0, 2.5fr) repeat(4, minmax(0, 1fr)); }
+@media (max-width: 1024px) { .prod-showcase { grid-template-columns: repeat(2, minmax(0, 1fr)); } .footer-top { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 768px) { .footer-top { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 600px) { .prod-showcase { grid-template-columns: minmax(0, 1fr); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+/* svg colours on paper: every inline illustration follows the paper (generated, 459 rules) */
+svg radialGradient stop { stop-opacity: 0; }
+svg :is(text, tspan):not([fill]) { fill: var(--color-ink-2); }
+svg :not(text, tspan)[stroke="#FA5822" i], svg[stroke="#FA5822" i]{stroke:var(--color-accent)}
+svg :not(text, tspan)[stop-color="#FA5822" i], svg[stop-color="#FA5822" i]{stop-color:var(--color-accent)}
+svg :not(text, tspan)[stroke="rgba(250,88,34,0.12)" i], svg[stroke="rgba(250,88,34,0.12)" i]{stroke:color-mix(in oklch, var(--color-accent) 18%, transparent)}
+svg :not(text, tspan)[fill="rgba(250,88,34,0.6)" i], svg[fill="rgba(250,88,34,0.6)" i]{fill:color-mix(in oklch, var(--color-accent) 60%, transparent)}
+svg :not(text, tspan)[fill="rgba(250,88,34,0.4)" i], svg[fill="rgba(250,88,34,0.4)" i]{fill:color-mix(in oklch, var(--color-accent) 40%, transparent)}
+svg :not(text, tspan)[stroke="rgba(250,88,34,0.18)" i], svg[stroke="rgba(250,88,34,0.18)" i]{stroke:color-mix(in oklch, var(--color-accent) 27%, transparent)}
+svg :not(text, tspan)[fill="#FA5822" i], svg[fill="#FA5822" i]{fill:var(--color-accent)}
+svg :not(text, tspan)[stroke="rgba(250,88,34,0.3)" i], svg[stroke="rgba(250,88,34,0.3)" i]{stroke:color-mix(in oklch, var(--color-accent) 45%, transparent)}
+svg :not(text, tspan)[fill="rgba(250,88,34,0.08)" i], svg[fill="rgba(250,88,34,0.08)" i]{fill:color-mix(in oklch, var(--color-accent) 8%, transparent)}
+svg :not(text, tspan)[stroke="rgba(250,88,34,0.5)" i], svg[stroke="rgba(250,88,34,0.5)" i]{stroke:color-mix(in oklch, var(--color-accent) 75%, transparent)}
+svg :is(text, tspan)[fill="#FA5822" i]{fill:var(--color-accent-ink)}
+svg :not(text, tspan)[stroke="rgba(250,88,34,0.25)" i], svg[stroke="rgba(250,88,34,0.25)" i]{stroke:color-mix(in oklch, var(--color-accent) 38%, transparent)}
+svg :is(text, tspan)[fill="rgba(250,88,34,0.85)" i]{fill:var(--color-accent-ink)}
+svg :not(text, tspan)[stroke="rgba(250,88,34,0.2)" i], svg[stroke="rgba(250,88,34,0.2)" i]{stroke:color-mix(in oklch, var(--color-accent) 30%, transparent)}
+svg :not(text, tspan)[stroke="#00C8C8" i], svg[stroke="#00C8C8" i]{stroke:var(--color-ink-2)}
+svg :not(text, tspan)[stroke="#FF6666" i], svg[stroke="#FF6666" i]{stroke:var(--c-red)}
+svg :not(text, tspan)[stroke="#3DDC97" i], svg[stroke="#3DDC97" i]{stroke:var(--c-green)}
+svg :not(text, tspan)[stroke="rgba(255,255,255,0.03)" i], svg[stroke="rgba(255,255,255,0.03)" i]{stroke:color-mix(in oklch, var(--color-ink) 14%, transparent)}
+svg :not(text, tspan)[fill="#0A0A14" i], svg[fill="#0A0A14" i]{fill:var(--color-cotton)}
+svg :not(text, tspan)[stroke="rgba(250,88,34,0.35)" i], svg[stroke="rgba(250,88,34,0.35)" i]{stroke:color-mix(in oklch, var(--color-accent) 52%, transparent)}
+svg :not(text, tspan)[fill="rgba(250,88,34,0.12)" i], svg[fill="rgba(250,88,34,0.12)" i]{fill:color-mix(in oklch, var(--color-accent) 12%, transparent)}
+svg :is(text, tspan)[fill="rgba(250,88,34,0.7)" i]{fill:var(--color-accent-ink)}
+svg :not(text, tspan)[stroke="rgba(0,200,200,0.3)" i], svg[stroke="rgba(0,200,200,0.3)" i]{stroke:color-mix(in oklch, var(--color-ink-2) 45%, transparent)}
+svg :not(text, tspan)[stroke="rgba(61,220,151,0.3)" i], svg[stroke="rgba(61,220,151,0.3)" i]{stroke:color-mix(in oklch, var(--c-green) 45%, transparent)}
+svg :not(text, tspan)[stroke="rgba(167,139,250,0.3)" i], svg[stroke="rgba(167,139,250,0.3)" i]{stroke:color-mix(in oklch, var(--c-violet) 45%, transparent)}
+svg :not(text, tspan)[stroke="rgba(255,122,69,0.3)" i], svg[stroke="rgba(255,122,69,0.3)" i]{stroke:color-mix(in oklch, var(--color-accent) 45%, transparent)}
+svg :not(text, tspan)[stroke="rgba(250,88,34,0.4)" i], svg[stroke="rgba(250,88,34,0.4)" i]{stroke:color-mix(in oklch, var(--color-accent) 60%, transparent)}
+svg :is(text, tspan)[fill="rgba(250,88,34,0.6)" i]{fill:var(--color-accent-ink)}
+svg :not(text, tspan)[fill="rgba(0,200,200,0.06)" i], svg[fill="rgba(0,200,200,0.06)" i]{fill:color-mix(in oklch, var(--color-ink-2) 6%, transparent)}
+svg :not(text, tspan)[stroke="rgba(0,200,200,0.35)" i], svg[stroke="rgba(0,200,200,0.35)" i]{stroke:color-mix(in oklch, var(--color-ink-2) 52%, transparent)}
+svg :is(text, tspan)[fill="#00C8C8" i]{fill:var(--color-ink-2)}
+svg :not(text, tspan)[fill="rgba(61,220,151,0.06)" i], svg[fill="rgba(61,220,151,0.06)" i]{fill:color-mix(in oklch, var(--c-green) 6%, transparent)}
+svg :not(text, tspan)[stroke="rgba(61,220,151,0.35)" i], svg[stroke="rgba(61,220,151,0.35)" i]{stroke:color-mix(in oklch, var(--c-green) 52%, transparent)}
+svg :is(text, tspan)[fill="#3DDC97" i]{fill:var(--c-green)}
+svg :is(text, tspan)[fill="rgba(61,220,151,0.6)" i]{fill:var(--c-green)}
+svg :not(text, tspan)[fill="rgba(167,139,250,0.06)" i], svg[fill="rgba(167,139,250,0.06)" i]{fill:color-mix(in oklch, var(--c-violet) 6%, transparent)}
+svg :not(text, tspan)[stroke="rgba(167,139,250,0.35)" i], svg[stroke="rgba(167,139,250,0.35)" i]{stroke:color-mix(in oklch, var(--c-violet) 52%, transparent)}
+svg :is(text, tspan)[fill="#A78BFA" i]{fill:var(--c-violet)}
+svg :not(text, tspan)[fill="rgba(255,122,69,0.06)" i], svg[fill="rgba(255,122,69,0.06)" i]{fill:color-mix(in oklch, var(--color-accent) 6%, transparent)}
+svg :not(text, tspan)[stroke="rgba(255,122,69,0.35)" i], svg[stroke="rgba(255,122,69,0.35)" i]{stroke:color-mix(in oklch, var(--color-accent) 52%, transparent)}
+svg :is(text, tspan)[fill="#FF7A45" i]{fill:var(--color-accent-ink)}
+svg :is(text, tspan)[fill="rgba(255,122,69,0.6)" i]{fill:var(--color-accent-ink)}
+svg :not(text, tspan)[stroke="rgba(255,255,255,0.04)" i], svg[stroke="rgba(255,255,255,0.04)" i]{stroke:color-mix(in oklch, var(--color-ink) 14%, transparent)}
+svg :not(text, tspan)[fill="#00C8C810" i], svg[fill="#00C8C810" i]{fill:color-mix(in oklch, var(--color-ink-2) 6%, transparent)}
+svg :not(text, tspan)[stroke="#00C8C840" i], svg[stroke="#00C8C840" i]{stroke:color-mix(in oklch, var(--color-ink-2) 38%, transparent)}
+svg :not(text, tspan)[fill="#FA582210" i], svg[fill="#FA582210" i]{fill:color-mix(in oklch, var(--color-accent) 6%, transparent)}
+svg :not(text, tspan)[stroke="#FA582240" i], svg[stroke="#FA582240" i]{stroke:color-mix(in oklch, var(--color-accent) 38%, transparent)}
+svg :not(text, tspan)[fill="#FA582220" i], svg[fill="#FA582220" i]{fill:color-mix(in oklch, var(--color-accent) 13%, transparent)}
+svg :not(text, tspan)[stroke="#FA582260" i], svg[stroke="#FA582260" i]{stroke:color-mix(in oklch, var(--color-accent) 56%, transparent)}
+svg :is(text, tspan)[fill="#00C8C880" i]{fill:var(--color-ink-2)}
+svg :not(text, tspan)[fill="#00C8C815" i], svg[fill="#00C8C815" i]{fill:color-mix(in oklch, var(--color-ink-2) 8%, transparent)}
+svg :is(text, tspan)[fill="#FA582280" i]{fill:var(--color-accent-ink)}
+svg :not(text, tspan)[fill="#FA582215" i], svg[fill="#FA582215" i]{fill:color-mix(in oklch, var(--color-accent) 8%, transparent)}
+svg :is(text, tspan)[fill="#ffffff40" i]{fill:var(--color-muted)}
+svg :is(text, tspan)[fill="#00C8C860" i]{fill:var(--color-ink-2)}
+svg :not(text, tspan)[stroke="#00C8C830" i], svg[stroke="#00C8C830" i]{stroke:color-mix(in oklch, var(--color-ink-2) 28%, transparent)}
+svg :is(text, tspan)[fill="#FA582260" i]{fill:var(--color-accent-ink)}
+svg :not(text, tspan)[stroke="#FA582230" i], svg[stroke="#FA582230" i]{stroke:color-mix(in oklch, var(--color-accent) 28%, transparent)}
+svg :not(text, tspan)[stroke="#FA582250" i], svg[stroke="#FA582250" i]{stroke:color-mix(in oklch, var(--color-accent) 47%, transparent)}
+svg :is(text, tspan)[fill="#ffffff25" i]{fill:var(--color-muted)}
+svg :is(text, tspan)[fill="#ffffff15" i]{fill:var(--color-muted)}
+svg :not(text, tspan)[stroke="#ffffff08" i], svg[stroke="#ffffff08" i]{stroke:color-mix(in oklch, var(--color-ink) 14%, transparent)}
+svg :not(text, tspan)[fill="#0F0F1E" i], svg[fill="#0F0F1E" i]{fill:var(--color-paper)}
+svg :not(text, tspan)[fill="#00C8C8" i], svg[fill="#00C8C8" i]{fill:var(--color-ink-2)}
+svg :not(text, tspan)[fill="#A78BFA" i], svg[fill="#A78BFA" i]{fill:var(--c-violet)}
+svg :not(text, tspan)[fill="#3DDC97" i], svg[fill="#3DDC97" i]{fill:var(--c-green)}
+svg :is(text, tspan)[fill="#ffffff50" i]{fill:var(--color-muted)}
+svg :not(text, tspan)[stroke="#00C8C844" i], svg[stroke="#00C8C844" i]{stroke:color-mix(in oklch, var(--color-ink-2) 40%, transparent)}
+svg :is(text, tspan)[fill="#ffffff" i]{fill:var(--color-ink)}
+svg :is(text, tspan)[fill="#ffffff80" i]{fill:var(--color-ink-2)}
+svg :not(text, tspan)[stroke="#FA582244" i], svg[stroke="#FA582244" i]{stroke:color-mix(in oklch, var(--color-accent) 40%, transparent)}
+svg :not(text, tspan)[fill="#FA582218" i], svg[fill="#FA582218" i]{fill:color-mix(in oklch, var(--color-accent) 9%, transparent)}
+svg :not(text, tspan)[fill="#00C8C818" i], svg[fill="#00C8C818" i]{fill:color-mix(in oklch, var(--color-ink-2) 9%, transparent)}
+svg :not(text, tspan)[fill="#A78BFA18" i], svg[fill="#A78BFA18" i]{fill:color-mix(in oklch, var(--c-violet) 9%, transparent)}
+svg :not(text, tspan)[fill="#3DDC9718" i], svg[fill="#3DDC9718" i]{fill:color-mix(in oklch, var(--c-green) 9%, transparent)}
+svg :not(text, tspan)[stroke="#FA582222" i], svg[stroke="#FA582222" i]{stroke:color-mix(in oklch, var(--color-accent) 20%, transparent)}
+svg :not(text, tspan)[fill="#FA582212" i], svg[fill="#FA582212" i]{fill:color-mix(in oklch, var(--color-accent) 7%, transparent)}
+svg :is(text, tspan)[fill="#ffffff20" i]{fill:var(--color-muted)}
+svg :not(text, tspan)[stop-color="#3DDC97" i], svg[stop-color="#3DDC97" i]{stop-color:var(--c-green)}
+svg :not(text, tspan)[stop-color="#0A0A14" i], svg[stop-color="#0A0A14" i]{stop-color:var(--color-cotton)}
+svg :not(text, tspan)[fill="#080F0C" i], svg[fill="#080F0C" i]{fill:var(--color-cotton)}
+svg :not(text, tspan)[fill="rgba(61,220,151,0.04)" i], svg[fill="rgba(61,220,151,0.04)" i]{fill:color-mix(in oklch, var(--c-green) 4%, transparent)}
+svg :not(text, tspan)[stroke="rgba(61,220,151,0.2)" i], svg[stroke="rgba(61,220,151,0.2)" i]{stroke:color-mix(in oklch, var(--c-green) 30%, transparent)}
+svg :not(text, tspan)[fill="rgba(61,220,151,0.08)" i], svg[fill="rgba(61,220,151,0.08)" i]{fill:color-mix(in oklch, var(--c-green) 8%, transparent)}
+svg :not(text, tspan)[stroke="rgba(61,220,151,0.25)" i], svg[stroke="rgba(61,220,151,0.25)" i]{stroke:color-mix(in oklch, var(--c-green) 38%, transparent)}
+svg :is(text, tspan)[fill="rgba(61,220,151,0.8)" i]{fill:var(--c-green)}
+svg :not(text, tspan)[fill="rgba(250,88,34,0.04)" i], svg[fill="rgba(250,88,34,0.04)" i]{fill:color-mix(in oklch, var(--color-accent) 4%, transparent)}
+svg :not(text, tspan)[fill="rgba(255,68,68,0.1)" i], svg[fill="rgba(255,68,68,0.1)" i]{fill:color-mix(in oklch, var(--c-red) 10%, transparent)}
+svg :not(text, tspan)[stroke="rgba(255,68,68,0.35)" i], svg[stroke="rgba(255,68,68,0.35)" i]{stroke:color-mix(in oklch, var(--c-red) 52%, transparent)}
+svg :is(text, tspan)[fill="#FF4444" i]{fill:var(--c-red)}
+svg :is(text, tspan)[fill="rgba(250,88,34,0.8)" i]{fill:var(--color-accent-ink)}
+svg :not(text, tspan)[fill="rgba(250,88,34,0.06)" i], svg[fill="rgba(250,88,34,0.06)" i]{fill:color-mix(in oklch, var(--color-accent) 6%, transparent)}
+svg :is(text, tspan)[fill="rgba(255,255,255,0.2)" i]{fill:var(--color-muted)}
+svg :not(text, tspan)[stroke="rgba(0,200,200,0.2)" i], svg[stroke="rgba(0,200,200,0.2)" i]{stroke:color-mix(in oklch, var(--color-ink-2) 30%, transparent)}
+svg :is(text, tspan)[fill="rgba(0,200,200,0.7)" i]{fill:var(--color-ink-2)}
+svg :not(text, tspan)[stop-color="#00C8C8" i], svg[stop-color="#00C8C8" i]{stop-color:var(--color-ink-2)}
+svg :not(text, tspan)[stroke="#242438" i], svg[stroke="#242438" i]{stroke:var(--color-rule-2)}
+svg :not(text, tspan)[fill="rgba(250,88,34,0.15)" i], svg[fill="rgba(250,88,34,0.15)" i]{fill:color-mix(in oklch, var(--color-accent) 15%, transparent)}
+svg :is(text, tspan)[fill="#8B8BA8" i]{fill:var(--color-muted)}
+svg :not(text, tspan)[fill="rgba(0,200,200,0.1)" i], svg[fill="rgba(0,200,200,0.1)" i]{fill:color-mix(in oklch, var(--color-ink-2) 10%, transparent)}
+svg :not(text, tspan)[stroke="#ffffff15" i], svg[stroke="#ffffff15" i]{stroke:color-mix(in oklch, var(--color-ink) 14%, transparent)}
+svg :not(text, tspan)[fill="#FA582230" i], svg[fill="#FA582230" i]{fill:color-mix(in oklch, var(--color-accent) 19%, transparent)}
+svg :not(text, tspan)[stroke="#ffffff10" i], svg[stroke="#ffffff10" i]{stroke:color-mix(in oklch, var(--color-ink) 14%, transparent)}
+svg :not(text, tspan)[fill="#0D0D1A" i], svg[fill="#0D0D1A" i]{fill:var(--color-paper)}
+svg :not(text, tspan)[stroke="#00C8C822" i], svg[stroke="#00C8C822" i]{stroke:color-mix(in oklch, var(--color-ink-2) 20%, transparent)}
+svg :is(text, tspan)[fill="#ffffff30" i]{fill:var(--color-muted)}
+svg :not(text, tspan)[stroke="#3DDC9730" i], svg[stroke="#3DDC9730" i]{stroke:color-mix(in oklch, var(--c-green) 28%, transparent)}
+svg :not(text, tspan)[fill="#0A0A18" i], svg[fill="#0A0A18" i]{fill:var(--color-cotton)}
+svg :not(text, tspan)[stroke="rgba(250,88,34,0.15)" i], svg[stroke="rgba(250,88,34,0.15)" i]{stroke:color-mix(in oklch, var(--color-accent) 22%, transparent)}
+svg :not(text, tspan)[stroke="rgba(0,200,200,0.15)" i], svg[stroke="rgba(0,200,200,0.15)" i]{stroke:color-mix(in oklch, var(--color-ink-2) 22%, transparent)}
+svg :not(text, tspan)[fill="rgba(255,68,68,0.15)" i], svg[fill="rgba(255,68,68,0.15)" i]{fill:color-mix(in oklch, var(--c-red) 15%, transparent)}
+svg :not(text, tspan)[stroke="#FF4444" i], svg[stroke="#FF4444" i]{stroke:var(--c-red)}
+svg :not(text, tspan)[fill="#FF4444" i], svg[fill="#FF4444" i]{fill:var(--c-red)}
+svg :not(text, tspan)[fill="rgba(255,68,68,0.12)" i], svg[fill="rgba(255,68,68,0.12)" i]{fill:color-mix(in oklch, var(--c-red) 12%, transparent)}
+svg :not(text, tspan)[fill="rgba(0,200,200,0.12)" i], svg[fill="rgba(0,200,200,0.12)" i]{fill:color-mix(in oklch, var(--color-ink-2) 12%, transparent)}
+svg :not(text, tspan)[fill="rgba(250,88,34,0.1)" i], svg[fill="rgba(250,88,34,0.1)" i]{fill:color-mix(in oklch, var(--color-accent) 10%, transparent)}
+svg :not(text, tspan)[fill="rgba(250,88,34,0.2)" i], svg[fill="rgba(250,88,34,0.2)" i]{fill:color-mix(in oklch, var(--color-accent) 20%, transparent)}
+svg :not(text, tspan)[stroke="rgba(250,88,34,0.6)" i], svg[stroke="rgba(250,88,34,0.6)" i]{stroke:color-mix(in oklch, var(--color-accent) 90%, transparent)}
+svg :not(text, tspan)[fill="rgba(17,17,30,0.9)" i], svg[fill="rgba(17,17,30,0.9)" i]{fill:color-mix(in oklch, var(--color-paper) 90%, transparent)}
+svg :not(text, tspan)[fill="rgba(255,255,255,0.06)" i], svg[fill="rgba(255,255,255,0.06)" i]{fill:color-mix(in oklch, var(--color-ink) 7%, transparent)}
+svg :not(text, tspan)[fill="rgba(255,68,68,0.5)" i], svg[fill="rgba(255,68,68,0.5)" i]{fill:color-mix(in oklch, var(--c-red) 50%, transparent)}
+svg :not(text, tspan)[fill="rgba(250,88,34,0.5)" i], svg[fill="rgba(250,88,34,0.5)" i]{fill:color-mix(in oklch, var(--color-accent) 50%, transparent)}
+svg :not(text, tspan)[fill="rgba(0,200,200,0.4)" i], svg[fill="rgba(0,200,200,0.4)" i]{fill:color-mix(in oklch, var(--color-ink-2) 40%, transparent)}
+svg :is(text, tspan)[fill="rgba(255,255,255,0.3)" i]{fill:var(--color-muted)}
+svg :not(text, tspan)[stroke="rgba(255,68,68,0.3)" i], svg[stroke="rgba(255,68,68,0.3)" i]{stroke:color-mix(in oklch, var(--c-red) 45%, transparent)}
+svg :not(text, tspan)[fill="#0D1A1A" i], svg[fill="#0D1A1A" i]{fill:var(--color-paper)}
+svg :not(text, tspan)[fill="rgba(0,200,200,0.05)" i], svg[fill="rgba(0,200,200,0.05)" i]{fill:color-mix(in oklch, var(--color-ink-2) 5%, transparent)}
+svg :not(text, tspan)[fill="rgba(0,200,200,0.08)" i], svg[fill="rgba(0,200,200,0.08)" i]{fill:color-mix(in oklch, var(--color-ink-2) 8%, transparent)}
+svg :not(text, tspan)[stroke="rgba(0,200,200,0.4)" i], svg[stroke="rgba(0,200,200,0.4)" i]{stroke:color-mix(in oklch, var(--color-ink-2) 60%, transparent)}
+svg :not(text, tspan)[fill="rgba(0,200,200,0.15)" i], svg[fill="rgba(0,200,200,0.15)" i]{fill:color-mix(in oklch, var(--color-ink-2) 15%, transparent)}
+svg :not(text, tspan)[stroke="rgba(0,200,200,0.25)" i], svg[stroke="rgba(0,200,200,0.25)" i]{stroke:color-mix(in oklch, var(--color-ink-2) 38%, transparent)}
+svg :not(text, tspan)[fill="#120A1E" i], svg[fill="#120A1E" i]{fill:var(--color-paper)}
+svg :not(text, tspan)[fill="rgba(180,100,255,0.06)" i], svg[fill="rgba(180,100,255,0.06)" i]{fill:color-mix(in oklch, var(--c-violet) 6%, transparent)}
+svg :not(text, tspan)[fill="rgba(255,255,255,0.04)" i], svg[fill="rgba(255,255,255,0.04)" i]{fill:color-mix(in oklch, var(--color-ink) 5%, transparent)}
+svg :not(text, tspan)[stroke="rgba(255,255,255,0.15)" i], svg[stroke="rgba(255,255,255,0.15)" i]{stroke:color-mix(in oklch, var(--color-ink) 21%, transparent)}
+svg :not(text, tspan)[stroke="rgba(255,255,255,0.2)" i], svg[stroke="rgba(255,255,255,0.2)" i]{stroke:color-mix(in oklch, var(--color-ink) 28%, transparent)}
+svg :not(text, tspan)[fill="rgba(255,68,68,0.06)" i], svg[fill="rgba(255,68,68,0.06)" i]{fill:color-mix(in oklch, var(--c-red) 6%, transparent)}
+svg :not(text, tspan)[stroke="rgba(255,68,68,0.4)" i], svg[stroke="rgba(255,68,68,0.4)" i]{stroke:color-mix(in oklch, var(--c-red) 60%, transparent)}
+svg :not(text, tspan)[stroke="rgba(255,68,68,0.25)" i], svg[stroke="rgba(255,68,68,0.25)" i]{stroke:color-mix(in oklch, var(--c-red) 38%, transparent)}
+svg :not(text, tspan)[stop-color="#0A1414" i], svg[stop-color="#0A1414" i]{stop-color:var(--color-cotton)}
+svg :not(text, tspan)[stroke="rgba(0,200,200,0.04)" i], svg[stroke="rgba(0,200,200,0.04)" i]{stroke:color-mix(in oklch, var(--color-ink-2) 12%, transparent)}
+svg :not(text, tspan)[fill="#080F0F" i], svg[fill="#080F0F" i]{fill:var(--color-cotton)}
+svg :not(text, tspan)[fill="rgba(0,200,200,0.04)" i], svg[fill="rgba(0,200,200,0.04)" i]{fill:color-mix(in oklch, var(--color-ink-2) 4%, transparent)}
+svg :not(text, tspan)[fill="rgba(10,20,20,0.9)" i], svg[fill="rgba(10,20,20,0.9)" i]{fill:color-mix(in oklch, var(--color-cotton) 90%, transparent)}
+svg :is(text, tspan)[fill="rgba(255,255,255,0.5)" i]{fill:var(--color-ink-2)}
+svg :not(text, tspan)[fill="rgba(255,255,255,0.05)" i], svg[fill="rgba(255,255,255,0.05)" i]{fill:color-mix(in oklch, var(--color-ink) 6%, transparent)}
+svg :not(text, tspan)[fill="rgba(0,200,200,0.45)" i], svg[fill="rgba(0,200,200,0.45)" i]{fill:color-mix(in oklch, var(--color-ink-2) 45%, transparent)}
+svg :not(text, tspan)[fill="#100C08" i], svg[fill="#100C08" i]{fill:var(--color-cotton)}
+svg :not(text, tspan)[stroke="rgba(250,88,34,0.7)" i], svg[stroke="rgba(250,88,34,0.7)" i]{stroke:var(--color-accent)}
+svg :not(text, tspan)[stroke="rgba(255,68,68,0.5)" i], svg[stroke="rgba(255,68,68,0.5)" i]{stroke:color-mix(in oklch, var(--c-red) 75%, transparent)}
+svg :not(text, tspan)[fill="rgba(167,139,250,0.08)" i], svg[fill="rgba(167,139,250,0.08)" i]{fill:color-mix(in oklch, var(--c-violet) 8%, transparent)}
+svg :is(text, tspan)[fill="rgba(167,139,250,0.5)" i]{fill:var(--c-violet)}
+svg :not(text, tspan)[stop-color="#A78BFA" i], svg[stop-color="#A78BFA" i]{stop-color:var(--c-violet)}
+svg :not(text, tspan)[stroke="rgba(167,139,250,0.04)" i], svg[stroke="rgba(167,139,250,0.04)" i]{stroke:color-mix(in oklch, var(--c-violet) 12%, transparent)}
+svg :not(text, tspan)[stroke="rgba(167,139,250,0.4)" i], svg[stroke="rgba(167,139,250,0.4)" i]{stroke:color-mix(in oklch, var(--c-violet) 60%, transparent)}
+svg :is(text, tspan)[fill="rgba(167,139,250,0.8)" i]{fill:var(--c-violet)}
+svg :not(text, tspan)[fill="rgba(167,139,250,0.05)" i], svg[fill="rgba(167,139,250,0.05)" i]{fill:color-mix(in oklch, var(--c-violet) 5%, transparent)}
+svg :not(text, tspan)[stroke="rgba(167,139,250,0.25)" i], svg[stroke="rgba(167,139,250,0.25)" i]{stroke:color-mix(in oklch, var(--c-violet) 38%, transparent)}
+svg :is(text, tspan)[fill="rgba(167,139,250,0.65)" i]{fill:var(--c-violet)}
+svg :not(text, tspan)[fill="rgba(250,88,34,0.05)" i], svg[fill="rgba(250,88,34,0.05)" i]{fill:color-mix(in oklch, var(--color-accent) 5%, transparent)}
+svg :is(text, tspan)[fill="rgba(250,88,34,0.65)" i]{fill:var(--color-accent-ink)}
+svg :not(text, tspan)[fill="rgba(250,88,34,0.07)" i], svg[fill="rgba(250,88,34,0.07)" i]{fill:color-mix(in oklch, var(--color-accent) 7%, transparent)}
+svg :not(text, tspan)[fill="rgba(10,10,20,0.92)" i], svg[fill="rgba(10,10,20,0.92)" i]{fill:color-mix(in oklch, var(--color-cotton) 92%, transparent)}
+svg :not(text, tspan)[stroke="rgba(167,139,250,0.2)" i], svg[stroke="rgba(167,139,250,0.2)" i]{stroke:color-mix(in oklch, var(--c-violet) 30%, transparent)}
+svg :is(text, tspan)[fill="rgba(167,139,250,0.6)" i]{fill:var(--c-violet)}
+svg :not(text, tspan)[stroke="rgba(167,139,250,0.15)" i], svg[stroke="rgba(167,139,250,0.15)" i]{stroke:color-mix(in oklch, var(--c-violet) 22%, transparent)}
+svg :not(text, tspan)[stroke="rgba(167,139,250,0.5)" i], svg[stroke="rgba(167,139,250,0.5)" i]{stroke:color-mix(in oklch, var(--c-violet) 75%, transparent)}
+svg :not(text, tspan)[stroke="#A78BFA" i], svg[stroke="#A78BFA" i]{stroke:var(--c-violet)}
+svg :not(text, tspan)[stop-color="#FF4444" i], svg[stop-color="#FF4444" i]{stop-color:var(--c-red)}
+svg :not(text, tspan)[fill="#100808" i], svg[fill="#100808" i]{fill:var(--color-cotton)}
+svg :not(text, tspan)[stroke="rgba(255,68,68,0.7)" i], svg[stroke="rgba(255,68,68,0.7)" i]{stroke:var(--c-red)}
+svg :not(text, tspan)[stroke="rgba(255,68,68,0.6)" i], svg[stroke="rgba(255,68,68,0.6)" i]{stroke:color-mix(in oklch, var(--c-red) 90%, transparent)}
+svg :is(text, tspan)[fill="rgba(255,68,68,0.8)" i]{fill:var(--c-red)}
+svg :is(text, tspan)[fill="rgba(255,68,68,0.7)" i]{fill:var(--c-red)}
+svg :not(text, tspan)[fill="rgba(15,8,8,0.9)" i], svg[fill="rgba(15,8,8,0.9)" i]{fill:color-mix(in oklch, var(--color-cotton) 90%, transparent)}
+svg :not(text, tspan)[fill="rgba(255,68,68,0.08)" i], svg[fill="rgba(255,68,68,0.08)" i]{fill:color-mix(in oklch, var(--c-red) 8%, transparent)}
+svg :not(text, tspan)[fill="#100A08" i], svg[fill="#100A08" i]{fill:var(--color-cotton)}
+svg :not(text, tspan)[fill="rgba(255,68,68,0.2)" i], svg[fill="rgba(255,68,68,0.2)" i]{fill:color-mix(in oklch, var(--c-red) 20%, transparent)}
+svg :not(text, tspan)[stroke="rgba(255,68,68,0.8)" i], svg[stroke="rgba(255,68,68,0.8)" i]{stroke:var(--c-red)}
+svg :is(text, tspan)[fill="rgba(250,88,34,0.4)" i]{fill:var(--color-accent-ink)}
+svg :not(text, tspan)[fill="rgba(12,8,6,0.92)" i], svg[fill="rgba(12,8,6,0.92)" i]{fill:color-mix(in oklch, var(--color-cotton) 92%, transparent)}
+svg :not(text, tspan)[fill="rgba(255,68,68,0.4)" i], svg[fill="rgba(255,68,68,0.4)" i]{fill:color-mix(in oklch, var(--c-red) 40%, transparent)}
+svg :is(text, tspan)[fill="rgba(255,255,255,0.25)" i]{fill:var(--color-muted)}
+svg :not(text, tspan)[stroke="rgba(0,200,200,0.5)" i], svg[stroke="rgba(0,200,200,0.5)" i]{stroke:color-mix(in oklch, var(--color-ink-2) 75%, transparent)}
+svg :not(text, tspan)[fill="rgba(0,200,200,0.2)" i], svg[fill="rgba(0,200,200,0.2)" i]{fill:color-mix(in oklch, var(--color-ink-2) 20%, transparent)}
+svg :not(text, tspan)[fill="rgba(61,220,151,0.12)" i], svg[fill="rgba(61,220,151,0.12)" i]{fill:color-mix(in oklch, var(--c-green) 12%, transparent)}
+svg :is(text, tspan)[fill="rgba(61,220,151,0.5)" i]{fill:var(--c-green)}
+svg :not(text, tspan)[fill="rgba(250,88,34,0.7)" i], svg[fill="rgba(250,88,34,0.7)" i]{fill:color-mix(in oklch, var(--color-accent) 70%, transparent)}
+svg :not(text, tspan)[fill="rgba(0,200,200,0.7)" i], svg[fill="rgba(0,200,200,0.7)" i]{fill:color-mix(in oklch, var(--color-ink-2) 70%, transparent)}
+svg :not(text, tspan)[fill="rgba(167,139,250,0.5)" i], svg[fill="rgba(167,139,250,0.5)" i]{fill:color-mix(in oklch, var(--c-violet) 50%, transparent)}
+svg :is(text, tspan)[fill="rgba(255,255,255,0.35)" i]{fill:var(--color-muted)}
+svg :not(text, tspan)[fill="rgba(255,255,255,0.12)" i], svg[fill="rgba(255,255,255,0.12)" i]{fill:color-mix(in oklch, var(--color-ink) 14%, transparent)}
+svg :is(text, tspan)[fill="rgba(0,200,200,0.6)" i]{fill:var(--color-ink-2)}
+svg :not(text, tspan)[fill="#080F10" i], svg[fill="#080F10" i]{fill:var(--color-cotton)}
+svg :not(text, tspan)[fill="rgba(10,20,20,0.92)" i], svg[fill="rgba(10,20,20,0.92)" i]{fill:color-mix(in oklch, var(--color-cotton) 92%, transparent)}
+svg :not(text, tspan)[stroke="rgba(0,200,200,0.12)" i], svg[stroke="rgba(0,200,200,0.12)" i]{stroke:color-mix(in oklch, var(--color-ink-2) 18%, transparent)}
+svg :is(text, tspan)[fill="rgba(255,255,255,0.45)" i]{fill:var(--color-ink-2)}
+svg :is(text, tspan)[fill="rgba(0,200,200,0.5)" i]{fill:var(--color-ink-2)}
+svg :not(text, tspan)[stop-color="#080F0F" i], svg[stop-color="#080F0F" i]{stop-color:var(--color-cotton)}
+svg :not(text, tspan)[stroke="rgba(255,255,255,0.06)" i], svg[stroke="rgba(255,255,255,0.06)" i]{stroke:color-mix(in oklch, var(--color-ink) 14%, transparent)}
+svg :not(text, tspan)[stroke="rgba(61,220,151,0.6)" i], svg[stroke="rgba(61,220,151,0.6)" i]{stroke:color-mix(in oklch, var(--c-green) 90%, transparent)}
+svg :is(text, tspan)[fill="rgba(61,220,151,0.7)" i]{fill:var(--c-green)}
+svg :not(text, tspan)[fill="rgba(61,220,151,0.5)" i], svg[fill="rgba(61,220,151,0.5)" i]{fill:color-mix(in oklch, var(--c-green) 50%, transparent)}
+svg :not(text, tspan)[stroke="rgba(0,200,200,0.1)" i], svg[stroke="rgba(0,200,200,0.1)" i]{stroke:color-mix(in oklch, var(--color-ink-2) 15%, transparent)}
+svg :is(text, tspan)[fill="rgba(250,88,34,0.5)" i]{fill:var(--color-accent-ink)}
+svg :is(text, tspan)[fill="rgba(0,200,200,0.45)" i]{fill:var(--color-ink-2)}
+svg :is(text, tspan)[fill="rgba(250,88,34,0.45)" i]{fill:var(--color-accent-ink)}
+svg :is(text, tspan)[fill="rgba(61,220,151,0.4)" i]{fill:var(--c-green)}
+svg :not(text, tspan)[stroke="rgba(61,220,151,0.5)" i], svg[stroke="rgba(61,220,151,0.5)" i]{stroke:color-mix(in oklch, var(--c-green) 75%, transparent)}
+svg :not(text, tspan)[fill="rgba(61,220,151,0.6)" i], svg[fill="rgba(61,220,151,0.6)" i]{fill:color-mix(in oklch, var(--c-green) 60%, transparent)}
+svg :not(text, tspan)[fill="rgba(255,255,255,0.03)" i], svg[fill="rgba(255,255,255,0.03)" i]{fill:color-mix(in oklch, var(--color-ink) 4%, transparent)}
+svg :not(text, tspan)[stroke="rgba(255,255,255,0.1)" i], svg[stroke="rgba(255,255,255,0.1)" i]{stroke:color-mix(in oklch, var(--color-ink) 14%, transparent)}
+svg :not(text, tspan)[fill="rgba(255,255,255,0.08)" i], svg[fill="rgba(255,255,255,0.08)" i]{fill:color-mix(in oklch, var(--color-ink) 10%, transparent)}
+svg :not(text, tspan)[stroke="rgba(255,255,255,0.12)" i], svg[stroke="rgba(255,255,255,0.12)" i]{stroke:color-mix(in oklch, var(--color-ink) 17%, transparent)}
+svg :not(text, tspan)[fill="rgba(250,88,34,0.3)" i], svg[fill="rgba(250,88,34,0.3)" i]{fill:color-mix(in oklch, var(--color-accent) 30%, transparent)}
+svg :is(text, tspan)[fill="rgba(0,200,200,0.4)" i]{fill:var(--color-ink-2)}
+svg :not(text, tspan)[stroke="rgba(61,220,151,0.4)" i], svg[stroke="rgba(61,220,151,0.4)" i]{stroke:color-mix(in oklch, var(--c-green) 60%, transparent)}
+svg :not(text, tspan)[fill="rgba(10,20,14,0.92)" i], svg[fill="rgba(10,20,14,0.92)" i]{fill:color-mix(in oklch, var(--color-cotton) 92%, transparent)}
+svg :not(text, tspan)[stroke="rgba(61,220,151,0.15)" i], svg[stroke="rgba(61,220,151,0.15)" i]{stroke:color-mix(in oklch, var(--c-green) 22%, transparent)}
+svg :is(text, tspan)[fill="rgba(255,68,68,0.6)" i]{fill:var(--c-red)}
+svg :not(text, tspan)[stop-color="#11111E" i], svg[stop-color="#11111E" i]{stop-color:var(--color-paper)}
+svg :not(text, tspan)[fill="#1A1A2C" i], svg[fill="#1A1A2C" i]{fill:var(--color-paper-2)}
+svg :not(text, tspan)[stroke="#2E2E46" i], svg[stroke="#2E2E46" i]{stroke:var(--c-blue)}
+svg :not(text, tspan)[fill="#11111E" i], svg[fill="#11111E" i]{fill:var(--color-paper)}
+svg :is(text, tspan)[fill="#C4C4D8" i]{fill:var(--color-ink)}
+svg :not(text, tspan)[fill="rgba(139,139,168,0.05)" i], svg[fill="rgba(139,139,168,0.05)" i]{fill:color-mix(in oklch, var(--color-muted) 5%, transparent)}
+svg :not(text, tspan)[stroke="rgba(139,139,168,0.25)" i], svg[stroke="rgba(139,139,168,0.25)" i]{stroke:var(--color-muted)}
+svg :not(text, tspan)[stroke="#8B8BA8" i], svg[stroke="#8B8BA8" i]{stroke:var(--color-muted)}
+svg :is(text, tspan)[fill="#2E2E46" i]{fill:var(--c-blue)}
+svg :not(text, tspan)[fill="#0A1414" i], svg[fill="#0A1414" i]{fill:var(--color-cotton)}
+svg :not(text, tspan)[stroke="rgba(255,68,68,0.15)" i], svg[stroke="rgba(255,68,68,0.15)" i]{stroke:color-mix(in oklch, var(--c-red) 22%, transparent)}
+svg :is(text, tspan)[fill="rgba(255,255,255,0.4)" i]{fill:var(--color-ink-2)}
+svg :is(text, tspan)[fill="rgba(167,139,250,0.7)" i]{fill:var(--c-violet)}
+svg :not(text, tspan)[fill="rgba(167,139,250,0.15)" i], svg[fill="rgba(167,139,250,0.15)" i]{fill:color-mix(in oklch, var(--c-violet) 15%, transparent)}
+svg :not(text, tspan)[fill="rgba(61,220,151,0.15)" i], svg[fill="rgba(61,220,151,0.15)" i]{fill:color-mix(in oklch, var(--c-green) 15%, transparent)}
+svg :not(text, tspan)[stroke="#ffffff" i], svg[stroke="#ffffff" i]{stroke:color-mix(in oklch, var(--color-ink) 50%, transparent)}
+svg :not(text, tspan)[stroke="#A78BFA22" i], svg[stroke="#A78BFA22" i]{stroke:color-mix(in oklch, var(--c-violet) 20%, transparent)}
+svg :is(text, tspan)[fill="#ffffff60" i]{fill:var(--color-muted)}
+svg :not(text, tspan)[stroke="#A78BFA20" i], svg[stroke="#A78BFA20" i]{stroke:color-mix(in oklch, var(--c-violet) 19%, transparent)}
+svg :is(text, tspan)[fill="rgba(255,68,68,0.5)" i]{fill:var(--c-red)}
+svg :not(text, tspan)[fill="rgba(255,68,68,0.05)" i], svg[fill="rgba(255,68,68,0.05)" i]{fill:color-mix(in oklch, var(--c-red) 5%, transparent)}
+svg :not(text, tspan)[stroke="rgba(255,68,68,0.2)" i], svg[stroke="rgba(255,68,68,0.2)" i]{stroke:color-mix(in oklch, var(--c-red) 30%, transparent)}
+svg :is(text, tspan)[fill="rgba(0,200,200,0.8)" i]{fill:var(--color-ink-2)}
+svg :not(text, tspan)[fill="#0D0A08" i], svg[fill="#0D0A08" i]{fill:var(--color-cotton)}
+svg :not(text, tspan)[stroke="#ffffff20" i], svg[stroke="#ffffff20" i]{stroke:color-mix(in oklch, var(--color-ink) 18%, transparent)}
+svg :not(text, tspan)[fill="#ffffff10" i], svg[fill="#ffffff10" i]{fill:color-mix(in oklch, var(--color-ink) 8%, transparent)}
+svg :not(text, tspan)[fill="#ffffff08" i], svg[fill="#ffffff08" i]{fill:color-mix(in oklch, var(--color-ink) 4%, transparent)}
+svg :not(text, tspan)[stroke="#ffffff18" i], svg[stroke="#ffffff18" i]{stroke:color-mix(in oklch, var(--color-ink) 14%, transparent)}
+svg :not(text, tspan)[stroke="#ffffff12" i], svg[stroke="#ffffff12" i]{stroke:color-mix(in oklch, var(--color-ink) 14%, transparent)}
+svg :not(text, tspan)[stop-color="#ffffff20" i], svg[stop-color="#ffffff20" i]{stop-color:color-mix(in oklch, var(--color-ink) 15%, transparent)}
+svg :not(text, tspan)[fill="#0A0D0E" i], svg[fill="#0A0D0E" i]{fill:var(--color-cotton)}
+svg :not(text, tspan)[fill="#0F1518" i], svg[fill="#0F1518" i]{fill:var(--color-paper)}
+svg :not(text, tspan)[fill="#00C8C820" i], svg[fill="#00C8C820" i]{fill:color-mix(in oklch, var(--color-ink-2) 13%, transparent)}
+svg :not(text, tspan)[fill="#FA582208" i], svg[fill="#FA582208" i]{fill:color-mix(in oklch, var(--color-accent) 3%, transparent)}
+svg :not(text, tspan)[fill="#FA582240" i], svg[fill="#FA582240" i]{fill:color-mix(in oklch, var(--color-accent) 25%, transparent)}
+svg :not(text, tspan)[stroke="#FA582440" i], svg[stroke="#FA582440" i]{stroke:color-mix(in oklch, var(--color-accent) 38%, transparent)}
+svg :not(text, tspan)[fill="#3DDC9710" i], svg[fill="#3DDC9710" i]{fill:color-mix(in oklch, var(--c-green) 6%, transparent)}
+svg :not(text, tspan)[stroke="#3DDC9740" i], svg[stroke="#3DDC9740" i]{stroke:color-mix(in oklch, var(--c-green) 38%, transparent)}
+svg :not(text, tspan)[fill="#3DDC9730" i], svg[fill="#3DDC9730" i]{fill:color-mix(in oklch, var(--c-green) 19%, transparent)}
+svg :not(text, tspan)[stroke="#3DDC9744" i], svg[stroke="#3DDC9744" i]{stroke:color-mix(in oklch, var(--c-green) 40%, transparent)}
+svg :not(text, tspan)[stroke="#1a1a2e" i], svg[stroke="#1a1a2e" i]{stroke:var(--color-rule-2)}
+svg :not(text, tspan)[stroke="white" i], svg[stroke="white" i]{stroke:color-mix(in oklch, var(--color-ink) 50%, transparent)}
+svg :not(text, tspan)[fill="white" i], svg[fill="white" i]{fill:var(--color-ink)}
+svg :is(text, tspan)[fill="white" i]{fill:var(--color-ink)}
+svg :not(text, tspan)[stroke="#3DDC9722" i], svg[stroke="#3DDC9722" i]{stroke:color-mix(in oklch, var(--c-green) 20%, transparent)}
+svg :not(text, tspan)[stroke="#3DDC9720" i], svg[stroke="#3DDC9720" i]{stroke:color-mix(in oklch, var(--c-green) 19%, transparent)}
+svg :not(text, tspan)[fill="#1a1a2e" i], svg[fill="#1a1a2e" i]{fill:var(--color-paper-3)}
+svg :not(text, tspan)[fill="#0F0F24" i], svg[fill="#0F0F24" i]{fill:var(--color-paper-2)}
+svg :not(text, tspan)[fill="#FF444410" i], svg[fill="#FF444410" i]{fill:color-mix(in oklch, var(--c-red) 6%, transparent)}
+svg :not(text, tspan)[stroke="#FA582220" i], svg[stroke="#FA582220" i]{stroke:color-mix(in oklch, var(--color-accent) 19%, transparent)}
+svg :not(text, tspan)[stroke="#A78BFA30" i], svg[stroke="#A78BFA30" i]{stroke:color-mix(in oklch, var(--c-violet) 28%, transparent)}
+svg :not(text, tspan)[fill="#A78BFA10" i], svg[fill="#A78BFA10" i]{fill:color-mix(in oklch, var(--c-violet) 6%, transparent)}
+svg :not(text, tspan)[fill="#A78BFA30" i], svg[fill="#A78BFA30" i]{fill:color-mix(in oklch, var(--c-violet) 19%, transparent)}
+svg :not(text, tspan)[stroke="#FA582225" i], svg[stroke="#FA582225" i]{stroke:color-mix(in oklch, var(--color-accent) 22%, transparent)}
+svg :not(text, tspan)[fill="#A78BFA15" i], svg[fill="#A78BFA15" i]{fill:color-mix(in oklch, var(--c-violet) 8%, transparent)}
+svg :not(text, tspan)[stroke="#A78BFA25" i], svg[stroke="#A78BFA25" i]{stroke:color-mix(in oklch, var(--c-violet) 22%, transparent)}
+svg :not(text, tspan)[stroke="#00C8C825" i], svg[stroke="#00C8C825" i]{stroke:color-mix(in oklch, var(--color-ink-2) 22%, transparent)}
+svg :not(text, tspan)[stroke="#FF9A5C" i], svg[stroke="#FF9A5C" i]{stroke:var(--color-accent)}
+svg :not(text, tspan)[fill="rgba(255,154,92,0.3)" i], svg[fill="rgba(255,154,92,0.3)" i]{fill:color-mix(in oklch, var(--color-accent) 30%, transparent)}
+svg :not(text, tspan)[fill="#0B0B1E" i], svg[fill="#0B0B1E" i]{fill:var(--color-paper)}
+svg :not(text, tspan)[fill="#131325" i], svg[fill="#131325" i]{fill:var(--color-paper-2)}
+svg :not(text, tspan)[fill="rgba(61,220,151,0.1)" i], svg[fill="rgba(61,220,151,0.1)" i]{fill:color-mix(in oklch, var(--c-green) 10%, transparent)}
+svg :not(text, tspan)[fill="rgba(61,220,151,0.2)" i], svg[fill="rgba(61,220,151,0.2)" i]{fill:color-mix(in oklch, var(--c-green) 20%, transparent)}
+svg :not(text, tspan)[fill="#111128" i], svg[fill="#111128" i]{fill:var(--color-paper-2)}
+svg :not(text, tspan)[stroke="rgba(255,60,0,0.4)" i], svg[stroke="rgba(255,60,0,0.4)" i]{stroke:color-mix(in oklch, var(--color-accent) 60%, transparent)}
+svg :not(text, tspan)[fill="rgba(255,40,0,0.12)" i], svg[fill="rgba(255,40,0,0.12)" i]{fill:color-mix(in oklch, var(--c-red) 12%, transparent)}
+svg :not(text, tspan)[stroke="rgba(255,60,0,0.5)" i], svg[stroke="rgba(255,60,0,0.5)" i]{stroke:color-mix(in oklch, var(--color-accent) 75%, transparent)}
+svg :not(text, tspan)[fill="#FF3300" i], svg[fill="#FF3300" i]{fill:var(--color-accent)}
+svg :is(text, tspan)[fill="#FF5533" i]{fill:var(--color-accent-ink)}
+svg :not(text, tspan)[fill="rgba(255,255,255,0.02)" i], svg[fill="rgba(255,255,255,0.02)" i]{fill:color-mix(in oklch, var(--color-ink) 2%, transparent)}
+svg :not(text, tspan)[stroke="rgba(255,255,255,0.05)" i], svg[stroke="rgba(255,255,255,0.05)" i]{stroke:color-mix(in oklch, var(--color-ink) 14%, transparent)}
+svg :is(text, tspan)[fill="#FF4422" i]{fill:var(--c-red)}
+svg :not(text, tspan)[fill="rgba(61,220,151,0.07)" i], svg[fill="rgba(61,220,151,0.07)" i]{fill:color-mix(in oklch, var(--c-green) 7%, transparent)}
+svg :not(text, tspan)[stop-color="#FF3300" i], svg[stop-color="#FF3300" i]{stop-color:var(--color-accent)}
+svg :not(text, tspan)[fill="#09091A" i], svg[fill="#09091A" i]{fill:var(--color-cotton)}
+svg :not(text, tspan)[fill="#141428" i], svg[fill="#141428" i]{fill:var(--color-paper-2)}
+svg :not(text, tspan)[fill="#FF3333" i], svg[fill="#FF3333" i]{fill:var(--c-red)}
+svg :is(text, tspan)[fill="#FF5555" i]{fill:var(--c-red)}
+svg :not(text, tspan)[fill="rgba(255,255,255,0.025)" i], svg[fill="rgba(255,255,255,0.025)" i]{fill:color-mix(in oklch, var(--color-ink) 3%, transparent)}
+svg :not(text, tspan)[stroke="rgba(255,50,0,0.2)" i], svg[stroke="rgba(255,50,0,0.2)" i]{stroke:color-mix(in oklch, var(--color-accent) 30%, transparent)}
+svg :is(text, tspan)[fill="rgba(255,88,34,0.9)" i]{fill:var(--color-accent-ink)}
+svg :not(text, tspan)[fill="rgba(255,50,0,0.2)" i], svg[fill="rgba(255,50,0,0.2)" i]{fill:color-mix(in oklch, var(--color-accent) 20%, transparent)}
+svg :not(text, tspan)[fill="rgba(255,50,0,0.15)" i], svg[fill="rgba(255,50,0,0.15)" i]{fill:color-mix(in oklch, var(--color-accent) 15%, transparent)}
+svg :is(text, tspan)[fill="#FF7755" i]{fill:var(--color-accent-ink)}
+svg :is(text, tspan)[fill="rgba(250,88,34,0.9)" i]{fill:var(--color-accent-ink)}
+svg :not(text, tspan)[fill="rgba(255,255,255,0.015)" i], svg[fill="rgba(255,255,255,0.015)" i]{fill:color-mix(in oklch, var(--color-ink) 2%, transparent)}
+svg :is(text, tspan)[fill="rgba(255,255,255,0.6)" i]{fill:var(--color-ink-2)}
+svg :is(text, tspan)[fill="rgba(255,80,0,0.8)" i]{fill:var(--color-accent-ink)}
+svg :is(text, tspan)[fill="rgba(255,255,255,0.15)" i]{fill:var(--color-muted)}
+svg :not(text, tspan)[stroke="rgba(255,255,255,0.035)" i], svg[stroke="rgba(255,255,255,0.035)" i]{stroke:color-mix(in oklch, var(--color-ink) 14%, transparent)}
+svg :not(text, tspan)[stroke="rgba(255,255,255,0.055)" i], svg[stroke="rgba(255,255,255,0.055)" i]{stroke:color-mix(in oklch, var(--color-ink) 14%, transparent)}
+svg :not(text, tspan)[stroke="rgba(255,50,0,0.4)" i], svg[stroke="rgba(255,50,0,0.4)" i]{stroke:color-mix(in oklch, var(--color-accent) 60%, transparent)}
+svg :not(text, tspan)[stroke="#FF4400" i], svg[stroke="#FF4400" i]{stroke:var(--color-accent)}
+svg :not(text, tspan)[fill="#FF4400" i], svg[fill="#FF4400" i]{fill:var(--color-accent)}
+svg :not(text, tspan)[stroke="rgba(9,9,26,0.8)" i], svg[stroke="rgba(9,9,26,0.8)" i]{stroke:color-mix(in oklch, var(--color-rule-2) 80%, transparent)}
+svg :not(text, tspan)[stroke="rgba(255,50,0,0.5)" i], svg[stroke="rgba(255,50,0,0.5)" i]{stroke:color-mix(in oklch, var(--color-accent) 75%, transparent)}
+svg :is(text, tspan)[fill="rgba(255,120,80,0.7)" i]{fill:var(--color-accent-ink)}
+svg :is(text, tspan)[fill="rgba(255,120,80,0.8)" i]{fill:var(--color-accent-ink)}
+svg :is(text, tspan)[fill="rgba(255,110,60,0.8)" i]{fill:var(--color-accent-ink)}
+svg :is(text, tspan)[fill="rgba(255,100,40,0.9)" i]{fill:var(--color-accent-ink)}
+svg :is(text, tspan)[fill="rgba(255,90,30,0.9)" i]{fill:var(--color-accent-ink)}
+svg :not(text, tspan)[stroke="rgba(255,80,0,0.3)" i], svg[stroke="rgba(255,80,0,0.3)" i]{stroke:color-mix(in oklch, var(--color-accent) 45%, transparent)}
+svg :not(text, tspan)[fill="rgba(255,50,0,0.12)" i], svg[fill="rgba(255,50,0,0.12)" i]{fill:color-mix(in oklch, var(--color-accent) 12%, transparent)}
+svg :not(text, tspan)[stroke="rgba(255,50,0,0.3)" i], svg[stroke="rgba(255,50,0,0.3)" i]{stroke:color-mix(in oklch, var(--color-accent) 45%, transparent)}
+svg :is(text, tspan)[fill="#FF6644" i]{fill:var(--color-accent-ink)}
+svg :not(text, tspan)[fill="rgba(255,30,0,0.15)" i], svg[fill="rgba(255,30,0,0.15)" i]{fill:color-mix(in oklch, var(--c-red) 15%, transparent)}
+svg :not(text, tspan)[stroke="rgba(255,50,0,0.45)" i], svg[stroke="rgba(255,50,0,0.45)" i]{stroke:color-mix(in oklch, var(--color-accent) 68%, transparent)}
+svg :is(text, tspan)[fill="rgba(255,100,70,0.7)" i]{fill:var(--c-red)}
+svg :not(text, tspan)[stroke="rgba(255,50,0,0.35)" i], svg[stroke="rgba(255,50,0,0.35)" i]{stroke:color-mix(in oklch, var(--color-accent) 52%, transparent)}
+svg :is(text, tspan)[fill="rgba(255,255,255,0.55)" i]{fill:var(--color-ink-2)}
+svg :is(text, tspan)[fill="rgba(255,100,60,0.6)" i]{fill:var(--color-accent-ink)}
+svg :not(text, tspan)[stroke="rgba(0,200,200,0.22)" i], svg[stroke="rgba(0,200,200,0.22)" i]{stroke:color-mix(in oklch, var(--color-ink-2) 33%, transparent)}
+svg :not(text, tspan)[fill="rgba(0,200,200,0.6)" i], svg[fill="rgba(0,200,200,0.6)" i]{fill:color-mix(in oklch, var(--color-ink-2) 60%, transparent)}
+svg :not(text, tspan)[stop-color="#0078D4" i], svg[stop-color="#0078D4" i]{stop-color:var(--c-blue)}
+svg :not(text, tspan)[fill="rgba(0,120,212,0.1)" i], svg[fill="rgba(0,120,212,0.1)" i]{fill:color-mix(in oklch, var(--c-blue) 10%, transparent)}
+svg :not(text, tspan)[stroke="#0078D4" i], svg[stroke="#0078D4" i]{stroke:var(--c-blue)}
+svg :not(text, tspan)[fill="rgba(0,120,212,0.15)" i], svg[fill="rgba(0,120,212,0.15)" i]{fill:color-mix(in oklch, var(--c-blue) 15%, transparent)}
+svg :not(text, tspan)[stroke="rgba(0,120,212,0.6)" i], svg[stroke="rgba(0,120,212,0.6)" i]{stroke:color-mix(in oklch, var(--c-blue) 90%, transparent)}
+svg :is(text, tspan)[fill="#0078D4" i]{fill:var(--c-blue)}
+svg :is(text, tspan)[fill="rgba(0,120,212,0.7)" i]{fill:var(--c-blue)}
+svg :not(text, tspan)[stroke="rgba(0,120,212,0.1)" i], svg[stroke="rgba(0,120,212,0.1)" i]{stroke:color-mix(in oklch, var(--c-blue) 15%, transparent)}
+svg :not(text, tspan)[fill="rgba(0,120,212,0.08)" i], svg[fill="rgba(0,120,212,0.08)" i]{fill:color-mix(in oklch, var(--c-blue) 8%, transparent)}
+svg :not(text, tspan)[stroke="rgba(0,120,212,0.4)" i], svg[stroke="rgba(0,120,212,0.4)" i]{stroke:color-mix(in oklch, var(--c-blue) 60%, transparent)}
+svg :is(text, tspan)[fill="rgba(0,120,212,0.6)" i]{fill:var(--c-blue)}
+svg :not(text, tspan)[fill="rgba(0,120,212,0.06)" i], svg[fill="rgba(0,120,212,0.06)" i]{fill:color-mix(in oklch, var(--c-blue) 6%, transparent)}
+svg :not(text, tspan)[stroke="rgba(0,120,212,0.3)" i], svg[stroke="rgba(0,120,212,0.3)" i]{stroke:color-mix(in oklch, var(--c-blue) 45%, transparent)}
+svg :not(text, tspan)[stroke="rgba(0,120,212,0.2)" i], svg[stroke="rgba(0,120,212,0.2)" i]{stroke:color-mix(in oklch, var(--c-blue) 30%, transparent)}
+svg :not(text, tspan)[stroke="rgba(0,120,212,0.35)" i], svg[stroke="rgba(0,120,212,0.35)" i]{stroke:color-mix(in oklch, var(--c-blue) 52%, transparent)}
+svg :not(text, tspan)[flood-color="#00C8C8" i], svg[flood-color="#00C8C8" i]{flood-color:var(--color-ink-2)}
+svg :is(text, tspan)[fill="rgba(61,220,151,0.9)" i]{fill:var(--c-green)}
+svg :not(text, tspan)[fill="rgba(255,80,80,0.12)" i], svg[fill="rgba(255,80,80,0.12)" i]{fill:color-mix(in oklch, var(--c-red) 12%, transparent)}
+svg :not(text, tspan)[stroke="rgba(255,80,80,0.4)" i], svg[stroke="rgba(255,80,80,0.4)" i]{stroke:color-mix(in oklch, var(--c-red) 60%, transparent)}
+svg :is(text, tspan)[fill="rgba(255,80,80,0.8)" i]{fill:var(--c-red)}
+svg :not(text, tspan)[fill="rgba(255,80,80,0.1)" i], svg[fill="rgba(255,80,80,0.1)" i]{fill:color-mix(in oklch, var(--c-red) 10%, transparent)}
+svg :not(text, tspan)[stroke="rgba(255,80,80,0.3)" i], svg[stroke="rgba(255,80,80,0.3)" i]{stroke:color-mix(in oklch, var(--c-red) 45%, transparent)}
+svg :is(text, tspan)[fill="rgba(255,80,80,0.7)" i]{fill:var(--c-red)}
+svg :not(text, tspan)[stroke="rgba(167,139,250,0.12)" i], svg[stroke="rgba(167,139,250,0.12)" i]{stroke:color-mix(in oklch, var(--c-violet) 18%, transparent)}
+svg :not(text, tspan)[stroke="rgba(167,139,250,0.22)" i], svg[stroke="rgba(167,139,250,0.22)" i]{stroke:color-mix(in oklch, var(--c-violet) 33%, transparent)}
+svg :not(text, tspan)[fill="rgba(167,139,250,0.8)" i], svg[fill="rgba(167,139,250,0.8)" i]{fill:color-mix(in oklch, var(--c-violet) 80%, transparent)}
+svg :not(text, tspan)[fill="rgba(167,139,250,0.6)" i], svg[fill="rgba(167,139,250,0.6)" i]{fill:color-mix(in oklch, var(--c-violet) 60%, transparent)}
+svg :not(text, tspan)[stroke="rgba(167,139,250,0.6)" i], svg[stroke="rgba(167,139,250,0.6)" i]{stroke:color-mix(in oklch, var(--c-violet) 90%, transparent)}
+svg :not(text, tspan)[stop-color="#EE3124" i], svg[stop-color="#EE3124" i]{stop-color:var(--c-red)}
+svg :not(text, tspan)[flood-color="#EE3124" i], svg[flood-color="#EE3124" i]{flood-color:var(--c-red)}
+svg :not(text, tspan)[fill="rgba(13,13,26,0.95)" i], svg[fill="rgba(13,13,26,0.95)" i]{fill:var(--color-paper)}
+svg :not(text, tspan)[stroke="rgba(238,49,36,0.4)" i], svg[stroke="rgba(238,49,36,0.4)" i]{stroke:color-mix(in oklch, var(--c-red) 60%, transparent)}
+svg :not(text, tspan)[fill="rgba(238,49,36,0.12)" i], svg[fill="rgba(238,49,36,0.12)" i]{fill:color-mix(in oklch, var(--c-red) 12%, transparent)}
+svg :is(text, tspan)[fill="rgba(238,49,36,0.8)" i]{fill:var(--c-red)}
+svg :not(text, tspan)[fill="rgba(238,49,36,0.15)" i], svg[fill="rgba(238,49,36,0.15)" i]{fill:color-mix(in oklch, var(--c-red) 15%, transparent)}
+svg :not(text, tspan)[stroke="rgba(238,49,36,0.3)" i], svg[stroke="rgba(238,49,36,0.3)" i]{stroke:color-mix(in oklch, var(--c-red) 45%, transparent)}
+svg :not(text, tspan)[fill="rgba(238,49,36,0.5)" i], svg[fill="rgba(238,49,36,0.5)" i]{fill:color-mix(in oklch, var(--c-red) 50%, transparent)}
+svg :not(text, tspan)[fill="rgba(238,49,36,0.4)" i], svg[fill="rgba(238,49,36,0.4)" i]{fill:color-mix(in oklch, var(--c-red) 40%, transparent)}
+svg :not(text, tspan)[fill="rgba(238,49,36,0.35)" i], svg[fill="rgba(238,49,36,0.35)" i]{fill:color-mix(in oklch, var(--c-red) 35%, transparent)}
+svg :not(text, tspan)[fill="rgba(238,49,36,0.1)" i], svg[fill="rgba(238,49,36,0.1)" i]{fill:color-mix(in oklch, var(--c-red) 10%, transparent)}
+svg :is(text, tspan)[fill="rgba(238,49,36,0.7)" i]{fill:var(--c-red)}
+svg :is(text, tspan)[fill="#EE3124" i]{fill:var(--c-red)}
+svg :not(text, tspan)[fill="rgba(238,49,36,0.08)" i], svg[fill="rgba(238,49,36,0.08)" i]{fill:color-mix(in oklch, var(--c-red) 8%, transparent)}
+svg :is(text, tspan)[fill="rgba(238,49,36,0.6)" i]{fill:var(--c-red)}
+svg :is(text, tspan)[fill="rgba(238,49,36,0.5)" i]{fill:var(--c-red)}
+svg :not(text, tspan)[stroke="#EE3124" i], svg[stroke="#EE3124" i]{stroke:var(--c-red)}
+svg :not(text, tspan)[fill="rgba(238,49,36,0.06)" i], svg[fill="rgba(238,49,36,0.06)" i]{fill:color-mix(in oklch, var(--c-red) 6%, transparent)}
+svg :not(text, tspan)[stroke="rgba(238,49,36,0.5)" i], svg[stroke="rgba(238,49,36,0.5)" i]{stroke:color-mix(in oklch, var(--c-red) 75%, transparent)}
+svg :not(text, tspan)[fill="rgba(13,13,26,0.9)" i], svg[fill="rgba(13,13,26,0.9)" i]{fill:color-mix(in oklch, var(--color-paper) 90%, transparent)}
+svg :not(text, tspan)[stroke="rgba(238,49,36,0.2)" i], svg[stroke="rgba(238,49,36,0.2)" i]{stroke:color-mix(in oklch, var(--c-red) 30%, transparent)}
+svg :not(text, tspan)[fill="rgba(238,49,36,0.8)" i], svg[fill="rgba(238,49,36,0.8)" i]{fill:color-mix(in oklch, var(--c-red) 80%, transparent)}
+svg :is(text, tspan)[fill="rgba(238,49,36,0.85)" i]{fill:var(--c-red)}
+svg :not(text, tspan)[stroke="rgba(238,49,36,0.35)" i], svg[stroke="rgba(238,49,36,0.35)" i]{stroke:color-mix(in oklch, var(--c-red) 52%, transparent)}
+svg :not(text, tspan)[fill="rgba(0,200,50,0.8)" i], svg[fill="rgba(0,200,50,0.8)" i]{fill:color-mix(in oklch, var(--c-green) 80%, transparent)}
+svg :not(text, tspan)[stroke="rgba(255,122,69,0.4)" i], svg[stroke="rgba(255,122,69,0.4)" i]{stroke:color-mix(in oklch, var(--color-accent) 60%, transparent)}
+svg :is(text, tspan)[fill="rgba(255,122,69,0.8)" i]{fill:var(--color-accent-ink)}
+svg :is(text, tspan)[fill="rgba(255,122,69,0.5)" i]{fill:var(--color-accent-ink)}
+svg :is(text, tspan)[fill="rgba(238,49,36,0.4)" i]{fill:var(--c-red)}
+svg :not(text, tspan)[fill="rgba(255,68,68,0.6)" i], svg[fill="rgba(255,68,68,0.6)" i]{fill:color-mix(in oklch, var(--c-red) 60%, transparent)}
+svg :not(text, tspan)[flood-color="#FA5822" i], svg[flood-color="#FA5822" i]{flood-color:var(--color-accent)}
+svg :not(text, tspan)[stroke="rgba(250,88,34,0.06)" i], svg[stroke="rgba(250,88,34,0.06)" i]{stroke:color-mix(in oklch, var(--color-accent) 12%, transparent)}
+svg :not(text, tspan)[fill="rgba(250,88,34,0.55)" i], svg[fill="rgba(250,88,34,0.55)" i]{fill:color-mix(in oklch, var(--color-accent) 55%, transparent)}
+svg :not(text, tspan)[stroke="rgba(0,200,200,0.05)" i], svg[stroke="rgba(0,200,200,0.05)" i]{stroke:color-mix(in oklch, var(--color-ink-2) 12%, transparent)}
+svg :not(text, tspan)[fill="#080F14" i], svg[fill="#080F14" i]{fill:var(--color-cotton)}
+svg :not(text, tspan)[stroke="rgba(0,200,200,0.08)" i], svg[stroke="rgba(0,200,200,0.08)" i]{stroke:color-mix(in oklch, var(--color-ink-2) 12%, transparent)}
+svg :not(text, tspan)[stroke="rgba(0,200,200,0.06)" i], svg[stroke="rgba(0,200,200,0.06)" i]{stroke:color-mix(in oklch, var(--color-ink-2) 12%, transparent)}
+svg :not(text, tspan)[stroke="rgba(255,68,68,0.05)" i], svg[stroke="rgba(255,68,68,0.05)" i]{stroke:color-mix(in oklch, var(--c-red) 12%, transparent)}
+svg :not(text, tspan)[fill="#140A0A" i], svg[fill="#140A0A" i]{fill:var(--color-cotton)}
+svg :not(text, tspan)[stroke="rgba(255,68,68,0.08)" i], svg[stroke="rgba(255,68,68,0.08)" i]{stroke:color-mix(in oklch, var(--c-red) 12%, transparent)}
+svg :not(text, tspan)[stroke="rgba(255,68,68,0.12)" i], svg[stroke="rgba(255,68,68,0.12)" i]{stroke:color-mix(in oklch, var(--c-red) 18%, transparent)}
+svg :not(text, tspan)[stroke="rgba(255,68,68,0.18)" i], svg[stroke="rgba(255,68,68,0.18)" i]{stroke:color-mix(in oklch, var(--c-red) 27%, transparent)}
+svg :is(text, tspan)[fill="rgba(255,102,102,0.5)" i]{fill:var(--c-red)}
+svg :is(text, tspan)[fill="rgba(255,102,102,0.6)" i]{fill:var(--c-red)}
+svg :is(text, tspan)[fill="rgba(255,102,102,0.8)" i]{fill:var(--c-red)}
+svg :not(text, tspan)[fill="rgba(167,139,250,0.1)" i], svg[fill="rgba(167,139,250,0.1)" i]{fill:color-mix(in oklch, var(--c-violet) 10%, transparent)}
+svg :not(text, tspan)[stroke="#ff4444" i], svg[stroke="#ff4444" i]{stroke:var(--c-red)}
+svg :not(text, tspan)[stroke="#A78BFA44" i], svg[stroke="#A78BFA44" i]{stroke:color-mix(in oklch, var(--c-violet) 40%, transparent)}
+svg :not(text, tspan)[fill="#ffffff0A" i], svg[fill="#ffffff0A" i]{fill:color-mix(in oklch, var(--color-ink) 5%, transparent)}
+svg :not(text, tspan)[fill="#ffffff06" i], svg[fill="#ffffff06" i]{fill:color-mix(in oklch, var(--color-ink) 3%, transparent)}
+svg :is(text, tspan)[fill="#A78BFA80" i]{fill:var(--c-violet)}
+svg :not(text, tspan)[fill="#A78BFA12" i], svg[fill="#A78BFA12" i]{fill:color-mix(in oklch, var(--c-violet) 7%, transparent)}
+svg :not(text, tspan)[fill="#A78BFA08" i], svg[fill="#A78BFA08" i]{fill:color-mix(in oklch, var(--c-violet) 3%, transparent)}
+svg :is(text, tspan)[fill="#A78BFA60" i]{fill:var(--c-violet)}
+svg :not(text, tspan)[stroke="#A78BFA15" i], svg[stroke="#A78BFA15" i]{stroke:color-mix(in oklch, var(--c-violet) 12%, transparent)}
+svg :not(text, tspan)[fill="rgba(238,49,36,0.2)" i], svg[fill="rgba(238,49,36,0.2)" i]{fill:color-mix(in oklch, var(--c-red) 20%, transparent)}
+svg :is(text, tspan)[fill="rgba(238,49,36,0.9)" i]{fill:var(--c-red)}
+svg :not(text, tspan)[fill="rgba(238,49,36,0.6)" i], svg[fill="rgba(238,49,36,0.6)" i]{fill:color-mix(in oklch, var(--c-red) 60%, transparent)}
+svg :not(text, tspan)[fill="rgba(238,49,36,0.7)" i], svg[fill="rgba(238,49,36,0.7)" i]{fill:color-mix(in oklch, var(--c-red) 70%, transparent)}
+svg :not(text, tspan)[fill="rgba(238,49,36,0.65)" i], svg[fill="rgba(238,49,36,0.65)" i]{fill:color-mix(in oklch, var(--c-red) 65%, transparent)}
+svg :not(text, tspan)[fill="rgba(238,49,36,0.45)" i], svg[fill="rgba(238,49,36,0.45)" i]{fill:color-mix(in oklch, var(--c-red) 45%, transparent)}
+svg :not(text, tspan)[fill="rgba(238,49,36,0.55)" i], svg[fill="rgba(238,49,36,0.55)" i]{fill:color-mix(in oklch, var(--c-red) 55%, transparent)}
+svg :not(text, tspan)[stroke="rgba(238,49,36,0.25)" i], svg[stroke="rgba(238,49,36,0.25)" i]{stroke:color-mix(in oklch, var(--c-red) 38%, transparent)}
+svg :is(text, tspan)[fill="rgba(238,49,36,0.45)" i]{fill:var(--c-red)}
+svg :not(text, tspan)[fill="rgba(238,49,36,0.07)" i], svg[fill="rgba(238,49,36,0.07)" i]{fill:color-mix(in oklch, var(--c-red) 7%, transparent)}
+svg :not(text, tspan)[stroke="rgba(238,49,36,0.18)" i], svg[stroke="rgba(238,49,36,0.18)" i]{stroke:color-mix(in oklch, var(--c-red) 27%, transparent)}
+svg :not(text, tspan)[fill="rgba(238,49,36,0.3)" i], svg[fill="rgba(238,49,36,0.3)" i]{fill:color-mix(in oklch, var(--c-red) 30%, transparent)}
+svg :not(text, tspan)[fill="rgba(61,220,151,0.9)" i], svg[fill="rgba(61,220,151,0.9)" i]{fill:color-mix(in oklch, var(--c-green) 90%, transparent)}
+svg :not(text, tspan)[stroke="rgba(238,49,36,0.45)" i], svg[stroke="rgba(238,49,36,0.45)" i]{stroke:color-mix(in oklch, var(--c-red) 68%, transparent)}
+svg :not(text, tspan)[stroke="rgba(61,220,151,0.04)" i], svg[stroke="rgba(61,220,151,0.04)" i]{stroke:color-mix(in oklch, var(--c-green) 12%, transparent)}
+svg :not(text, tspan)[fill="#070F0B" i], svg[fill="#070F0B" i]{fill:var(--color-cotton)}
+svg :not(text, tspan)[stroke="rgba(250,88,34,0.08)" i], svg[stroke="rgba(250,88,34,0.08)" i]{stroke:color-mix(in oklch, var(--color-accent) 12%, transparent)}
+svg :not(text, tspan)[fill="rgba(26,26,44,1)" i], svg[fill="rgba(26,26,44,1)" i]{fill:var(--color-paper-2)}
+svg :not(text, tspan)[stroke="rgba(0,200,200,0.6)" i], svg[stroke="rgba(0,200,200,0.6)" i]{stroke:color-mix(in oklch, var(--color-ink-2) 90%, transparent)}
+svg :not(text, tspan)[fill="rgba(26,26,44,0.95)" i], svg[fill="rgba(26,26,44,0.95)" i]{fill:var(--color-paper-2)}
+svg :not(text, tspan)[fill="rgba(255,255,255,0.15)" i], svg[fill="rgba(255,255,255,0.15)" i]{fill:color-mix(in oklch, var(--color-ink) 18%, transparent)}
+svg :not(text, tspan)[fill="rgba(0,200,200,0.5)" i], svg[fill="rgba(0,200,200,0.5)" i]{fill:color-mix(in oklch, var(--color-ink-2) 50%, transparent)}
+svg :not(text, tspan)[stroke="rgba(167,139,250,0.05)" i], svg[stroke="rgba(167,139,250,0.05)" i]{stroke:color-mix(in oklch, var(--c-violet) 12%, transparent)}
+svg :not(text, tspan)[fill="rgba(61,220,151,0.8)" i], svg[fill="rgba(61,220,151,0.8)" i]{fill:color-mix(in oklch, var(--c-green) 80%, transparent)}
+svg :not(text, tspan)[stop-color="#FF9A5C" i], svg[stop-color="#FF9A5C" i]{stop-color:var(--color-accent)}
+svg :not(text, tspan)[stroke="rgba(255,154,92,0.04)" i], svg[stroke="rgba(255,154,92,0.04)" i]{stroke:color-mix(in oklch, var(--color-accent) 12%, transparent)}
+svg :not(text, tspan)[fill="rgba(255,154,92,0.6)" i], svg[fill="rgba(255,154,92,0.6)" i]{fill:color-mix(in oklch, var(--color-accent) 60%, transparent)}
+svg :not(text, tspan)[fill="#0D0906" i], svg[fill="#0D0906" i]{fill:var(--color-cotton)}
+svg :not(text, tspan)[fill="rgba(255,154,92,0.08)" i], svg[fill="rgba(255,154,92,0.08)" i]{fill:color-mix(in oklch, var(--color-accent) 8%, transparent)}
+svg :not(text, tspan)[stroke="rgba(255,154,92,0.35)" i], svg[stroke="rgba(255,154,92,0.35)" i]{stroke:color-mix(in oklch, var(--color-accent) 52%, transparent)}
+svg :is(text, tspan)[fill="rgba(255,154,92,0.9)" i]{fill:var(--color-accent-ink)}
+svg :is(text, tspan)[fill="#fff" i]{fill:var(--color-ink)}
+svg :not(text, tspan)[fill="rgba(255,154,92,0.07)" i], svg[fill="rgba(255,154,92,0.07)" i]{fill:color-mix(in oklch, var(--color-accent) 7%, transparent)}
+svg :not(text, tspan)[stroke="rgba(255,154,92,0.28)" i], svg[stroke="rgba(255,154,92,0.28)" i]{stroke:color-mix(in oklch, var(--color-accent) 42%, transparent)}
+svg :not(text, tspan)[fill="rgba(255,154,92,0.06)" i], svg[fill="rgba(255,154,92,0.06)" i]{fill:color-mix(in oklch, var(--color-accent) 6%, transparent)}
+svg :not(text, tspan)[stroke="rgba(255,154,92,0.22)" i], svg[stroke="rgba(255,154,92,0.22)" i]{stroke:color-mix(in oklch, var(--color-accent) 33%, transparent)}
+svg :not(text, tspan)[stroke="rgba(255,154,92,0.4)" i], svg[stroke="rgba(255,154,92,0.4)" i]{stroke:color-mix(in oklch, var(--color-accent) 60%, transparent)}
+svg :not(text, tspan)[fill="rgba(255,102,102,0.08)" i], svg[fill="rgba(255,102,102,0.08)" i]{fill:color-mix(in oklch, var(--c-red) 8%, transparent)}
+svg :not(text, tspan)[stroke="rgba(255,102,102,0.2)" i], svg[stroke="rgba(255,102,102,0.2)" i]{stroke:color-mix(in oklch, var(--c-red) 30%, transparent)}
+svg :not(text, tspan)[stroke="rgba(255,154,92,0.2)" i], svg[stroke="rgba(255,154,92,0.2)" i]{stroke:color-mix(in oklch, var(--color-accent) 30%, transparent)}
+svg :is(text, tspan)[fill="rgba(255,154,92,0.8)" i]{fill:var(--color-accent-ink)}
+svg :not(text, tspan)[stroke="rgba(255,154,92,0.3)" i], svg[stroke="rgba(255,154,92,0.3)" i]{stroke:color-mix(in oklch, var(--color-accent) 45%, transparent)}
+
+/* restyle layer, second pass */
+.btn.btn:focus-visible, .p-card:focus-visible, .tab-btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+:is(a, button)[style*="background:var(--c-"] { color: var(--color-board-type) !important; }
+.nav-line-btn, .topbar a, .btn { white-space: nowrap; }
+@media (max-width: 480px) { .topbar { gap: 0.875rem; } .topbar-social-group { display: none; } .nav-line-btn { padding-inline: 0.75rem; } }
+@media (min-width: 1025px) {
+  .hero .hero-top-row { max-width: 1280px; margin-inline: auto; padding-inline: clamp(1.5rem, 6vw, 5rem); box-sizing: content-box; }
+  .hero .hero-text-col { padding-left: 0; }
+}
+.hero-svc-num, .svc-big-num, .value-num { color: var(--color-rule-2) !important; }
+footer img[src*="logo"] { filter: none !important; opacity: 1 !important; }
+
+/* dark buttons carry white labels */
+.btn-orange { background: var(--color-accent-strong); color: var(--color-on-dark); }
+.btn-orange:hover { background: var(--color-accent-strong-hover); color: var(--color-on-dark); }
+.btn-line, :is(a, button)[style*="background:var(--c-"] { color: var(--color-on-dark) !important; }
+
+/* ── HERO FIELD: a quiet ink dot field under the whole hero; the pointer bends it, a click ripples it ── */
+.hero { isolation: isolate; }
+.hero-field { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; display: block; }
+@media (max-width: 1024px) {
+  .hero .hero-text-col { order: 1 !important; }
+}
+/* EDR page containers had no side gutters; on paper the cards met the screen edge */
+section .edr-explainer, section .edr-products { padding-inline: var(--px); }
+
+
+
+/* ── illustration clean-up (generated): blur blobs out, glows off, one face, photos cast like paper ── */
+svg :is(ellipse, circle, rect, path)[filter="url(#mfBlur)"],
+svg :is(ellipse, circle, rect, path)[filter="url(#ecoBlur)"],
+svg :is(ellipse, circle, rect, path)[filter="url(#bf-blur1)"],
+svg :is(ellipse, circle, rect, path)[filter="url(#bf-blur2)"],
+svg :is(ellipse, circle, rect, path)[filter="url(#rw-blur)"],
+svg :is(ellipse, circle, rect, path)[filter="url(#sf1)"],
+svg :is(ellipse, circle, rect, path)[filter="url(#sef1)"],
+svg :is(ellipse, circle, rect, path)[filter="url(#of1)"],
+svg :is(ellipse, circle, rect, path)[filter="url(#if1)"],
+svg :is(ellipse, circle, rect, path)[filter="url(#scf1)"],
+svg :is(ellipse, circle, rect, path)[filter="url(#mfaf1)"],
+svg :is(ellipse, circle, rect, path)[filter="url(#bid-f1)"],
+svg :is(ellipse, circle, rect, path)[filter="url(#geo-f1)"],
+svg :is(ellipse, circle, rect, path)[filter="url(#seo-f1)"],
+svg :is(ellipse, circle, rect, path)[filter="url(#cnt-f1)"],
+svg :is(ellipse, circle, rect, path)[filter="url(#dt-f1)"],
+svg :is(ellipse, circle, rect, path)[filter="url(#cloudf1)"],
+svg :is(ellipse, circle, rect, path)[filter="url(#edrBlur)"],
+svg :is(ellipse, circle, rect, path)[filter="url(#softglow)"],
+svg :is(ellipse, circle, rect, path)[filter="url(#xdrblur)"],
+svg :is(ellipse, circle, rect, path)[filter="url(#edrHeroBlur)"],
+svg :is(ellipse, circle, rect, path)[filter="url(#sg-blur)"],
+svg :is(ellipse, circle, rect, path)[filter="url(#br-blur)"],
+svg :is(ellipse, circle, rect, path)[filter="url(#sec-blur)"],
+svg :is(ellipse, circle, rect, path)[filter="url(#ai-blur)"],
+svg :is(ellipse, circle, rect, path)[filter="url(#blur1)"],
+svg :is(ellipse, circle, rect, path)[filter="url(#dt-blur)"],
+svg :is(ellipse, circle, rect, path)[filter="url(#intg-blur)"] { display: none; }
+svg [filter="url(#mfSoftGlow)"],
+svg [filter="url(#ecoSoft)"],
+svg [filter="url(#edrSoftGlow)"],
+svg [filter="url(#redglow)"],
+svg [filter="url(#arkImgGlow)"],
+svg [filter="url(#fazGlow)"],
+svg [filter="url(#fedrGlow)"],
+svg [filter="url(#fortiGlow)"],
+svg [filter="url(#lfImgGlow)"],
+svg [filter="url(#picoImgGlow)"],
+svg [filter="url(#teraImgGlow)"],
+svg [filter="url(#fazBoxGlow)"],
+svg [filter="url(#edrShield)"],
+svg [filter="url(#fgBoxGlow)"] { filter: none; }
+svg ellipse[filter], svg circle[filter][opacity] { display: none; }
+svg image { filter: drop-shadow(10px 9px 12px oklch(var(--shade) / 0.28)) !important; }
+svg text, svg tspan { font-family: var(--font-body); }
+svg :is(text, tspan):is([font-family*="mono" i], [font-family*="courier" i], [font-family*="orbitron" i]) { font-family: var(--font-mono); }
+/* ── end illustration clean-up */
+
+/* ── BLOG COVERS: wordless compositions on paper, one orange accent ── */
+svg.cv { display: block; width: 100%; height: 100%; }
+.cv * { vector-effect: non-scaling-stroke; }
+.cv .cv-bg { fill: var(--color-paper-2); }
+.cv .cv-ln { fill: none; stroke: var(--color-ink); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.cv .cv-mu { fill: none; stroke: var(--color-rule-2); stroke-width: 1.25; stroke-linecap: round; }
+.cv .cv-card { fill: var(--color-cotton); stroke: var(--color-ink); stroke-width: 1.5; stroke-linejoin: round; }
+.cv .cv-soft { fill: var(--color-paper-3); }
+.cv .cv-ink { fill: var(--color-ink); }
+.cv .cv-dot { fill: var(--color-rule-2); }
+.cv .cv-acc, .cv .cv-accf { fill: var(--color-accent); }
+.cv .cv-accl { fill: none; stroke: var(--color-accent); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.cv .cv-wh { fill: none; stroke: var(--color-cotton); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.cv .cv-wf { fill: var(--color-cotton); }
+.cv .cv-accs { fill: color-mix(in oklch, var(--color-accent) 14%, transparent); stroke: none; }
+.cv .cv-thick { stroke-width: 10; }
+.cv .cv-dash { stroke-dasharray: 3 6; }
+/* blog featured pair: both pictures at one ratio so the cards line up */
+.blog-featured .ins-img { aspect-ratio: 2 / 1; overflow: hidden; }
+
+/* ── GEO ARTICLE LAYOUT: one reading column, answer first, questions as heads ── */
+.article-hero { padding: 7rem 0 3rem; }
+.article-head { padding: 0 var(--px); max-width: calc(820px + 2 * var(--px)); }
+.article-crumb { display: flex; gap: 0.5rem; font-size: 0.875rem; color: var(--color-muted); margin-bottom: 1.25rem; }
+.article-crumb a { color: var(--color-muted); text-decoration: none; }
+.article-crumb a:hover { color: var(--color-ink); }
+.article-crumb span:last-child { color: var(--color-accent-ink); }
+.article-head h1 { font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1.12; letter-spacing: -0.025em; max-width: 24ch; margin-bottom: 1.25rem; }
+.article-lead { font-size: 1.125rem; line-height: 1.7; color: var(--color-muted); max-width: 62ch; margin-bottom: 2rem; }
+.article-byline { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; padding-top: 1.25rem; border-top: 1px solid var(--color-rule); font-size: 0.875rem; color: var(--color-muted); }
+.article-geo { padding: 3rem var(--px) 5rem; }
+.article-geo > * { max-width: 760px; }
+.article-geo > .article-cover { max-width: 1040px; aspect-ratio: 16 / 7; border-radius: var(--radius-card); overflow: hidden; margin-bottom: 3rem; box-shadow: var(--edge-stock); }
+.article-geo section { margin-bottom: 3rem; }
+.article-geo h2 { font-size: clamp(1.375rem, 1.4vw + 0.8rem, 1.75rem); line-height: 1.25; margin: 0 0 1rem; }
+.article-geo h3 { font-size: 1.125rem; line-height: 1.35; margin: 0 0 0.5rem; }
+.article-geo p { font-size: 1.0625rem; line-height: 1.8; color: var(--color-ink-2); margin-bottom: 1rem; max-width: 70ch; }
+.article-geo ul { padding-left: 1.25rem; margin: 0 0 1.25rem; }
+.article-geo ul li { font-size: 1.0625rem; line-height: 1.75; color: var(--color-ink-2); margin-bottom: 0.5rem; }
+.article-geo strong { color: var(--color-ink); font-weight: 600; }
+.article-geo a { color: var(--color-accent-ink); text-decoration: underline; text-decoration-color: color-mix(in oklch, var(--color-accent) 45%, transparent); text-underline-offset: 0.2em; }
+.article-geo a:hover { text-decoration-color: var(--color-accent); }
+.article-summary { background: var(--color-cotton); border-radius: var(--radius-card); box-shadow: var(--edge-stock), var(--cast-stock); padding: 1.75rem 2rem; }
+.article-summary h2 { font-size: 1rem; color: var(--color-accent-ink); margin-bottom: 0.75rem; }
+.article-summary p { margin: 0; color: var(--color-ink); }
+.article-toc { border-top: 1px solid var(--color-rule); border-bottom: 1px solid var(--color-rule); padding: 1.25rem 0; margin-bottom: 3rem; }
+.article-toc strong { display: block; font-size: 0.875rem; color: var(--color-muted); font-weight: 500; margin-bottom: 0.75rem; }
+.article-toc ol { margin: 0; padding-left: 1.25rem; columns: 2; column-gap: 2.5rem; }
+.article-toc li { font-size: 0.9375rem; line-height: 1.5; margin-bottom: 0.5rem; break-inside: avoid; color: var(--color-muted); }
+.article-toc a { color: var(--color-ink-2); text-decoration: none; }
+.article-toc a:hover { color: var(--color-accent-ink); }
+.article-steps { list-style: none; counter-reset: step; padding: 0; margin: 0 0 1.25rem; }
+.article-steps li { counter-increment: step; position: relative; padding: 0 0 1.25rem 3rem; }
+.article-steps li::before { content: counter(step); position: absolute; left: 0; top: 0.1rem; width: 2rem; height: 2rem; border-radius: 50%; background: var(--color-cotton); box-shadow: var(--edge-stock); font: 600 0.875rem/2rem var(--font-body); text-align: center; color: var(--color-ink); font-variant-numeric: tabular-nums; }
+.article-steps strong { display: block; font-size: 1.0625rem; margin-bottom: 0.25rem; }
+.article-steps span { display: block; font-size: 1rem; line-height: 1.75; color: var(--color-ink-2); }
+.article-table { overflow-x: auto; margin: 0 0 1.25rem; border-radius: var(--radius-card); box-shadow: var(--edge-stock); background: var(--color-cotton); }
+.article-table table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; }
+.article-table th, .article-table td { text-align: left; vertical-align: top; padding: 0.875rem 1rem; border-bottom: 1px solid var(--color-rule); line-height: 1.6; }
+.article-table thead th { font-weight: 600; color: var(--color-muted); font-size: 0.875rem; background: var(--color-paper-2); }
+.article-table tbody th { font-weight: 600; color: var(--color-ink); }
+.article-table td { color: var(--color-ink-2); }
+.article-table tr:last-child > * { border-bottom: 0; }
+.article-note { border: 1px solid var(--color-rule-2); border-radius: var(--radius-card); padding: 1.25rem 1.5rem; margin: 0 0 1.25rem; background: var(--color-paper-2); }
+.article-note strong { display: block; font-size: 0.9375rem; margin-bottom: 0.375rem; }
+.article-note p { margin: 0; font-size: 1rem; }
+.article-faq .article-qa { padding: 1.25rem 0; border-top: 1px solid var(--color-rule); }
+.article-faq .article-qa p { margin: 0; }
+.article-tags { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0 !important; margin: 0 0 3rem !important; }
+.article-tags li { font-size: 0.875rem !important; margin: 0 !important; padding: 0.25rem 0.75rem; border: 1px solid var(--color-rule-2); border-radius: 999px; color: var(--color-muted) !important; }
+.article-cta { background: var(--color-cotton); border-radius: var(--radius-card); box-shadow: var(--edge-stock), var(--cast-stock); padding: 2rem; }
+.article-cta h2 { font-size: 1.375rem; margin-bottom: 0.5rem; }
+.article-cta p { color: var(--color-muted); }
+.article-cta-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.25rem; }
+.article-cta-actions a { text-decoration: none !important; }
+.article-related { background: var(--color-paper-2); border-top: 1px solid var(--color-rule); padding: 3rem var(--px) 4rem; }
+.article-related-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 1.5rem; }
+.article-related-head h2 { font-size: 1.25rem; }
+.article-related-head a { font-size: 0.9375rem; color: var(--color-accent-ink); }
+.article-related-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; }
+.article-related-card { display: block; text-decoration: none; color: var(--color-ink); background: var(--color-cotton); border-radius: var(--radius-card); overflow: hidden; box-shadow: var(--edge-stock), var(--cast-stock); transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out); }
+.article-related-card:hover { transform: translateY(-1px); box-shadow: var(--edge-stock), var(--cast-stock-lift); }
+.article-related-art { display: block; aspect-ratio: 2 / 1; }
+.article-related-title { display: block; padding: 1rem 1.125rem 1.25rem; font-size: 0.9375rem; font-weight: 600; line-height: 1.45; }
+@media (max-width: 1024px) { .article-related-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .article-toc ol { columns: 1; } .article-related-grid { grid-template-columns: minmax(0, 1fr); } .article-summary, .article-cta { padding: 1.5rem; } .article-steps li { padding-left: 2.75rem; } }
+/* cover frames share the cover's paper, so a picture fitted inside never shows a band */
+.ins-img, .article-related-art, .article-cover { background: var(--color-paper-2); }
