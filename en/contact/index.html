@@ -86,7 +86,7 @@
       </button>
       <div class="mega" style="width:840px;grid-template-columns:1fr 1fr 1fr">
         <div class="mega-col" style="border-right:1px solid color-mix(in oklch, var(--color-ink) 10%, transparent)">
-          <div class="mega-label" style="color:var(--color-ink-2)">LIONIC NGFW Series</div>
+          <a href="/en/products/lionic/" class="mega-label" style="color:var(--color-ink-2)">LIONIC NGFW Series</a>
           <a href="/en/products/pico-utm-100/" class="mega-link mega-link-product">
             <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--color-accent) 15%, transparent);color:var(--color-accent-ink)">IT</span>
             Pico-UTM 100
@@ -250,7 +250,7 @@
 <footer>
   <div class="footer-top">
     <div><a href="/en/"><img src="/brand_assets/logo.png" alt="Hexion Networks" style="height:36px;filter:brightness(0) invert(1);opacity:0.85" /></a><p class="footer-brand-desc">Integrated consulting firm combining business strategy, brand, IT, and cybersecurity.</p></div>
-    <div><div class="f-col-title">Products</div><a href="/en/products/pico-utm-100/" class="f-link">Pico-UTM 100</a><a href="/en/products/dual-ark-utm-16/" class="f-link">Ark-UTM 16</a><a href="/en/products/tera-utm-12/" class="f-link">Tera-UTM 12</a><a href="/en/products/lionfilter-200/" class="f-link">Lionfilter 200</a><a href="/en/products/endblock/" class="f-link">Endblock</a><a href="/en/products/teamt5/" class="f-link">TeamT5</a><a href="/en/products/cycraft/" class="f-link">CyCraft AI</a><a href="/en/products/defender-xdr/" class="f-link">Defender XDR</a></div>
+    <div><div class="f-col-title">Products</div><a href="/en/products/lionic/" class="f-link">LIONIC Reseller</a><a href="/en/products/pico-utm-100/" class="f-link">Pico-UTM 100</a><a href="/en/products/dual-ark-utm-16/" class="f-link">Ark-UTM 16</a><a href="/en/products/tera-utm-12/" class="f-link">Tera-UTM 12</a><a href="/en/products/lionfilter-200/" class="f-link">Lionfilter 200</a><a href="/en/products/endblock/" class="f-link">Endblock</a><a href="/en/products/teamt5/" class="f-link">TeamT5</a><a href="/en/products/cycraft/" class="f-link">CyCraft AI</a><a href="/en/products/defender-xdr/" class="f-link">Defender XDR</a></div>
     <div><div class="f-col-title">Services</div><a href="/en/services/" class="f-link">Business Strategy</a><a href="/en/services/" class="f-link">Brand Consulting</a><a href="/en/services/" class="f-link">Security Assessment</a></div>
     <div><div class="f-col-title">Company</div><a href="/en/about/" class="f-link">About Us</a><a href="/en/blog/" class="f-link">Blog</a><a href="/en/contact/" class="f-link">Contact</a></div>
   </div>
@@ -294,4 +294,6 @@ async function handleSubmit(e) {
 }
 </script>
 <script>var _ls=Date.now();window.addEventListener("load",function(){var l=document.getElementById("page-loader");if(!l)return;var elapsed=Date.now()-_ls,wait=Math.max(0,800-elapsed);setTimeout(function(){l.classList.add("out");setTimeout(function(){l.remove()},520)},wait)});</script>
+
+<script data-quote-prefill>(function(){var q=new URLSearchParams(location.search).get('product');if(!q)return;var f=document.getElementById('contactForm');if(!f)return;var s=f.querySelector('select[name="inquiry"]');if(s){for(var i=0;i<s.options.length;i++){if(/LIONIC/.test(s.options[i].text)){s.selectedIndex=i;break;}}}var t=f.querySelector('textarea[name="message"]');var name=q==='LIONIC'?'LIONIC':'LIONIC '+q;if(t&&!t.value)t.value="I would like a quote for __N__.".replace('__N__',name);var sub=f.querySelector('input[name="subject"]');if(sub)sub.value=sub.value+' - '+name;})();</script>
 </body></html>

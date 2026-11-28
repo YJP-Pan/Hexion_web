@@ -1922,3 +1922,32 @@ svg.edr-console { border-radius: 12px; box-shadow: var(--edge-stock), var(--cast
 .article-geo section > h2 { font-size: 1.5rem; letter-spacing: -0.02em; line-height: 1.3; padding-bottom: 0.75rem; margin-bottom: 1rem; border-bottom: 1px solid var(--color-paper-3); }
 .article-geo .article-summary h2 { font-size: 1rem; border-bottom: 0; padding-bottom: 0; margin-bottom: 0.75rem; }
 .article-geo .article-summary p { color: var(--color-ink); }
+
+/* ── LIONIC reseller hub ── */
+.lionic-hero .page-hero-inner h1 { font-weight: 600; }
+.lionic-hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; margin-top: 2rem; }
+.lionic-sec { padding: 0 var(--px); margin: 4rem 0; }
+.lionic-sec .sec-h { margin-bottom: 1.75rem; }
+.lionic-answer { max-width: 900px; }
+.lionic-answer h2 { font-size: 1.25rem; font-weight: 600; color: var(--color-ink); margin-bottom: 0.75rem; }
+.lionic-answer p { font-size: 1.0625rem; line-height: 1.8; }
+.lionic-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; }
+.lionic-card { background: var(--color-cotton); border-radius: var(--radius-card); box-shadow: var(--edge-stock), var(--cast-stock); display: flex; flex-direction: column; overflow: hidden; }
+.lionic-card-img { display: flex; align-items: center; justify-content: center; aspect-ratio: 4 / 3; background: var(--color-paper-2); padding: 1.5rem; }
+.lionic-card-img img { max-width: 100%; max-height: 100%; object-fit: contain; filter: drop-shadow(8px 7px 10px oklch(var(--shade) / 0.25)); }
+.lionic-card-body { padding: 1.5rem; display: flex; flex-direction: column; gap: 0.5rem; flex: 1; }
+.lionic-card-body h3 { font-size: 1.125rem; font-weight: 600; }
+.lionic-card-body h3 a { color: var(--color-ink); text-decoration: none; }
+.lionic-card-body p { font-size: 0.9375rem; line-height: 1.65; color: var(--color-ink-2); }
+.lionic-card-body .lionic-fit { color: var(--color-accent-ink); font-weight: 500; }
+.lionic-price { font-weight: 600; color: var(--color-ink) !important; font-size: 1rem !important; margin-top: auto; padding-top: 0.75rem; border-top: 1px solid var(--color-rule); }
+.lionic-card-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+.lionic-card-actions .btn { min-height: 44px; padding: 0 1rem; font-size: 0.875rem; }
+.lionic-sec .article-table a { color: var(--color-ink); }
+.lionic-sec .article-qa h3 { font-size: 1.125rem; font-weight: 600; margin-bottom: 0.5rem; }
+.lionic-sec .article-qa p { font-size: 1.0625rem; line-height: 1.8; color: var(--color-ink-2); }
+.lionic-sec .article-qa a { color: var(--color-accent-ink); }
+@media (max-width: 1100px) { .lionic-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .lionic-grid { grid-template-columns: minmax(0, 1fr); } }
+.lionic-card-img { aspect-ratio: auto; height: 220px; }
+.lionic-card-img img { height: 100%; width: auto; max-width: 100%; }
