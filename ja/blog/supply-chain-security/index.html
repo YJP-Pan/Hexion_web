@@ -22,17 +22,18 @@
   <meta property="og:locale:alternate" content="zh_TW" />
   <meta property="og:locale:alternate" content="en_US" />
   <meta property="og:url" content="https://hexionnetworks.com/ja/blog/supply-chain-security/" />
-  <meta property="og:image" content="https://hexionnetworks.com/brand_assets/logo.png" />
+  <meta property="og:image" content="https://hexionnetworks.com/brand_assets/og/supply-chain-security.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="サプライチェーンセキュリティ | サードパーティリスク管理完全ガイド — Hexion Networks" />
   <meta name="twitter:description" content="SolarWinds 事件はサプライチェーン攻撃の破壊力を明らかにしました。本記事は SBOM、サードパーティリスク評価、技術的防御措置について深く分析します。" />
-  <meta name="twitter:image" content="https://hexionnetworks.com/brand_assets/logo.png" />
+  <meta name="twitter:image" content="https://hexionnetworks.com/brand_assets/og/supply-chain-security.png" />
   <link rel="icon" href="/brand_assets/favicon.png" />
-  <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&display=swap" rel="stylesheet" />
   <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/style.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"サプライチェーンセキュリティ | サードパーティリスク管理完全ガイド","datePublished":"2025-09-02","dateModified":"2025-09-02","author":{"@type":"Organization","name":"Hexion Networks"},"publisher":{"@type":"Organization","name":"Hexion Networks","url":"https://hexionnetworks.com"},"url": "https://hexionnetworks.com/ja/blog/supply-chain-security/"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"サプライチェーンセキュリティ | サードパーティリスク管理完全ガイド","description":"SolarWinds 事件はサプライチェーン攻撃の破壊力を明らかにしました。グローバルサプライチェーンの中核プレイヤーとして、本記事は SBOM、サードパーティリスク評価、技術的防御措置について深く分析します。","inLanguage":"ja","datePublished":"2025-09-02","dateModified":"2025-09-02","url":"https://hexionnetworks.com/ja/blog/supply-chain-security/","mainEntityOfPage":{"@type":"WebPage","@id":"https://hexionnetworks.com/ja/blog/supply-chain-security/"},"image":"https://hexionnetworks.com/brand_assets/og/supply-chain-security.png","author":{"@type":"Organization","name":"Hexion Networks"},"publisher":{"@type":"Organization","name":"Hexion Networks","url":"https://hexionnetworks.com","logo":{"@type":"ImageObject","url":"https://hexionnetworks.com/brand_assets/logo.png"}}}</script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-78TQ277930"></script>
 <script>
@@ -55,6 +56,7 @@
   ]
 }
 </script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"サプライチェーン攻撃とは？","acceptedAnswer":{"@type":"Answer","text":"攻撃者がまず標的の信頼する取引先やソフトウェアを侵害し、通常の更新や接続経路を通じて標的企業に侵入する手口です。"}},{"@type":"Question","name":"SBOM とは？","acceptedAnswer":{"@type":"Answer","text":"ソフトウェアに含まれるすべての構成要素とバージョンの一覧で、新たな脆弱性が見つかったときに影響の有無をすばやく判断できます。"}},{"@type":"Question","name":"取引先のセキュリティリスクはどう評価する？","acceptedAnswer":{"@type":"Answer","text":"アクセス範囲と重要度で取引先を分類し、質問票、証跡、契約条件を通じて定期的にセキュリティ対策を確認します。"}}]}</script>
 </head>
 <body>
 <div id="page-loader"><img src="/brand_assets/logo.png" alt="" class="loader-logo" /><div class="loader-ring-wrap"><div class="loader-ring loader-ring-outer"></div><div class="loader-ring loader-ring-inner"></div><div class="loader-dot"></div></div></div>
@@ -129,7 +131,6 @@
         </div>
       </div>
     </div>
-    <div class="nav-item" style="display:none"><a href="/ja/research/">調査・研究</a></div>
     <div class="nav-item active"><a href="/ja/blog/">ブログ</a></div>
     <div class="nav-item"><a href="/ja/about/">会社概要</a></div>
   </div>
@@ -163,6 +164,8 @@
   <div class="reveal" style="background:var(--ink-2);border:1px solid var(--ink-4);border-radius:12px;overflow:hidden;margin-bottom:3rem;aspect-ratio:16/7;display:flex;align-items:center;justify-content:center">
     <svg class="cv" aria-hidden="true" viewBox="0 0 800 350" preserveAspectRatio="xMidYMid meet"><rect class="cv-bg" width="800" height="350"/><g transform="translate(85.0 17.5) scale(1.5750)"><rect class="cv-ln" x="36" y="76" width="84" height="40" rx="20"/><rect class="cv-ln" x="98" y="92" width="84" height="40" rx="20"/><rect class="cv-accl" x="160" y="76" width="84" height="40" rx="20"/><rect class="cv-ln" x="222" y="92" width="84" height="40" rx="20"/><rect class="cv-ln" x="284" y="76" width="84" height="40" rx="20"/></g></svg>
   </div>
+  <section class="article-summary legacy-geo-summary reveal" aria-label="この記事の要点"><h2>この記事の要点</h2><p>サプライチェーン攻撃は、企業が信頼するソフトウェア、サービス、取引先を経由して間接的に侵入する攻撃です。取引先に SBOM（ソフトウェア部品表）の提供を求めて構成要素のリスクを把握し、第三者リスク評価のプロセスを整え、技術面では外部のアクセス権限を制限し、更新の完全性を検証し、異常を継続的に監視します。</p></section>
+
 
   <!-- Section 1 -->
   <div class="reveal" style="margin-bottom:2.5rem">
@@ -291,6 +294,13 @@
     </ol>
   </div>
 
+  <section class="article-faq legacy-geo-faq reveal" aria-labelledby="faq-supply-chain-security">
+    <h2 id="faq-supply-chain-security">よくある質問</h2>
+    <div class="article-qa"><h3>サプライチェーン攻撃とは？</h3><p>攻撃者がまず標的の信頼する取引先やソフトウェアを侵害し、通常の更新や接続経路を通じて標的企業に侵入する手口です。</p></div>
+    <div class="article-qa"><h3>SBOM とは？</h3><p>ソフトウェアに含まれるすべての構成要素とバージョンの一覧で、新たな脆弱性が見つかったときに影響の有無をすばやく判断できます。</p></div>
+    <div class="article-qa"><h3>取引先のセキュリティリスクはどう評価する？</h3><p>アクセス範囲と重要度で取引先を分類し、質問票、証跡、契約条件を通じて定期的にセキュリティ対策を確認します。</p></div>
+  </section>
+
   <!-- Tags -->
   <div class="reveal" style="margin-top:3rem;padding-top:2rem;border-top:1px solid var(--ink-4);display:flex;gap:0.5rem;flex-wrap:wrap">
     <span style="background:var(--ink-3);border:1px solid var(--ink-4);border-radius:4px;padding:0.25rem 0.75rem;font-size:0.8rem;color:var(--silver)">サプライチェーン攻撃</span>
@@ -310,24 +320,15 @@
     </div>
   </div>
 </div>
-<div style="background:var(--ink-2);border-top:1px solid var(--ink-4);padding:2.5rem var(--px) 3rem">
-  <div class="reveal" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.25rem">
-    <span style="font-family:var(--font-body);font-size:0.7rem;color:var(--silver);letter-spacing:0">全記事</span>
-    <a href="/ja/blog/" style="font-size:0.8rem;color:var(--color-ink-2);text-decoration:none">全て見る</a>
+<aside class="article-related" aria-labelledby="related">
+  <div class="article-related-head"><h2 id="related">関連記事</h2><a href="/ja/blog/">すべて見る</a></div>
+  <div class="article-related-grid">
+    <a href="/ja/blog/ransomware-defense/" class="article-related-card"><span class="article-related-art"><svg class="cv" aria-hidden="true" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet"><rect class="cv-bg" width="400" height="200"/><g transform="translate(20.0 10.0) scale(0.9000)"><rect class="cv-card" x="58" y="64" width="44" height="60" rx="3"/><path class="cv-mu" d="M67 80h26M67 90h26M67 100h18"/><rect class="cv-card" x="118" y="64" width="44" height="60" rx="3"/><path class="cv-mu" d="M127 80h26M127 90h26M127 100h18"/><rect class="cv-card" x="178" y="64" width="44" height="60" rx="3"/><path class="cv-mu" d="M187 80h26M187 90h26M187 100h18"/><rect class="cv-acc" x="238" y="54" width="44" height="60" rx="3"/><path class="cv-wh" d="M253 90v-7a7 7 0 0 1 14 0v7M249 90h22v18h-22z"/><rect class="cv-card" x="298" y="64" width="44" height="60" rx="3"/><path class="cv-mu" d="M307 80h26M307 90h26M307 100h18"/><path class="cv-mu" d="M30 150H370"/></g></svg></span><span class="article-related-title">2026年ランサムウェア防御完全戦略：多層保護と対応計画</span></a>
+    <a href="/ja/blog/semi-e187-compliance/" class="article-related-card"><span class="article-related-art"><svg class="cv" aria-hidden="true" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet"><rect class="cv-bg" width="400" height="200"/><g transform="translate(20.0 10.0) scale(0.9000)"><path class="cv-ln" d="M152 28v18M152 154v18M118 62h-18M282 62h18"/><path class="cv-ln" d="M168 28v18M168 154v18M118 75h-18M282 75h18"/><path class="cv-ln" d="M184 28v18M184 154v18M118 88h-18M282 88h18"/><path class="cv-ln" d="M200 28v18M200 154v18M118 101h-18M282 101h18"/><path class="cv-ln" d="M216 28v18M216 154v18M118 114h-18M282 114h18"/><path class="cv-ln" d="M232 28v18M232 154v18M118 127h-18M282 127h18"/><path class="cv-ln" d="M248 28v18M248 154v18M118 140h-18M282 140h18"/><rect class="cv-card" x="136" y="46" width="128" height="108" rx="6"/><rect class="cv-soft" x="160" y="68" width="80" height="64" rx="3"/><rect class="cv-acc" x="184" y="86" width="32" height="28" rx="2"/></g></svg></span><span class="article-related-title">SEMI E187 半導体セキュリティ標準：完全実装プロセス</span></a>
+    <a href="/ja/blog/social-engineering-attacks/" class="article-related-card"><span class="article-related-art"><svg class="cv" aria-hidden="true" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet"><rect class="cv-bg" width="400" height="200"/><g transform="translate(20.0 10.0) scale(0.9000)"><rect class="cv-card" x="80" y="76" width="160" height="100" rx="4"/><path class="cv-ln" d="M80 82l80 54l80-54"/><path class="cv-accl" d="M300 22V112a30 30 0 1 1 -60 0V100"/><path class="cv-accl" d="M240 100l-10 10"/></g></svg></span><span class="article-related-title">ソーシャルエンジニアリング攻撃：フィッシングメールから AI ディープフェイクまで</span></a>
+    <a href="/ja/blog/ot-ics-security-guide/" class="article-related-card"><span class="article-related-art"><svg class="cv" aria-hidden="true" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet"><rect class="cv-bg" width="400" height="200"/><g transform="translate(20.0 10.0) scale(0.9000)"><rect class="cv-card" x="40" y="26" width="320" height="18" rx="2"/><rect class="cv-soft" x="54" y="52" width="292" height="18" rx="2"/><rect class="cv-card" x="68" y="78" width="264" height="18" rx="2"/><rect class="cv-acc" x="82" y="104" width="236" height="18" rx="2"/><rect class="cv-card" x="96" y="130" width="208" height="18" rx="2"/><rect class="cv-soft" x="110" y="156" width="180" height="18" rx="2"/></g></svg></span><span class="article-related-title">OT/ICS 産業セキュリティガイド：パデューモデルからゼロトラスト OT へ</span></a>
   </div>
-  <div class="reveal" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:0.75rem">
-      <a href="/ja/blog/cybersecurity-trends-2026/" style="text-decoration:none;background:var(--ink-3);border:1px solid var(--ink-4);border-radius:8px;padding:0.875rem;display:block;transition:border-color 0.2s" onmouseover="this.style.borderColor='#FA582244'" onmouseout="this.style.borderColor='var(--ink-4)'"><div style="font-family:var(--font-body);font-size:0.575rem;color:var(--color-accent-ink);letter-spacing:0;margin-bottom:0.375rem">脅威レポート</div><div style="font-size:0.8125rem;font-weight:600;color:var(--white);line-height:1.4">2026年サイバーセキュリティ脅威トレンド分析</div><div style="font-size:0.7rem;color:var(--silver);margin-top:0.375rem">2026-01-15</div></a>
-      <a href="/ja/blog/zero-trust-implementation/" style="text-decoration:none;background:var(--ink-3);border:1px solid var(--ink-4);border-radius:8px;padding:0.875rem;display:block;transition:border-color 0.2s" onmouseover="this.style.borderColor='#00C8C844'" onmouseout="this.style.borderColor='var(--ink-4)'"><div style="font-family:var(--font-body);font-size:0.575rem;color:var(--color-ink-2);letter-spacing:0;margin-bottom:0.375rem">技術ガイド</div><div style="font-size:0.8125rem;font-weight:600;color:var(--white);line-height:1.4">ゼロトラストアーキテクチャ導入ロードマップ</div><div style="font-size:0.7rem;color:var(--silver);margin-top:0.375rem">2025-12-10</div></a>
-      <a href="/ja/blog/ransomware-defense/" style="text-decoration:none;background:var(--ink-3);border:1px solid var(--ink-4);border-radius:8px;padding:0.875rem;display:block;transition:border-color 0.2s" onmouseover="this.style.borderColor='#FF444444'" onmouseout="this.style.borderColor='var(--ink-4)'"><div style="font-family:var(--font-body);font-size:0.575rem;color:var(--c-red);letter-spacing:0;margin-bottom:0.375rem">脅威分析</div><div style="font-size:0.8125rem;font-weight:600;color:var(--white);line-height:1.4">2026年ランサムウェア防御戦略</div><div style="font-size:0.7rem;color:var(--silver);margin-top:0.375rem">2025-11-28</div></a>
-      <a href="/ja/blog/semi-e187-compliance/" style="text-decoration:none;background:var(--ink-3);border:1px solid var(--ink-4);border-radius:8px;padding:0.875rem;display:block;transition:border-color 0.2s" onmouseover="this.style.borderColor='#3DDC9744'" onmouseout="this.style.borderColor='var(--ink-4)'"><div style="font-family:var(--font-body);font-size:0.575rem;color:var(--c-green);letter-spacing:0;margin-bottom:0.375rem">コンプライアンス</div><div style="font-size:0.8125rem;font-weight:600;color:var(--white);line-height:1.4">SEMI E187 半導体セキュリティコンプライアンスガイド</div><div style="font-size:0.7rem;color:var(--silver);margin-top:0.375rem">2025-11-05</div></a>
-      <a href="/ja/blog/social-engineering-attacks/" style="text-decoration:none;background:var(--ink-3);border:1px solid var(--ink-4);border-radius:8px;padding:0.875rem;display:block;transition:border-color 0.2s" onmouseover="this.style.borderColor='#FF444444'" onmouseout="this.style.borderColor='var(--ink-4)'"><div style="font-family:var(--font-body);font-size:0.575rem;color:var(--c-red);letter-spacing:0;margin-bottom:0.375rem">脅威分析</div><div style="font-size:0.8125rem;font-weight:600;color:var(--white);line-height:1.4">ソーシャルエンジニアリング攻撃：フィッシングから AI ディープフェイクまで</div><div style="font-size:0.7rem;color:var(--silver);margin-top:0.375rem">2025-10-20</div></a>
-      <a href="/ja/blog/ot-ics-security-guide/" style="text-decoration:none;background:var(--ink-3);border:1px solid var(--ink-4);border-radius:8px;padding:0.875rem;display:block;transition:border-color 0.2s" onmouseover="this.style.borderColor='#A78BFA44'" onmouseout="this.style.borderColor='var(--ink-4)'"><div style="font-family:var(--font-body);font-size:0.575rem;color:var(--c-violet);letter-spacing:0;margin-bottom:0.375rem">技術ガイド</div><div style="font-size:0.8125rem;font-weight:600;color:var(--white);line-height:1.4">OT/ICS 産業セキュリティ：パデューモデルからゼロトラストへ</div><div style="font-size:0.7rem;color:var(--silver);margin-top:0.375rem">2025-10-08</div></a>
-      <a href="/ja/blog/iot-security-challenges/" style="text-decoration:none;background:var(--ink-3);border:1px solid var(--ink-4);border-radius:8px;padding:0.875rem;display:block;transition:border-color 0.2s" onmouseover="this.style.borderColor='#00C8C844'" onmouseout="this.style.borderColor='var(--ink-4)'"><div style="font-family:var(--font-body);font-size:0.575rem;color:var(--color-ink-2);letter-spacing:0;margin-bottom:0.375rem">技術ガイド</div><div style="font-size:0.8125rem;font-weight:600;color:var(--white);line-height:1.4">エンタープライズ IoT セキュリティ：課題と防御</div><div style="font-size:0.7rem;color:var(--silver);margin-top:0.375rem">2025-09-15</div></a>
-      <a href="/ja/blog/supply-chain-security/" style="text-decoration:none;background:var(--ink-3);border:1px solid var(--ink-4);border-radius:8px;padding:0.875rem;display:block;transition:border-color 0.2s" onmouseover="this.style.borderColor='#FF444444'" onmouseout="this.style.borderColor='var(--ink-4)'"><div style="font-family:var(--font-body);font-size:0.575rem;color:var(--c-red);letter-spacing:0;margin-bottom:0.375rem">脅威分析</div><div style="font-size:0.8125rem;font-weight:600;color:var(--white);line-height:1.4">ソフトウェアサプライチェーン攻撃：SolarWinds から XZ Utils まで</div><div style="font-size:0.7rem;color:var(--silver);margin-top:0.375rem">2025-09-02</div></a>
-      <a href="/ja/blog/mfa-identity-security/" style="text-decoration:none;background:var(--ink-3);border:1px solid var(--ink-4);border-radius:8px;padding:0.875rem;display:block;transition:border-color 0.2s" onmouseover="this.style.borderColor='#00C8C844'" onmouseout="this.style.borderColor='var(--ink-4)'"><div style="font-family:var(--font-body);font-size:0.575rem;color:var(--color-ink-2);letter-spacing:0;margin-bottom:0.375rem">技術ガイド</div><div style="font-size:0.8125rem;font-weight:600;color:var(--white);line-height:1.4">MFA とアイデンティティセキュリティ：OTP からパスワードレスへ</div><div style="font-size:0.7rem;color:var(--silver);margin-top:0.375rem">2025-08-18</div></a>
-      <a href="/ja/blog/cloud-security-misconfigurations/" style="text-decoration:none;background:var(--ink-3);border:1px solid var(--ink-4);border-radius:8px;padding:0.875rem;display:block;transition:border-color 0.2s" onmouseover="this.style.borderColor='#3DDC9744'" onmouseout="this.style.borderColor='var(--ink-4)'"><div style="font-family:var(--font-body);font-size:0.575rem;color:var(--c-green);letter-spacing:0;margin-bottom:0.375rem">技術ガイド</div><div style="font-size:0.8125rem;font-weight:600;color:var(--white);line-height:1.4">クラウドセキュリティ設定ミス：防止ガイド</div><div style="font-size:0.7rem;color:var(--silver);margin-top:0.375rem">2025-08-05</div></a>
-  </div>
-</div>
+</aside>
 
 <footer>
   <div class="footer-top">
@@ -343,5 +344,5 @@
 </footer>
 
 <script>const ro=new IntersectionObserver(e=>{e.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');ro.unobserve(e.target)}})},{threshold:0.08});document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));</script>
-<script>var _ls=Date.now();window.addEventListener("load",function(){var l=document.getElementById("page-loader");if(!l)return;var elapsed=Date.now()-_ls,wait=Math.max(0,800-elapsed);setTimeout(function(){l.classList.add("out");setTimeout(function(){l.remove()},520)},wait)});</script>
+<script>var _ls=Date.now();window.addEventListener("load",function(){var l=document.getElementById("page-loader");if(!l)return;var elapsed=Date.now()-_ls,wait=Math.max(0,250-elapsed);setTimeout(function(){l.classList.add("out");setTimeout(function(){l.remove()},520)},wait)});</script>
 </body></html>

@@ -22,17 +22,18 @@
   <meta property="og:locale:alternate" content="en_US" />
   <meta property="og:locale:alternate" content="ja_JP" />
   <meta property="og:url" content="https://hexionnetworks.com/blog/supply-chain-security/" />
-  <meta property="og:image" content="https://hexionnetworks.com/brand_assets/logo.png" />
+  <meta property="og:image" content="https://hexionnetworks.com/brand_assets/og/supply-chain-security.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="供應鏈資安防護 | 第三方風險管理完整指南 — Hexion Networks" />
   <meta name="twitter:description" content="SolarWinds 事件揭示了供應鏈攻擊的毀滅性威力。台灣身處全球供應鏈核心，本文深入剖析 SBOM、第三方風險評估與技術防禦措施。" />
-  <meta name="twitter:image" content="https://hexionnetworks.com/brand_assets/logo.png" />
+  <meta name="twitter:image" content="https://hexionnetworks.com/brand_assets/og/supply-chain-security.png" />
   <link rel="icon" href="/brand_assets/favicon.png" />
-  <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&display=swap" rel="stylesheet" />
   <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/style.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"供應鏈資安防護 | 第三方風險管理完整指南","datePublished":"2025-09-02","dateModified":"2025-09-02","author":{"@type":"Organization","name":"Hexion Networks"},"publisher":{"@type":"Organization","name":"Hexion Networks","url":"https://hexionnetworks.com"},"url":"https://hexionnetworks.com/blog/supply-chain-security/"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"供應鏈資安防護 | 第三方風險管理完整指南","description":"SolarWinds 事件揭示了供應鏈攻擊的毀滅性威力。台灣身處全球供應鏈核心，本文深入剖析 SBOM、第三方風險評估與技術防禦措施。","inLanguage":"zh-TW","datePublished":"2025-09-02","dateModified":"2025-09-02","url":"https://hexionnetworks.com/blog/supply-chain-security/","mainEntityOfPage":{"@type":"WebPage","@id":"https://hexionnetworks.com/blog/supply-chain-security/"},"image":"https://hexionnetworks.com/brand_assets/og/supply-chain-security.png","author":{"@type":"Organization","name":"Hexion Networks"},"publisher":{"@type":"Organization","name":"Hexion Networks","url":"https://hexionnetworks.com","logo":{"@type":"ImageObject","url":"https://hexionnetworks.com/brand_assets/logo.png"}}}</script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-78TQ277930"></script>
 <script>
@@ -55,6 +56,7 @@
   ]
 }
 </script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"什麼是供應鏈攻擊？","acceptedAnswer":{"@type":"Answer","text":"攻擊者先入侵企業信任的供應商或軟體，再藉由正常的更新或連線管道進入目標企業。"}},{"@type":"Question","name":"SBOM 是什麼？","acceptedAnswer":{"@type":"Answer","text":"SBOM（軟體物料清單）列出軟體包含的所有元件與版本，讓企業在元件出現漏洞時能快速判斷是否受影響。"}},{"@type":"Question","name":"如何評估供應商的資安風險？","acceptedAnswer":{"@type":"Answer","text":"依供應商的存取範圍與重要性分級，透過問卷、證據文件與合約條款要求，定期檢視其資安措施。"}}]}</script>
 </head>
 <body>
 <div id="page-loader"><img src="/brand_assets/logo.png" alt="" class="loader-logo" /><div class="loader-ring-wrap"><div class="loader-ring loader-ring-outer"></div><div class="loader-ring loader-ring-inner"></div><div class="loader-dot"></div></div></div>
@@ -163,6 +165,8 @@
   <div class="reveal" style="background:var(--ink-2);border:1px solid var(--ink-4);border-radius:12px;overflow:hidden;margin-bottom:3rem;aspect-ratio:16/7;display:flex;align-items:center;justify-content:center">
     <svg class="cv" aria-hidden="true" viewBox="0 0 800 350" preserveAspectRatio="xMidYMid meet"><rect class="cv-bg" width="800" height="350"/><g transform="translate(85.0 17.5) scale(1.5750)"><rect class="cv-ln" x="36" y="76" width="84" height="40" rx="20"/><rect class="cv-ln" x="98" y="92" width="84" height="40" rx="20"/><rect class="cv-accl" x="160" y="76" width="84" height="40" rx="20"/><rect class="cv-ln" x="222" y="92" width="84" height="40" rx="20"/><rect class="cv-ln" x="284" y="76" width="84" height="40" rx="20"/></g></svg>
   </div>
+  <section class="article-summary legacy-geo-summary reveal" aria-label="重點摘要"><h2>重點摘要</h2><p>供應鏈攻擊是透過企業信任的軟體、服務或供應商間接入侵。防範方法包括：要求供應商提供 SBOM（軟體物料清單）以掌握元件風險、建立第三方風險評估流程，以及在技術上限制第三方存取權限、驗證更新完整性並持續監控異常行為。</p></section>
+
 
   <!-- Section 1 -->
   <div class="reveal" style="margin-bottom:2.5rem">
@@ -291,6 +295,13 @@
     </ol>
   </div>
 
+  <section class="article-faq legacy-geo-faq reveal" aria-labelledby="faq-supply-chain-security">
+    <h2 id="faq-supply-chain-security">常見問題</h2>
+    <div class="article-qa"><h3>什麼是供應鏈攻擊？</h3><p>攻擊者先入侵企業信任的供應商或軟體，再藉由正常的更新或連線管道進入目標企業。</p></div>
+    <div class="article-qa"><h3>SBOM 是什麼？</h3><p>SBOM（軟體物料清單）列出軟體包含的所有元件與版本，讓企業在元件出現漏洞時能快速判斷是否受影響。</p></div>
+    <div class="article-qa"><h3>如何評估供應商的資安風險？</h3><p>依供應商的存取範圍與重要性分級，透過問卷、證據文件與合約條款要求，定期檢視其資安措施。</p></div>
+  </section>
+
   <!-- Tags -->
   <div class="reveal" style="margin-top:3rem;padding-top:2rem;border-top:1px solid var(--ink-4);display:flex;gap:0.5rem;flex-wrap:wrap">
     <span style="background:var(--ink-3);border:1px solid var(--ink-4);border-radius:4px;padding:0.25rem 0.75rem;font-size:0.8rem;color:var(--silver)">供應鏈攻擊</span>
@@ -311,24 +322,15 @@
     </div>
   </div>
 </div>
-<div style="background:var(--ink-2);border-top:1px solid var(--ink-4);padding:2.5rem var(--px) 3rem">
-  <div class="reveal" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.25rem">
-    <span style="font-family:var(--font-body);font-size:0.7rem;color:var(--silver);letter-spacing:0">所有文章</span>
-    <a href="/blog/" style="font-size:0.8rem;color:var(--color-ink-2);text-decoration:none">查看全部</a>
+<aside class="article-related" aria-labelledby="related">
+  <div class="article-related-head"><h2 id="related">相關文章</h2><a href="/blog/">查看全部</a></div>
+  <div class="article-related-grid">
+    <a href="/blog/ransomware-defense/" class="article-related-card"><span class="article-related-art"><svg class="cv" aria-hidden="true" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet"><rect class="cv-bg" width="400" height="200"/><g transform="translate(20.0 10.0) scale(0.9000)"><rect class="cv-card" x="58" y="64" width="44" height="60" rx="3"/><path class="cv-mu" d="M67 80h26M67 90h26M67 100h18"/><rect class="cv-card" x="118" y="64" width="44" height="60" rx="3"/><path class="cv-mu" d="M127 80h26M127 90h26M127 100h18"/><rect class="cv-card" x="178" y="64" width="44" height="60" rx="3"/><path class="cv-mu" d="M187 80h26M187 90h26M187 100h18"/><rect class="cv-acc" x="238" y="54" width="44" height="60" rx="3"/><path class="cv-wh" d="M253 90v-7a7 7 0 0 1 14 0v7M249 90h22v18h-22z"/><rect class="cv-card" x="298" y="64" width="44" height="60" rx="3"/><path class="cv-mu" d="M307 80h26M307 90h26M307 100h18"/><path class="cv-mu" d="M30 150H370"/></g></svg></span><span class="article-related-title">2026 年勒索軟體防禦完整策略：分層防護與應變計畫</span></a>
+    <a href="/blog/semi-e187-compliance/" class="article-related-card"><span class="article-related-art"><svg class="cv" aria-hidden="true" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet"><rect class="cv-bg" width="400" height="200"/><g transform="translate(20.0 10.0) scale(0.9000)"><path class="cv-ln" d="M152 28v18M152 154v18M118 62h-18M282 62h18"/><path class="cv-ln" d="M168 28v18M168 154v18M118 75h-18M282 75h18"/><path class="cv-ln" d="M184 28v18M184 154v18M118 88h-18M282 88h18"/><path class="cv-ln" d="M200 28v18M200 154v18M118 101h-18M282 101h18"/><path class="cv-ln" d="M216 28v18M216 154v18M118 114h-18M282 114h18"/><path class="cv-ln" d="M232 28v18M232 154v18M118 127h-18M282 127h18"/><path class="cv-ln" d="M248 28v18M248 154v18M118 140h-18M282 140h18"/><rect class="cv-card" x="136" y="46" width="128" height="108" rx="6"/><rect class="cv-soft" x="160" y="68" width="80" height="64" rx="3"/><rect class="cv-acc" x="184" y="86" width="32" height="28" rx="2"/></g></svg></span><span class="article-related-title">SEMI E187 半導體資安標準完整導入流程</span></a>
+    <a href="/blog/social-engineering-attacks/" class="article-related-card"><span class="article-related-art"><svg class="cv" aria-hidden="true" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet"><rect class="cv-bg" width="400" height="200"/><g transform="translate(20.0 10.0) scale(0.9000)"><rect class="cv-card" x="80" y="76" width="160" height="100" rx="4"/><path class="cv-ln" d="M80 82l80 54l80-54"/><path class="cv-accl" d="M300 22V112a30 30 0 1 1 -60 0V100"/><path class="cv-accl" d="M240 100l-10 10"/></g></svg></span><span class="article-related-title">社交工程攻擊完全解析：從釣魚郵件到 AI 深偽的新型威脅</span></a>
+    <a href="/blog/ot-ics-security-guide/" class="article-related-card"><span class="article-related-art"><svg class="cv" aria-hidden="true" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet"><rect class="cv-bg" width="400" height="200"/><g transform="translate(20.0 10.0) scale(0.9000)"><rect class="cv-card" x="40" y="26" width="320" height="18" rx="2"/><rect class="cv-soft" x="54" y="52" width="292" height="18" rx="2"/><rect class="cv-card" x="68" y="78" width="264" height="18" rx="2"/><rect class="cv-acc" x="82" y="104" width="236" height="18" rx="2"/><rect class="cv-card" x="96" y="130" width="208" height="18" rx="2"/><rect class="cv-soft" x="110" y="156" width="180" height="18" rx="2"/></g></svg></span><span class="article-related-title">OT/ICS 工控資安完全指南：從 Purdue 模型到零信任 OT</span></a>
   </div>
-  <div class="reveal" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:0.75rem">
-      <a href="/blog/cybersecurity-trends-2026/" style="text-decoration:none;background:var(--ink-3);border:1px solid var(--ink-4);border-radius:8px;padding:0.875rem;display:block;transition:border-color 0.2s" onmouseover="this.style.borderColor='#FA582244'" onmouseout="this.style.borderColor='var(--ink-4)'"><div style="font-family:var(--font-body);font-size:0.575rem;color:var(--color-accent-ink);letter-spacing:0;margin-bottom:0.375rem">威脅報告</div><div style="font-size:0.8125rem;font-weight:600;color:var(--white);line-height:1.4">2026 年企業資安威脅趨勢全面分析</div><div style="font-size:0.7rem;color:var(--silver);margin-top:0.375rem">2026-01-15</div></a>
-      <a href="/blog/zero-trust-implementation/" style="text-decoration:none;background:var(--ink-3);border:1px solid var(--ink-4);border-radius:8px;padding:0.875rem;display:block;transition:border-color 0.2s" onmouseover="this.style.borderColor='#00C8C844'" onmouseout="this.style.borderColor='var(--ink-4)'"><div style="font-family:var(--font-body);font-size:0.575rem;color:var(--color-ink-2);letter-spacing:0;margin-bottom:0.375rem">技術指南</div><div style="font-size:0.8125rem;font-weight:600;color:var(--white);line-height:1.4">零信任架構實施路線圖：從規劃到落地</div><div style="font-size:0.7rem;color:var(--silver);margin-top:0.375rem">2025-12-10</div></a>
-      <a href="/blog/ransomware-defense/" style="text-decoration:none;background:var(--ink-3);border:1px solid var(--ink-4);border-radius:8px;padding:0.875rem;display:block;transition:border-color 0.2s" onmouseover="this.style.borderColor='#FF444444'" onmouseout="this.style.borderColor='var(--ink-4)'"><div style="font-family:var(--font-body);font-size:0.575rem;color:var(--c-red);letter-spacing:0;margin-bottom:0.375rem">威脅分析</div><div style="font-size:0.8125rem;font-weight:600;color:var(--white);line-height:1.4">2026 年勒索軟體防禦完整策略</div><div style="font-size:0.7rem;color:var(--silver);margin-top:0.375rem">2025-11-28</div></a>
-      <a href="/blog/semi-e187-compliance/" style="text-decoration:none;background:var(--ink-3);border:1px solid var(--ink-4);border-radius:8px;padding:0.875rem;display:block;transition:border-color 0.2s" onmouseover="this.style.borderColor='#3DDC9744'" onmouseout="this.style.borderColor='var(--ink-4)'"><div style="font-family:var(--font-body);font-size:0.575rem;color:var(--c-green);letter-spacing:0;margin-bottom:0.375rem">合規</div><div style="font-size:0.8125rem;font-weight:600;color:var(--white);line-height:1.4">SEMI E187 半導體資安標準完整導入流程</div><div style="font-size:0.7rem;color:var(--silver);margin-top:0.375rem">2025-11-05</div></a>
-      <a href="/blog/social-engineering-attacks/" style="text-decoration:none;background:var(--ink-3);border:1px solid var(--ink-4);border-radius:8px;padding:0.875rem;display:block;transition:border-color 0.2s" onmouseover="this.style.borderColor='#FF444444'" onmouseout="this.style.borderColor='var(--ink-4)'"><div style="font-family:var(--font-body);font-size:0.575rem;color:var(--c-red);letter-spacing:0;margin-bottom:0.375rem">威脅分析</div><div style="font-size:0.8125rem;font-weight:600;color:var(--white);line-height:1.4">社交工程攻擊完全解析：AI 深偽新型威脅</div><div style="font-size:0.7rem;color:var(--silver);margin-top:0.375rem">2025-10-20</div></a>
-      <a href="/blog/ot-ics-security-guide/" style="text-decoration:none;background:var(--ink-3);border:1px solid var(--ink-4);border-radius:8px;padding:0.875rem;display:block;transition:border-color 0.2s" onmouseover="this.style.borderColor='#A78BFA44'" onmouseout="this.style.borderColor='var(--ink-4)'"><div style="font-family:var(--font-body);font-size:0.575rem;color:var(--c-violet);letter-spacing:0;margin-bottom:0.375rem">技術指南</div><div style="font-size:0.8125rem;font-weight:600;color:var(--white);line-height:1.4">OT/ICS 工控資安完全指南</div><div style="font-size:0.7rem;color:var(--silver);margin-top:0.375rem">2025-10-08</div></a>
-      <a href="/blog/iot-security-challenges/" style="text-decoration:none;background:var(--ink-3);border:1px solid var(--ink-4);border-radius:8px;padding:0.875rem;display:block;transition:border-color 0.2s" onmouseover="this.style.borderColor='#00C8C844'" onmouseout="this.style.borderColor='var(--ink-4)'"><div style="font-family:var(--font-body);font-size:0.575rem;color:var(--color-ink-2);letter-spacing:0;margin-bottom:0.375rem">技術指南</div><div style="font-size:0.8125rem;font-weight:600;color:var(--white);line-height:1.4">企業 IoT 資安挑戰與防禦策略</div><div style="font-size:0.7rem;color:var(--silver);margin-top:0.375rem">2025-09-15</div></a>
-      <a href="/blog/supply-chain-security/" style="text-decoration:none;background:var(--ink-3);border:1px solid var(--ink-4);border-radius:8px;padding:0.875rem;display:block;transition:border-color 0.2s" onmouseover="this.style.borderColor='#FF444444'" onmouseout="this.style.borderColor='var(--ink-4)'"><div style="font-family:var(--font-body);font-size:0.575rem;color:var(--c-red);letter-spacing:0;margin-bottom:0.375rem">威脅分析</div><div style="font-size:0.8125rem;font-weight:600;color:var(--white);line-height:1.4">軟體供應鏈攻擊：SolarWinds 到 XZ Utils</div><div style="font-size:0.7rem;color:var(--silver);margin-top:0.375rem">2025-09-02</div></a>
-      <a href="/blog/mfa-identity-security/" style="text-decoration:none;background:var(--ink-3);border:1px solid var(--ink-4);border-radius:8px;padding:0.875rem;display:block;transition:border-color 0.2s" onmouseover="this.style.borderColor='#00C8C844'" onmouseout="this.style.borderColor='var(--ink-4)'"><div style="font-family:var(--font-body);font-size:0.575rem;color:var(--color-ink-2);letter-spacing:0;margin-bottom:0.375rem">技術指南</div><div style="font-size:0.8125rem;font-weight:600;color:var(--white);line-height:1.4">多因素驗證（MFA）全解析：從 OTP 到無密碼</div><div style="font-size:0.7rem;color:var(--silver);margin-top:0.375rem">2025-08-18</div></a>
-      <a href="/blog/cloud-security-misconfigurations/" style="text-decoration:none;background:var(--ink-3);border:1px solid var(--ink-4);border-radius:8px;padding:0.875rem;display:block;transition:border-color 0.2s" onmouseover="this.style.borderColor='#3DDC9744'" onmouseout="this.style.borderColor='var(--ink-4)'"><div style="font-family:var(--font-body);font-size:0.575rem;color:var(--c-green);letter-spacing:0;margin-bottom:0.375rem">技術指南</div><div style="font-size:0.8125rem;font-weight:600;color:var(--white);line-height:1.4">雲端資安治理：常見設定錯誤與防範指南</div><div style="font-size:0.7rem;color:var(--silver);margin-top:0.375rem">2025-08-05</div></a>
-  </div>
-</div>
+</aside>
 
 <footer>
   <div class="footer-top">
@@ -344,5 +346,5 @@
 </footer>
 
 <script>const ro=new IntersectionObserver(e=>{e.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');ro.unobserve(e.target)}})},{threshold:0.08});document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));</script>
-<script>var _ls=Date.now();window.addEventListener("load",function(){var l=document.getElementById("page-loader");if(!l)return;var elapsed=Date.now()-_ls,wait=Math.max(0,800-elapsed);setTimeout(function(){l.classList.add("out");setTimeout(function(){l.remove()},520)},wait)});</script>
+<script>var _ls=Date.now();window.addEventListener("load",function(){var l=document.getElementById("page-loader");if(!l)return;var elapsed=Date.now()-_ls,wait=Math.max(0,250-elapsed);setTimeout(function(){l.classList.add("out");setTimeout(function(){l.remove()},520)},wait)});</script>
 </body></html>

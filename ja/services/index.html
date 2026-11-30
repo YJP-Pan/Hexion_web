@@ -29,7 +29,6 @@
   <meta name="twitter:description" content="Hexion Networks は統合コンサルティングを提供：ビジネス戦略・ブランドアドバイザリー・セキュリティ評価・コンプライアンス管理・デジタルトランスフォーメーション計画。" />
   <meta name="twitter:image" content="https://hexionnetworks.com/brand_assets/logo.png" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Hexion Networks","url":"https://hexionnetworks.com","logo":"https://hexionnetworks.com/brand_assets/logo.png","description":"Taiwan-based integrated consulting firm offering business strategy, brand advisory, security assessment, and LIONIC NGFW distribution.","address":{"@type":"PostalAddress","addressCountry":"TW","addressRegion":"Taiwan"},"sameAs":["https://hexionnetworks.com"]}</script>
-  <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&display=swap" rel="stylesheet" />
   <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/style.css" />
@@ -198,7 +197,6 @@
         </div>
       </div>
     </div>
-    <div class="nav-item" style="display:none"><a href="/ja/research/">調査・研究</a></div>
     <div class="nav-item"><a href="/ja/blog/">ブログ</a></div>
     <div class="nav-item"><a href="/ja/about/">会社概要</a></div>
   </div>
@@ -541,6 +539,6 @@
 </footer>
 
 <script>const ro=new IntersectionObserver(e=>{e.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');ro.unobserve(e.target)}})},{threshold:0.08});document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));</script>
-<script>var _ls=Date.now();window.addEventListener("load",function(){var l=document.getElementById("page-loader");if(!l)return;var elapsed=Date.now()-_ls,wait=Math.max(0,800-elapsed);setTimeout(function(){l.classList.add("out");setTimeout(function(){l.remove()},520)},wait)});</script>
+<script>var _ls=Date.now();window.addEventListener("load",function(){var l=document.getElementById("page-loader");if(!l)return;var elapsed=Date.now()-_ls,wait=Math.max(0,250-elapsed);setTimeout(function(){l.classList.add("out");setTimeout(function(){l.remove()},520)},wait)});</script>
 <script>(function(){var cv=document.getElementById('svcPC'),cx=cv.getContext('2d'),W,H,pts=[],raf,N=45,D=120,C=['rgba(250,88,34,','rgba(0,200,200,'];function rsz(){W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight;}function mk(){pts=[];for(var i=0;i<N;i++)pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4,r:Math.random()*1.5+.8,c:C[Math.random()<.7?0:1],a:Math.random()*.35+.2});}function draw(){cx.clearRect(0,0,W,H);for(var i=0;i<pts.length;i++){for(var j=i+1;j<pts.length;j++){var dx=pts[i].x-pts[j].x,dy=pts[i].y-pts[j].y,d=Math.sqrt(dx*dx+dy*dy);if(d<D){cx.beginPath();cx.strokeStyle='rgba(250,88,34,'+(1-d/D)*.14+')';cx.lineWidth=.6;cx.moveTo(pts[i].x,pts[i].y);cx.lineTo(pts[j].x,pts[j].y);cx.stroke();}}}pts.forEach(function(p){cx.beginPath();cx.arc(p.x,p.y,p.r,0,Math.PI*2);cx.fillStyle=p.c+p.a+')';cx.fill();p.x+=p.vx;p.y+=p.vy;if(p.x<-10)p.x=W+10;if(p.x>W+10)p.x=-10;if(p.y<-10)p.y=H+10;if(p.y>H+10)p.y=-10;});raf=requestAnimationFrame(draw);}rsz();mk();draw();window.addEventListener('resize',function(){cancelAnimationFrame(raf);rsz();mk();draw();});}());</script>
 </body></html>

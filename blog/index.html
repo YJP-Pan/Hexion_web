@@ -29,13 +29,12 @@
   <meta name="twitter:description" content="Hexion Networks 資安知識庫：深入解析 LIONIC NGFW、零信任架構、勒索軟體防禦、OT 資安、SEMI E187 合規等台灣企業最關心的資安議題。" />
   <meta name="twitter:image" content="https://hexionnetworks.com/brand_assets/logo.png" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"資安部落格 | NGFW · 零信任 · 台灣資安知識庫 — Hexion Networks","description":"Hexion Networks 資安知識庫：深入解析 LIONIC NGFW、零信任架構、勒索軟體防禦、OT 資安、SEMI E187 合規等台灣企業最關心的資安議題。","url":"https://hexionnetworks.com/blog/","inLanguage":"zh-TW","publisher":{"@type":"Organization","name":"Hexion Networks","url":"https://hexionnetworks.com"}}</script>
-  <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&display=swap" rel="stylesheet" />
   <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/style.css" />
   <style>
     .blog-filter-row{display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:2.5rem}
-    .filter-btn{padding:0.4rem 1rem;border-radius:100px;font-size:0.75rem;font-weight:600;border:1px solid color-mix(in oklch, var(--color-ink) 16%, transparent);color:var(--silver);background:var(--color-cotton);cursor:pointer;transition:all 0.2s;font-family:var(--font-body);letter-spacing:0}
+    .filter-btn{padding:0.4rem 1rem;border-radius:100px;font-size:0.75rem;font-weight:600;border:1px solid color-mix(in oklch, var(--color-ink) 16%, transparent);color:var(--silver);background:var(--color-cotton);cursor:pointer;transition:background-color 0.2s,border-color 0.2s,color 0.2s;font-family:var(--font-body);letter-spacing:0}
     .filter-btn:hover,.filter-btn.active{background:color-mix(in oklch, var(--color-accent) 10%, transparent);border-color:color-mix(in oklch, var(--color-accent) 35%, transparent);color:var(--color-accent-ink)}
     .blog-featured{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-bottom:3rem}
     @media(max-width:768px){.blog-featured{grid-template-columns:1fr}}
@@ -489,6 +488,6 @@ function filterBlog(cat, btn) {
   });
 }
 </script>
-<script>var _ls=Date.now();window.addEventListener("load",function(){var l=document.getElementById("page-loader");if(!l)return;var elapsed=Date.now()-_ls,wait=Math.max(0,800-elapsed);setTimeout(function(){l.classList.add("out");setTimeout(function(){l.remove()},520)},wait)});</script>
+<script>var _ls=Date.now();window.addEventListener("load",function(){var l=document.getElementById("page-loader");if(!l)return;var elapsed=Date.now()-_ls,wait=Math.max(0,250-elapsed);setTimeout(function(){l.classList.add("out");setTimeout(function(){l.remove()},520)},wait)});</script>
 <script>(function(){var cv=document.getElementById('blogPC'),cx=cv.getContext('2d'),W,H,pts=[],raf,N=45,D=120,C=['rgba(250,88,34,','rgba(0,200,200,'];function rsz(){W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight;}function mk(){pts=[];for(var i=0;i<N;i++)pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4,r:Math.random()*1.5+.8,c:C[Math.random()<.7?0:1],a:Math.random()*.35+.2});}function draw(){cx.clearRect(0,0,W,H);for(var i=0;i<pts.length;i++){for(var j=i+1;j<pts.length;j++){var dx=pts[i].x-pts[j].x,dy=pts[i].y-pts[j].y,d=Math.sqrt(dx*dx+dy*dy);if(d<D){cx.beginPath();cx.strokeStyle='rgba(250,88,34,'+(1-d/D)*.14+')';cx.lineWidth=.6;cx.moveTo(pts[i].x,pts[i].y);cx.lineTo(pts[j].x,pts[j].y);cx.stroke();}}}pts.forEach(function(p){cx.beginPath();cx.arc(p.x,p.y,p.r,0,Math.PI*2);cx.fillStyle=p.c+p.a+')';cx.fill();p.x+=p.vx;p.y+=p.vy;if(p.x<-10)p.x=W+10;if(p.x>W+10)p.x=-10;if(p.y<-10)p.y=H+10;if(p.y>H+10)p.y=-10;});raf=requestAnimationFrame(draw);}rsz();mk();draw();window.addEventListener('resize',function(){cancelAnimationFrame(raf);rsz();mk();draw();});}());</script>
 </body></html>
