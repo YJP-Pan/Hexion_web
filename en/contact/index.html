@@ -193,20 +193,25 @@
           <label class="form-label">Inquiry *</label>
           <select name="inquiry" class="form-select" required>
             <option value="">Please select</option>
-            <option>LIONIC NGFW Quote</option>
-            <option>TeamT5 Threat Intelligence</option>
-            <option>CyCraft AIR EDR</option>
-            <option>Endblock EDR</option>
-            <option>Business Strategy Consulting</option>
-            <option>Brand Consulting</option>
-            <option>Security Assessment</option>
-            <option>Compliance Management</option>
+            <optgroup label="Brand and marketing">
+              <option>Brand Consulting</option>
+              <option>SEO / GEO</option>
+              <option>Business Strategy Consulting</option>
+            </optgroup>
+            <optgroup label="Security products and services">
+              <option>LIONIC NGFW Quote</option>
+              <option>TeamT5 Threat Intelligence</option>
+              <option>CyCraft AIR EDR</option>
+              <option>Endblock EDR</option>
+              <option>Security Assessment</option>
+              <option>Compliance Management</option>
+            </optgroup>
             <option>Other</option>
           </select>
         </div>
         <div class="form-group">
           <label class="form-label">Message *</label>
-          <textarea name="message" class="form-textarea" placeholder="Please describe your needs, e.g. company size, current security challenges, budget range..." required></textarea>
+          <textarea name="message" class="form-textarea" placeholder="Tell us what you need, e.g. company size, the problem to solve (brand, marketing or security), budget range and timeline" required></textarea>
         </div>
         <button type="submit" id="submitBtn" class="btn btn-orange" style="width:100%;justify-content:center;padding:0.875rem;font-size:0.9375rem">
           Send Message
@@ -298,5 +303,6 @@ async function handleSubmit(e) {
 
 
 
+<script data-topic-prefill>(function(){var t=new URLSearchParams(location.search).get('topic');var M={"marketing":["Brand Consulting","I would like to talk about brand and marketing work."],"seo":["SEO / GEO","I would like to know more about SEO / GEO."]};if(!t||!M[t])return;var f=document.getElementById('contactForm');if(!f)return;var s=f.querySelector('select[name="inquiry"]');if(s){for(var i=0;i<s.options.length;i++){if(s.options[i].text===M[t][0]){s.selectedIndex=i;break;}}}var m=f.querySelector('textarea[name="message"]');if(m&&!m.value)m.value=M[t][1];})();</script>
 <script data-quote-prefill>(function(){var q=new URLSearchParams(location.search).get('product');if(!q)return;var f=document.getElementById('contactForm');if(!f)return;var s=f.querySelector('select[name="inquiry"]');if(s){for(var i=0;i<s.options.length;i++){if(/LIONIC/.test(s.options[i].text)){s.selectedIndex=i;break;}}}var t=f.querySelector('textarea[name="message"]');var name=q==='LIONIC'?'LIONIC':'LIONIC '+q;if(t&&!t.value)t.value="I would like a quote for __N__.".replace('__N__',name);var sub=f.querySelector('input[name="subject"]');if(sub)sub.value=sub.value+' - '+name;})();</script>
 </body></html>

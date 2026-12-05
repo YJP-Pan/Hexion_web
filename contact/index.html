@@ -194,20 +194,25 @@
           <label class="form-label">諮詢項目 *</label>
           <select name="inquiry" class="form-select" required>
             <option value="">請選擇</option>
-            <option>LIONIC NGFW 設備報價</option>
-            <option>TeamT5 威脅情報</option>
-            <option>奧義智慧 CyCraft EDR</option>
-            <option>Endblock EDR</option>
-            <option>商業策略顧問</option>
-            <option>品牌顧問服務</option>
-            <option>資安評估</option>
-            <option>合規管理</option>
+            <optgroup label="品牌與行銷">
+              <option>品牌顧問服務</option>
+              <option>SEO / GEO 搜尋優化</option>
+              <option>商業策略顧問</option>
+            </optgroup>
+            <optgroup label="資安產品與服務">
+              <option>LIONIC NGFW 設備報價</option>
+              <option>TeamT5 威脅情報</option>
+              <option>奧義智慧 CyCraft EDR</option>
+              <option>Endblock EDR</option>
+              <option>資安評估</option>
+              <option>合規管理</option>
+            </optgroup>
             <option>其他</option>
           </select>
         </div>
         <div class="form-group">
           <label class="form-label">訊息內容 *</label>
-          <textarea name="message" class="form-textarea" placeholder="請描述您的需求，例如：公司規模、目前資安痛點、預算範圍等..." required></textarea>
+          <textarea name="message" class="form-textarea" placeholder="請描述您的需求，例如：公司規模、想解決的問題（品牌、行銷或資安）、預算範圍與時程" required></textarea>
         </div>
         <button type="submit" id="submitBtn" class="btn btn-orange" style="width:100%;justify-content:center;padding:0.875rem;font-size:0.9375rem">
           送出訊息
@@ -306,5 +311,6 @@ async function handleSubmit(e) {
 
 
 
+<script data-topic-prefill>(function(){var t=new URLSearchParams(location.search).get('topic');var M={"marketing":["品牌顧問服務","我想了解品牌與行銷的合作方式。"],"seo":["SEO / GEO 搜尋優化","我想了解 SEO / GEO 搜尋優化。"]};if(!t||!M[t])return;var f=document.getElementById('contactForm');if(!f)return;var s=f.querySelector('select[name="inquiry"]');if(s){for(var i=0;i<s.options.length;i++){if(s.options[i].text===M[t][0]){s.selectedIndex=i;break;}}}var m=f.querySelector('textarea[name="message"]');if(m&&!m.value)m.value=M[t][1];})();</script>
 <script data-quote-prefill>(function(){var q=new URLSearchParams(location.search).get('product');if(!q)return;var f=document.getElementById('contactForm');if(!f)return;var s=f.querySelector('select[name="inquiry"]');if(s){for(var i=0;i<s.options.length;i++){if(/LIONIC/.test(s.options[i].text)){s.selectedIndex=i;break;}}}var t=f.querySelector('textarea[name="message"]');var name=q==='LIONIC'?'LIONIC':'LIONIC '+q;if(t&&!t.value)t.value="我想詢問 __N__ 的報價。".replace('__N__',name);var sub=f.querySelector('input[name="subject"]');if(sub)sub.value=sub.value+' - '+name;})();</script>
 </body></html>

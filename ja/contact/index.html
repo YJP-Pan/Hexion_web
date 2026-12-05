@@ -193,20 +193,25 @@
           <label class="form-label">お問い合わせ内容 *</label>
           <select name="inquiry" class="form-select" required>
             <option value="">選択してください</option>
-            <option>LIONIC NGFW お見積り</option>
-            <option>TeamT5 脅威インテリジェンス</option>
-            <option>CyCraft AIR EDR</option>
-            <option>Endblock EDR</option>
-            <option>ビジネス戦略コンサルティング</option>
-            <option>ブランドコンサルティング</option>
-            <option>セキュリティ評価</option>
-            <option>コンプライアンス管理</option>
+            <optgroup label="ブランド・マーケティング">
+              <option>ブランドコンサルティング</option>
+              <option>SEO / GEO 対策</option>
+              <option>ビジネス戦略コンサルティング</option>
+            </optgroup>
+            <optgroup label="セキュリティ製品・サービス">
+              <option>LIONIC NGFW お見積り</option>
+              <option>TeamT5 脅威インテリジェンス</option>
+              <option>CyCraft AIR EDR</option>
+              <option>Endblock EDR</option>
+              <option>セキュリティ評価</option>
+              <option>コンプライアンス管理</option>
+            </optgroup>
             <option>その他</option>
           </select>
         </div>
         <div class="form-group">
           <label class="form-label">メッセージ *</label>
-          <textarea name="message" class="form-textarea" placeholder="ご要件をお聞かせください（例：会社規模、現在のセキュリティ課題、予算規模など）" required></textarea>
+          <textarea name="message" class="form-textarea" placeholder="ご要件をお聞かせください（例：会社規模、解決したい課題（ブランド・マーケティング・セキュリティ）、予算規模とスケジュール）" required></textarea>
         </div>
         <button type="submit" id="submitBtn" class="btn btn-orange" style="width:100%;justify-content:center;padding:0.875rem;font-size:0.9375rem">
           送信する
@@ -298,5 +303,6 @@ async function handleSubmit(e) {
 
 
 
+<script data-topic-prefill>(function(){var t=new URLSearchParams(location.search).get('topic');var M={"marketing":["ブランドコンサルティング","ブランド・マーケティングについて相談したいです。"],"seo":["SEO / GEO 対策","SEO / GEO 対策について知りたいです。"]};if(!t||!M[t])return;var f=document.getElementById('contactForm');if(!f)return;var s=f.querySelector('select[name="inquiry"]');if(s){for(var i=0;i<s.options.length;i++){if(s.options[i].text===M[t][0]){s.selectedIndex=i;break;}}}var m=f.querySelector('textarea[name="message"]');if(m&&!m.value)m.value=M[t][1];})();</script>
 <script data-quote-prefill>(function(){var q=new URLSearchParams(location.search).get('product');if(!q)return;var f=document.getElementById('contactForm');if(!f)return;var s=f.querySelector('select[name="inquiry"]');if(s){for(var i=0;i<s.options.length;i++){if(/LIONIC/.test(s.options[i].text)){s.selectedIndex=i;break;}}}var t=f.querySelector('textarea[name="message"]');var name=q==='LIONIC'?'LIONIC':'LIONIC '+q;if(t&&!t.value)t.value="__N__ のお見積りをお願いします。".replace('__N__',name);var sub=f.querySelector('input[name="subject"]');if(sub)sub.value=sub.value+' - '+name;})();</script>
 </body></html>
