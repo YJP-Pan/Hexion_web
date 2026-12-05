@@ -56,7 +56,7 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-78TQ277930');
+  if(/(^|.)hexionnetworks.com$/.test(location.hostname)){gtag('config','G-78TQ277930');document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'',m=/line.me|lin.ee/.test(h)?'line':/^mailto:/.test(h)?'email':/^tel:/.test(h)?'phone':'';if(m)gtag('event','contact_click',{method:m});},true);}
 </script>
 <script src="/lang.js"></script>
 </head>
@@ -152,8 +152,7 @@
       <span class="prod-hero-badge-dot" style="background:var(--c-red);box-shadow:none"></span>
       EDR · ENDPOINT
     </div>
-    <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap">FortiEDR</h1>
-    <div class="prod-hero-title">FortiEDR<br><span class="accent" style="color:var(--c-red);font-size:0.6em;letter-spacing:0">端點智慧防護</span></div>
+    <h1 class="prod-hero-title">FortiEDR<br><span class="accent" style="color:var(--c-red);font-size:0.6em;letter-spacing:0">端點智慧防護</span></h1>
     <p class="prod-hero-tagline">感染前預防與感染後即時遏制，最大限度縮短威脅停留時間。</p>
     <p class="prod-hero-desc">FortiEDR 以機器學習偵測未知惡意程式，在執行前阻斷感染鏈；感染後毫秒級自動隔離端點、切斷橫向移動。自動化 Playbook 回應降低 SOC 分析師負擔，完整攻擊路徑視覺化加速事後鑑識。</p>
     <div style="margin-top:1.75rem;margin-bottom:1.5rem;background:color-mix(in oklch, var(--c-red) 6%, transparent);border:1px solid color-mix(in oklch, var(--c-red) 25%, transparent);border-radius:10px;padding:1rem 1.25rem">

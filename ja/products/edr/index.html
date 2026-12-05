@@ -131,7 +131,7 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-78TQ277930');
+  if(/(^|.)hexionnetworks.com$/.test(location.hostname)){gtag('config','G-78TQ277930');document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'',m=/line.me|lin.ee/.test(h)?'line':/^mailto:/.test(h)?'email':/^tel:/.test(h)?'phone':'';if(m)gtag('event','contact_click',{method:m});},true);}
 </script>
 <script src="/lang.js"></script>
 
@@ -240,8 +240,7 @@
       <span class="edr-hero-badge-dot"></span>
       エンドポイント検出・応答
     </div>
-    <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap">エンドポイント検知・対応（EDR）</h1>
-    <div class="prod-hero-title">EDR<br><span class="accent" style="color:var(--c-green)">エンドポイント検出・応答</span></div>
+    <h1 class="prod-hero-title">EDR<br><span class="accent" style="color:var(--c-green)">エンドポイント検出・応答</span></h1>
     <p class="prod-hero-tagline">攻撃が境界を突破したとき、EDR が最後の防衛線となります。</p>
     <p class="prod-hero-desc">従来のウイルス対策はファイルレス攻撃・横断移動・メモリインジェクションに無力です。EDR はエンドポイントの行動を継続的に監視し、脅威をリアルタイムで検出・隔離・応答 — 被害が生じる前に対処し、攻撃の影響範囲を最小化します。Hexion Networks は3種類の EDR ソリューションを提供し、お客様の規模と要件に正確に適合させます。</p>
     <div style="display:flex;gap:1rem;margin-top:2rem;flex-wrap:wrap">

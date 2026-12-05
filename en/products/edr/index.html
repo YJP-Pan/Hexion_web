@@ -131,7 +131,7 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-78TQ277930');
+  if(/(^|.)hexionnetworks.com$/.test(location.hostname)){gtag('config','G-78TQ277930');document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'',m=/line.me|lin.ee/.test(h)?'line':/^mailto:/.test(h)?'email':/^tel:/.test(h)?'phone':'';if(m)gtag('event','contact_click',{method:m});},true);}
 </script>
 <script src="/lang.js"></script>
 
@@ -240,8 +240,7 @@
       <span class="edr-hero-badge-dot"></span>
       ENDPOINT DETECTION &amp; RESPONSE
     </div>
-    <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap">Endpoint Detection & Response</h1>
-    <div class="prod-hero-title">EDR<br><span class="accent" style="color:var(--c-green)">Endpoint Detection &amp; Response</span></div>
+    <h1 class="prod-hero-title">EDR<br><span class="accent" style="color:var(--c-green)">Endpoint Detection &amp; Response</span></h1>
     <p class="prod-hero-tagline">When an attack breaches the perimeter, EDR is the last line of defense.</p>
     <p class="prod-hero-desc">Traditional antivirus is powerless against fileless attacks, lateral movement, and memory injection. EDR continuously monitors endpoint behavior, detecting, isolating, and responding to threats in real time — before they cause damage — minimizing the blast radius of any attack. Hexion Networks offers three EDR solutions, precisely matched to your scale and requirements.</p>
     <div style="display:flex;gap:1rem;margin-top:2rem;flex-wrap:wrap">

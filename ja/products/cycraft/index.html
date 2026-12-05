@@ -40,7 +40,7 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-78TQ277930');
+  if(/(^|.)hexionnetworks.com$/.test(location.hostname)){gtag('config','G-78TQ277930');document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'',m=/line.me|lin.ee/.test(h)?'line':/^mailto:/.test(h)?'email':/^tel:/.test(h)?'phone':'';if(m)gtag('event','contact_click',{method:m});},true);}
 </script>
 <script src="/lang.js"></script>
 
@@ -148,8 +148,7 @@
       <span class="prod-hero-badge-dot" style="background:var(--color-paper-3);box-shadow:none"></span>
       AI 搭載
     </div>
-    <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap">CyCraft AI SOC</h1>
-    <div class="prod-hero-title">CyCraft<br><span class="accent" style="color:var(--color-ink-2)">AIR プラットフォーム</span></div>
+    <h1 class="prod-hero-title">CyCraft<br><span class="accent" style="color:var(--color-ink-2)">AIR プラットフォーム</span></h1>
     <p class="prod-hero-tagline">AI 自動セキュリティ調査 — SOC 効率を飛躍的に高める。</p>
     <p class="prod-hero-desc">CyCraft Technology の AI 駆動型自動セキュリティプラットフォームは、従来 4 時間かかっていたインシデント調査を 20 分に圧縮します。CyCraft AIR はエンドポイントの完全な可視化・AI 攻撃チェーン再構築・根本原因分析を提供 — リソースの限られた IT チームでも完全な SOC 機能を構築できます。</p>
     <div style="display:flex;gap:1rem;margin-top:2rem;flex-wrap:wrap">

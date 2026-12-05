@@ -55,7 +55,7 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-78TQ277930');
+  if(/(^|.)hexionnetworks.com$/.test(location.hostname)){gtag('config','G-78TQ277930');document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'',m=/line.me|lin.ee/.test(h)?'line':/^mailto:/.test(h)?'email':/^tel:/.test(h)?'phone':'';if(m)gtag('event','contact_click',{method:m});},true);}
 </script>
 <script src="/lang.js"></script>
 </head>
@@ -150,8 +150,7 @@
       <span class="prod-hero-badge-dot" style="background:var(--c-red);box-shadow:none"></span>
       NGFW・エンタープライズ
     </div>
-    <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap">FortiGate NGFW</h1>
-    <div class="prod-hero-title">FortiGate NGFW<br><span style="color:var(--c-red);font-size:0.6em">FortiOS 搭載</span></div>
+    <h1 class="prod-hero-title">FortiGate NGFW<br><span style="color:var(--c-red);font-size:0.6em">FortiOS 搭載</span></h1>
     <p class="prod-hero-tagline">世界No.1 NGFWブランド、企業のエンドツーエンドセキュリティを実現。</p>
     <p class="prod-hero-desc">FortiGate次世代ファイアウォールはFortiOSを搭載し、ファイアウォール・VPN・SD-WAN・ZTNAを単一プラットフォームに統合。専用SPUセキュリティプロセッサーにより、デスクトップからラックマウント型まで5Gbpsから400+Gbpsのスループットを実現。FortiGuard AI脅威インテリジェンスによるリアルタイム保護。</p>
     <div style="margin-top:1.75rem;margin-bottom:1.5rem;background:color-mix(in oklch, var(--c-red) 6%, transparent);border:1px solid color-mix(in oklch, var(--c-red) 25%, transparent);border-radius:10px;padding:1rem 1.25rem">

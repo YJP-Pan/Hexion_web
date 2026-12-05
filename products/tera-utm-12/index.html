@@ -45,7 +45,7 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-78TQ277930');
+  if(/(^|.)hexionnetworks.com$/.test(location.hostname)){gtag('config','G-78TQ277930');document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'',m=/line.me|lin.ee/.test(h)?'line':/^mailto:/.test(h)?'email':/^tel:/.test(h)?'phone':'';if(m)gtag('event','contact_click',{method:m});},true);}
 </script>
 <script src="/lang.js"></script>
 
@@ -154,8 +154,7 @@
       <span class="prod-hero-badge-dot" style="background:var(--color-accent);box-shadow:none"></span>
       UTM · OT EDITION
     </div>
-    <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap">Tera-UTM 12</h1>
-    <div class="prod-hero-title">Tera-UTM 12<br><span class="accent" style="color:var(--color-accent-ink);font-size:0.6em;letter-spacing:0">LIONIC DPI 驅動</span></div>
+    <h1 class="prod-hero-title">Tera-UTM 12<br><span class="accent" style="color:var(--color-accent-ink);font-size:0.6em;letter-spacing:0">LIONIC DPI 驅動</span></h1>
     <p class="prod-hero-tagline">工業級多重網路安全過濾器，ICS/OT 協議偵測，Hardware Bypass 確保產線不中斷</p>
     <p class="prod-hero-desc">Tera-UTM 12 為工業與 OT 環境設計，搭載 LIONIC DPI 引擎，提供 890 Mbps 防護吞吐量，支援 1×GbE WAN + 1×GbE LAN 網路介面，整合 ICS/OT 協議偵測（Modbus、DNP3），並支援 Hardware Bypass 確保工控系統不受影響。</p>
     <div style="display:flex;gap:1rem;margin-top:2rem;flex-wrap:wrap">

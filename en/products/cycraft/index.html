@@ -40,7 +40,7 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-78TQ277930');
+  if(/(^|.)hexionnetworks.com$/.test(location.hostname)){gtag('config','G-78TQ277930');document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'',m=/line.me|lin.ee/.test(h)?'line':/^mailto:/.test(h)?'email':/^tel:/.test(h)?'phone':'';if(m)gtag('event','contact_click',{method:m});},true);}
 </script>
 <script src="/lang.js"></script>
 
@@ -148,8 +148,7 @@
       <span class="prod-hero-badge-dot" style="background:var(--color-paper-3);box-shadow:none"></span>
       AI-POWERED
     </div>
-    <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap">CyCraft AI SOC</h1>
-    <div class="prod-hero-title">CyCraft<br><span class="accent" style="color:var(--color-ink-2)">AIR Platform</span></div>
+    <h1 class="prod-hero-title">CyCraft<br><span class="accent" style="color:var(--color-ink-2)">AIR Platform</span></h1>
     <p class="prod-hero-tagline">AI-automated security investigation — multiply your SOC efficiency.</p>
     <p class="prod-hero-desc">CyCraft Technology's AI-driven automated security platform compresses what once took 4 hours of incident investigation down to 20 minutes. CyCraft AIR provides full endpoint visibility, AI attack chain reconstruction, and root cause analysis — enabling even resource-limited IT teams to build complete SOC capabilities.</p>
     <div style="display:flex;gap:1rem;margin-top:2rem;flex-wrap:wrap">

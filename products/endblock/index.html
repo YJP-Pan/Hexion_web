@@ -40,7 +40,7 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-78TQ277930');
+  if(/(^|.)hexionnetworks.com$/.test(location.hostname)){gtag('config','G-78TQ277930');document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'',m=/line.me|lin.ee/.test(h)?'line':/^mailto:/.test(h)?'email':/^tel:/.test(h)?'phone':'';if(m)gtag('event','contact_click',{method:m});},true);}
 </script>
 <script src="/lang.js"></script>
 
@@ -149,8 +149,7 @@
       <span class="prod-hero-badge-dot" style="background:var(--c-violet);box-shadow:none"></span>
       ENDPOINT GUARD
     </div>
-    <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap">Endblock</h1>
-    <div class="prod-hero-title">Endblock<br><span class="accent" style="color:var(--c-violet)">Enterprise EDR</span></div>
+    <h1 class="prod-hero-title">Endblock<br><span class="accent" style="color:var(--c-violet)">Enterprise EDR</span></h1>
     <p class="prod-hero-tagline">行為式防護，讓勒索軟體在執行前就被阻斷。</p>
     <p class="prod-hero-desc">Endblock EDR 以超輕量代理程式（&lt; 1% CPU 佔用）結合即時行為分析引擎，不依賴病毒碼更新即可阻斷最新的勒索軟體、無檔案攻擊與橫向移動威脅，是中小企業建立企業級防護能力的最佳選擇。</p>
     <div style="display:flex;gap:1rem;margin-top:2rem;flex-wrap:wrap">

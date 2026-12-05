@@ -45,7 +45,7 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-78TQ277930');
+  if(/(^|.)hexionnetworks.com$/.test(location.hostname)){gtag('config','G-78TQ277930');document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'',m=/line.me|lin.ee/.test(h)?'line':/^mailto:/.test(h)?'email':/^tel:/.test(h)?'phone':'';if(m)gtag('event','contact_click',{method:m});},true);}
 </script>
 <script src="/lang.js"></script>
 
@@ -154,8 +154,7 @@
       <span class="prod-hero-badge-dot" style="background:var(--color-accent);box-shadow:none"></span>
       NGFW · NEXT-GEN FIREWALL
     </div>
-    <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap">Lionfilter 200</h1>
-    <div class="prod-hero-title">Lionfilter 200<br><span class="accent" style="color:var(--color-accent-ink);font-size:0.6em;letter-spacing:0">LIONIC DPI · Next-Gen Firewall</span></div>
+    <h1 class="prod-hero-title">Lionfilter 200<br><span class="accent" style="color:var(--color-accent-ink);font-size:0.6em;letter-spacing:0">LIONIC DPI · Next-Gen Firewall</span></h1>
     <p class="prod-hero-tagline">10G 高速 NGFW，整合 AI 防護、VPN 與 LTE 備援</p>
     <p class="prod-hero-desc">LionFilter 200 是 LIONIC 旗艦次世代防火牆，配備 1 個 10G WAN 與 4 個 2.5G LAN 高速連網埠，防護吞吐量達 4 Gbps。整合雲端 AI 零時差病毒偵測、IPSec Site-to-Site VPN、WireGuard VPN、LTE 備援及 HA 高可用性備援，並提供上網行為管理與智慧 QoS 頻寬調配。</p>
     <div style="display:flex;gap:1rem;margin-top:2rem;flex-wrap:wrap">

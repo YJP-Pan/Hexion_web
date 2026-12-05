@@ -40,7 +40,7 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-78TQ277930');
+  if(/(^|.)hexionnetworks.com$/.test(location.hostname)){gtag('config','G-78TQ277930');document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'',m=/line.me|lin.ee/.test(h)?'line':/^mailto:/.test(h)?'email':/^tel:/.test(h)?'phone':'';if(m)gtag('event','contact_click',{method:m});},true);}
 </script>
 <script src="/lang.js"></script>
 
@@ -148,8 +148,7 @@
       <span class="prod-hero-badge-dot" style="background:var(--c-violet);box-shadow:none"></span>
       エンドポイント防御
     </div>
-    <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap">Endblock</h1>
-    <div class="prod-hero-title">Endblock<br><span class="accent" style="color:var(--c-violet)">企業向け EDR</span></div>
+    <h1 class="prod-hero-title">Endblock<br><span class="accent" style="color:var(--c-violet)">企業向け EDR</span></h1>
     <p class="prod-hero-tagline">行動保護 — ランサムウェアを実行前にブロック。</p>
     <p class="prod-hero-desc">Endblock EDR は超軽量エージェント（CPU 使用率 1% 未満）とリアルタイム行動分析エンジンを組み合わせています。シグネチャの更新に依存せず、最新のランサムウェア・ファイルレス攻撃・横断移動の脅威をブロック — エンタープライズグレードの保護を構築したい中小企業に最適です。</p>
     <div style="display:flex;gap:1rem;margin-top:2rem;flex-wrap:wrap">

@@ -39,7 +39,7 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-78TQ277930');
+  if(/(^|.)hexionnetworks.com$/.test(location.hostname)){gtag('config','G-78TQ277930');document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'',m=/line.me|lin.ee/.test(h)?'line':/^mailto:/.test(h)?'email':/^tel:/.test(h)?'phone':'';if(m)gtag('event','contact_click',{method:m});},true);}
 </script>
 <script src="/lang.js"></script>
 
@@ -147,8 +147,7 @@
       <span class="prod-hero-badge-dot" style="background:var(--c-blue);box-shadow:none"></span>
       EXTENDED DETECTION &amp; RESPONSE
     </div>
-    <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap">Microsoft Defender XDR</h1>
-    <div class="prod-hero-title">Microsoft<br><span class="accent" style="color:var(--c-blue)">Defender XDR</span></div>
+    <h1 class="prod-hero-title">Microsoft<br><span class="accent" style="color:var(--c-blue)">Defender XDR</span></h1>
     <p class="prod-hero-tagline">Unified XDR protection across endpoints, email, identity, and cloud apps — with AI-powered investigation that leaves threats nowhere to hide.</p>
     <p class="prod-hero-desc">Microsoft Defender XDR brings together Defender for Endpoint, Defender for Office 365, Defender for Identity, and Defender for Cloud Apps in a single console — delivering cross-domain attack-chain correlation, automated incident response, and dramatically reduced MTTD and MTTR.</p>
     <div style="display:flex;gap:1rem;margin-top:2rem;flex-wrap:wrap">

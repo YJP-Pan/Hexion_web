@@ -45,7 +45,7 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-78TQ277930');
+  if(/(^|.)hexionnetworks.com$/.test(location.hostname)){gtag('config','G-78TQ277930');document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'',m=/line.me|lin.ee/.test(h)?'line':/^mailto:/.test(h)?'email':/^tel:/.test(h)?'phone':'';if(m)gtag('event','contact_click',{method:m});},true);}
 </script>
 <script src="/lang.js"></script>
 
@@ -154,8 +154,7 @@
       <span class="prod-hero-badge-dot" style="background:var(--color-accent);box-shadow:none"></span>
       UTM · SMB EDITION
     </div>
-    <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap">Pico-UTM 100</h1>
-    <div class="prod-hero-title">Pico-UTM 100<br><span class="accent" style="color:var(--color-accent-ink);font-size:0.6em;letter-spacing:0">LIONIC DPI 驅動</span></div>
+    <h1 class="prod-hero-title">Pico-UTM 100<br><span class="accent" style="color:var(--color-accent-ink);font-size:0.6em;letter-spacing:0">LIONIC DPI 驅動</span></h1>
     <p class="prod-hero-tagline">專為小型辦公室、工作室及家庭設計的 UTM 網路安全設備。</p>
     <p class="prod-hero-desc">Pico-UTM 100 採用 LIONIC 深度封包檢測（DPI）技術，提供病毒防護、入侵偵測、上網安全及防火牆全方位企業級防護。</p>
     <div style="margin-top:1.75rem;margin-bottom:1.5rem;background:color-mix(in oklch, var(--color-accent) 6%, transparent);border:1px solid color-mix(in oklch, var(--color-accent) 25%, transparent);border-radius:10px;padding:1rem 1.25rem">

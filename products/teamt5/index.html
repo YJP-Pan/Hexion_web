@@ -39,7 +39,7 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-78TQ277930');
+  if(/(^|.)hexionnetworks.com$/.test(location.hostname)){gtag('config','G-78TQ277930');document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'',m=/line.me|lin.ee/.test(h)?'line':/^mailto:/.test(h)?'email':/^tel:/.test(h)?'phone':'';if(m)gtag('event','contact_click',{method:m});},true);}
 </script>
 <script src="/lang.js"></script>
 
@@ -148,8 +148,7 @@
       <span class="prod-hero-badge-dot" style="background:var(--color-paper-3);box-shadow:none"></span>
       APT INTELLIGENCE PLATFORM
     </div>
-    <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap">TeamT5</h1>
-    <div class="prod-hero-title">TeamT5<br><span class="accent" style="color:var(--color-ink-2)">ThreatVision</span></div>
+    <h1 class="prod-hero-title">TeamT5<br><span class="accent" style="color:var(--color-ink-2)">ThreatVision</span></h1>
     <p class="prod-hero-tagline">亞太最深入的 APT 威脅情報，讓您的安全團隊永遠超前威脅一步。</p>
     <p class="prod-hero-desc">深耕亞太地區 APT 研究超過 10 年，TeamT5 提供針對台灣半導體、金融、政府產業的精準威脅情報，協助企業識別 APT41、Lazarus、Volt Typhoon 等高級威脅組織的攻擊跡象。</p>
     <div style="display:flex;gap:1rem;margin-top:2rem;flex-wrap:wrap">

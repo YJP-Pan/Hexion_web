@@ -56,7 +56,7 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-78TQ277930');
+  if(/(^|.)hexionnetworks.com$/.test(location.hostname)){gtag('config','G-78TQ277930');document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'',m=/line.me|lin.ee/.test(h)?'line':/^mailto:/.test(h)?'email':/^tel:/.test(h)?'phone':'';if(m)gtag('event','contact_click',{method:m});},true);}
 </script>
 <script src="/lang.js"></script>
 </head>
@@ -152,8 +152,7 @@
       <span class="prod-hero-badge-dot" style="background:var(--c-red);box-shadow:none"></span>
       NGFW · ENTERPRISE
     </div>
-    <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap">FortiGate NGFW</h1>
-    <div class="prod-hero-title">FortiGate NGFW<br><span class="accent" style="color:var(--c-red);font-size:0.6em;letter-spacing:0">FortiOS 驅動</span></div>
+    <h1 class="prod-hero-title">FortiGate NGFW<br><span class="accent" style="color:var(--c-red);font-size:0.6em;letter-spacing:0">FortiOS 驅動</span></h1>
     <p class="prod-hero-tagline">全球第一 NGFW 品牌，為企業提供端到端的完整安全防護。</p>
     <p class="prod-hero-desc">FortiGate 次世代防火牆搭載 FortiOS，整合防火牆、VPN、SD-WAN、ZTNA 於單一平台。專用 SPU 安全處理器加速吞吐量，從桌面型到機架型提供 5 Gbps 至 400+ Gbps 效能，搭配 FortiGuard AI 威脅情報即時防護。</p>
     <div style="margin-top:1.75rem;margin-bottom:1.5rem;background:color-mix(in oklch, var(--c-red) 6%, transparent);border:1px solid color-mix(in oklch, var(--c-red) 25%, transparent);border-radius:10px;padding:1rem 1.25rem">

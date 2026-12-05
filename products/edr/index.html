@@ -131,7 +131,7 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-78TQ277930');
+  if(/(^|.)hexionnetworks.com$/.test(location.hostname)){gtag('config','G-78TQ277930');document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'',m=/line.me|lin.ee/.test(h)?'line':/^mailto:/.test(h)?'email':/^tel:/.test(h)?'phone':'';if(m)gtag('event','contact_click',{method:m});},true);}
 </script>
 <script src="/lang.js"></script>
 
@@ -241,8 +241,7 @@
       <span class="edr-hero-badge-dot"></span>
       ENDPOINT DETECTION & RESPONSE
     </div>
-    <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap">端點偵測回應 EDR 方案</h1>
-    <div class="prod-hero-title">EDR<br><span class="accent" style="color:var(--c-green)">端點偵測回應</span></div>
+    <h1 class="prod-hero-title">EDR<br><span class="accent" style="color:var(--c-green)">端點偵測回應</span></h1>
     <p class="prod-hero-tagline">當攻擊突破邊界，EDR 是最後一道防線。</p>
     <p class="prod-hero-desc">傳統防毒軟體對無檔案攻擊、橫向移動、記憶體注入束手無策。EDR 持續監控端點行為，在威脅造成損害前即時偵測、隔離、回應——將攻擊影響範圍降至最低。Hexion Networks 代理三大 EDR 方案，依需求規模精準配置。</p>
     <div style="display:flex;gap:1rem;margin-top:2rem;flex-wrap:wrap">

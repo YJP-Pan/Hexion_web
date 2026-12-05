@@ -45,7 +45,7 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-78TQ277930');
+  if(/(^|.)hexionnetworks.com$/.test(location.hostname)){gtag('config','G-78TQ277930');document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'',m=/line.me|lin.ee/.test(h)?'line':/^mailto:/.test(h)?'email':/^tel:/.test(h)?'phone':'';if(m)gtag('event','contact_click',{method:m});},true);}
 </script>
 <script src="/lang.js"></script>
 
@@ -153,8 +153,7 @@
       <span class="prod-hero-badge-dot" style="background:var(--color-paper-3);box-shadow:none"></span>
       UTM・IoT エディション
     </div>
-    <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap">Ark-UTM 16</h1>
-    <div class="prod-hero-title">Ark-UTM 16<br><span class="accent" style="color:var(--color-ink-2);font-size:0.6em;letter-spacing:0">高可用性デュアルユニット UTM</span></div>
+    <h1 class="prod-hero-title">Ark-UTM 16<br><span class="accent" style="color:var(--color-ink-2);font-size:0.6em;letter-spacing:0">高可用性デュアルユニット UTM</span></h1>
     <p class="prod-hero-tagline">HA 高可用性冗長化によるエンタープライズ・IoT ネットワークセキュリティソリューション</p>
     <p class="prod-hero-desc">Ark-UTM 16 は LIONIC の特許 DPI 技術を採用し、ウイルス対策・侵入対策・Web 脅威対策・DoS 対策・ファイアウォールを統合。HA に対応し、障害時はスタンバイ機が引き継いでネットワーク接続を維持します。SSL/TLS 暗号化トラフィックスキャンと VLAN ネットワーク分割、CMS 集中管理に対応。</p>
     <div style="display:flex;gap:1rem;margin-top:2rem;flex-wrap:wrap">

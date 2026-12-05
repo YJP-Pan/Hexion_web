@@ -45,7 +45,7 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-78TQ277930');
+  if(/(^|.)hexionnetworks.com$/.test(location.hostname)){gtag('config','G-78TQ277930');document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'',m=/line.me|lin.ee/.test(h)?'line':/^mailto:/.test(h)?'email':/^tel:/.test(h)?'phone':'';if(m)gtag('event','contact_click',{method:m});},true);}
 </script>
 <script src="/lang.js"></script>
 
@@ -154,8 +154,7 @@
       <span class="prod-hero-badge-dot" style="background:var(--color-paper-3);box-shadow:none"></span>
       UTM · IoT EDITION
     </div>
-    <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap">Ark-UTM 16</h1>
-    <div class="prod-hero-title">Ark-UTM 16<br><span class="accent" style="color:var(--color-ink-2);font-size:0.6em;letter-spacing:0">高可用性雙機備援 UTM</span></div>
+    <h1 class="prod-hero-title">Ark-UTM 16<br><span class="accent" style="color:var(--color-ink-2);font-size:0.6em;letter-spacing:0">高可用性雙機備援 UTM</span></h1>
     <p class="prod-hero-tagline">具備 HA 高可用性備援的企業與 IoT 網路安全解決方案</p>
     <p class="prod-hero-desc">Ark-UTM 16 採用 LIONIC 專利 DPI 技術，整合病毒防護、入侵偵測、上網安全、DoS 防護與防火牆。支援高可用性（HA），主機故障時由備用設備接手，確保網路連線不中斷。支援 SSL/TLS 加密流量掃描與 VLAN 網路分段，搭配 CMS 集中管理。</p>
     <div style="display:flex;gap:1rem;margin-top:2rem;flex-wrap:wrap">

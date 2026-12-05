@@ -52,7 +52,7 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-78TQ277930');
+  if(/(^|.)hexionnetworks.com$/.test(location.hostname)){gtag('config','G-78TQ277930');document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'',m=/line.me|lin.ee/.test(h)?'line':/^mailto:/.test(h)?'email':/^tel:/.test(h)?'phone':'';if(m)gtag('event','contact_click',{method:m});},true);}
 </script>
 <script src="/lang.js"></script>
 
@@ -282,6 +282,7 @@ async function handleSubmit(e) {
     const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: data });
     const json = await res.json();
     if (json.success) {
+      if (window.gtag) gtag('event', 'generate_lead', { form_id: 'contact', inquiry: data.get('inquiry') || '' });
       btn.textContent = '訊息已送出 ✓';
       btn.style.background = '#06C755';
       msg.textContent = '感謝您的來信！我們將在 1 個工作天內回覆。';
