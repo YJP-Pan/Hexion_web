@@ -1978,7 +1978,7 @@ svg.edr-console { border-radius: 12px; box-shadow: var(--edge-stock), var(--cast
 .lionic-card-body .lionic-fit { color: var(--color-accent-ink); font-weight: 500; }
 .lionic-price { font-weight: 600; color: var(--color-ink) !important; font-size: 1rem !important; margin-top: auto; padding-top: 0.75rem; border-top: 1px solid var(--color-rule); }
 .lionic-card-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
-.lionic-card-actions .btn { min-height: 44px; padding: 0 1rem; font-size: 0.875rem; }
+.lionic-card-actions .btn { min-height: 40px; padding: 0 1rem; font-size: 0.8125rem; }
 .lionic-sec .article-table a { color: var(--color-ink); }
 .lionic-sec .article-qa h3 { font-size: 1.125rem; font-weight: 600; margin-bottom: 0.5rem; }
 .lionic-sec .article-qa p { font-size: 1.0625rem; line-height: 1.8; color: var(--color-ink-2); }
@@ -2052,3 +2052,17 @@ svg.edr-console { border-radius: 12px; box-shadow: var(--edge-stock), var(--cast
   .bg-fx > i { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .bg-fx { display: none; } }
+
+/* ── Buttons: one system. .btn = 48px, .btn-sm = 40px; .btn-orange = primary, .btn-ghost = secondary, .btn-line = LINE ── */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 1.5rem; border: 0; border-radius: var(--radius-card); font-family: var(--font-body); font-size: 0.9375rem; font-weight: 500; line-height: 1.2; letter-spacing: 0; text-transform: none; text-decoration: none; cursor: pointer; }
+.btn.btn-sm { min-height: 40px; padding: 0 1rem; font-size: 0.8125rem; gap: 6px; }
+.btn svg { width: 16px; height: 16px; flex-shrink: 0; }
+.btn.btn-orange, .btn.btn-orange:visited { background: var(--color-accent-strong); color: var(--color-on-dark); box-shadow: var(--cast-stock); }
+.btn.btn-orange:hover { background: var(--color-accent-strong-hover); color: var(--color-on-dark); box-shadow: var(--cast-stock-lift); transform: translateY(-1px); }
+.btn.btn-ghost, .btn.btn-ghost:visited { background: var(--color-cotton); color: var(--color-ink); box-shadow: var(--edge-stock), var(--cast-stock); }
+.btn.btn-ghost:hover { background: var(--color-cotton); color: var(--color-ink); box-shadow: var(--edge-stock), var(--cast-stock-lift); transform: translateY(-1px); }
+/* article link styling must not reach buttons (it turned the CTA text orange on orange) */
+.article-geo a.btn, .article-geo a.btn:hover { text-decoration: none; }
+.article-geo a.btn-orange, .article-geo a.btn-orange:hover { color: var(--color-on-dark); }
+.article-geo a.btn-ghost, .article-geo a.btn-ghost:hover { color: var(--color-ink); }
+.nav-line-btn { font-size: 0.8125rem; padding: 0 1rem; }
