@@ -144,7 +144,7 @@
 </script>
 </head>
 <body class="home">
-<div id="page-loader"><img src="/brand_assets/logo.png" alt="" class="loader-logo" /><div class="loader-ring-wrap"><div class="loader-ring loader-ring-outer"></div><div class="loader-ring loader-ring-inner"></div><div class="loader-dot"></div></div></div>
+<div id="page-loader" aria-hidden="true"><div class="ld-core"><svg viewBox="0 0 140 140" aria-hidden="true"><path class="ld-corner" d="M1 15V1H15M125 1H139V15M139 125V139H125M15 139H1V125"/><circle class="ld-orbit" cx="70" cy="70" r="60"/><circle class="ld-arc" cx="70" cy="70" r="54"/><polygon class="ld-hex" points="70,24 109.8,47 109.8,93 70,116 30.2,93 30.2,47"/><polygon class="ld-hex-in" points="70,40 96,55 96,85 70,100 44,85 44,55"/><circle class="ld-node" cx="70" cy="24" r="3.5"/><circle class="ld-node" cx="109.8" cy="47" r="3.5"/><circle class="ld-node" cx="109.8" cy="93" r="3.5"/><circle class="ld-node" cx="70" cy="116" r="3.5"/><circle class="ld-node" cx="30.2" cy="93" r="3.5"/><circle class="ld-node" cx="30.2" cy="47" r="3.5"/><circle class="ld-dot" cx="70" cy="70" r="5"/></svg></div><img src="/brand_assets/logo.png" alt="" class="loader-logo" /><div class="ld-meta"><span class="ld-state"><span>Handshake</span><span>Verified</span></span><span class="ld-pct"></span></div><div class="loader-ring-wrap"></div></div>
 
 <!-- Topbar -->
 <div class="topbar">
@@ -1162,7 +1162,7 @@ pCards.forEach(c => { c.classList.add('reveal'); pcObs.observe(c); });
 // ── Insight cards position fix for ::before pseudo ──
 document.querySelectorAll('.ins-card').forEach(c => c.style.position = 'relative');
 </script>
-<script>var _ls=Date.now();window.addEventListener("load",function(){var l=document.getElementById("page-loader");if(!l)return;var elapsed=Date.now()-_ls,wait=Math.max(0,250-elapsed);setTimeout(function(){l.classList.add("out");setTimeout(function(){l.remove()},520)},wait)});</script>
+<script>var _ls=Date.now();window.addEventListener("load",function(){var l=document.getElementById("page-loader");if(!l)return;var elapsed=Date.now()-_ls,first=0;try{first=!sessionStorage.getItem("hxl");sessionStorage.setItem("hxl","1")}catch(e){}var wait=Math.max(0,(first?1000:250)-elapsed);setTimeout(function(){l.classList.add("out");setTimeout(function(){l.remove()},520)},wait)});</script>
 <script>
 (function(){
   var hero=document.querySelector('.hero'), cv=hero&&hero.querySelector('.hero-field'); if(!cv) return;
