@@ -2122,3 +2122,33 @@ svg.edr-console { border-radius: 12px; box-shadow: var(--edge-stock), var(--cast
 #page-loader .loader-ring-wrap::after { background: var(--color-accent); }
 #page-loader::after { background: linear-gradient(to bottom, transparent, color-mix(in oklch, var(--color-accent) 6%, transparent) 88%, color-mix(in oklch, var(--color-accent) 45%, transparent) 99%, transparent); }
 #page-loader .loader-ring-wrap { height: 2px; }
+
+/* loader timing v3.1: a slower first sequence (~1.8s) so each step reads; later pages in a session show the finished frame */
+#page-loader { animation: loaderAutoHide 0.35s var(--ease-out) 2.6s forwards; }
+#page-loader::before { animation: ldFade 0.5s var(--ease-out) forwards; }
+#page-loader::after { animation: ldSweep 1.6s cubic-bezier(0.65, 0, 0.35, 1) 0.1s forwards; }
+.ld-corner { animation: ldFade 0.4s var(--ease-out) 0.1s forwards; }
+.ld-hex { animation: ldDraw 0.8s cubic-bezier(0.45, 0, 0.25, 1) 0.1s forwards; }
+.ld-node:nth-of-type(1) { animation-delay: 0.45s; } .ld-node:nth-of-type(2) { animation-delay: 0.55s; } .ld-node:nth-of-type(3) { animation-delay: 0.65s; }
+.ld-node:nth-of-type(4) { animation-delay: 0.75s; } .ld-node:nth-of-type(5) { animation-delay: 0.85s; } .ld-node:nth-of-type(6) { animation-delay: 0.95s; }
+.ld-node { animation-duration: 0.3s; }
+.ld-hex-in { animation: ldDraw 0.55s var(--ease-out) 0.85s forwards, ldFill 0.35s var(--ease-out) 1.35s forwards; }
+.ld-dot { animation: ldPop 0.3s var(--ease-out) 1.45s forwards, ldPulse 1.2s ease-in-out 1.75s infinite; }
+.ld-meta { animation: ldFade 0.3s var(--ease-out) 0.2s forwards; }
+.ld-pct { animation: ldCount 1.4s cubic-bezier(0.3, 0.6, 0.4, 1) 0.1s forwards; }
+#page-loader .loader-ring-wrap::after { animation: loaderLine 1.4s cubic-bezier(0.3, 0.6, 0.4, 1) 0.1s forwards; }
+.ld-state > span:first-child { animation: ldOut 0.2s linear 1.5s forwards; }
+.ld-state > span:last-child { animation: ldFade 0.2s linear 1.5s forwards; }
+/* later pages: skip the build-up, show the completed frame */
+.ld-quick #page-loader::after { display: none; }
+.ld-quick #page-loader::before, .ld-quick .ld-corner, .ld-quick .ld-meta, .ld-quick .ld-state > span:last-child { animation: none; opacity: 1; }
+.ld-quick .ld-state > span:first-child { display: none; }
+.ld-quick .ld-hex, .ld-quick .ld-hex-in { animation: none; stroke-dashoffset: 0; }
+.ld-quick .ld-hex-in { fill: color-mix(in oklch, var(--color-accent) 10%, transparent); }
+.ld-quick .ld-node { animation: none; transform: none; }
+.ld-quick .ld-dot { animation: ldPulse 1.2s ease-in-out infinite; transform: none; }
+.ld-quick .ld-pct { animation: none; --ld-n: 100; }
+.ld-quick #page-loader .loader-ring-wrap::after { animation: none; transform: scaleX(1); }
+/* nodes are circles 3–8 (orbit and arc come first): light them clockwise from the top */
+.ld-node:nth-of-type(3) { animation-delay: 0.45s; } .ld-node:nth-of-type(4) { animation-delay: 0.55s; } .ld-node:nth-of-type(5) { animation-delay: 0.65s; }
+.ld-node:nth-of-type(6) { animation-delay: 0.75s; } .ld-node:nth-of-type(7) { animation-delay: 0.85s; } .ld-node:nth-of-type(8) { animation-delay: 0.95s; }
