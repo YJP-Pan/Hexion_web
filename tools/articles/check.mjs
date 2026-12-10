@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const R = path.resolve(HERE, '../..') + '/';
 const log = JSON.parse(fs.readFileSync(path.join(HERE, 'log.json'), 'utf8'));
-const today = new Date().toISOString().slice(0, 10);
+const today = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10); // Asia/Taipei
 const slugs = process.argv.slice(2).length ? process.argv.slice(2) : log.filter((e) => e.date === today).map((e) => e.slug);
 if (!slugs.length) { console.error('no articles to check'); process.exit(1); }
 
