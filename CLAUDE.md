@@ -49,6 +49,12 @@ Every zh page has a mirror under `/en/`. Both sets share the same `style.css`, `
 
 ---
 
+## Blog articles (daily pipeline)
+
+New articles are built from a batch JSON with `node tools/articles/build.mjs <batch.json>` and verified with `node tools/articles/check.mjs`. Content rules, topic rotation and the batch format are in `tools/articles/AUTHORING.md`; `tools/articles/log.json` lists every published article. A cloud scheduled task runs this daily at 07:00 Asia/Taipei.
+
+---
+
 ## Design System
 
 **Colors (CSS custom properties in `style.css`):**

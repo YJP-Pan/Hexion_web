@@ -1,0 +1,234 @@
+[
+  {
+    "date": "2025-08-05",
+    "slug": "cloud-security-misconfigurations",
+    "cat": "security",
+    "topic": "security",
+    "title": "雲端資安治理：企業上雲後最常見的設定錯誤與防範指南",
+    "keywords": "雲端資安,設定錯誤,CSPM,AWS,Azure,IAM,S3,雲端安全,台灣企業,共同責任模型, Hexion Networks, 合續科技"
+  },
+  {
+    "date": "2025-08-18",
+    "slug": "mfa-identity-security",
+    "cat": "security",
+    "topic": "security",
+    "title": "多因素驗證（MFA）全解析：從 OTP 到無密碼驗證的身分安全策略",
+    "keywords": "MFA,多因素驗證,FIDO2,無密碼,身分安全,OTP,WebAuthn,台灣資安,零信任, Hexion Networks, 合續科技"
+  },
+  {
+    "date": "2025-09-02",
+    "slug": "supply-chain-security",
+    "cat": "security",
+    "topic": "security",
+    "title": "供應鏈資安攻擊：SolarWinds 之後的新型態威脅",
+    "keywords": "供應鏈攻擊,SolarWinds,SBOM,軟體物料清單,第三方風險,3CX攻擊,資安,APT, Hexion Networks, 合續科技"
+  },
+  {
+    "date": "2025-09-15",
+    "slug": "iot-security-challenges",
+    "cat": "security",
+    "topic": "security",
+    "title": "IoT 裝置資安挑戰：為什麼 IoT 是企業網路最薄弱的一環？",
+    "keywords": "IoT資安,物聯網安全,網路分段,資產盤點,醫療IoT,OT安全,NGFW,防火牆, Hexion Networks, 合續科技"
+  },
+  {
+    "date": "2025-10-08",
+    "slug": "ot-ics-security-guide",
+    "cat": "security",
+    "topic": "security",
+    "title": "OT/ICS 工控資安完全指南：從 Purdue 模型到零信任 OT",
+    "keywords": "OT安全,ICS資安,工業控制系統,Purdue模型,IEC 62443,SEMI E187,IT/OT融合,製造業資安, Hexion Networks, 合續科技"
+  },
+  {
+    "date": "2025-10-20",
+    "slug": "social-engineering-attacks",
+    "cat": "security",
+    "topic": "security",
+    "title": "社交工程攻擊完全解析：從釣魚郵件到 AI 深偽的新型威脅",
+    "keywords": "社交工程,釣魚郵件,BEC,深偽,安全意識訓練,spear phishing,vishing,台灣資安, Hexion Networks, 合續科技"
+  },
+  {
+    "date": "2025-11-05",
+    "slug": "semi-e187-compliance",
+    "cat": "security",
+    "topic": "security",
+    "title": "SEMI E187 半導體資安標準完整導入流程",
+    "keywords": "SEMI E187, 半導體資安, 製造業合規, OT資安, IEC 62443, LIONIC UTM, 台灣資安, Hexion Networks, 合續科技"
+  },
+  {
+    "date": "2026-02-28",
+    "slug": "ransomware-defense",
+    "cat": "security",
+    "topic": "security",
+    "title": "2026 年勒索軟體防禦完整策略：分層防護與應變計畫",
+    "keywords": "勒索軟體防禦,RaaS,勒索攻擊,3-2-1備份,EDR,事件回應,台灣資安,雙重勒索, Hexion Networks, 合續科技"
+  },
+  {
+    "date": "2026-03-05",
+    "slug": "zero-trust-implementation",
+    "cat": "security",
+    "topic": "security",
+    "title": "零信任架構實作指南：台灣企業如何分階段導入 Zero Trust",
+    "keywords": "零信任架構,Zero Trust,ZTA,ZTNA,MFA,微分段,最小權限,台灣企業資安,NIST 800-207, Hexion Networks, 合續科技"
+  },
+  {
+    "date": "2026-03-10",
+    "slug": "cybersecurity-trends-2026",
+    "cat": "security",
+    "topic": "security",
+    "title": "2026 年台灣資安趨勢：AI 驅動威脅與防禦技術全面解析",
+    "keywords": "台灣資安趨勢2026,AI資安威脅,零信任架構,供應鏈攻擊,量子加密,釣魚攻擊, Hexion Networks, 合續科技"
+  },
+  {
+    "date": "2026-04-10",
+    "slug": "brand-identity-design-guide",
+    "cat": "brand",
+    "topic": "marketing",
+    "title": "企業品牌識別系統設計指南：Logo・色彩・視覺語言如何建立市場記憶點",
+    "keywords": "品牌識別系統,CIS設計,企業識別,Logo設計,視覺識別,品牌手冊,台灣B2B品牌,品牌形象,Hexion Networks"
+  },
+  {
+    "date": "2026-04-20",
+    "slug": "geo-seo-cross-border-strategy",
+    "cat": "digital",
+    "topic": "GEO",
+    "title": "台灣企業跨國 Geo SEO 完整策略：如何同時在台灣、日本、東南亞贏得搜尋排名",
+    "keywords": "跨國SEO,Geo SEO,地理定向SEO,hreflang,國際SEO,台灣企業出海,日本市場SEO,東南亞SEO,多語系網站,Hexion Networks"
+  },
+  {
+    "date": "2026-05-05",
+    "slug": "seo-technical-guide-2026",
+    "cat": "digital",
+    "topic": "SEO",
+    "title": "2026 年 SEO 技術優化完整指南：Core Web Vitals、Schema 結構化資料與 AI 搜尋時代策略",
+    "keywords": "SEO技術優化,Core Web Vitals,結構化資料,Schema markup,LCP,INP,CLS,AI搜尋,台灣SEO,Hexion Networks"
+  },
+  {
+    "date": "2026-05-18",
+    "slug": "b2b-content-marketing-strategy",
+    "cat": "brand",
+    "topic": "marketing",
+    "title": "B2B 品牌內容行銷策略：如何讓企業內容成為 24 小時不停歇的業務員",
+    "keywords": "B2B內容行銷,內容行銷策略,白皮書製作,案例研究,品牌內容,台灣B2B行銷,企業部落格,SEO寫作,Hexion Networks"
+  },
+  {
+    "date": "2026-06-05",
+    "slug": "taiwan-brand-digital-transformation",
+    "cat": "brand",
+    "topic": "marketing",
+    "title": "台灣企業品牌數位轉型指南：傳統產業如何在數位時代重建品牌聲量",
+    "keywords": "品牌數位轉型,台灣製造業品牌,傳統產業品牌化,數位行銷,官網重建,台灣企業品牌,品牌重塑,LinkedIn行銷,Hexion Networks"
+  },
+  {
+    "date": "2026-11-19",
+    "slug": "brand-equity-measurement",
+    "cat": "brand",
+    "topic": "marketing",
+    "title": "品牌資產怎麼衡量？B2B 企業的品牌健康度指標與追蹤方法",
+    "keywords": "品牌資產,品牌權益,Brand Equity,品牌健康度,品牌指標,品牌知名度,品牌搜尋量,B2B 品牌,GEO,Hexion Networks"
+  },
+  {
+    "date": "2026-11-21",
+    "slug": "b2b-linkedin-brand-building",
+    "cat": "brand",
+    "topic": "marketing",
+    "title": "B2B 社群品牌經營：LinkedIn 與 Facebook 的分工與內容策略",
+    "keywords": "B2B 社群行銷,LinkedIn 行銷,LinkedIn 品牌經營,Facebook 企業經營,個人品牌,內容支柱,社群策略,台灣 B2B,GEO,Hexion Networks"
+  },
+  {
+    "date": "2026-11-24",
+    "slug": "brand-storytelling-b2b",
+    "cat": "brand",
+    "topic": "marketing",
+    "title": "B2B 品牌故事行銷：把技術規格寫成客戶記得住的故事",
+    "keywords": "品牌故事,品牌故事行銷,B2B 品牌故事,Storytelling,客戶案例,內容行銷,品牌敘事,台灣 B2B,GEO,Hexion Networks"
+  },
+  {
+    "date": "2026-11-25",
+    "slug": "b2b-trade-show-marketing",
+    "cat": "brand",
+    "topic": "marketing",
+    "title": "B2B 展會行銷：展前、展中、展後的完整流程",
+    "keywords": "展會行銷,B2B 參展,展覽行銷,攤位設計,名單蒐集,展後跟進,商展,B2B 行銷,台灣,GEO,Hexion Networks"
+  },
+  {
+    "date": "2026-11-26",
+    "slug": "brand-positioning-strategy",
+    "cat": "brand",
+    "topic": "marketing",
+    "title": "B2B 品牌定位策略：如何找到對手無法複製的差異化位置",
+    "keywords": "品牌定位,B2B 品牌定位,差異化策略,定位地圖,定位聲明,價值主張,品牌策略,台灣 B2B,GEO,Hexion Networks"
+  },
+  {
+    "date": "2026-11-27",
+    "slug": "local-seo-google-business-profile",
+    "cat": "brand",
+    "topic": "SEO",
+    "title": "在地 SEO 與 Google 商家檔案：讓附近的企業客戶找到你",
+    "keywords": "在地 SEO,Local SEO,Google 商家檔案,Google 地圖,NAP 一致性,在地搜尋,B2B SEO,高雄,台灣,GEO,Hexion Networks"
+  },
+  {
+    "date": "2026-11-28",
+    "slug": "generative-engine-optimization-brand",
+    "cat": "brand",
+    "topic": "GEO",
+    "title": "GEO 生成式引擎優化：讓 ChatGPT 與 AI 搜尋推薦你的品牌",
+    "keywords": "GEO,生成式引擎優化,Generative Engine Optimization,AI 搜尋優化,ChatGPT SEO,AI 摘要,品牌行銷,台灣 B2B,Hexion Networks"
+  },
+  {
+    "date": "2026-11-29",
+    "slug": "account-based-marketing-b2b",
+    "cat": "brand",
+    "topic": "marketing",
+    "title": "ABM 帳戶型行銷：B2B 企業如何鎖定少數高價值客戶",
+    "keywords": "ABM,帳戶型行銷,Account-Based Marketing,目標客戶,B2B 行銷,行銷業務協作,大客戶開發,B2B 銷售,GEO,Hexion Networks"
+  },
+  {
+    "date": "2026-11-30",
+    "slug": "b2b-email-marketing",
+    "cat": "brand",
+    "topic": "marketing",
+    "title": "B2B 電子報行銷：從名單經營到成交的完整流程",
+    "keywords": "B2B 電子報,Email 行銷,電子報行銷,名單經營,潛在客戶培育,行銷自動化,開信率,B2B 行銷,GEO,Hexion Networks"
+  },
+  {
+    "date": "2026-12-01",
+    "slug": "b2b-website-conversion",
+    "cat": "brand",
+    "topic": "marketing",
+    "title": "B2B 官網轉換率優化：讓訪客變成詢價的 7 個關鍵",
+    "keywords": "官網轉換率,轉換率優化,CRO,B2B 網站,詢價表單,行動呼籲,CTA,網站優化,台灣 B2B,GEO,Hexion Networks"
+  },
+  {
+    "date": "2026-12-05",
+    "slug": "b2b-marketing-budget",
+    "cat": "brand",
+    "topic": "marketing",
+    "title": "B2B 行銷預算怎麼規劃？分配方式、優先順序與成效衡量",
+    "keywords": "行銷預算,B2B 行銷預算,行銷預算分配,行銷規劃,行銷成效,行銷 KPI,詢價成本,數位行銷,Hexion Networks"
+  },
+  {
+    "date": "2026-12-05",
+    "slug": "how-to-choose-brand-consultant",
+    "cat": "brand",
+    "topic": "marketing",
+    "title": "品牌顧問公司怎麼選？8 個評估重點與合作流程",
+    "keywords": "品牌顧問,品牌顧問公司,品牌顧問推薦,品牌策略公司,品牌重塑,品牌定位,選擇代理商,B2B 品牌,台灣品牌顧問,Hexion Networks"
+  },
+  {
+    "date": "2026-12-05",
+    "slug": "marketing-outsourcing-guide",
+    "cat": "brand",
+    "topic": "marketing",
+    "title": "行銷外包怎麼選？內部團隊、代理商與顧問的比較",
+    "keywords": "行銷外包,行銷代理商,行銷顧問,數位行銷外包,行銷公司推薦,B2B 行銷,外包需求書,行銷 KPI,Hexion Networks"
+  },
+  {
+    "date": "2026-12-05",
+    "slug": "website-redesign-checklist",
+    "cat": "brand",
+    "topic": "marketing",
+    "title": "企業官網改版指南：改版前的 10 項檢查與不掉排名的做法",
+    "keywords": "官網改版,網站改版,企業官網,網站改版 SEO,301 轉址,網站規劃,網站設計,改版流程,GEO,Hexion Networks"
+  }
+]
