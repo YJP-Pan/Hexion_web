@@ -1,1 +1,5 @@
-{}
+{
+  "sme-digital-transformation-plan": "<path class=\"cv-mu\" d=\"M40 168H360\"/><rect class=\"cv-soft\" x=\"62\" y=\"128\" width=\"64\" height=\"40\" rx=\"3\"/><rect class=\"cv-card\" x=\"134\" y=\"100\" width=\"64\" height=\"68\" rx=\"3\"/><rect class=\"cv-card\" x=\"206\" y=\"72\" width=\"64\" height=\"96\" rx=\"3\"/><rect class=\"cv-acc\" x=\"278\" y=\"40\" width=\"64\" height=\"128\" rx=\"3\"/><path class=\"cv-ln cv-dash\" d=\"M94 112L166 84L238 56L300 26\"/>",
+  "incident-response-first-24-hours": "<circle class=\"cv-card\" cx=\"200\" cy=\"100\" r=\"72\"/><path class=\"cv-accs\" d=\"M200 100V28A72 72 0 0 1 272 100Z\"/><path class=\"cv-ln\" d=\"M200 36v10M264 100h-10M200 164v-10M136 100h10\"/><path class=\"cv-accl\" d=\"M200 100V54\"/><path class=\"cv-ln\" d=\"M200 100L230 118\"/><circle class=\"cv-ink\" cx=\"200\" cy=\"100\" r=\"5\"/>",
+  "google-search-console-b2b-checklist": "<rect class=\"cv-card\" x=\"70\" y=\"34\" width=\"220\" height=\"132\" rx=\"6\"/><path class=\"cv-mu\" d=\"M90 142H270M90 112H270M90 82H270\"/><path class=\"cv-ln\" d=\"M90 130L126 118L158 124L192 96L226 88L262 62\"/><circle class=\"cv-accs\" cx=\"270\" cy=\"72\" r=\"38\"/><circle class=\"cv-accl\" cx=\"270\" cy=\"72\" r=\"38\"/><path class=\"cv-ln\" d=\"M298 100L338 142\"/>"
+}

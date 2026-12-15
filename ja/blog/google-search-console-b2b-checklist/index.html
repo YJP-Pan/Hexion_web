@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+  <script>try{if(sessionStorage.getItem("hxl"))document.documentElement.classList.add("ld-quick")}catch(e){}</script><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Google Search Consoleの使い方：B2Bサイト週次チェック — Hexion Networks</title>
+  <meta name="description" content="B2Bサイトで見るべきSearch Consoleのレポートは限られます。初期設定、主要指標の読み方、週次・月次のチェックリストを解説します。" />
+  <meta name="keywords" content="Google Search Console,サーチコンソール 使い方,SEO チェックリスト,B2B SEO,インデックス登録,検索パフォーマンス,クリック率" />
+  <meta name="language" content="ja" />
+  <meta name="geo.region" content="TW-KHH" />
+  <meta name="geo.placename" content="Kaohsiung, Taiwan" />
+  <meta name="geo.position" content="22.627;120.302" />
+  <meta name="ICBM" content="22.627, 120.302" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://hexionnetworks.com/ja/blog/google-search-console-b2b-checklist/" />
+  <link rel="alternate" hreflang="zh-TW" href="https://hexionnetworks.com/blog/google-search-console-b2b-checklist/" />
+  <link rel="alternate" hreflang="en" href="https://hexionnetworks.com/en/blog/google-search-console-b2b-checklist/" />
+  <link rel="alternate" hreflang="ja" href="https://hexionnetworks.com/ja/blog/google-search-console-b2b-checklist/" />
+  <link rel="alternate" hreflang="x-default" href="https://hexionnetworks.com/blog/google-search-console-b2b-checklist/" />
+  <meta property="og:title" content="Google Search Consoleの使い方：B2Bサイト週次チェック — Hexion Networks" />
+  <meta property="og:description" content="B2Bサイトで見るべきSearch Consoleのレポートは限られます。初期設定、主要指標の読み方、週次・月次のチェックリストを解説します。" />
+  <meta property="og:type" content="article" />
+  <meta property="article:published_time" content="2026-12-15" />
+  <meta property="article:modified_time" content="2026-12-15" />
+  <meta property="article:section" content="デジタルトランスフォーメーション" />
+  <meta property="og:locale" content="ja_JP" />
+  <meta property="og:locale:alternate" content="zh_TW" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:url" content="https://hexionnetworks.com/ja/blog/google-search-console-b2b-checklist/" />
+  <meta property="og:image" content="https://hexionnetworks.com/brand_assets/og/site-ja.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Google Search Consoleの使い方：B2Bサイト週次チェック — Hexion Networks" />
+  <meta name="twitter:description" content="B2Bサイトで見るべきSearch Consoleのレポートは限られます。初期設定、主要指標の読み方、週次・月次のチェックリストを解説します。" />
+  <meta name="twitter:image" content="https://hexionnetworks.com/brand_assets/og/site-ja.png" />
+  <link rel="icon" href="/brand_assets/favicon.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&display=swap" rel="stylesheet" />
+  <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-78TQ277930"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  if(/(^|.)hexionnetworks.com$/.test(location.hostname)){gtag('config','G-78TQ277930');document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'',m=/line.me|lin.ee/.test(h)?'line':/^mailto:/.test(h)?'email':/^tel:/.test(h)?'phone':'';if(m)gtag('event','contact_click',{method:m});},true);}
+</script>
+<script src="/lang.js"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Google Search Consoleの使い方：B2Bサイト週次チェック","description":"B2Bサイトで見るべきSearch Consoleのレポートは限られます。初期設定、主要指標の読み方、週次・月次のチェックリストを解説します。","inLanguage":"ja","datePublished":"2026-12-15","dateModified":"2026-12-15","url":"https://hexionnetworks.com/ja/blog/google-search-console-b2b-checklist/","mainEntityOfPage":{"@type":"WebPage","@id":"https://hexionnetworks.com/ja/blog/google-search-console-b2b-checklist/"},"image":"https://hexionnetworks.com/brand_assets/og/site-ja.png","articleSection":"デジタルトランスフォーメーション","keywords":"Google Search Console,サーチコンソール 使い方,SEO チェックリスト,B2B SEO,インデックス登録,検索パフォーマンス,クリック率","about":["Search Console","SEO","B2Bサイト","インデックス","クリック率"],"author":{"@type":"Organization","name":"Hexion Networks","url":"https://hexionnetworks.com"},"publisher":{"@type":"Organization","name":"Hexion Networks","url":"https://hexionnetworks.com","logo":{"@type":"ImageObject","url":"https://hexionnetworks.com/brand_assets/logo.png"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Search Consoleは有料ですか？","acceptedAnswer":{"@type":"Answer","text":"いいえ。サイトの所有権を確認できれば、誰でも無料で利用できます。"}},{"@type":"Question","name":"Search ConsoleとGA4の数字が違うのはなぜですか？","acceptedAnswer":{"@type":"Answer","text":"測っているものが異なるためです。Search Consoleは検索結果でのクリック、GA4は訪問後のセッションを数えます。GA4はCookieの同意やスクリプトの読み込みにも影響されます。"}},{"@type":"Question","name":"サイトマップを送信してから登録までどのくらいかかりますか？","acceptedAnswer":{"@type":"Answer","text":"決まった期間はなく、数日のことも、それ以上かかることもあります。サイトマップは発見を助けますが、登録されるかどうかは内容の質とサイトの状態によります。"}},{"@type":"Question","name":"小さなサイトでも毎週の確認は必要ですか？","acceptedAnswer":{"@type":"Answer","text":"続けることをお勧めしますが、短時間で十分です。エラー通知がなく、重要ページが登録されたままかを確認するだけなら、数分で終わります。"}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://hexionnetworks.com/ja/"},{"@type":"ListItem","position":2,"name":"ブログ","item":"https://hexionnetworks.com/ja/blog/"},{"@type":"ListItem","position":3,"name":"Search Consoleの使い方","item":"https://hexionnetworks.com/ja/blog/google-search-console-b2b-checklist/"}]}</script>
+</head>
+<body>
+<div id="page-loader" aria-hidden="true"><div class="ld-core"><svg viewBox="0 0 140 140" aria-hidden="true"><path class="ld-corner" d="M1 15V1H15M125 1H139V15M139 125V139H125M15 139H1V125"/><circle class="ld-orbit" cx="70" cy="70" r="60"/><circle class="ld-arc" cx="70" cy="70" r="54"/><polygon class="ld-hex" points="70,24 109.8,47 109.8,93 70,116 30.2,93 30.2,47"/><polygon class="ld-hex-in" points="70,40 96,55 96,85 70,100 44,85 44,55"/><circle class="ld-node" cx="70" cy="24" r="3.5"/><circle class="ld-node" cx="109.8" cy="47" r="3.5"/><circle class="ld-node" cx="109.8" cy="93" r="3.5"/><circle class="ld-node" cx="70" cy="116" r="3.5"/><circle class="ld-node" cx="30.2" cy="93" r="3.5"/><circle class="ld-node" cx="30.2" cy="47" r="3.5"/><circle class="ld-dot" cx="70" cy="70" r="5"/></svg></div><img src="/brand_assets/logo.webp" alt="" class="loader-logo" width="270" height="112" /><div class="ld-meta"><span class="ld-state"><span>Handshake</span><span>Verified</span></span><span class="ld-pct"></span></div><div class="loader-ring-wrap"></div></div>
+<div class="topbar">
+  <div class="topbar-social-group"><a href="https://www.facebook.com/profile.php?id=61576794144217" target="_blank" rel="noopener noreferrer" class="topbar-social" aria-label="Facebook"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a><a href="https://www.instagram.com/tdb_lab/" target="_blank" rel="noopener noreferrer" class="topbar-social" aria-label="Instagram"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a></div><a href="/ja/contact/">お問い合わせ</a>
+  <a href="/ja/blog/" class="topbar-highlight">最新セキュリティレポート</a>
+  <a href="#" id="zh-toggle" class="lang-btn">中文</a>
+  <a href="#" id="en-toggle" class="lang-btn">EN</a>
+</div>
+<nav>
+  <a href="/ja/" class="nav-logo"><img src="/brand_assets/logo.webp" alt="Hexion Networks" width="270" height="112" /></a>
+  <div class="nav-links">
+    <div class="nav-item"><a href="/ja/services/">サービス</a></div>
+    <div class="nav-item">
+      <button>
+        製品
+        <svg aria-hidden="true" class="nav-chevron" viewBox="0 0 16 16" fill="currentColor"><path d="M8 11L3 6h10z"/></svg>
+      </button>
+      <div class="mega" style="width:840px;grid-template-columns:1fr 1fr 1fr">
+        <div class="mega-col" style="border-right:1px solid color-mix(in oklch, var(--color-ink) 10%, transparent)">
+          <a href="/ja/products/lionic/" class="mega-label" style="color:var(--color-ink-2)">LIONIC NGFWシリーズ</a>
+          <a href="/ja/products/pico-utm-100/" class="mega-link mega-link-product">
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--color-accent) 15%, transparent);color:var(--color-accent-ink)">IT</span>
+            Pico-UTM 100
+          </a>
+          <a href="/ja/products/dual-ark-utm-16/" class="mega-link mega-link-product">
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--color-ink) 7%, transparent);color:var(--color-ink-2)">IoT</span>
+            Ark-UTM 16
+          </a>
+          <a href="/ja/products/tera-utm-12/" class="mega-link mega-link-product">
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--color-accent) 12%, transparent);color:var(--color-accent-ink)">OT</span>
+            Tera-UTM 12
+          </a>
+          <a href="/ja/products/lionfilter-200/" class="mega-link mega-link-product">
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--c-violet) 12%, transparent);color:var(--c-violet)">NET</span>
+            Lionfilter 200
+          </a>
+        </div>
+        <div class="mega-col" style="background:color-mix(in oklch, var(--c-green) 3%, transparent)">
+          <div class="mega-label" style="color:var(--c-green)">EDR Endpoint Detection</div>
+          <a href="/ja/products/endblock/" class="mega-link mega-link-product">
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--c-green) 15%, transparent);color:var(--c-green)">EDR</span>
+            Endblock
+          </a>
+          <a href="/ja/products/teamt5/" class="mega-link mega-link-product">
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--c-green) 12%, transparent);color:var(--c-green)">TI</span>
+            TeamT5
+          </a>
+          <a href="/ja/products/cycraft/" class="mega-link mega-link-product">
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--c-green) 10%, transparent);color:var(--c-green)">AI</span>
+            CyCraft AI
+          </a>
+          <a href="/ja/products/defender-xdr/" class="mega-link mega-link-product">
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--c-blue) 15%, transparent);color:var(--c-blue)">XDR</span>
+            Microsoft Defender XDR
+          </a>
+        </div>
+        <div class="mega-col" style="background:color-mix(in oklch, var(--c-red) 3%, transparent)">
+          <div class="mega-label" style="color:var(--c-red)">Fortinet ソリューション</div>
+          <a href="/ja/products/fortigate/" class="mega-link mega-link-product">
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--c-red) 15%, transparent);color:var(--c-red)">FW</span>
+            FortiGate NGFW
+          </a>
+          <a href="/ja/products/fortiedr/" class="mega-link mega-link-product">
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--c-red) 12%, transparent);color:var(--c-red)">EDR</span>
+            FortiEDR
+          </a>
+          <a href="/ja/products/fortianalyzer/" class="mega-link mega-link-product">
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--c-red) 10%, transparent);color:var(--c-red)">SOC</span>
+            FortiAnalyzer
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="nav-item active"><a href="/ja/blog/">ブログ</a></div>
+    <div class="nav-item"><a href="/ja/about/">会社概要</a></div>
+  </div>
+  <div class="nav-cta">
+    <a href="https://line.me/R/ti/p/@278zhddk" target="_blank" class="nav-line-btn">LINE チャット</a>
+    <a href="/ja/contact/" class="btn btn-orange btn-sm">お見積り</a>
+  </div>
+</nav>
+
+<div class="page-hero article-hero">
+  <div class="article-head">
+    <div class="article-crumb" role="navigation" aria-label="Breadcrumb"><a href="/ja/blog/">ブログ</a><span aria-hidden="true">/</span><span>デジタルトランスフォーメーション</span></div>
+    <h1>Google Search Consoleの使い方：B2Bサイト週次チェック</h1>
+    <p class="article-lead">B2Bサイトで見るべきSearch Consoleのレポートは限られます。初期設定、主要指標の読み方、週次・月次のチェックリストを解説します。</p>
+    <div class="article-byline"><span>Hexion Networks デジタルマーケティングチーム</span><time datetime="2026-12-15">2026年12月15日</time><span>読了 8 分</span></div>
+  </div>
+</div>
+
+<article class="article-body article-geo">
+  <div class="article-cover"><svg class="cv" aria-hidden="true" viewBox="0 0 800 350" preserveAspectRatio="xMidYMid meet"><rect class="cv-bg" width="800" height="350"/><g transform="translate(85.0 17.5) scale(1.5750)"><rect class="cv-card" x="70" y="34" width="220" height="132" rx="6"/><path class="cv-mu" d="M90 142H270M90 112H270M90 82H270"/><path class="cv-ln" d="M90 130L126 118L158 124L192 96L226 88L262 62"/><circle class="cv-accs" cx="270" cy="72" r="38"/><circle class="cv-accl" cx="270" cy="72" r="38"/><path class="cv-ln" d="M298 100L338 142"/></g></svg></div>
+  <section class="article-summary" aria-labelledby="tldr">
+    <h2 id="tldr">この記事の要点</h2>
+    <p>ドメインプロパティで所有権を確認し、サイトマップを送信します。その後は週に十数分、検索パフォーマンスの異常、重要ページのインデックス状況、表示は多いのにクリックが少ない検索語の三点を確認し、改善するページは月に一度決めます。</p>
+  </section>
+  <div class="article-toc" role="navigation" aria-label="目次">
+    <strong>目次</strong>
+    <ol><li><a href="#s1">Search Consoleで何が分かる？</a></li><li><a href="#s2">初期設定はどう進める？</a></li><li><a href="#s3">検索パフォーマンスの四つの指標はどう読む？</a></li><li><a href="#s4">どのインデックス状況に対応すべき？</a></li><li><a href="#s5">毎週・毎月、何を確認する？</a></li><li><a href="#s6">検索データをどう問い合わせにつなげる？</a></li><li><a href="#faq">よくある質問</a></li></ol>
+  </div>
+  <section aria-labelledby="s1">
+    <h2 id="s1">Search Consoleで何が分かる？</h2>
+    <p>Google Search Consoleは、Google検索での自社サイトの状況を確認できる無料ツールです。どの語句で検索され、どのページが表示され、クリックされたかという、訪問前の動きが分かります。訪問後の行動はGA4で確認します。</p>
+    <div class="article-table"><table><thead><tr><th scope="col">知りたいこと</th><th scope="col">見る場所</th></tr></thead><tbody><tr><th scope="row">顧客がどの語句で見つけているか</th><td>Search Consoleの検索パフォーマンス</td></tr><tr><th scope="row">ページがGoogleに登録されているか</th><td>Search Consoleのページ インデックス登録</td></tr><tr><th scope="row">訪問後に何を読み、フォームを送信したか</th><td>GA4</td></tr><tr><th scope="row">問い合わせの質と成約</th><td>営業記録またはCRM</td></tr></tbody></table></div>
+    <p>B2Bサイトはアクセス数が多くない一方、問い合わせ一件の価値は高くなります。総クリック数の増減よりも、購入を検討する人に適切なページが届いているかを重視しましょう。</p>
+  </section>
+  <section aria-labelledby="s2">
+    <h2 id="s2">初期設定はどう進める？</h2>
+    <p>設定は一度で済みますが、選択によって後で見られるデータが変わります。次の順番で進めてください。</p>
+    <ol class="article-steps"><li><strong>ドメインプロパティを選ぶ</strong><span>http、https、www、すべてのサブドメインを含むため、データが最も揃います。確認にはDNSへのTXTレコード追加が必要です。</span></li><li><strong>サイトマップを送信する</strong><span>サイトマップの画面でsitemap.xmlなどのアドレスを入力し、成功と表示されることを確認します。</span></li><li><strong>重要ページを調べる</strong><span>URL検査でトップページ、主要な製品ページとサービスページを確認します。</span></li><li><strong>ユーザー権限を設定する</strong><span>担当者ごとに権限を付与し、共有アカウントは避けます。異動時には削除します。</span></li><li><strong>GA4と連携する</strong><span>GA4の管理画面で連携し、検索語と訪問後の行動を照らし合わせます。</span></li></ol>
+    <aside class="article-note"><strong>早めに登録しておく</strong><p>十分なデータがたまるのはプロパティ作成後で、検索パフォーマンスの保存期間は最長16か月です。分析の時間がなくても、先に所有権の確認を済ませておく価値があります。</p></aside>
+  </section>
+  <section aria-labelledby="s3">
+    <h2 id="s3">検索パフォーマンスの四つの指標はどう読む？</h2>
+    <p>指標はクリック数、表示回数、クリック率、平均掲載順位の四つです。一つだけを見ると判断を誤りやすいため、組み合わせて、検索語とページの両方から確認します。</p>
+    <div class="article-table"><table><thead><tr><th scope="col">状況</th><th scope="col">考えられる意味</th><th scope="col">対応</th></tr></thead><tbody><tr><th scope="row">表示が多く、クリック率が低い</th><td>表示されているが、タイトルや説明が検索意図に合っていない</td><td>タイトルと説明を書き直し、内容が質問に答えているか確認する</td></tr><tr><th scope="row">表示が少なく、順位は良い</th><td>内容は合っているが、検索する人が少ない</td><td>維持するか、関連テーマに広げる</td></tr><tr><th scope="row">表示が増え、順位が下がる</th><td>より多くの検索語で表示され始めた</td><td>新しい検索語が事業に関係するか確認する</td></tr><tr><th scope="row">クリックが減り、順位は同じ</th><td>需要の減少、または検索結果画面の変化</td><td>前年同期と比べてから判断する</td></tr></tbody></table></div>
+    <p>社名を含む検索語とそれ以外は分けて見ます。社名で検索する人はすでに自社を知っています。「中小企業 ファイアウォール おすすめ」のような語句で探す人こそ、SEOがもたらす新しい機会です。</p>
+  </section>
+  <section aria-labelledby="s4">
+    <h2 id="s4">どのインデックス状況に対応すべき？</h2>
+    <p>ページ インデックス登録のレポートには、未登録のページが並びます。数が多く見えても、すべてが問題とは限りません。重要なページが含まれていないかを確かめてから、理由を見ます。</p>
+    <ul><li><strong>通常は対応不要</strong>：適切なcanonicalタグを持つ代替ページ、noindexを設定したページ、転送済みの古いURL。</li><li><strong>要確認</strong>：「クロール済み - インデックス未登録」は、内容が薄い、または他のページと似ている場合によく見られます。</li><li><strong>要確認</strong>：「検出 - インデックス未登録」は、他のページから内部リンクを増やすと改善することがあります。</li><li><strong>優先対応</strong>：サーバーエラー、重要ページの404、robots.txtによるブロック。</li></ul>
+    <p>修正後はURL検査から登録をリクエストできますが、毎日送り直す必要はありません。技術面の確認項目は<a href="/ja/blog/seo-technical-guide-2026/">テクニカルSEOガイド</a>にまとめています。</p>
+  </section>
+  <section aria-labelledby="s5">
+    <h2 id="s5">毎週・毎月、何を確認する？</h2>
+    <p>たまに大きな点検をするより、一定のリズムで続けるほうが効果的です。週次は異常の早期発見、月次は改善内容の決定が目的です。</p>
+    <ul><li><strong>毎週</strong>：直近7日間のクリックと表示を前の期間と比べる</li><li><strong>毎週</strong>：新しいインデックスエラー、セキュリティの問題、手動による対策の通知を確認する</li><li><strong>毎週</strong>：新しく公開したページが登録されたか確認する</li><li><strong>毎月</strong>：表示が多くクリック率が低い検索語を洗い出し、三ページのタイトルと説明を書き直す</li><li><strong>毎月</strong>：1ページ目の下位から2ページ目にある検索語を探し、該当する内容を補強する</li><li><strong>毎月</strong>：ウェブに関する主な指標を、特にモバイルで確認する</li><li><strong>毎月</strong>：変更内容と日付を記録する</li></ul>
+    <p>変更の評価は、少なくとも数週間待ってから行います。B2Bサイトはデータ量が少なく、数日間の変動を傾向と取り違えやすいためです。</p>
+  </section>
+  <section aria-labelledby="s6">
+    <h2 id="s6">検索データをどう問い合わせにつなげる？</h2>
+    <p>掲載順位が上がるだけでは、問い合わせは増えません。アクセスのあるページを見つけたら、読者を次の行動へ案内できているかを確認します。</p>
+    <ul><li>検索した人は何を知りたいのか。最初の段落で答えているか</li><li>関連する製品やサービスへのリンクがあるか</li><li>連絡方法が分かりやすく、フォームの項目が多すぎないか</li><li>同じ検索語で複数の自社ページが競合していないか。その場合は統合を検討する</li></ul>
+    <p>詳しくは<a href="/ja/blog/b2b-website-conversion/">B2Bサイトのコンバージョン改善</a>をご覧ください。データの読み解きや優先順位づけについては、<a href="/ja/contact/">Hexion Networksにご相談</a>ください。</p>
+  </section>
+  <section class="article-faq" aria-labelledby="faq">
+    <h2 id="faq">よくある質問</h2>
+    <div class="article-qa"><h3>Search Consoleは有料ですか？</h3><p>いいえ。サイトの所有権を確認できれば、誰でも無料で利用できます。</p></div>
+    <div class="article-qa"><h3>Search ConsoleとGA4の数字が違うのはなぜですか？</h3><p>測っているものが異なるためです。Search Consoleは検索結果でのクリック、GA4は訪問後のセッションを数えます。GA4はCookieの同意やスクリプトの読み込みにも影響されます。</p></div>
+    <div class="article-qa"><h3>サイトマップを送信してから登録までどのくらいかかりますか？</h3><p>決まった期間はなく、数日のことも、それ以上かかることもあります。サイトマップは発見を助けますが、登録されるかどうかは内容の質とサイトの状態によります。</p></div>
+    <div class="article-qa"><h3>小さなサイトでも毎週の確認は必要ですか？</h3><p>続けることをお勧めしますが、短時間で十分です。エラー通知がなく、重要ページが登録されたままかを確認するだけなら、数分で終わります。</p></div>
+  </section>
+  <ul class="article-tags"><li>Search Console</li><li>SEO</li><li>B2Bサイト</li><li>インデックス</li><li>クリック率</li></ul>
+  <div class="article-cta">
+    <h2>検索や AI の回答で見つけてもらいたいですか？</h2>
+    <p>サイトと目標をお聞かせください。Hexion Networks が改善の出発点をご提案します。</p>
+    <div class="article-cta-actions"><a href="/ja/contact/?topic=seo" class="btn btn-orange">無料相談</a><a href="/ja/services/" class="btn btn-ghost">サービス一覧</a></div>
+  </div>
+</article>
+
+<aside class="article-related" aria-labelledby="related">
+  <div class="article-related-head"><h2 id="related">関連記事</h2><a href="/ja/blog/">すべて見る</a></div>
+  <div class="article-related-grid">
+    <a href="/ja/blog/seo-technical-guide-2026/" class="article-related-card"><span class="article-related-art"><svg class="cv" aria-hidden="true" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet"><rect class="cv-bg" width="400" height="200"/><g transform="translate(20.0 10.0) scale(0.9000)"><path class="cv-mu cv-thick" d="M80 180A120 120 0 0 1 320 180"/><path class="cv-accl cv-thick" d="M272 92A120 120 0 0 1 320 180"/><path class="cv-ln" d="M200 180L282 120"/><circle class="cv-ink" cx="200" cy="180" r="9"/></g></svg></span><span class="article-related-title">2026年SEO技術最適化完全ガイド：Core Web Vitals・Schema構造化データ・AI検索時代の戦略</span></a>
+    <a href="/ja/blog/b2b-website-conversion/" class="article-related-card"><span class="article-related-art"><svg class="cv" aria-hidden="true" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet"><rect class="cv-bg" width="400" height="200"/><g transform="translate(20.0 10.0) scale(0.9000)"><rect class="cv-card" x="110" y="28" width="180" height="144" rx="6"/><path class="cv-mu" d="M110 50H290"/><path class="cv-ln" d="M132 76h100M132 92h70"/><path class="cv-mu" d="M132 112h120M132 124h96"/><rect class="cv-acc" x="132" y="140" width="76" height="20" rx="4"/><path class="cv-card" d="M200 146l26 10l-11 4l8 13l-6 3l-8-13l-9 8z"/></g></svg></span><span class="article-related-title">B2B サイトのコンバージョン改善：訪問者を問い合わせに変える 7 つのポイント</span></a>
+    <a href="/ja/blog/website-redesign-checklist/" class="article-related-card"><span class="article-related-art"><svg class="cv" aria-hidden="true" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet"><rect class="cv-bg" width="400" height="200"/><g transform="translate(20.0 10.0) scale(0.9000)"><rect class="cv-soft" x="52" y="40" width="128" height="104" rx="5"/><path class="cv-mu" d="M52 58H180M70 78h70M70 92h50M70 106h80"/><rect class="cv-card" x="220" y="56" width="128" height="104" rx="5"/><path class="cv-ln" d="M220 74H348"/><path class="cv-ln" d="M238 94h72M238 108h52"/><rect class="cv-acc" x="238" y="124" width="46" height="18" rx="3"/><path class="cv-ln" d="M186 92H212M206 86l6 6l-6 6"/></g></svg></span><span class="article-related-title">Web サイトリニューアルの進め方：検索順位を落とさない10のチェック</span></a>
+  </div>
+</aside>
+
+<footer>
+  <div class="footer-top">
+    <div><a href="/ja/"><img src="/brand_assets/logo.webp" alt="Hexion Networks" style="height:36px;width:auto;filter:brightness(0) invert(1);opacity:0.85" width="270" height="112" loading="lazy" decoding="async" /></a><p class="footer-brand-desc">ビジネス戦略・ブランドコンサルティング・IT・サイバーセキュリティを統合した総合サービス企業。</p></div>
+    <div><div class="f-col-title">製品</div><a href="/ja/products/lionic/" class="f-link">LIONIC 正規販売代理店</a><a href="/ja/products/pico-utm-100/" class="f-link">Pico-UTM 100</a><a href="/ja/products/dual-ark-utm-16/" class="f-link">Ark-UTM 16</a><a href="/ja/products/tera-utm-12/" class="f-link">Tera-UTM 12</a><a href="/ja/products/lionfilter-200/" class="f-link">Lionfilter 200</a><a href="/ja/products/endblock/" class="f-link">Endblock</a><a href="/ja/products/teamt5/" class="f-link">TeamT5</a><a href="/ja/products/cycraft/" class="f-link">CyCraft AI</a><a href="/ja/products/defender-xdr/" class="f-link">Defender XDR</a></div>
+    <div><div class="f-col-title">サービス</div><a href="/ja/services/" class="f-link">ビジネス戦略</a><a href="/ja/services/" class="f-link">ブランドコンサルティング</a><a href="/ja/services/" class="f-link">セキュリティ評価</a></div>
+    <div><div class="f-col-title">会社</div><a href="/ja/about/" class="f-link">会社概要</a><a href="/ja/blog/" class="f-link">ブログ</a><a href="/ja/contact/" class="f-link">お問い合わせ</a></div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2026 Hexion Networks.</span>
+    <div class="footer-legal"><a href="#">プライバシーポリシー</a><a href="#">利用規約</a></div>
+  </div>
+</footer>
+<script>const ro=new IntersectionObserver(e=>{e.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');ro.unobserve(e.target)}})},{threshold:0.08});document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));</script>
+<script>var _ls=Date.now();window.addEventListener("load",function(){var l=document.getElementById("page-loader");if(!l)return;var elapsed=Date.now()-_ls,first=0;try{first=!sessionStorage.getItem("hxl");sessionStorage.setItem("hxl","1")}catch(e){}var wait=Math.max(0,(first?1000:0)-elapsed);setTimeout(function(){l.classList.add("out");setTimeout(function(){l.remove()},520)},wait)});</script>
+</body></html>

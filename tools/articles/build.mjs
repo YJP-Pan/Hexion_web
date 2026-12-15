@@ -226,7 +226,7 @@ function sitemap() {
 
 function llms() {
   const p = R + 'llms.txt';
-  let x = fs.readFileSync(p, 'utf8');
+  let x = fs.readFileSync(p, 'utf8').replace(/\r\n/g, '\n');
   const head = '## Recent articles';
   if (!x.includes(head)) x = x.replace(/\s*$/, '') + `\n\n${head}\n`;
   const lines = arts.filter((a) => !x.includes(`/blog/${a.slug}/`)).map((a) => `- [${a.en.title}](${SITE}/blog/${a.slug}/) (${date}; also /en/ and /ja/): ${a.en.desc}`);
@@ -251,17 +251,20 @@ async function shareImages() {
   const root = css.slice(css.indexOf(':root {'), css.indexOf('\n}', css.indexOf(':root {')) + 2);
   for (const a of arts) {
     const file = `brand_assets/og/${a.slug}.png`;
-    if (browser) {
-      const p = await browser.newPage(); await p.setViewport({ width: 1200, height: 630 });
-      await p.setContent(`<!doctype html><style>${root} ${COVER_CSS} html,body{margin:0;width:1200px;height:630px;overflow:hidden;background:var(--color-paper-2)}</style><div style="width:1200px;height:630px">${cover(a.slug, 1200, 630)}</div>`);
-      await p.screenshot({ path: R + file, clip: { x: 0, y: 0, width: 1200, height: 630 } });
-      await p.close();
-      for (const code of Object.keys(LANG)) out[a.slug + code] = `${SITE}/${file}`;
-    } else {
-      for (const code of Object.keys(LANG)) out[a.slug + code] = `${SITE}/brand_assets/og/site-${code}.png`;
+    let done = false;
+    // Chrome can drop a tab right after launch: retry, then fall back to the site card rather than stop the batch
+    for (let n = 0; browser && !done && n < 3; n++) {
+      try {
+        const p = await browser.newPage(); await p.setViewport({ width: 1200, height: 630 });
+        await p.setContent(`<!doctype html><style>${root} ${COVER_CSS} html,body{margin:0;width:1200px;height:630px;overflow:hidden;background:var(--color-paper-2)}</style><div style="width:1200px;height:630px">${cover(a.slug, 1200, 630)}</div>`);
+        await p.screenshot({ path: R + file, clip: { x: 0, y: 0, width: 1200, height: 630 } });
+        await p.close();
+        done = true;
+      } catch (e) { console.warn(`share image ${a.slug}, try ${n + 1}:`, e.message); }
     }
+    for (const code of Object.keys(LANG)) out[a.slug + code] = done ? `${SITE}/${file}` : `${SITE}/brand_assets/og/site-${code}.png`;
   }
-  if (browser) await browser.close();
+  if (browser) await browser.close().catch(() => {});
   return out;
 }
 

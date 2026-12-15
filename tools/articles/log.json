@@ -230,5 +230,29 @@
     "topic": "marketing",
     "title": "企業官網改版指南：改版前的 10 項檢查與不掉排名的做法",
     "keywords": "官網改版,網站改版,企業官網,網站改版 SEO,301 轉址,網站規劃,網站設計,改版流程,GEO,Hexion Networks"
+  },
+  {
+    "date": "2026-12-15",
+    "slug": "sme-digital-transformation-plan",
+    "cat": "strategy",
+    "topic": "business",
+    "title": "中小企業數位轉型怎麼開始？從流程盤點到 90 天試行",
+    "keywords": "中小企業數位轉型,數位轉型規劃,流程盤點,數位轉型步驟,系統導入,轉型預算,數位化優先順序"
+  },
+  {
+    "date": "2026-12-15",
+    "slug": "incident-response-first-24-hours",
+    "cat": "security",
+    "topic": "security",
+    "title": "資安事件發生後 24 小時內該做什麼？企業應變步驟與清單",
+    "keywords": "資安事件應變,資安事件處理流程,資安通報,勒索軟體處理,證據保存,事件應變計畫,中小企業資安"
+  },
+  {
+    "date": "2026-12-15",
+    "slug": "google-search-console-b2b-checklist",
+    "cat": "digital",
+    "topic": "SEO",
+    "title": "Google Search Console 怎麼用？B2B 網站每週檢查清單",
+    "keywords": "Google Search Console,Search Console 教學,SEO 檢查清單,B2B SEO,網頁索引,搜尋成效,點閱率優化"
   }
 ]

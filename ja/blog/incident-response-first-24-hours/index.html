@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+  <script>try{if(sessionStorage.getItem("hxl"))document.documentElement.classList.add("ld-quick")}catch(e){}</script><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>セキュリティ事故発生後24時間の対応手順とチェックリスト — Hexion Networks</title>
+  <meta name="description" content="感染や不正ログインが疑われるとき、最初の行動が重要です。隔離、証拠保全、報告、復旧の手順を時系列で整理し、事前準備の一覧も紹介します。" />
+  <meta name="keywords" content="インシデント対応,セキュリティ事故 対応手順,証拠保全,ランサムウェア 対応,インシデント報告,対応計画,中小企業 セキュリティ" />
+  <meta name="language" content="ja" />
+  <meta name="geo.region" content="TW-KHH" />
+  <meta name="geo.placename" content="Kaohsiung, Taiwan" />
+  <meta name="geo.position" content="22.627;120.302" />
+  <meta name="ICBM" content="22.627, 120.302" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://hexionnetworks.com/ja/blog/incident-response-first-24-hours/" />
+  <link rel="alternate" hreflang="zh-TW" href="https://hexionnetworks.com/blog/incident-response-first-24-hours/" />
+  <link rel="alternate" hreflang="en" href="https://hexionnetworks.com/en/blog/incident-response-first-24-hours/" />
+  <link rel="alternate" hreflang="ja" href="https://hexionnetworks.com/ja/blog/incident-response-first-24-hours/" />
+  <link rel="alternate" hreflang="x-default" href="https://hexionnetworks.com/blog/incident-response-first-24-hours/" />
+  <meta property="og:title" content="セキュリティ事故発生後24時間の対応手順とチェックリスト — Hexion Networks" />
+  <meta property="og:description" content="感染や不正ログインが疑われるとき、最初の行動が重要です。隔離、証拠保全、報告、復旧の手順を時系列で整理し、事前準備の一覧も紹介します。" />
+  <meta property="og:type" content="article" />
+  <meta property="article:published_time" content="2026-12-15" />
+  <meta property="article:modified_time" content="2026-12-15" />
+  <meta property="article:section" content="サイバーセキュリティ" />
+  <meta property="og:locale" content="ja_JP" />
+  <meta property="og:locale:alternate" content="zh_TW" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:url" content="https://hexionnetworks.com/ja/blog/incident-response-first-24-hours/" />
+  <meta property="og:image" content="https://hexionnetworks.com/brand_assets/og/site-ja.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="セキュリティ事故発生後24時間の対応手順とチェックリスト — Hexion Networks" />
+  <meta name="twitter:description" content="感染や不正ログインが疑われるとき、最初の行動が重要です。隔離、証拠保全、報告、復旧の手順を時系列で整理し、事前準備の一覧も紹介します。" />
+  <meta name="twitter:image" content="https://hexionnetworks.com/brand_assets/og/site-ja.png" />
+  <link rel="icon" href="/brand_assets/favicon.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&display=swap" rel="stylesheet" />
+  <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-78TQ277930"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  if(/(^|.)hexionnetworks.com$/.test(location.hostname)){gtag('config','G-78TQ277930');document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'',m=/line.me|lin.ee/.test(h)?'line':/^mailto:/.test(h)?'email':/^tel:/.test(h)?'phone':'';if(m)gtag('event','contact_click',{method:m});},true);}
+</script>
+<script src="/lang.js"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"セキュリティ事故発生後24時間の対応手順とチェックリスト","description":"感染や不正ログインが疑われるとき、最初の行動が重要です。隔離、証拠保全、報告、復旧の手順を時系列で整理し、事前準備の一覧も紹介します。","inLanguage":"ja","datePublished":"2026-12-15","dateModified":"2026-12-15","url":"https://hexionnetworks.com/ja/blog/incident-response-first-24-hours/","mainEntityOfPage":{"@type":"WebPage","@id":"https://hexionnetworks.com/ja/blog/incident-response-first-24-hours/"},"image":"https://hexionnetworks.com/brand_assets/og/site-ja.png","articleSection":"サイバーセキュリティ","keywords":"インシデント対応,セキュリティ事故 対応手順,証拠保全,ランサムウェア 対応,インシデント報告,対応計画,中小企業 セキュリティ","about":["インシデント対応","証拠保全","事故報告","ランサムウェア","中小企業"],"author":{"@type":"Organization","name":"Hexion Networks","url":"https://hexionnetworks.com"},"publisher":{"@type":"Organization","name":"Hexion Networks","url":"https://hexionnetworks.com","logo":{"@type":"ImageObject","url":"https://hexionnetworks.com/brand_assets/logo.png"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"感染したら電源を切るべきですか、それともネットワークを切るべきですか？","acceptedAnswer":{"@type":"Answer","text":"通常はネットワークを切断し、電源は入れたままにしてメモリ上の手がかりを残します。暗号化が進行中で隔離できない場合は、電源を切ることで被害を抑えられます。時刻を記録してください。"}},{"@type":"Question","name":"ランサムウェアの身代金は支払うべきですか？","acceptedAnswer":{"@type":"Answer","text":"支払いを解決策と考えることは勧められません。データが戻らない、再び狙われるといった可能性があります。バックアップからの復元を確認し、法務、警察、専門チームに相談してください。"}},{"@type":"Question","name":"専任の担当者がいない場合、誰が統括しますか？","acceptedAnswer":{"@type":"Answer","text":"業務を理解し、決定権を持つ管理職が担い、IT業者や外部チームが技術面を支えます。代理も含めて事前に決めておくことが重要です。"}},{"@type":"Question","name":"事故が収まった後は何をしますか？","acceptedAnswer":{"@type":"Answer","text":"一、二週間以内に振り返りを行い、時系列、根本原因、改善項目をまとめ、担当者と期限を決めます。目的は手順の改善であり、個人の責任追及ではありません。"}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://hexionnetworks.com/ja/"},{"@type":"ListItem","position":2,"name":"ブログ","item":"https://hexionnetworks.com/ja/blog/"},{"@type":"ListItem","position":3,"name":"事故発生後24時間の対応","item":"https://hexionnetworks.com/ja/blog/incident-response-first-24-hours/"}]}</script>
+</head>
+<body>
+<div id="page-loader" aria-hidden="true"><div class="ld-core"><svg viewBox="0 0 140 140" aria-hidden="true"><path class="ld-corner" d="M1 15V1H15M125 1H139V15M139 125V139H125M15 139H1V125"/><circle class="ld-orbit" cx="70" cy="70" r="60"/><circle class="ld-arc" cx="70" cy="70" r="54"/><polygon class="ld-hex" points="70,24 109.8,47 109.8,93 70,116 30.2,93 30.2,47"/><polygon class="ld-hex-in" points="70,40 96,55 96,85 70,100 44,85 44,55"/><circle class="ld-node" cx="70" cy="24" r="3.5"/><circle class="ld-node" cx="109.8" cy="47" r="3.5"/><circle class="ld-node" cx="109.8" cy="93" r="3.5"/><circle class="ld-node" cx="70" cy="116" r="3.5"/><circle class="ld-node" cx="30.2" cy="93" r="3.5"/><circle class="ld-node" cx="30.2" cy="47" r="3.5"/><circle class="ld-dot" cx="70" cy="70" r="5"/></svg></div><img src="/brand_assets/logo.webp" alt="" class="loader-logo" width="270" height="112" /><div class="ld-meta"><span class="ld-state"><span>Handshake</span><span>Verified</span></span><span class="ld-pct"></span></div><div class="loader-ring-wrap"></div></div>
+<div class="topbar">
+  <div class="topbar-social-group"><a href="https://www.facebook.com/profile.php?id=61576794144217" target="_blank" rel="noopener noreferrer" class="topbar-social" aria-label="Facebook"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a><a href="https://www.instagram.com/tdb_lab/" target="_blank" rel="noopener noreferrer" class="topbar-social" aria-label="Instagram"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a></div><a href="/ja/contact/">お問い合わせ</a>
+  <a href="/ja/blog/" class="topbar-highlight">最新セキュリティレポート</a>
+  <a href="#" id="zh-toggle" class="lang-btn">中文</a>
+  <a href="#" id="en-toggle" class="lang-btn">EN</a>
+</div>
+<nav>
+  <a href="/ja/" class="nav-logo"><img src="/brand_assets/logo.webp" alt="Hexion Networks" width="270" height="112" /></a>
+  <div class="nav-links">
+    <div class="nav-item"><a href="/ja/services/">サービス</a></div>
+    <div class="nav-item">
+      <button>
+        製品
+        <svg aria-hidden="true" class="nav-chevron" viewBox="0 0 16 16" fill="currentColor"><path d="M8 11L3 6h10z"/></svg>
+      </button>
+      <div class="mega" style="width:840px;grid-template-columns:1fr 1fr 1fr">
+        <div class="mega-col" style="border-right:1px solid color-mix(in oklch, var(--color-ink) 10%, transparent)">
+          <a href="/ja/products/lionic/" class="mega-label" style="color:var(--color-ink-2)">LIONIC NGFWシリーズ</a>
+          <a href="/ja/products/pico-utm-100/" class="mega-link mega-link-product">
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--color-accent) 15%, transparent);color:var(--color-accent-ink)">IT</span>
+            Pico-UTM 100
+          </a>
+          <a href="/ja/products/dual-ark-utm-16/" class="mega-link mega-link-product">
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--color-ink) 7%, transparent);color:var(--color-ink-2)">IoT</span>
+            Ark-UTM 16
+          </a>
+          <a href="/ja/products/tera-utm-12/" class="mega-link mega-link-product">
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--color-accent) 12%, transparent);color:var(--color-accent-ink)">OT</span>
+            Tera-UTM 12
+          </a>
+          <a href="/ja/products/lionfilter-200/" class="mega-link mega-link-product">
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--c-violet) 12%, transparent);color:var(--c-violet)">NET</span>
+            Lionfilter 200
+          </a>
+        </div>
+        <div class="mega-col" style="background:color-mix(in oklch, var(--c-green) 3%, transparent)">
+          <div class="mega-label" style="color:var(--c-green)">EDR Endpoint Detection</div>
+          <a href="/ja/products/endblock/" class="mega-link mega-link-product">
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--c-green) 15%, transparent);color:var(--c-green)">EDR</span>
+            Endblock
+          </a>
+          <a href="/ja/products/teamt5/" class="mega-link mega-link-product">
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--c-green) 12%, transparent);color:var(--c-green)">TI</span>
+            TeamT5
+          </a>
+          <a href="/ja/products/cycraft/" class="mega-link mega-link-product">
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--c-green) 10%, transparent);color:var(--c-green)">AI</span>
+            CyCraft AI
+          </a>
+          <a href="/ja/products/defender-xdr/" class="mega-link mega-link-product">
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--c-blue) 15%, transparent);color:var(--c-blue)">XDR</span>
+            Microsoft Defender XDR
+          </a>
+        </div>
+        <div class="mega-col" style="background:color-mix(in oklch, var(--c-red) 3%, transparent)">
+          <div class="mega-label" style="color:var(--c-red)">Fortinet ソリューション</div>
+          <a href="/ja/products/fortigate/" class="mega-link mega-link-product">
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--c-red) 15%, transparent);color:var(--c-red)">FW</span>
+            FortiGate NGFW
+          </a>
+          <a href="/ja/products/fortiedr/" class="mega-link mega-link-product">
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--c-red) 12%, transparent);color:var(--c-red)">EDR</span>
+            FortiEDR
+          </a>
+          <a href="/ja/products/fortianalyzer/" class="mega-link mega-link-product">
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--c-red) 10%, transparent);color:var(--c-red)">SOC</span>
+            FortiAnalyzer
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="nav-item active"><a href="/ja/blog/">ブログ</a></div>
+    <div class="nav-item"><a href="/ja/about/">会社概要</a></div>
+  </div>
+  <div class="nav-cta">
+    <a href="https://line.me/R/ti/p/@278zhddk" target="_blank" class="nav-line-btn">LINE チャット</a>
+    <a href="/ja/contact/" class="btn btn-orange btn-sm">お見積り</a>
+  </div>
+</nav>
+
+<div class="page-hero article-hero">
+  <div class="article-head">
+    <div class="article-crumb" role="navigation" aria-label="Breadcrumb"><a href="/ja/blog/">ブログ</a><span aria-hidden="true">/</span><span>サイバーセキュリティ</span></div>
+    <h1>セキュリティ事故発生後24時間の対応手順とチェックリスト</h1>
+    <p class="article-lead">感染や不正ログインが疑われるとき、最初の行動が重要です。隔離、証拠保全、報告、復旧の手順を時系列で整理し、事前準備の一覧も紹介します。</p>
+    <div class="article-byline"><span>Hexion Networks セキュリティ研究チーム</span><time datetime="2026-12-15">2026年12月15日</time><span>読了 8 分</span></div>
+  </div>
+</div>
+
+<article class="article-body article-geo">
+  <div class="article-cover"><svg class="cv" aria-hidden="true" viewBox="0 0 800 350" preserveAspectRatio="xMidYMid meet"><rect class="cv-bg" width="800" height="350"/><g transform="translate(85.0 17.5) scale(1.5750)"><circle class="cv-card" cx="200" cy="100" r="72"/><path class="cv-accs" d="M200 100V28A72 72 0 0 1 272 100Z"/><path class="cv-ln" d="M200 36v10M264 100h-10M200 164v-10M136 100h10"/><path class="cv-accl" d="M200 100V54"/><path class="cv-ln" d="M200 100L230 118"/><circle class="cv-ink" cx="200" cy="100" r="5"/></g></svg></div>
+  <section class="article-summary" aria-labelledby="tldr">
+    <h2 id="tldr">この記事の要点</h2>
+    <p>影響を受けた機器をまず隔離し、慌てて電源を切ったり初期化したりしないでください。統括者を一人決めて時系列を記録し、ログを保全してから脅威を取り除きます。報告先を確認し、侵入経路を塞いでから復旧を始めます。</p>
+  </section>
+  <div class="article-toc" role="navigation" aria-label="目次">
+    <strong>目次</strong>
+    <ol><li><a href="#s1">セキュリティ事故かどうかをどう見分ける？</a></li><li><a href="#s2">最初の1時間：被害の拡大を止める</a></li><li><a href="#s3">2〜8時間：証拠を保全し、影響を確認する</a></li><li><a href="#s4">8〜24時間：誰に知らせるべき？</a></li><li><a href="#s5">いつ復旧を始めてよい？</a></li><li><a href="#s6">平時に何を準備しておくべき？</a></li><li><a href="#faq">よくある質問</a></li></ol>
+  </div>
+  <section aria-labelledby="s1">
+    <h2 id="s1">セキュリティ事故かどうかをどう見分ける？</h2>
+    <p>多くの事故は、最初は目立ちません。ファイルが開けない、顧客に不審なメールが届いた、深夜にログインがあった、といった小さな異変から始まります。すぐに原因を特定する必要はありません。気づいた人が報告でき、連絡先を知っていることが大切です。</p>
+    <ul><li>ファイルが開けない、拡張子が変わった、支払いを求める表示が出た</li><li>見慣れない場所や時間帯のログイン、身に覚えのない認証要求がある</li><li>自社名義の不審なメールが顧客や取引先に届いている</li><li>ウイルス対策やエンドポイント保護が無効化されている</li><li>通信量が急に増えた、サーバーが不明な宛先に接続している</li><li>メールボックスに自動転送ルールが追加されている</li></ul>
+    <p>一つでも当てはまれば、事故として扱い始めます。誤報で失うのは少しの時間ですが、数時間の遅れは他の機器への拡大につながるおそれがあります。</p>
+  </section>
+  <section aria-labelledby="s2">
+    <h2 id="s2">最初の1時間：被害の拡大を止める</h2>
+    <p>最初の1時間の目的は拡大の防止です。犯人探しやサービス再開ではありません。統括者を一人決め、行動の順番を任せます。複数人が同時に操作して手がかりを壊すことを防ぐためです。</p>
+    <ol class="article-steps"><li><strong>統括者を決めて記録を始める</strong><span>発見時刻、発見者、影響機器、行った操作をすべて書き残します。調査、報告、保険の手続きで必要になります。</span></li><li><strong>機器を隔離する</strong><span>LANケーブルを抜く、Wi-Fiを切る、またはエンドポイント製品の機能で隔離します。メモリ上の手がかりが消えるため、可能な限り電源は入れたままにします。</span></li><li><strong>アカウントを守る</strong><span>不審なアカウントを停止し、パスワードを再設定して全セッションを終了します。管理者とメールを優先します。</span></li><li><strong>バックアップを守る</strong><span>本番環境から切り離されていることを確認し、暗号化や削除を防ぎます。</span></li><li><strong>安全な連絡手段に切り替える</strong><span>社内メールが侵害された可能性がある場合は、電話など別の手段で連絡します。</span></li></ol>
+    <aside class="article-note"><strong>暗号化が進行中の場合は？</strong><p>ネットワークを切断できず暗号化が続いている場合は、残りのデータを守るために電源を切ることも選択肢です。判断した内容と時刻を記録し、調査担当者に伝えてください。</p></aside>
+  </section>
+  <section aria-labelledby="s3">
+    <h2 id="s3">2〜8時間：証拠を保全し、影響を確認する</h2>
+    <p>拡大を止めたら、何が起きたのかを調べます。マルウェアの除去や初期化の前に証拠を残してください。侵入経路が分からなければ、塞げたかどうかも判断できません。</p>
+    <div class="article-table"><table><thead><tr><th scope="col">保全するもの</th><th scope="col">取得場所</th><th scope="col">分かること</th></tr></thead><tbody><tr><th scope="row">ファイアウォールと機器のログ</th><td>管理画面またはログサーバー</td><td>外部の接続先と開始時期</td></tr><tr><th scope="row">エンドポイント保護の記録</th><td>管理コンソール</td><td>実行されたプログラムと影響機器</td></tr><tr><th scope="row">ログイン記録</th><td>クラウドやディレクトリの管理画面</td><td>使われたアカウントと接続元</td></tr><tr><th scope="row">メールの記録</th><td>メール管理画面</td><td>フィッシングの有無と他の受信者</td></tr><tr><th scope="row">画面と検体</th><td>影響機器の画像やイメージ</td><td>攻撃の種類と残された文面</td></tr></tbody></table></div>
+    <p>保存期間の短いログもあるため、早めに書き出して別の安全な場所に保管します。そのうえで「影響あり」「影響の可能性あり」「影響なし」の三つの一覧を更新し、個人情報、契約書、財務情報が含まれていないかを確認します。</p>
+  </section>
+  <section aria-labelledby="s4">
+    <h2 id="s4">8〜24時間：誰に知らせるべき？</h2>
+    <p>報告義務は業種、データの種類、契約によって異なります。早めに法務や弁護士に確認してください。台湾の企業では、次の相手を検討することが多くなります。</p>
+    <ul><li><strong>所管機関</strong>：台湾の資通安全管理法の対象組織は規定に沿って報告します。業種ごとの要求がある場合もあります。</li><li><strong>本人</strong>：個人情報が漏えいした場合、台湾の個人資料保護法は、事実を確認したうえで適切な方法により本人へ通知することを求めています。</li><li><strong>顧客と取引先</strong>：契約書のセキュリティ通知条項を確認します。</li><li><strong>警察</strong>：恐喝、詐欺、金銭被害がある場合は届け出て記録を残します。</li><li><strong>TWCERT/CC</strong>：台湾の民間企業が報告し、支援を求められる調整機関です。</li><li><strong>保険会社</strong>：サイバー保険に加入している場合は、外部へ依頼する前に通知方法を確認します。</li></ul>
+    <p>説明するのは確認済みの事実だけにします。何が起きたか、何をしたか、相手に何をしてほしいか、次の連絡はいつか。原因を推測したり、調査が終わる前に漏えいはないと約束したりしないでください。</p>
+  </section>
+  <section aria-labelledby="s5">
+    <h2 id="s5">いつ復旧を始めてよい？</h2>
+    <p>早すぎる復旧はよくある失敗です。侵入経路が残っていれば、再開したシステムが再び被害を受けるおそれがあります。次の条件を確認してから始めます。</p>
+    <ul><li>侵入経路が判明または合理的に推定され、塞がれている</li><li>影響を受けたアカウントを再設定し、管理者に多要素認証を適用した</li><li>バックアップを検査し、侵入前の時点であることを確認した</li><li>隔離環境で復元と試験を行ってから本番に接続する</li><li>業務の重要度に沿って順番に再開する</li><li>復旧後もしばらく監視を強化する</li></ul>
+    <p>バックアップと復旧の考え方は、<a href="/ja/blog/ransomware-defense/">ランサムウェア対策の記事</a>でも詳しく紹介しています。</p>
+  </section>
+  <section aria-labelledby="s6">
+    <h2 id="s6">平時に何を準備しておくべき？</h2>
+    <p>最初の24時間の動きは、事前の準備でほぼ決まります。次の項目は大きな予算を必要とせず、中小企業でも数週間で整えられます。</p>
+    <ul><li>統括者、代理、IT業者、法務、保険会社の連絡先を一枚にまとめ、紙でも保管する</li><li>機器とシステムの一覧を作り、重要データの場所を示す</li><li>ログを集約し、十分な保存期間を確保する</li><li>本番から切り離したバックアップを持ち、復元を定期的に試す</li><li>遠隔で隔離できるエンドポイント検知・対応製品を用意する</li><li>年に一度は机上演習を行う</li></ul>
+    <p>エンドポイント製品は<a href="/ja/products/edr/">EDR製品の一覧</a>をご覧ください。準備状況の確認から始めたい場合は<a href="/ja/contact/">お問い合わせ</a>ください。</p>
+  </section>
+  <section class="article-faq" aria-labelledby="faq">
+    <h2 id="faq">よくある質問</h2>
+    <div class="article-qa"><h3>感染したら電源を切るべきですか、それともネットワークを切るべきですか？</h3><p>通常はネットワークを切断し、電源は入れたままにしてメモリ上の手がかりを残します。暗号化が進行中で隔離できない場合は、電源を切ることで被害を抑えられます。時刻を記録してください。</p></div>
+    <div class="article-qa"><h3>ランサムウェアの身代金は支払うべきですか？</h3><p>支払いを解決策と考えることは勧められません。データが戻らない、再び狙われるといった可能性があります。バックアップからの復元を確認し、法務、警察、専門チームに相談してください。</p></div>
+    <div class="article-qa"><h3>専任の担当者がいない場合、誰が統括しますか？</h3><p>業務を理解し、決定権を持つ管理職が担い、IT業者や外部チームが技術面を支えます。代理も含めて事前に決めておくことが重要です。</p></div>
+    <div class="article-qa"><h3>事故が収まった後は何をしますか？</h3><p>一、二週間以内に振り返りを行い、時系列、根本原因、改善項目をまとめ、担当者と期限を決めます。目的は手順の改善であり、個人の責任追及ではありません。</p></div>
+  </section>
+  <ul class="article-tags"><li>インシデント対応</li><li>証拠保全</li><li>事故報告</li><li>ランサムウェア</li><li>中小企業</li></ul>
+  <div class="article-cta">
+    <h2>自社のセキュリティ対策は十分ですか？</h2>
+    <p>環境をお聞かせください。Hexion Networks がどこから強化すべきかをご提案します。</p>
+    <div class="article-cta-actions"><a href="/ja/contact/?topic=security" class="btn btn-orange">無料相談</a><a href="/ja/services/" class="btn btn-ghost">サービス一覧</a></div>
+  </div>
+</article>
+
+<aside class="article-related" aria-labelledby="related">
+  <div class="article-related-head"><h2 id="related">関連記事</h2><a href="/ja/blog/">すべて見る</a></div>
+  <div class="article-related-grid">
+    <a href="/ja/blog/ransomware-defense/" class="article-related-card"><span class="article-related-art"><svg class="cv" aria-hidden="true" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet"><rect class="cv-bg" width="400" height="200"/><g transform="translate(20.0 10.0) scale(0.9000)"><rect class="cv-card" x="58" y="64" width="44" height="60" rx="3"/><path class="cv-mu" d="M67 80h26M67 90h26M67 100h18"/><rect class="cv-card" x="118" y="64" width="44" height="60" rx="3"/><path class="cv-mu" d="M127 80h26M127 90h26M127 100h18"/><rect class="cv-card" x="178" y="64" width="44" height="60" rx="3"/><path class="cv-mu" d="M187 80h26M187 90h26M187 100h18"/><rect class="cv-acc" x="238" y="54" width="44" height="60" rx="3"/><path class="cv-wh" d="M253 90v-7a7 7 0 0 1 14 0v7M249 90h22v18h-22z"/><rect class="cv-card" x="298" y="64" width="44" height="60" rx="3"/><path class="cv-mu" d="M307 80h26M307 90h26M307 100h18"/><path class="cv-mu" d="M30 150H370"/></g></svg></span><span class="article-related-title">2026年ランサムウェア防御完全戦略：多層保護と対応計画</span></a>
+    <a href="/ja/blog/social-engineering-attacks/" class="article-related-card"><span class="article-related-art"><svg class="cv" aria-hidden="true" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet"><rect class="cv-bg" width="400" height="200"/><g transform="translate(20.0 10.0) scale(0.9000)"><rect class="cv-card" x="80" y="76" width="160" height="100" rx="4"/><path class="cv-ln" d="M80 82l80 54l80-54"/><path class="cv-accl" d="M300 22V112a30 30 0 1 1 -60 0V100"/><path class="cv-accl" d="M240 100l-10 10"/></g></svg></span><span class="article-related-title">ソーシャルエンジニアリング攻撃：フィッシングメールから AI ディープフェイクまで</span></a>
+    <a href="/ja/blog/mfa-identity-security/" class="article-related-card"><span class="article-related-art"><svg class="cv" aria-hidden="true" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet"><rect class="cv-bg" width="400" height="200"/><g transform="translate(20.0 10.0) scale(0.9000)"><circle class="cv-ln" cx="166" cy="84" r="58"/><circle class="cv-ln" cx="234" cy="84" r="58"/><circle class="cv-ln" cx="200" cy="140" r="58"/><circle class="cv-acc" cx="200" cy="104" r="12"/></g></svg></span><span class="article-related-title">MFA・ID セキュリティ：OTP からパスワードレス認証まで</span></a>
+  </div>
+</aside>
+
+<footer>
+  <div class="footer-top">
+    <div><a href="/ja/"><img src="/brand_assets/logo.webp" alt="Hexion Networks" style="height:36px;width:auto;filter:brightness(0) invert(1);opacity:0.85" width="270" height="112" loading="lazy" decoding="async" /></a><p class="footer-brand-desc">ビジネス戦略・ブランドコンサルティング・IT・サイバーセキュリティを統合した総合サービス企業。</p></div>
+    <div><div class="f-col-title">製品</div><a href="/ja/products/lionic/" class="f-link">LIONIC 正規販売代理店</a><a href="/ja/products/pico-utm-100/" class="f-link">Pico-UTM 100</a><a href="/ja/products/dual-ark-utm-16/" class="f-link">Ark-UTM 16</a><a href="/ja/products/tera-utm-12/" class="f-link">Tera-UTM 12</a><a href="/ja/products/lionfilter-200/" class="f-link">Lionfilter 200</a><a href="/ja/products/endblock/" class="f-link">Endblock</a><a href="/ja/products/teamt5/" class="f-link">TeamT5</a><a href="/ja/products/cycraft/" class="f-link">CyCraft AI</a><a href="/ja/products/defender-xdr/" class="f-link">Defender XDR</a></div>
+    <div><div class="f-col-title">サービス</div><a href="/ja/services/" class="f-link">ビジネス戦略</a><a href="/ja/services/" class="f-link">ブランドコンサルティング</a><a href="/ja/services/" class="f-link">セキュリティ評価</a></div>
+    <div><div class="f-col-title">会社</div><a href="/ja/about/" class="f-link">会社概要</a><a href="/ja/blog/" class="f-link">ブログ</a><a href="/ja/contact/" class="f-link">お問い合わせ</a></div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2026 Hexion Networks.</span>
+    <div class="footer-legal"><a href="#">プライバシーポリシー</a><a href="#">利用規約</a></div>
+  </div>
+</footer>
+<script>const ro=new IntersectionObserver(e=>{e.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');ro.unobserve(e.target)}})},{threshold:0.08});document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));</script>
+<script>var _ls=Date.now();window.addEventListener("load",function(){var l=document.getElementById("page-loader");if(!l)return;var elapsed=Date.now()-_ls,first=0;try{first=!sessionStorage.getItem("hxl");sessionStorage.setItem("hxl","1")}catch(e){}var wait=Math.max(0,(first?1000:0)-elapsed);setTimeout(function(){l.classList.add("out");setTimeout(function(){l.remove()},520)},wait)});</script>
+</body></html>

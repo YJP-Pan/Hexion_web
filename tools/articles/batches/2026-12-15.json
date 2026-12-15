@@ -1,0 +1,2000 @@
+{
+ "date": "2026-12-15",
+ "articles": [
+  {
+   "slug": "sme-digital-transformation-plan",
+   "cat": "strategy",
+   "topic": "business",
+   "related": [
+    "taiwan-brand-digital-transformation",
+    "website-redesign-checklist",
+    "b2b-marketing-budget"
+   ],
+   "cover": "<path class=\"cv-mu\" d=\"M40 168H360\"/><rect class=\"cv-soft\" x=\"62\" y=\"128\" width=\"64\" height=\"40\" rx=\"3\"/><rect class=\"cv-card\" x=\"134\" y=\"100\" width=\"64\" height=\"68\" rx=\"3\"/><rect class=\"cv-card\" x=\"206\" y=\"72\" width=\"64\" height=\"96\" rx=\"3\"/><rect class=\"cv-acc\" x=\"278\" y=\"40\" width=\"64\" height=\"128\" rx=\"3\"/><path class=\"cv-ln cv-dash\" d=\"M94 112L166 84L238 56L300 26\"/>",
+   "zh": {
+    "title": "中小企業數位轉型怎麼開始？從流程盤點到 90 天試行",
+    "short": "中小企業數位轉型規劃",
+    "desc": "數位轉型不必一次到位。本文說明如何盤點流程、排出優先順序，再用 90 天試行驗證成效，並附上選系統前的檢查清單。",
+    "keywords": "中小企業數位轉型,數位轉型規劃,流程盤點,數位轉型步驟,系統導入,轉型預算,數位化優先順序",
+    "tags": [
+     "數位轉型",
+     "中小企業",
+     "流程盤點",
+     "系統導入",
+     "商業策略"
+    ],
+    "tldr": "先選一個每天都在發生、又讓人頭痛的流程，記下現況，再用 90 天做小範圍試行。試行前就寫好驗收標準，達標才擴大，沒達標就調整或停止。系統是最後才選的，不是第一步。",
+    "read": 8,
+    "sections": [
+     {
+      "h": "數位轉型卡關，問題通常出在哪裡？",
+      "blocks": [
+       [
+        "p",
+        "很多公司談數位轉型時，第一個問題是「要買哪一套系統」。系統買了、教育訓練也上了，半年後同事還是用 Excel 和 LINE 群組在跑流程，新系統變成另一個要重複填資料的地方。"
+       ],
+       [
+        "p",
+        "這種情況多半不是系統不好，而是順序反了。流程本身沒有講清楚，誰負責、資料從哪裡來、例外怎麼處理都靠默契，搬進系統之後，問題只會更明顯。"
+       ],
+       [
+        "ul",
+        [
+         "**目標太大**：想一次換掉所有系統，結果每個部門都在等別人先完成。",
+         "**沒有負責人**：專案掛在資訊人員身上，但流程的決定權在業務或營運主管手上。",
+         "**沒有現況紀錄**：導入後說不出到底改善了什麼，下一筆預算就很難爭取。",
+         "**忽略使用者**：每天要用的人沒有參與討論，上線後自然回到原本的做法。"
+        ]
+       ]
+      ]
+     },
+     {
+      "h": "第一步：怎麼盤點現有流程？",
+      "blocks": [
+       [
+        "p",
+        "盤點不需要畫出全公司的流程圖。先請各部門列出最花時間、最常出錯、最常被客戶問的三件事，通常就能看到重複出現的環節，例如報價、訂單確認、庫存查詢、對帳或客訴處理。"
+       ],
+       [
+        "p",
+        "接著挑出候選流程，實際跟著一筆案件從頭走到尾。坐在同事旁邊看一次，往往比開三次會更清楚。"
+       ],
+       [
+        "ul",
+        [
+         "這個流程從什麼事件開始，到什麼結果結束？",
+         "中間經過哪些人，每個人做了什麼決定？",
+         "同一筆資料被輸入了幾次，分別在哪裡？",
+         "最常卡住的地方是什麼，卡住時大家怎麼處理？",
+         "有哪些例外狀況，多久發生一次？",
+         "哪些資料涉及客戶個資或營業機密？"
+        ]
+       ],
+       [
+        "p",
+        "最後把現況寫成幾個可以量測的數字，例如一張報價單從收到需求到寄出要多久、月底對帳要花幾個工作天。這就是之後比較成效的基準。"
+       ]
+      ]
+     },
+     {
+      "h": "第二步：哪個流程應該先做？",
+      "blocks": [
+       [
+        "p",
+        "候選流程通常有好幾個，資源卻只夠做一個。可以用下面四個面向討論，每項給高、中、低，不需要複雜的計分公式，重點是讓主管們在同一張表上把理由說出來。"
+       ],
+       [
+        "table",
+        [
+         "評估面向",
+         "要問的問題",
+         "適合先做的訊號"
+        ],
+        [
+         [
+          "發生頻率",
+          "這件事每天、每週還是每季發生？",
+          "每天都在發生，改善很快有感"
+         ],
+         [
+          "影響範圍",
+          "出錯時會影響客戶、營收還是內部效率？",
+          "客戶感受得到，或會延誤收款"
+         ],
+         [
+          "流程穩定度",
+          "做法是否固定，例外多不多？",
+          "規則清楚，大部分案件走同一條路"
+         ],
+         [
+          "導入難度",
+          "需要串接幾個系統、牽涉幾個部門？",
+          "一到兩個部門就能完成"
+         ]
+        ]
+       ],
+       [
+        "p",
+        "第一個專案的任務是建立信心和方法，不一定要挑最重要的流程。頻率高、規則清楚、牽涉部門少的流程，通常比「全公司最痛」的流程更適合當起點。"
+       ]
+      ]
+     },
+     {
+      "h": "第三步：90 天試行怎麼安排？",
+      "blocks": [
+       [
+        "p",
+        "試行的好處是把風險控制在一個團隊、一個流程裡。90 天是方便管理的長度，可以依公司規模調整，但建議事先訂好結束日期，避免試行變成沒有結論的長期專案。"
+       ],
+       [
+        "ol",
+        [
+         [
+          "第 1 到 2 週：定義範圍",
+          "確認流程、參與人員、負責主管與驗收標準，並記錄現況數字。"
+         ],
+         [
+          "第 3 到 4 週：簡化流程",
+          "先刪掉不必要的簽核與重複輸入，再決定哪些步驟需要工具。"
+         ],
+         [
+          "第 5 到 8 週：小範圍上線",
+          "選一個小組使用，每週固定開一次短會，收集卡住的地方並立即調整。"
+         ],
+         [
+          "第 9 到 11 週：穩定運作",
+          "停止新增功能，讓流程在正常工作量下跑，觀察例外狀況。"
+         ],
+         [
+          "第 12 週之後：驗收與決定",
+          "用同一套方式重新量測，決定擴大、調整或停止。"
+         ]
+        ]
+       ],
+       [
+        "note",
+        "先寫好停止條件",
+        "試行開始前就講好什麼情況會停。這樣停止是依計畫做出的決定，而不是誰的失敗，團隊也比較願意說實話。"
+       ]
+      ]
+     },
+     {
+      "h": "選系統之前，要先確認什麼？",
+      "blocks": [
+       [
+        "p",
+        "走到這一步，你已經知道流程長什麼樣子、需要解決什麼問題，和廠商談起來會具體很多。請廠商用你的實際案例示範，不要只看標準簡報。"
+       ],
+       [
+        "ul",
+        [
+         "資料能不能完整匯出，格式是什麼？",
+         "能不能和現有的會計、庫存或客戶系統交換資料？",
+         "帳號權限能不能依職務設定，是否支援多因素驗證？",
+         "資料存放在哪裡，備份與還原由誰負責？",
+         "合約結束時，資料如何交還與刪除？",
+         "除了授權費，還有哪些設定、維護與教育訓練費用？"
+        ]
+       ],
+       [
+        "p",
+        "新系統也代表新的帳號和新的對外連線，資安要一起規劃。帳號保護可以參考[多因素驗證的做法](/blog/mfa-identity-security/)，使用雲端服務則建議先看[常見的雲端設定錯誤](/blog/cloud-security-misconfigurations/)。"
+       ]
+      ]
+     },
+     {
+      "h": "試行之後，怎麼決定要不要擴大？",
+      "blocks": [
+       [
+        "p",
+        "驗收時回到第一週記錄的基準，用同樣的方法再量一次。除了時間和錯誤次數，也要問使用者一個問題：如果明天可以選，你會想回到舊的做法嗎？答案通常比滿意度問卷更有參考價值。"
+       ],
+       [
+        "ul",
+        [
+         "**達標**：整理操作說明與例外處理方式，再推到下一個團隊。",
+         "**部分達標**：找出沒有改善的步驟，確認是流程、工具還是訓練的問題，延長一個固定期間。",
+         "**未達標**：停止並記錄原因，改選下一個候選流程。"
+        ]
+       ],
+       [
+        "p",
+        "擴大時一次增加一個團隊或一個流程，保留同樣的節奏。幾輪之後，公司累積的不只是系統，還有一套自己會用的改善方法。"
+       ]
+      ]
+     }
+    ],
+    "faq": [
+     [
+      "中小企業數位轉型一定要請顧問嗎？",
+      "不一定。流程單純、內部有人能主導時，可以自己完成盤點與試行。跨部門意見難以整合，或缺少系統評估經驗時，外部顧問能協助釐清順序。"
+     ],
+     [
+      "數位化和數位轉型有什麼不同？",
+      "數位化是把紙本或人工作業改用工具處理；數位轉型是進一步改變工作方式、服務方式或商業模式。多數公司會從數位化開始，再逐步走到轉型。"
+     ],
+     [
+      "預算有限，應該先投資哪裡？",
+      "先投資在盤點與簡化流程，這部分花的主要是時間。確認問題之後，再為一個流程編列小額試行預算，有成果後再擴大。"
+     ],
+     [
+      "同事抗拒新系統怎麼辦？",
+      "讓每天使用的人從盤點階段就參與，並優先解決他們最困擾的步驟。上線初期安排固定的人協助，也要明確停用舊做法，避免兩邊重複作業。"
+     ]
+    ]
+   },
+   "en": {
+    "title": "SME Digital Transformation: A 90-Day Starting Plan",
+    "short": "SME digital transformation plan",
+    "desc": "How a small or mid-sized company can start digital transformation: map processes, set priorities, run a 90-day pilot and check systems before buying.",
+    "keywords": "SME digital transformation,digital transformation plan,process mapping,90-day pilot,system selection,business process improvement",
+    "tags": [
+     "Digital transformation",
+     "SME",
+     "Process mapping",
+     "Pilot project",
+     "Business strategy"
+    ],
+    "tldr": "Pick one process that happens every day and causes real trouble, record how it performs now, and run a small 90-day pilot. Write the acceptance criteria before you start, expand only if they are met, and choose the system last rather than first.",
+    "read": 7,
+    "sections": [
+     {
+      "h": "Why do transformation projects stall?",
+      "blocks": [
+       [
+        "p",
+        "Many companies start with the question \"which system should we buy?\" The system arrives, training is held, and six months later people are still running the work in spreadsheets and chat groups. The new tool has become one more place to type the same data."
+       ],
+       [
+        "p",
+        "The software is often not the problem. The order is. When responsibilities, data sources and exceptions live only in people's heads, moving the process into a system simply makes the gaps more visible."
+       ],
+       [
+        "ul",
+        [
+         "**The goal is too big.** Replacing everything at once leaves every department waiting for another.",
+         "**Nobody owns it.** The project sits with IT while decisions about the process sit with sales or operations.",
+         "**There is no baseline.** Without a record of the starting point, you cannot show what improved.",
+         "**Users were not asked.** People who do the work every day go back to the old way."
+        ]
+       ]
+      ]
+     },
+     {
+      "h": "Step 1: How do you map your current processes?",
+      "blocks": [
+       [
+        "p",
+        "You do not need a chart of the whole company. Ask each department for the three things that take the most time, go wrong most often, or prompt the most customer questions. The same areas tend to come up: quotations, order confirmation, stock checks, reconciliation, complaints."
+       ],
+       [
+        "p",
+        "Then follow one real case from start to finish. Sitting next to a colleague once usually teaches you more than three meetings."
+       ],
+       [
+        "ul",
+        [
+         "What event starts the process, and what result ends it?",
+         "Who is involved, and what does each person decide?",
+         "How many times is the same data entered, and where?",
+         "Where does work get stuck, and what do people do then?",
+         "What exceptions occur, and how often?",
+         "Which data is personal or commercially sensitive?"
+        ]
+       ],
+       [
+        "p",
+        "Finish by writing down a few measurable facts, such as how long a quotation takes from request to reply, or how many working days month-end reconciliation needs. That is your baseline."
+       ]
+      ]
+     },
+     {
+      "h": "Step 2: Which process should come first?",
+      "blocks": [
+       [
+        "p",
+        "There will be several candidates and resources for one. Rate each candidate high, medium or low on four points. The scoring does not need to be sophisticated; the value is in getting managers to state their reasons on the same page."
+       ],
+       [
+        "table",
+        [
+         "Criterion",
+         "Question to ask",
+         "Good sign for a first project"
+        ],
+        [
+         [
+          "Frequency",
+          "Does it happen daily, weekly or quarterly?",
+          "Daily, so improvement is felt quickly"
+         ],
+         [
+          "Impact",
+          "Do errors affect customers, revenue or internal time?",
+          "Customers notice, or payment is delayed"
+         ],
+         [
+          "Stability",
+          "Is the method fixed? How many exceptions are there?",
+          "Clear rules, most cases follow one path"
+         ],
+         [
+          "Difficulty",
+          "How many systems and departments are involved?",
+          "One or two departments can complete it"
+         ]
+        ]
+       ],
+       [
+        "p",
+        "The first project exists to build confidence and a method. A frequent, well-defined process with few departments is usually a better start than the most painful one in the company."
+       ]
+      ]
+     },
+     {
+      "h": "Step 3: What does a 90-day pilot look like?",
+      "blocks": [
+       [
+        "p",
+        "A pilot keeps the risk inside one team and one process. Ninety days is a manageable length, not a rule, but fix the end date in advance so the pilot does not drift without a conclusion."
+       ],
+       [
+        "ol",
+        [
+         [
+          "Weeks 1 to 2: Define the scope",
+          "Agree on the process, people, accountable manager and acceptance criteria, and record the baseline."
+         ],
+         [
+          "Weeks 3 to 4: Simplify",
+          "Remove unnecessary approvals and duplicate entry first, then decide which steps need a tool."
+         ],
+         [
+          "Weeks 5 to 8: Go live small",
+          "Let one group use it, hold a short weekly review and fix obstacles right away."
+         ],
+         [
+          "Weeks 9 to 11: Stabilise",
+          "Stop adding features, run under normal workload and watch the exceptions."
+         ],
+         [
+          "Week 12 onwards: Decide",
+          "Measure again in the same way, then expand, adjust or stop."
+         ]
+        ]
+       ],
+       [
+        "note",
+        "Agree on stop conditions early",
+        "Decide before the pilot what would make you stop. Stopping then becomes a planned decision rather than someone's failure, and people are more willing to be honest."
+       ]
+      ]
+     },
+     {
+      "h": "What should you check before choosing a system?",
+      "blocks": [
+       [
+        "p",
+        "By now you know what the process looks like and what must be solved, so vendor conversations become concrete. Ask for a demonstration using your own case rather than the standard presentation."
+       ],
+       [
+        "ul",
+        [
+         "Can all data be exported, and in what format?",
+         "Can it exchange data with your accounting, stock or customer systems?",
+         "Can permissions follow job roles, and is multi-factor authentication supported?",
+         "Where is data stored, and who handles backup and recovery?",
+         "How is data returned and deleted when the contract ends?",
+         "What setup, maintenance and training costs come on top of licences?"
+        ]
+       ],
+       [
+        "p",
+        "A new system also means new accounts and new connections, so plan security at the same time. See our guides to [multi-factor authentication](/blog/mfa-identity-security/) and [common cloud misconfigurations](/blog/cloud-security-misconfigurations/)."
+       ]
+      ]
+     },
+     {
+      "h": "How do you decide whether to expand?",
+      "blocks": [
+       [
+        "p",
+        "Return to the baseline from week one and measure in the same way. Beyond time and errors, ask users one question: if you could choose tomorrow, would you go back to the old way? The answer often tells you more than a satisfaction survey."
+       ],
+       [
+        "ul",
+        [
+         "**Criteria met:** document the steps and exceptions, then move to the next team.",
+         "**Partly met:** find out whether the process, the tool or the training is at fault, and extend for a fixed period.",
+         "**Not met:** stop, record the reasons and take the next candidate."
+        ]
+       ],
+       [
+        "p",
+        "Add one team or one process at a time and keep the same rhythm. After a few rounds the company owns more than software: it has its own way of improving how it works."
+       ]
+      ]
+     }
+    ],
+    "faq": [
+     [
+      "Does an SME need a consultant for digital transformation?",
+      "Not always. If the process is simple and someone inside can lead, you can map and pilot it yourselves. Outside help is useful when departments cannot agree or nobody has experience assessing systems."
+     ],
+     [
+      "What is the difference between digitisation and digital transformation?",
+      "Digitisation moves paper or manual work into tools. Digital transformation goes further and changes how you work, serve customers or earn revenue. Most companies start with the first and grow into the second."
+     ],
+     [
+      "Where should a limited budget go first?",
+      "Into mapping and simplifying processes, which mostly costs time. Once the problem is clear, set aside a small pilot budget for one process and expand after it shows results."
+     ],
+     [
+      "What if staff resist the new system?",
+      "Involve daily users from the mapping stage and solve their most annoying step first. Provide a named helper after launch and formally retire the old method so nobody does the work twice."
+     ]
+    ]
+   },
+   "ja": {
+    "title": "中小企業のDXは何から始める？業務の棚卸しと90日試行",
+    "short": "中小企業のDX計画",
+    "desc": "DXは一度に完成させる必要はありません。業務の棚卸し、優先順位の決め方、90日間の試行、システム選定前の確認項目を解説します。",
+    "keywords": "中小企業 DX,DX 進め方,業務棚卸し,DX 優先順位,システム選定,業務改善,DX 計画",
+    "tags": [
+     "DX",
+     "中小企業",
+     "業務棚卸し",
+     "システム選定",
+     "ビジネス戦略"
+    ],
+    "tldr": "毎日発生し、現場が困っている業務を一つ選び、現状を記録したうえで90日間の小さな試行を行います。合格基準は開始前に決め、達成した場合だけ広げます。システム選びは最初ではなく最後の工程です。",
+    "read": 8,
+    "sections": [
+     {
+      "h": "DXが止まってしまう原因はどこにある？",
+      "blocks": [
+       [
+        "p",
+        "DXの相談は「どのシステムを買うべきか」から始まりがちです。しかし導入して研修も終えたのに、半年後も現場は表計算ソフトとチャットで仕事を回している、という状況は珍しくありません。新しいシステムは、同じデータをもう一度入力する場所になってしまいます。"
+       ],
+       [
+        "p",
+        "多くの場合、問題は製品ではなく順番です。担当者、データの出どころ、例外の扱いが暗黙の了解のままだと、システムに移したときに曖昧さがそのまま表に出ます。"
+       ],
+       [
+        "ul",
+        [
+         "**目標が大きすぎる**：すべてを一度に入れ替えようとして、各部門が互いの完了を待つ。",
+         "**責任者がいない**：情報担当者に任せているが、業務の決定権は営業や運営側にある。",
+         "**現状の記録がない**：何が改善したのか説明できず、次の予算につながらない。",
+         "**利用者が不在**：毎日使う人が議論に参加しておらず、元のやり方に戻る。"
+        ]
+       ]
+      ]
+     },
+     {
+      "h": "ステップ1：業務の棚卸しはどう進める？",
+      "blocks": [
+       [
+        "p",
+        "全社の業務フローを描く必要はありません。各部門に、時間がかかること、ミスが多いこと、顧客からよく聞かれることを三つずつ挙げてもらいます。見積もり、受注確認、在庫確認、照合作業、苦情対応など、共通する部分が見えてきます。"
+       ],
+       [
+        "p",
+        "次に候補の業務を選び、実際の案件を最初から最後まで追います。担当者の隣で一度見るほうが、会議を三回開くよりも理解が進みます。"
+       ],
+       [
+        "ul",
+        [
+         "何をきっかけに始まり、何をもって終わるのか",
+         "誰が関わり、それぞれ何を判断しているのか",
+         "同じデータを何回、どこに入力しているのか",
+         "どこで止まりやすく、そのときどう対処しているのか",
+         "例外は何で、どのくらいの頻度で起こるのか",
+         "個人情報や営業秘密にあたるデータはどれか"
+        ]
+       ],
+       [
+        "p",
+        "最後に、見積もり依頼から送付までの時間や、月末の照合にかかる日数など、測定できる形で現状を書き残します。これが効果を比べる基準になります。"
+       ]
+      ]
+     },
+     {
+      "h": "ステップ2：どの業務から着手すべき？",
+      "blocks": [
+       [
+        "p",
+        "候補は複数あっても、最初に取り組めるのは一つです。次の四つの観点を高・中・低で評価します。複雑な計算式は不要で、責任者同士が同じ表の上で理由を話し合うことに意味があります。"
+       ],
+       [
+        "table",
+        [
+         "観点",
+         "確認すること",
+         "最初に向いているサイン"
+        ],
+        [
+         [
+          "頻度",
+          "毎日か、毎週か、四半期ごとか",
+          "毎日発生し、改善をすぐ実感できる"
+         ],
+         [
+          "影響",
+          "ミスは顧客、売上、社内効率のどれに響くか",
+          "顧客が気づく、または入金が遅れる"
+         ],
+         [
+          "安定度",
+          "手順は決まっているか、例外は多いか",
+          "ルールが明確で、大半が同じ流れ"
+         ],
+         [
+          "難易度",
+          "関わるシステムと部門はいくつか",
+          "一つか二つの部門で完結できる"
+         ]
+        ]
+       ],
+       [
+        "p",
+        "最初の取り組みの役割は、自信と進め方をつくることです。社内で最も深刻な業務よりも、頻度が高く、ルールが明確で、関係部門の少ない業務のほうが出発点に向いています。"
+       ]
+      ]
+     },
+     {
+      "h": "ステップ3：90日間の試行はどう組み立てる？",
+      "blocks": [
+       [
+        "p",
+        "試行の利点は、リスクを一つのチームと一つの業務に収められることです。90日は管理しやすい目安なので、規模に合わせて調整してかまいません。ただし終了日は先に決めておきます。"
+       ],
+       [
+        "ol",
+        [
+         [
+          "1〜2週目：範囲を決める",
+          "対象業務、参加者、責任者、合格基準を確認し、現状の数値を記録します。"
+         ],
+         [
+          "3〜4週目：業務を簡素化する",
+          "不要な承認と二重入力を先に減らし、そのうえで道具が必要な工程を決めます。"
+         ],
+         [
+          "5〜8週目：小さく始める",
+          "一つのグループで使い、週に一度の短い会議で問題を集めてすぐに直します。"
+         ],
+         [
+          "9〜11週目：安定させる",
+          "機能追加を止め、通常の業務量で動かして例外を観察します。"
+         ],
+         [
+          "12週目以降：判断する",
+          "同じ方法で測り直し、拡大、調整、中止のいずれかを決めます。"
+         ]
+        ]
+       ],
+       [
+        "note",
+        "中止の条件も先に決める",
+        "どうなったら止めるのかを開始前に合意しておくと、中止は誰かの失敗ではなく計画どおりの判断になります。現場も率直に話しやすくなります。"
+       ]
+      ]
+     },
+     {
+      "h": "システムを選ぶ前に何を確認する？",
+      "blocks": [
+       [
+        "p",
+        "ここまで進めば、業務の形と解決すべき課題が明らかになっており、ベンダーとの話も具体的になります。標準的な説明資料だけでなく、自社の実例を使ったデモを依頼しましょう。"
+       ],
+       [
+        "ul",
+        [
+         "データをすべて書き出せるか、その形式は何か",
+         "会計、在庫、顧客管理の既存システムと連携できるか",
+         "職務ごとに権限を設定でき、多要素認証に対応しているか",
+         "データの保管場所と、バックアップや復元の担当はどこか",
+         "契約終了時のデータ返却と削除の方法はどうなるか",
+         "ライセンス以外に設定、保守、研修の費用はかかるか"
+        ]
+       ],
+       [
+        "p",
+        "新しいシステムは、新しいアカウントと外部接続が増えることも意味します。[多要素認証の進め方](/blog/mfa-identity-security/)や[クラウドの設定ミス](/blog/cloud-security-misconfigurations/)の記事も参考に、セキュリティを同時に計画してください。"
+       ]
+      ]
+     },
+     {
+      "h": "試行のあと、拡大するかどうかをどう決める？",
+      "blocks": [
+       [
+        "p",
+        "最初に記録した基準に戻り、同じ方法で測り直します。時間やミスの回数に加えて、利用者に「明日から選べるなら、以前のやり方に戻りたいですか」と尋ねてみてください。満足度調査よりも参考になることが多い質問です。"
+       ],
+       [
+        "ul",
+        [
+         "**達成**：手順と例外対応を文書にまとめ、次のチームへ広げる。",
+         "**一部達成**：業務、道具、研修のどこに原因があるかを確かめ、期間を区切って延長する。",
+         "**未達成**：中止して理由を記録し、次の候補に移る。"
+        ]
+       ],
+       [
+        "p",
+        "広げるときは、一度に一つのチームまたは一つの業務ずつ進めます。何度か繰り返すうちに、システムだけでなく、自社で回せる改善の方法が身につきます。"
+       ]
+      ]
+     }
+    ],
+    "faq": [
+     [
+      "中小企業のDXにコンサルタントは必要ですか？",
+      "必須ではありません。業務が単純で社内に推進役がいれば、自社で棚卸しと試行を進められます。部門間の調整が難しい場合や、システム評価の経験がない場合は外部の支援が役立ちます。"
+     ],
+     [
+      "デジタル化とDXの違いは何ですか？",
+      "デジタル化は紙や手作業を道具に置き換えることです。DXはさらに進んで、働き方やサービス、事業モデルを変えることを指します。多くの企業はデジタル化から始めます。"
+     ],
+     [
+      "予算が限られている場合、何に使うべきですか？",
+      "まず業務の棚卸しと簡素化に取り組みます。必要なのは主に時間です。課題が明確になってから、一つの業務に小さな試行予算を組み、成果を見て広げます。"
+     ],
+     [
+      "現場が新しいシステムに抵抗する場合は？",
+      "毎日使う人に棚卸しの段階から参加してもらい、困っている工程から解決します。開始後は相談役を決め、古いやり方を正式に終了して二重作業を防ぎます。"
+     ]
+    ]
+   }
+  },
+  {
+   "slug": "incident-response-first-24-hours",
+   "cat": "security",
+   "topic": "security",
+   "related": [
+    "ransomware-defense",
+    "social-engineering-attacks",
+    "mfa-identity-security"
+   ],
+   "cover": "<circle class=\"cv-card\" cx=\"200\" cy=\"100\" r=\"72\"/><path class=\"cv-accs\" d=\"M200 100V28A72 72 0 0 1 272 100Z\"/><path class=\"cv-ln\" d=\"M200 36v10M264 100h-10M200 164v-10M136 100h10\"/><path class=\"cv-accl\" d=\"M200 100V54\"/><path class=\"cv-ln\" d=\"M200 100L230 118\"/><circle class=\"cv-ink\" cx=\"200\" cy=\"100\" r=\"5\"/>",
+   "zh": {
+    "title": "資安事件發生後 24 小時內該做什麼？企業應變步驟與清單",
+    "short": "資安事件前 24 小時應變",
+    "desc": "懷疑中毒或帳號被盜時，先做什麼很關鍵。本文依時間順序整理隔離、保存證據、通報與復原的步驟，並附事前準備清單。",
+    "keywords": "資安事件應變,資安事件處理流程,資安通報,勒索軟體處理,證據保存,事件應變計畫,中小企業資安",
+    "tags": [
+     "事件應變",
+     "資安通報",
+     "證據保存",
+     "勒索軟體",
+     "中小企業資安"
+    ],
+    "tldr": "先隔離受影響的設備，但不要急著關機或重灌；指定一個人統籌並記錄時間軸；保存日誌後再清除威脅；同時確認是否需要通報主管機關、客戶與合作夥伴。確認入侵管道已封閉，才開始復原。",
+    "read": 8,
+    "sections": [
+     {
+      "h": "怎麼判斷這是不是資安事件？",
+      "blocks": [
+       [
+        "p",
+        "多數事件一開始並不明顯。可能是同事說檔案打不開、客戶反應收到奇怪的信，或是有人在凌晨登入系統。重點不是馬上確定發生什麼事，而是有人願意回報，而且知道要找誰。"
+       ],
+       [
+        "ul",
+        [
+         "檔案無法開啟、副檔名改變，或出現要求付款的訊息",
+         "帳號在陌生地點或非上班時間登入，或收到沒有發起的驗證要求",
+         "客戶或供應商收到以公司名義寄出的可疑信件",
+         "防毒或端點防護軟體被關閉，或出現沒看過的程式",
+         "網路流量突然變大，或主機連線到不明位址",
+         "信箱被新增了自動轉寄規則"
+        ]
+       ],
+       [
+        "p",
+        "只要符合其中一項，就先當成事件處理。事後發現是誤判，損失的只是一點時間；晚了幾個小時才處理，影響可能已經擴散到其他設備。"
+       ]
+      ]
+     },
+     {
+      "h": "第 1 小時：先控制範圍",
+      "blocks": [
+       [
+        "p",
+        "第一個小時的目標是阻止擴散，不是找出兇手，也不是馬上恢復服務。請先指定一位統籌者，由他決定行動順序，其他人依指示執行，避免好幾個人同時動手而破壞線索。"
+       ],
+       [
+        "ol",
+        [
+         [
+          "指定統籌者並開始記錄",
+          "寫下發現時間、發現者、受影響設備與每一個動作。時間軸之後會用在調查、通報與保險。"
+         ],
+         [
+          "隔離設備",
+          "拔除網路線、關閉 Wi-Fi，或用端點防護工具做網路隔離。盡量保持開機，因為記憶體中的線索會在關機後消失。"
+         ],
+         [
+          "保護帳號",
+          "停用可疑帳號、重設密碼並登出所有連線階段，優先處理系統管理員與電子郵件帳號。"
+         ],
+         [
+          "保護備份",
+          "確認備份與正式環境斷開，避免備份也被加密或刪除。"
+         ],
+         [
+          "改用安全的聯絡方式",
+          "如果公司信箱可能已被入侵，改用電話或其他管道溝通處理進度。"
+         ]
+        ]
+       ],
+       [
+        "note",
+        "檔案正在被加密怎麼辦？",
+        "如果無法立即斷開網路，而加密仍在進行，關機以保住剩餘資料可能是合理的選擇。請把這個決定和時間記下來，並讓後續調查人員知道。"
+       ]
+      ]
+     },
+     {
+      "h": "第 2 到 8 小時：保存證據並釐清影響",
+      "blocks": [
+       [
+        "p",
+        "範圍控制住之後，才開始弄清楚發生什麼事。在清除惡意程式或重灌電腦之前，先把證據留下來，否則很難知道對方從哪裡進來，也就無法確定漏洞是否已經補上。"
+       ],
+       [
+        "table",
+        [
+         "要保存的資料",
+         "從哪裡取得",
+         "可以回答的問題"
+        ],
+        [
+         [
+          "防火牆與網路設備日誌",
+          "設備管理介面或日誌伺服器",
+          "連到哪些外部位址，何時開始"
+         ],
+         [
+          "端點防護紀錄",
+          "端點防護主控台",
+          "執行了哪些程式，影響哪些設備"
+         ],
+         [
+          "帳號登入紀錄",
+          "雲端服務或目錄服務後台",
+          "哪個帳號被使用，從哪裡登入"
+         ],
+         [
+          "電子郵件紀錄",
+          "郵件系統管理後台",
+          "是否為釣魚信，還有誰收到"
+         ],
+         [
+          "畫面與檔案樣本",
+          "受影響設備的截圖或映像檔",
+          "攻擊類型與留下的訊息"
+         ]
+        ]
+       ],
+       [
+        "p",
+        "有些日誌只保留很短的時間，請儘早匯出並存到另一個安全的位置。接著列出三份清單：確定受影響、可能受影響、確認未受影響，並隨調查進度更新。特別留意受影響的設備裡有沒有客戶個資、合約或財務資料。"
+       ]
+      ]
+     },
+     {
+      "h": "第 8 到 24 小時：該通知誰？",
+      "blocks": [
+       [
+        "p",
+        "通報義務依產業、資料類型與合約而不同，建議儘早請法務或外部律師確認。以下是台灣企業常需要評估的對象。"
+       ],
+       [
+        "ul",
+        [
+         "**主管機關**：屬於資通安全管理法適用對象的單位，需依規定通報；特定行業也可能有主管機關的要求。",
+         "**當事人**：涉及個人資料外洩時，個人資料保護法要求查明後以適當方式通知當事人。",
+         "**客戶與供應商**：檢查合約中的資安通報條款，尤其是供應鏈或代工合約。",
+         "**警方**：涉及勒索、詐騙或財務損失時，可以報案並保留紀錄。",
+         "**TWCERT/CC**：民間企業可以向台灣電腦網路危機處理暨協調中心通報並尋求協助。",
+         "**保險公司**：如果投保資安險，先確認通知方式，再決定是否委外處理。"
+        ]
+       ],
+       [
+        "p",
+        "對外說明時，只講已經確認的事實：發生什麼事、目前做了什麼、對方需要採取什麼行動、下次更新的時間。不要猜測原因，也不要在調查完成前承諾沒有資料外洩。"
+       ]
+      ]
+     },
+     {
+      "h": "什麼時候可以開始復原？",
+      "blocks": [
+       [
+        "p",
+        "復原太早是常見的錯誤。如果入侵管道還在，重新上線的系統很可能再次受害。開始復原前，請逐項確認以下條件。"
+       ],
+       [
+        "ul",
+        [
+         "已經知道或合理推定入侵管道，並且已經封閉",
+         "受影響的帳號都已重設，管理員帳號啟用多因素驗證",
+         "備份經過掃描，並確認時間點早於入侵",
+         "先在隔離環境還原並測試，再接回正式網路",
+         "依業務重要性排定復原順序，不必全部同時上線",
+         "復原後加強監控一段時間，留意相同的異常行為"
+        ]
+       ],
+       [
+        "p",
+        "勒索軟體的復原與備份策略，可以進一步參考[勒索軟體防禦完整策略](/blog/ransomware-defense/)。"
+       ]
+      ]
+     },
+     {
+      "h": "平時要準備什麼，事件發生時才不會慌？",
+      "blocks": [
+       [
+        "p",
+        "前 24 小時的表現，大多取決於事件發生前的準備。下面的項目不需要大筆預算，一間中小企業可以在幾週內完成。"
+       ],
+       [
+        "ul",
+        [
+         "一頁式聯絡清單：統籌者、代理人、資訊廠商、法務、保險公司，並列印一份紙本",
+         "設備與系統清單，標示哪些存放重要資料",
+         "日誌集中保存，並確認保留期間夠長",
+         "至少一份與正式環境隔離的備份，並定期測試還原",
+         "端點偵測與回應工具，可以遠端隔離設備",
+         "每年至少一次桌上演練，用一個情境走完整個流程"
+        ]
+       ],
+       [
+        "p",
+        "端點防護的選擇可以參考 [EDR 方案總覽](/products/edr/)；如果不確定目前的準備是否足夠，也可以[和我們聯絡](/contact/)，從盤點現況開始。"
+       ]
+      ]
+     }
+    ],
+    "faq": [
+     [
+      "電腦中毒應該先關機還是拔網路線？",
+      "通常先斷開網路並保持開機，讓調查人員可以取得記憶體中的線索。如果檔案正在被加密又無法隔離，關機可以減少損失，請記錄關機時間。"
+     ],
+     [
+      "遇到勒索軟體應該付贖金嗎？",
+      "不建議把付款當成解決方案，因為付款後仍可能拿不回資料，也可能再次成為目標。應先確認備份能否還原，並諮詢法務、警方與專業應變團隊。"
+     ],
+     [
+      "中小企業沒有資安人員，誰來統籌？",
+      "可以由了解業務且有決策權的主管擔任，再由資訊廠商或外部團隊提供技術支援。重點是事先指定，並安排代理人。"
+     ],
+     [
+      "事件結束後還需要做什麼？",
+      "在一到兩週內召開檢討會，整理時間軸、根本原因與改善項目，並為每一項指定負責人和期限。檢討的目的是修正流程，不是追究個人。"
+     ]
+    ]
+   },
+   "en": {
+    "title": "First 24 Hours After a Security Incident: Checklist",
+    "short": "Incident response: first 24 hours",
+    "desc": "What to do in the first 24 hours of a suspected breach: contain, preserve evidence, notify and recover in the right order, with a preparation checklist.",
+    "keywords": "incident response,security incident checklist,first 24 hours breach,ransomware response,evidence preservation,incident response plan,SME cybersecurity",
+    "tags": [
+     "Incident response",
+     "Evidence preservation",
+     "Breach notification",
+     "Ransomware",
+     "SME security"
+    ],
+    "tldr": "Isolate affected devices, but do not rush to power off or reinstall them. Put one person in charge and keep a timeline. Preserve logs before removing the threat, check who must be notified, and start recovery only after the way in has been closed.",
+    "read": 7,
+    "sections": [
+     {
+      "h": "How do you know it is an incident?",
+      "blocks": [
+       [
+        "p",
+        "Most incidents do not look dramatic at first. A colleague cannot open a file, a customer receives an odd email, or someone logs in at three in the morning. You do not need certainty straight away. You need people who report what they see and know whom to call."
+       ],
+       [
+        "ul",
+        [
+         "Files will not open, have new extensions, or a payment demand appears",
+         "Sign-ins from unfamiliar places or hours, or verification prompts nobody requested",
+         "Customers or suppliers receive suspicious mail in your company's name",
+         "Antivirus or endpoint protection is switched off, or unknown programs appear",
+         "Traffic rises suddenly, or a server connects to unknown addresses",
+         "A mailbox has a new automatic forwarding rule"
+        ]
+       ],
+       [
+        "p",
+        "Treat any one of these as an incident. A false alarm costs a little time. A delay of several hours may let the problem reach other devices."
+       ]
+      ]
+     },
+     {
+      "h": "Hour 1: Contain it",
+      "blocks": [
+       [
+        "p",
+        "The aim of the first hour is to stop the spread, not to find the culprit or restore service. Name one coordinator who sets the order of actions, so that several people working at once do not destroy evidence."
+       ],
+       [
+        "ol",
+        [
+         [
+          "Name a coordinator and start a log",
+          "Record when it was found, by whom, which devices are affected and every action taken. Investigation, notification and insurance all rely on this timeline."
+         ],
+         [
+          "Isolate devices",
+          "Unplug the cable, turn off Wi-Fi or use network isolation in your endpoint tool. Keep the device running where possible, because evidence in memory is lost at shutdown."
+         ],
+         [
+          "Protect accounts",
+          "Disable suspicious accounts, reset passwords and end all sessions, starting with administrators and email."
+         ],
+         [
+          "Protect backups",
+          "Confirm backups are disconnected from production so they cannot be encrypted or deleted."
+         ],
+         [
+          "Switch to a safe channel",
+          "If company email may be compromised, coordinate by phone or another channel."
+         ]
+        ]
+       ],
+       [
+        "note",
+        "What if files are being encrypted right now?",
+        "If you cannot disconnect the network and encryption is still running, powering off to save what remains can be reasonable. Record the decision and the time, and tell the investigators."
+       ]
+      ]
+     },
+     {
+      "h": "Hours 2 to 8: Preserve evidence and assess impact",
+      "blocks": [
+       [
+        "p",
+        "Once the spread is contained, work out what happened. Save evidence before removing malware or reinstalling anything. Otherwise you may never learn how the attacker got in, or whether that route is closed."
+       ],
+       [
+        "table",
+        [
+         "What to keep",
+         "Where to find it",
+         "What it can answer"
+        ],
+        [
+         [
+          "Firewall and network logs",
+          "Device console or log server",
+          "Which outside addresses were contacted, and since when"
+         ],
+         [
+          "Endpoint protection records",
+          "Endpoint console",
+          "Which programs ran and which devices were affected"
+         ],
+         [
+          "Sign-in records",
+          "Cloud service or directory console",
+          "Which account was used, and from where"
+         ],
+         [
+          "Email records",
+          "Mail administration console",
+          "Whether phishing was involved and who else received it"
+         ],
+         [
+          "Screenshots and samples",
+          "Captures or images of affected devices",
+          "Type of attack and any message left behind"
+         ]
+        ]
+       ],
+       [
+        "p",
+        "Some logs are kept only briefly, so export them early to a separate, safe location. Then maintain three lists: confirmed affected, possibly affected and confirmed clear. Note whether affected devices hold personal data, contracts or financial records."
+       ]
+      ]
+     },
+     {
+      "h": "Hours 8 to 24: Who needs to know?",
+      "blocks": [
+       [
+        "p",
+        "Notification duties depend on your sector, the data involved and your contracts, so involve legal counsel early. Companies in Taiwan commonly need to consider the following."
+       ],
+       [
+        "ul",
+        [
+         "**Authorities:** organisations covered by the Cyber Security Management Act must report as it requires, and some sectors have their own regulators.",
+         "**Individuals:** where personal data is breached, the Personal Data Protection Act requires affected people to be notified by appropriate means once the facts are established.",
+         "**Customers and suppliers:** check contracts for security notification clauses, especially in supply chains.",
+         "**Police:** report extortion, fraud or financial loss and keep the record.",
+         "**TWCERT/CC:** private companies can report to Taiwan's computer emergency response coordination centre and ask for help.",
+         "**Insurer:** if you hold cyber cover, check how to give notice before hiring outside help."
+        ]
+       ],
+       [
+        "p",
+        "Share only confirmed facts: what happened, what you have done, what the recipient should do and when you will next update them. Do not guess at causes, and do not promise that no data was lost before the investigation is complete."
+       ]
+      ]
+     },
+     {
+      "h": "When is it safe to start recovery?",
+      "blocks": [
+       [
+        "p",
+        "Recovering too early is a common mistake. If the way in is still open, restored systems may be hit again. Confirm each of these first."
+       ],
+       [
+        "ul",
+        [
+         "The entry route is known, or reasonably established, and closed",
+         "Affected accounts are reset and administrators use multi-factor authentication",
+         "Backups have been scanned and predate the intrusion",
+         "Systems are restored and tested in isolation before rejoining the network",
+         "Recovery follows business priority rather than everything at once",
+         "Monitoring is increased for a period afterwards"
+        ]
+       ],
+       [
+        "p",
+        "For more on backup and recovery, read our [ransomware defence guide](/blog/ransomware-defense/)."
+       ]
+      ]
+     },
+     {
+      "h": "What should you prepare in advance?",
+      "blocks": [
+       [
+        "p",
+        "How the first 24 hours go depends mostly on what was done beforehand. None of the items below needs a large budget, and a smaller company can complete them within weeks."
+       ],
+       [
+        "ul",
+        [
+         "A one-page contact list: coordinator, deputy, IT provider, legal, insurer, with a printed copy",
+         "An inventory of devices and systems showing where important data sits",
+         "Centralised logs with a sufficient retention period",
+         "At least one backup isolated from production, with regular restore tests",
+         "Endpoint detection and response that can isolate devices remotely",
+         "A tabletop exercise at least once a year"
+        ]
+       ],
+       [
+        "p",
+        "See our [EDR overview](/products/edr/) for endpoint options, or [contact us](/contact/) if you want to start by reviewing where you stand."
+       ]
+      ]
+     }
+    ],
+    "faq": [
+     [
+      "Should I shut down an infected computer or unplug the network?",
+      "Usually disconnect the network and leave it running so evidence in memory can be collected. If files are being encrypted and you cannot isolate the device, shutting down can limit the damage. Record the time."
+     ],
+     [
+      "Should we pay a ransomware demand?",
+      "Payment should not be treated as a solution. You may still not recover your data and could be targeted again. Check whether backups can be restored and consult legal counsel, police and a response team."
+     ],
+     [
+      "Who coordinates if we have no security staff?",
+      "A manager who understands the business and can make decisions, supported by your IT provider or an outside team. Name that person and a deputy in advance."
+     ],
+     [
+      "What should happen after the incident?",
+      "Hold a review within one to two weeks covering the timeline, root cause and improvements, each with an owner and a deadline. The aim is to fix the process, not to blame individuals."
+     ]
+    ]
+   },
+   "ja": {
+    "title": "セキュリティ事故発生後24時間の対応手順とチェックリスト",
+    "short": "事故発生後24時間の対応",
+    "desc": "感染や不正ログインが疑われるとき、最初の行動が重要です。隔離、証拠保全、報告、復旧の手順を時系列で整理し、事前準備の一覧も紹介します。",
+    "keywords": "インシデント対応,セキュリティ事故 対応手順,証拠保全,ランサムウェア 対応,インシデント報告,対応計画,中小企業 セキュリティ",
+    "tags": [
+     "インシデント対応",
+     "証拠保全",
+     "事故報告",
+     "ランサムウェア",
+     "中小企業"
+    ],
+    "tldr": "影響を受けた機器をまず隔離し、慌てて電源を切ったり初期化したりしないでください。統括者を一人決めて時系列を記録し、ログを保全してから脅威を取り除きます。報告先を確認し、侵入経路を塞いでから復旧を始めます。",
+    "read": 8,
+    "sections": [
+     {
+      "h": "セキュリティ事故かどうかをどう見分ける？",
+      "blocks": [
+       [
+        "p",
+        "多くの事故は、最初は目立ちません。ファイルが開けない、顧客に不審なメールが届いた、深夜にログインがあった、といった小さな異変から始まります。すぐに原因を特定する必要はありません。気づいた人が報告でき、連絡先を知っていることが大切です。"
+       ],
+       [
+        "ul",
+        [
+         "ファイルが開けない、拡張子が変わった、支払いを求める表示が出た",
+         "見慣れない場所や時間帯のログイン、身に覚えのない認証要求がある",
+         "自社名義の不審なメールが顧客や取引先に届いている",
+         "ウイルス対策やエンドポイント保護が無効化されている",
+         "通信量が急に増えた、サーバーが不明な宛先に接続している",
+         "メールボックスに自動転送ルールが追加されている"
+        ]
+       ],
+       [
+        "p",
+        "一つでも当てはまれば、事故として扱い始めます。誤報で失うのは少しの時間ですが、数時間の遅れは他の機器への拡大につながるおそれがあります。"
+       ]
+      ]
+     },
+     {
+      "h": "最初の1時間：被害の拡大を止める",
+      "blocks": [
+       [
+        "p",
+        "最初の1時間の目的は拡大の防止です。犯人探しやサービス再開ではありません。統括者を一人決め、行動の順番を任せます。複数人が同時に操作して手がかりを壊すことを防ぐためです。"
+       ],
+       [
+        "ol",
+        [
+         [
+          "統括者を決めて記録を始める",
+          "発見時刻、発見者、影響機器、行った操作をすべて書き残します。調査、報告、保険の手続きで必要になります。"
+         ],
+         [
+          "機器を隔離する",
+          "LANケーブルを抜く、Wi-Fiを切る、またはエンドポイント製品の機能で隔離します。メモリ上の手がかりが消えるため、可能な限り電源は入れたままにします。"
+         ],
+         [
+          "アカウントを守る",
+          "不審なアカウントを停止し、パスワードを再設定して全セッションを終了します。管理者とメールを優先します。"
+         ],
+         [
+          "バックアップを守る",
+          "本番環境から切り離されていることを確認し、暗号化や削除を防ぎます。"
+         ],
+         [
+          "安全な連絡手段に切り替える",
+          "社内メールが侵害された可能性がある場合は、電話など別の手段で連絡します。"
+         ]
+        ]
+       ],
+       [
+        "note",
+        "暗号化が進行中の場合は？",
+        "ネットワークを切断できず暗号化が続いている場合は、残りのデータを守るために電源を切ることも選択肢です。判断した内容と時刻を記録し、調査担当者に伝えてください。"
+       ]
+      ]
+     },
+     {
+      "h": "2〜8時間：証拠を保全し、影響を確認する",
+      "blocks": [
+       [
+        "p",
+        "拡大を止めたら、何が起きたのかを調べます。マルウェアの除去や初期化の前に証拠を残してください。侵入経路が分からなければ、塞げたかどうかも判断できません。"
+       ],
+       [
+        "table",
+        [
+         "保全するもの",
+         "取得場所",
+         "分かること"
+        ],
+        [
+         [
+          "ファイアウォールと機器のログ",
+          "管理画面またはログサーバー",
+          "外部の接続先と開始時期"
+         ],
+         [
+          "エンドポイント保護の記録",
+          "管理コンソール",
+          "実行されたプログラムと影響機器"
+         ],
+         [
+          "ログイン記録",
+          "クラウドやディレクトリの管理画面",
+          "使われたアカウントと接続元"
+         ],
+         [
+          "メールの記録",
+          "メール管理画面",
+          "フィッシングの有無と他の受信者"
+         ],
+         [
+          "画面と検体",
+          "影響機器の画像やイメージ",
+          "攻撃の種類と残された文面"
+         ]
+        ]
+       ],
+       [
+        "p",
+        "保存期間の短いログもあるため、早めに書き出して別の安全な場所に保管します。そのうえで「影響あり」「影響の可能性あり」「影響なし」の三つの一覧を更新し、個人情報、契約書、財務情報が含まれていないかを確認します。"
+       ]
+      ]
+     },
+     {
+      "h": "8〜24時間：誰に知らせるべき？",
+      "blocks": [
+       [
+        "p",
+        "報告義務は業種、データの種類、契約によって異なります。早めに法務や弁護士に確認してください。台湾の企業では、次の相手を検討することが多くなります。"
+       ],
+       [
+        "ul",
+        [
+         "**所管機関**：台湾の資通安全管理法の対象組織は規定に沿って報告します。業種ごとの要求がある場合もあります。",
+         "**本人**：個人情報が漏えいした場合、台湾の個人資料保護法は、事実を確認したうえで適切な方法により本人へ通知することを求めています。",
+         "**顧客と取引先**：契約書のセキュリティ通知条項を確認します。",
+         "**警察**：恐喝、詐欺、金銭被害がある場合は届け出て記録を残します。",
+         "**TWCERT/CC**：台湾の民間企業が報告し、支援を求められる調整機関です。",
+         "**保険会社**：サイバー保険に加入している場合は、外部へ依頼する前に通知方法を確認します。"
+        ]
+       ],
+       [
+        "p",
+        "説明するのは確認済みの事実だけにします。何が起きたか、何をしたか、相手に何をしてほしいか、次の連絡はいつか。原因を推測したり、調査が終わる前に漏えいはないと約束したりしないでください。"
+       ]
+      ]
+     },
+     {
+      "h": "いつ復旧を始めてよい？",
+      "blocks": [
+       [
+        "p",
+        "早すぎる復旧はよくある失敗です。侵入経路が残っていれば、再開したシステムが再び被害を受けるおそれがあります。次の条件を確認してから始めます。"
+       ],
+       [
+        "ul",
+        [
+         "侵入経路が判明または合理的に推定され、塞がれている",
+         "影響を受けたアカウントを再設定し、管理者に多要素認証を適用した",
+         "バックアップを検査し、侵入前の時点であることを確認した",
+         "隔離環境で復元と試験を行ってから本番に接続する",
+         "業務の重要度に沿って順番に再開する",
+         "復旧後もしばらく監視を強化する"
+        ]
+       ],
+       [
+        "p",
+        "バックアップと復旧の考え方は、[ランサムウェア対策の記事](/blog/ransomware-defense/)でも詳しく紹介しています。"
+       ]
+      ]
+     },
+     {
+      "h": "平時に何を準備しておくべき？",
+      "blocks": [
+       [
+        "p",
+        "最初の24時間の動きは、事前の準備でほぼ決まります。次の項目は大きな予算を必要とせず、中小企業でも数週間で整えられます。"
+       ],
+       [
+        "ul",
+        [
+         "統括者、代理、IT業者、法務、保険会社の連絡先を一枚にまとめ、紙でも保管する",
+         "機器とシステムの一覧を作り、重要データの場所を示す",
+         "ログを集約し、十分な保存期間を確保する",
+         "本番から切り離したバックアップを持ち、復元を定期的に試す",
+         "遠隔で隔離できるエンドポイント検知・対応製品を用意する",
+         "年に一度は机上演習を行う"
+        ]
+       ],
+       [
+        "p",
+        "エンドポイント製品は[EDR製品の一覧](/products/edr/)をご覧ください。準備状況の確認から始めたい場合は[お問い合わせ](/contact/)ください。"
+       ]
+      ]
+     }
+    ],
+    "faq": [
+     [
+      "感染したら電源を切るべきですか、それともネットワークを切るべきですか？",
+      "通常はネットワークを切断し、電源は入れたままにしてメモリ上の手がかりを残します。暗号化が進行中で隔離できない場合は、電源を切ることで被害を抑えられます。時刻を記録してください。"
+     ],
+     [
+      "ランサムウェアの身代金は支払うべきですか？",
+      "支払いを解決策と考えることは勧められません。データが戻らない、再び狙われるといった可能性があります。バックアップからの復元を確認し、法務、警察、専門チームに相談してください。"
+     ],
+     [
+      "専任の担当者がいない場合、誰が統括しますか？",
+      "業務を理解し、決定権を持つ管理職が担い、IT業者や外部チームが技術面を支えます。代理も含めて事前に決めておくことが重要です。"
+     ],
+     [
+      "事故が収まった後は何をしますか？",
+      "一、二週間以内に振り返りを行い、時系列、根本原因、改善項目をまとめ、担当者と期限を決めます。目的は手順の改善であり、個人の責任追及ではありません。"
+     ]
+    ]
+   }
+  },
+  {
+   "slug": "google-search-console-b2b-checklist",
+   "cat": "digital",
+   "topic": "SEO",
+   "related": [
+    "seo-technical-guide-2026",
+    "b2b-website-conversion",
+    "website-redesign-checklist"
+   ],
+   "cover": "<rect class=\"cv-card\" x=\"70\" y=\"34\" width=\"220\" height=\"132\" rx=\"6\"/><path class=\"cv-mu\" d=\"M90 142H270M90 112H270M90 82H270\"/><path class=\"cv-ln\" d=\"M90 130L126 118L158 124L192 96L226 88L262 62\"/><circle class=\"cv-accs\" cx=\"270\" cy=\"72\" r=\"38\"/><circle class=\"cv-accl\" cx=\"270\" cy=\"72\" r=\"38\"/><path class=\"cv-ln\" d=\"M298 100L338 142\"/>",
+   "zh": {
+    "title": "Google Search Console 怎麼用？B2B 網站每週檢查清單",
+    "short": "Search Console 使用指南",
+    "desc": "Search Console 報表很多，B2B 網站每週只需看幾個重點。本文整理設定步驟、核心報表的判讀方式，以及每週與每月檢查清單。",
+    "keywords": "Google Search Console,Search Console 教學,SEO 檢查清單,B2B SEO,網頁索引,搜尋成效,點閱率優化",
+    "tags": [
+     "Search Console",
+     "SEO",
+     "B2B 網站",
+     "網頁索引",
+     "點閱率"
+    ],
+    "tldr": "用網域資源完成驗證並提交 sitemap，之後每週花十幾分鐘看三件事：成效報表有沒有異常、重要頁面有沒有被索引、哪些查詢曝光高但點閱率低。每月再決定要改寫哪些頁面。",
+    "read": 7,
+    "sections": [
+     {
+      "h": "Search Console 能回答什麼問題？",
+      "blocks": [
+       [
+        "p",
+        "Google Search Console 是 Google 提供的免費工具，告訴你網站在 Google 搜尋裡的表現。它記錄的是使用者進站之前發生的事：搜尋了什麼字、看到哪個頁面、有沒有點進來。使用者進站之後的行為，則要看 GA4。"
+       ],
+       [
+        "table",
+        [
+         "想知道的事",
+         "該看的工具"
+        ],
+        [
+         [
+          "客戶用什麼字詞找到我們",
+          "Search Console 的成效報表"
+         ],
+         [
+          "頁面有沒有被 Google 收錄",
+          "Search Console 的網頁索引報表"
+         ],
+         [
+          "進站後看了哪些頁面、有沒有填表單",
+          "GA4"
+         ],
+         [
+          "詢問單的品質與成交",
+          "業務紀錄或 CRM"
+         ]
+        ]
+       ],
+       [
+        "p",
+        "B2B 網站的流量通常不大，但每個詢問的價值較高。所以看報表的重點不是總點擊數漲了多少，而是有沒有更多「會買的人」看到對的頁面。"
+       ]
+      ]
+     },
+     {
+      "h": "第一次使用，要怎麼設定？",
+      "blocks": [
+       [
+        "p",
+        "設定只需要做一次，但有幾個選項會影響之後看到的資料，建議照以下順序完成。"
+       ],
+       [
+        "ol",
+        [
+         [
+          "選擇網域資源",
+          "網域資源會包含 http、https、www 與所有子網域，資料最完整。驗證時需要在網域的 DNS 加入一筆 TXT 紀錄。"
+         ],
+         [
+          "提交 sitemap",
+          "在 Sitemap 頁面輸入網址，例如 sitemap.xml，並確認狀態顯示成功。"
+         ],
+         [
+          "檢查重要頁面",
+          "用網址審查工具逐一檢查首頁、主要產品頁與服務頁，確認 Google 可以讀取並已編入索引。"
+         ],
+         [
+          "設定使用者權限",
+          "給行銷與網站維護人員各自的帳號，不要共用，人員異動時也要移除權限。"
+         ],
+         [
+          "連結 GA4",
+          "在 GA4 後台建立 Search Console 連結，方便對照搜尋字詞與進站後的行為。"
+         ]
+        ]
+       ],
+       [
+        "note",
+        "資料不會往前補",
+        "Search Console 從資源建立後才開始累積完整資料，成效報表最多保留 16 個月。即使現在還沒有時間分析，也值得先完成驗證。"
+       ]
+      ]
+     },
+     {
+      "h": "成效報表的四個數字怎麼看？",
+      "blocks": [
+       [
+        "p",
+        "成效報表有四個指標：點擊、曝光、點閱率與平均排名。單獨看任何一個都容易誤判，要放在一起看，並且切換到「查詢」和「網頁」兩個角度。"
+       ],
+       [
+        "table",
+        [
+         "看到的狀況",
+         "可能的意思",
+         "可以做的事"
+        ],
+        [
+         [
+          "曝光高、點閱率低",
+          "有出現在結果中，但標題或描述沒有吸引力，或不符合搜尋意圖",
+          "改寫標題與描述，確認內容回答了那個問題"
+         ],
+         [
+          "曝光低、排名好",
+          "內容符合，但搜尋的人不多",
+          "維持即可，或擴充到相關主題"
+         ],
+         [
+          "曝光上升、排名下降",
+          "開始出現在更多字詞的結果中",
+          "看新增的查詢是否與業務相關"
+         ],
+         [
+          "點擊下降、排名不變",
+          "需求變少，或搜尋結果版面改變",
+          "和去年同期比較，再判斷是否處理"
+         ]
+        ]
+       ],
+       [
+        "p",
+        "看數字時，記得先把品牌字詞和非品牌字詞分開。搜尋公司名稱的人本來就認識你；搜尋「中小企業防火牆推薦」這類字詞的人，才是 SEO 帶來的新機會。"
+       ]
+      ]
+     },
+     {
+      "h": "哪些索引狀態需要處理？",
+      "blocks": [
+       [
+        "p",
+        "網頁索引報表會列出未編入索引的頁面，數字看起來常常很嚇人，但並不是每一項都是問題。先確認重要頁面不在名單裡，再看原因。"
+       ],
+       [
+        "ul",
+        [
+         "**通常不用處理**：有適當標準網址的替代頁面、已設定 noindex 的頁面、已轉址的舊網址。",
+         "**需要檢查**：已檢索但目前尚未建立索引，通常代表內容太少，或和其他頁面太像。",
+         "**需要檢查**：已找到但目前尚未建立索引，可以從其他頁面增加內部連結，讓 Google 知道它重要。",
+         "**優先處理**：伺服器錯誤、重要頁面回傳 404，或被 robots.txt 擋住。"
+        ]
+       ],
+       [
+        "p",
+        "修正後可以用網址審查工具要求建立索引，但不需要每天重複送出。技術問題的完整檢查方式，可以參考[技術 SEO 指南](/blog/seo-technical-guide-2026/)。"
+       ]
+      ]
+     },
+     {
+      "h": "每週和每月該檢查什麼？",
+      "blocks": [
+       [
+        "p",
+        "固定的節奏比偶爾做一次大檢查更有用。每週的檢查是為了提早發現異常，每月的檢查才是用來決定要改什麼。"
+       ],
+       [
+        "ul",
+        [
+         "**每週**：比較最近 7 天和前一期的點擊與曝光，確認沒有突然下滑",
+         "**每週**：查看是否有新的索引錯誤、安全性問題或專人介入處理通知",
+         "**每週**：確認新發布的頁面已經被編入索引",
+         "**每月**：列出曝光高但點閱率低的查詢，挑三個頁面改寫標題與描述",
+         "**每月**：找出排名在第一頁後段到第二頁的查詢，補強對應的內容",
+         "**每月**：檢查網站體驗核心指標，留意手機版的問題",
+         "**每月**：記錄做了哪些修改與日期，方便之後對照成效"
+        ]
+       ],
+       [
+        "p",
+        "修改標題或內容後，建議至少等幾週再評估。B2B 網站的資料量較少，只看幾天的變化，很容易把正常波動當成趨勢。"
+       ]
+      ]
+     },
+     {
+      "h": "怎麼把搜尋資料變成詢問單？",
+      "blocks": [
+       [
+        "p",
+        "排名上升不會自動帶來詢問。找到有流量的頁面後，接著要看它有沒有引導讀者走到下一步。"
+       ],
+       [
+        "ul",
+        [
+         "這個查詢的人想知道什麼？頁面第一段有沒有直接回答？",
+         "頁面有沒有連到相關的產品、服務或案例？",
+         "聯絡方式是否清楚，表單欄位會不會太多？",
+         "同一個查詢是否有好幾個頁面在競爭？如果有，考慮合併。"
+        ]
+       ],
+       [
+        "p",
+        "頁面轉換的做法可以延伸閱讀 [B2B 網站轉換率優化](/blog/b2b-website-conversion/)。如果想要有人一起解讀資料、排出優先順序，也歡迎[聯絡 Hexion Networks](/contact/)。"
+       ]
+      ]
+     }
+    ],
+    "faq": [
+     [
+      "Search Console 要付費嗎？",
+      "不用。Google Search Console 是免費工具，只要能驗證網站所有權就可以使用。"
+     ],
+     [
+      "Search Console 和 GA4 的數字為什麼不一樣？",
+      "兩者計算的東西不同。Search Console 計算搜尋結果中的點擊，GA4 計算進站後的工作階段，而且會受到 Cookie 同意與程式碼載入影響，所以不會完全相同。"
+     ],
+     [
+      "提交 sitemap 之後多久會被收錄？",
+      "沒有固定時間，可能是幾天，也可能更久。sitemap 能幫助 Google 發現頁面，但是否收錄仍取決於內容品質與網站狀況。"
+     ],
+     [
+      "小型網站也需要每週檢查嗎？",
+      "建議維持，但可以縮短時間。頁面少的網站只要確認沒有錯誤通知、重要頁面仍在索引中，通常幾分鐘就能完成。"
+     ]
+    ]
+   },
+   "en": {
+    "title": "Google Search Console: A Weekly B2B Checklist",
+    "short": "Search Console guide",
+    "desc": "Set up Google Search Console properly, read the reports that matter for a B2B site, and follow a short weekly and monthly checklist that leads to action.",
+    "keywords": "Google Search Console,Search Console guide,B2B SEO checklist,page indexing,search performance report,click-through rate",
+    "tags": [
+     "Search Console",
+     "SEO",
+     "B2B website",
+     "Indexing",
+     "Click-through rate"
+    ],
+    "tldr": "Verify a domain property and submit your sitemap, then spend a few minutes each week on three things: unusual changes in performance, whether key pages are indexed, and queries with many impressions but few clicks. Decide once a month which pages to rewrite.",
+    "read": 7,
+    "sections": [
+     {
+      "h": "What questions can Search Console answer?",
+      "blocks": [
+       [
+        "p",
+        "Google Search Console is a free Google tool that shows how your site performs in Google Search. It covers what happens before a visit: what people searched for, which page they saw and whether they clicked. For what happens after they arrive, use GA4."
+       ],
+       [
+        "table",
+        [
+         "What you want to know",
+         "Where to look"
+        ],
+        [
+         [
+          "Which words customers use to find us",
+          "Performance report in Search Console"
+         ],
+         [
+          "Whether Google has indexed a page",
+          "Page indexing report in Search Console"
+         ],
+         [
+          "What visitors read and whether they submit a form",
+          "GA4"
+         ],
+         [
+          "Quality of enquiries and closed deals",
+          "Sales records or CRM"
+         ]
+        ]
+       ],
+       [
+        "p",
+        "B2B sites usually have modest traffic, but each enquiry is worth more. The question is less about total clicks and more about whether likely buyers see the right page."
+       ]
+      ]
+     },
+     {
+      "h": "How do you set it up the first time?",
+      "blocks": [
+       [
+        "p",
+        "You only do this once, but a few choices affect the data you see later. Follow this order."
+       ],
+       [
+        "ol",
+        [
+         [
+          "Choose a domain property",
+          "It covers http, https, www and all subdomains, so the data is complete. You verify it by adding a TXT record to your DNS."
+         ],
+         [
+          "Submit your sitemap",
+          "Enter its address, for example sitemap.xml, on the Sitemaps page and confirm the status shows success."
+         ],
+         [
+          "Check key pages",
+          "Use URL Inspection on the homepage and main product and service pages to confirm Google can read and index them."
+         ],
+         [
+          "Set user permissions",
+          "Give marketing and web staff their own access instead of sharing one login, and remove it when people leave."
+         ],
+         [
+          "Link GA4",
+          "Create the Search Console link in GA4 to compare search queries with behaviour on the site."
+         ]
+        ]
+       ],
+       [
+        "note",
+        "Start collecting now",
+        "Full data builds up after the property is created, and the performance report keeps up to 16 months. Verify the site now, even if you have no time to analyse it yet."
+       ]
+      ]
+     },
+     {
+      "h": "How do you read the four performance metrics?",
+      "blocks": [
+       [
+        "p",
+        "The report shows clicks, impressions, click-through rate and average position. Any one of them can mislead on its own. Read them together, and look by query as well as by page."
+       ],
+       [
+        "table",
+        [
+         "What you see",
+         "What it may mean",
+         "What to do"
+        ],
+        [
+         [
+          "High impressions, low click-through rate",
+          "You appear, but the title or description does not appeal or match the intent",
+          "Rewrite them and check that the page answers the question"
+         ],
+         [
+          "Low impressions, good position",
+          "The content fits but few people search for it",
+          "Leave it, or expand into related subjects"
+         ],
+         [
+          "Impressions up, position down",
+          "You are appearing for more queries",
+          "Check whether the new queries matter to your business"
+         ],
+         [
+          "Clicks down, position steady",
+          "Demand fell or the results page changed",
+          "Compare with the same period last year first"
+         ]
+        ]
+       ],
+       [
+        "p",
+        "Separate branded from non-branded queries. People searching your company name already know you. Someone searching \"firewall for small business\" is the new opportunity SEO brings."
+       ]
+      ]
+     },
+     {
+      "h": "Which indexing statuses need attention?",
+      "blocks": [
+       [
+        "p",
+        "The page indexing report lists pages that are not indexed. The number can look alarming, yet many entries are normal. First make sure no important page is on the list, then look at the reasons."
+       ],
+       [
+        "ul",
+        [
+         "**Usually fine:** alternate pages with a proper canonical tag, pages you set to noindex, and old addresses that redirect.",
+         "**Check:** \"Crawled - currently not indexed\" often points to thin content or pages that are too similar.",
+         "**Check:** \"Discovered - currently not indexed\" can improve when other pages link to it.",
+         "**Fix first:** server errors, important pages returning 404, or pages blocked by robots.txt."
+        ]
+       ],
+       [
+        "p",
+        "After a fix you can request indexing with URL Inspection, but there is no need to resubmit every day. Our [technical SEO guide](/blog/seo-technical-guide-2026/) covers the full set of checks."
+       ]
+      ]
+     },
+     {
+      "h": "What should you check weekly and monthly?",
+      "blocks": [
+       [
+        "p",
+        "A steady rhythm beats an occasional big audit. Weekly checks catch problems early. Monthly checks decide what to change."
+       ],
+       [
+        "ul",
+        [
+         "**Weekly:** compare clicks and impressions for the last 7 days with the period before",
+         "**Weekly:** look for new indexing errors, security issues or manual actions",
+         "**Weekly:** confirm newly published pages are indexed",
+         "**Monthly:** list queries with high impressions and low click-through rate, and rewrite titles and descriptions on three pages",
+         "**Monthly:** find queries ranking from the lower first page to the second page and strengthen the matching content",
+         "**Monthly:** review Core Web Vitals, especially on mobile",
+         "**Monthly:** record what you changed and when"
+        ]
+       ],
+       [
+        "p",
+        "Wait at least a few weeks before judging a change. B2B sites have less data, so a few days of movement can easily be mistaken for a trend."
+       ]
+      ]
+     },
+     {
+      "h": "How do you turn search data into enquiries?",
+      "blocks": [
+       [
+        "p",
+        "Better positions do not create enquiries by themselves. Once a page has traffic, check whether it leads readers to a next step."
+       ],
+       [
+        "ul",
+        [
+         "What does this searcher want to know, and does the first paragraph answer it?",
+         "Does the page link to a relevant product or service?",
+         "Is the contact route clear, and is the form short enough?",
+         "Are several of your pages competing for the same query? If so, consider merging them."
+        ]
+       ],
+       [
+        "p",
+        "Read more in our guide to [B2B website conversion](/blog/b2b-website-conversion/). If you would like help interpreting the data and setting priorities, [contact Hexion Networks](/contact/)."
+       ]
+      ]
+     }
+    ],
+    "faq": [
+     [
+      "Is Google Search Console free?",
+      "Yes. Anyone who can verify ownership of a site can use it at no cost."
+     ],
+     [
+      "Why do Search Console and GA4 show different numbers?",
+      "They measure different things. Search Console counts clicks in search results, while GA4 counts sessions on the site and is affected by cookie consent and script loading."
+     ],
+     [
+      "How long after submitting a sitemap will pages be indexed?",
+      "There is no fixed time. It may take days or longer. A sitemap helps Google discover pages, but indexing still depends on content quality and the state of the site."
+     ],
+     [
+      "Does a small site need a weekly check?",
+      "It is worth keeping, but it can be brief. Confirm there are no error notices and that key pages are still indexed, which usually takes a few minutes."
+     ]
+    ]
+   },
+   "ja": {
+    "title": "Google Search Consoleの使い方：B2Bサイト週次チェック",
+    "short": "Search Consoleの使い方",
+    "desc": "B2Bサイトで見るべきSearch Consoleのレポートは限られます。初期設定、主要指標の読み方、週次・月次のチェックリストを解説します。",
+    "keywords": "Google Search Console,サーチコンソール 使い方,SEO チェックリスト,B2B SEO,インデックス登録,検索パフォーマンス,クリック率",
+    "tags": [
+     "Search Console",
+     "SEO",
+     "B2Bサイト",
+     "インデックス",
+     "クリック率"
+    ],
+    "tldr": "ドメインプロパティで所有権を確認し、サイトマップを送信します。その後は週に十数分、検索パフォーマンスの異常、重要ページのインデックス状況、表示は多いのにクリックが少ない検索語の三点を確認し、改善するページは月に一度決めます。",
+    "read": 8,
+    "sections": [
+     {
+      "h": "Search Consoleで何が分かる？",
+      "blocks": [
+       [
+        "p",
+        "Google Search Consoleは、Google検索での自社サイトの状況を確認できる無料ツールです。どの語句で検索され、どのページが表示され、クリックされたかという、訪問前の動きが分かります。訪問後の行動はGA4で確認します。"
+       ],
+       [
+        "table",
+        [
+         "知りたいこと",
+         "見る場所"
+        ],
+        [
+         [
+          "顧客がどの語句で見つけているか",
+          "Search Consoleの検索パフォーマンス"
+         ],
+         [
+          "ページがGoogleに登録されているか",
+          "Search Consoleのページ インデックス登録"
+         ],
+         [
+          "訪問後に何を読み、フォームを送信したか",
+          "GA4"
+         ],
+         [
+          "問い合わせの質と成約",
+          "営業記録またはCRM"
+         ]
+        ]
+       ],
+       [
+        "p",
+        "B2Bサイトはアクセス数が多くない一方、問い合わせ一件の価値は高くなります。総クリック数の増減よりも、購入を検討する人に適切なページが届いているかを重視しましょう。"
+       ]
+      ]
+     },
+     {
+      "h": "初期設定はどう進める？",
+      "blocks": [
+       [
+        "p",
+        "設定は一度で済みますが、選択によって後で見られるデータが変わります。次の順番で進めてください。"
+       ],
+       [
+        "ol",
+        [
+         [
+          "ドメインプロパティを選ぶ",
+          "http、https、www、すべてのサブドメインを含むため、データが最も揃います。確認にはDNSへのTXTレコード追加が必要です。"
+         ],
+         [
+          "サイトマップを送信する",
+          "サイトマップの画面でsitemap.xmlなどのアドレスを入力し、成功と表示されることを確認します。"
+         ],
+         [
+          "重要ページを調べる",
+          "URL検査でトップページ、主要な製品ページとサービスページを確認します。"
+         ],
+         [
+          "ユーザー権限を設定する",
+          "担当者ごとに権限を付与し、共有アカウントは避けます。異動時には削除します。"
+         ],
+         [
+          "GA4と連携する",
+          "GA4の管理画面で連携し、検索語と訪問後の行動を照らし合わせます。"
+         ]
+        ]
+       ],
+       [
+        "note",
+        "早めに登録しておく",
+        "十分なデータがたまるのはプロパティ作成後で、検索パフォーマンスの保存期間は最長16か月です。分析の時間がなくても、先に所有権の確認を済ませておく価値があります。"
+       ]
+      ]
+     },
+     {
+      "h": "検索パフォーマンスの四つの指標はどう読む？",
+      "blocks": [
+       [
+        "p",
+        "指標はクリック数、表示回数、クリック率、平均掲載順位の四つです。一つだけを見ると判断を誤りやすいため、組み合わせて、検索語とページの両方から確認します。"
+       ],
+       [
+        "table",
+        [
+         "状況",
+         "考えられる意味",
+         "対応"
+        ],
+        [
+         [
+          "表示が多く、クリック率が低い",
+          "表示されているが、タイトルや説明が検索意図に合っていない",
+          "タイトルと説明を書き直し、内容が質問に答えているか確認する"
+         ],
+         [
+          "表示が少なく、順位は良い",
+          "内容は合っているが、検索する人が少ない",
+          "維持するか、関連テーマに広げる"
+         ],
+         [
+          "表示が増え、順位が下がる",
+          "より多くの検索語で表示され始めた",
+          "新しい検索語が事業に関係するか確認する"
+         ],
+         [
+          "クリックが減り、順位は同じ",
+          "需要の減少、または検索結果画面の変化",
+          "前年同期と比べてから判断する"
+         ]
+        ]
+       ],
+       [
+        "p",
+        "社名を含む検索語とそれ以外は分けて見ます。社名で検索する人はすでに自社を知っています。「中小企業 ファイアウォール おすすめ」のような語句で探す人こそ、SEOがもたらす新しい機会です。"
+       ]
+      ]
+     },
+     {
+      "h": "どのインデックス状況に対応すべき？",
+      "blocks": [
+       [
+        "p",
+        "ページ インデックス登録のレポートには、未登録のページが並びます。数が多く見えても、すべてが問題とは限りません。重要なページが含まれていないかを確かめてから、理由を見ます。"
+       ],
+       [
+        "ul",
+        [
+         "**通常は対応不要**：適切なcanonicalタグを持つ代替ページ、noindexを設定したページ、転送済みの古いURL。",
+         "**要確認**：「クロール済み - インデックス未登録」は、内容が薄い、または他のページと似ている場合によく見られます。",
+         "**要確認**：「検出 - インデックス未登録」は、他のページから内部リンクを増やすと改善することがあります。",
+         "**優先対応**：サーバーエラー、重要ページの404、robots.txtによるブロック。"
+        ]
+       ],
+       [
+        "p",
+        "修正後はURL検査から登録をリクエストできますが、毎日送り直す必要はありません。技術面の確認項目は[テクニカルSEOガイド](/blog/seo-technical-guide-2026/)にまとめています。"
+       ]
+      ]
+     },
+     {
+      "h": "毎週・毎月、何を確認する？",
+      "blocks": [
+       [
+        "p",
+        "たまに大きな点検をするより、一定のリズムで続けるほうが効果的です。週次は異常の早期発見、月次は改善内容の決定が目的です。"
+       ],
+       [
+        "ul",
+        [
+         "**毎週**：直近7日間のクリックと表示を前の期間と比べる",
+         "**毎週**：新しいインデックスエラー、セキュリティの問題、手動による対策の通知を確認する",
+         "**毎週**：新しく公開したページが登録されたか確認する",
+         "**毎月**：表示が多くクリック率が低い検索語を洗い出し、三ページのタイトルと説明を書き直す",
+         "**毎月**：1ページ目の下位から2ページ目にある検索語を探し、該当する内容を補強する",
+         "**毎月**：ウェブに関する主な指標を、特にモバイルで確認する",
+         "**毎月**：変更内容と日付を記録する"
+        ]
+       ],
+       [
+        "p",
+        "変更の評価は、少なくとも数週間待ってから行います。B2Bサイトはデータ量が少なく、数日間の変動を傾向と取り違えやすいためです。"
+       ]
+      ]
+     },
+     {
+      "h": "検索データをどう問い合わせにつなげる？",
+      "blocks": [
+       [
+        "p",
+        "掲載順位が上がるだけでは、問い合わせは増えません。アクセスのあるページを見つけたら、読者を次の行動へ案内できているかを確認します。"
+       ],
+       [
+        "ul",
+        [
+         "検索した人は何を知りたいのか。最初の段落で答えているか",
+         "関連する製品やサービスへのリンクがあるか",
+         "連絡方法が分かりやすく、フォームの項目が多すぎないか",
+         "同じ検索語で複数の自社ページが競合していないか。その場合は統合を検討する"
+        ]
+       ],
+       [
+        "p",
+        "詳しくは[B2Bサイトのコンバージョン改善](/blog/b2b-website-conversion/)をご覧ください。データの読み解きや優先順位づけについては、[Hexion Networksにご相談](/contact/)ください。"
+       ]
+      ]
+     }
+    ],
+    "faq": [
+     [
+      "Search Consoleは有料ですか？",
+      "いいえ。サイトの所有権を確認できれば、誰でも無料で利用できます。"
+     ],
+     [
+      "Search ConsoleとGA4の数字が違うのはなぜですか？",
+      "測っているものが異なるためです。Search Consoleは検索結果でのクリック、GA4は訪問後のセッションを数えます。GA4はCookieの同意やスクリプトの読み込みにも影響されます。"
+     ],
+     [
+      "サイトマップを送信してから登録までどのくらいかかりますか？",
+      "決まった期間はなく、数日のことも、それ以上かかることもあります。サイトマップは発見を助けますが、登録されるかどうかは内容の質とサイトの状態によります。"
+     ],
+     [
+      "小さなサイトでも毎週の確認は必要ですか？",
+      "続けることをお勧めしますが、短時間で十分です。エラー通知がなく、重要ページが登録されたままかを確認するだけなら、数分で終わります。"
+     ]
+    ]
+   }
+  }
+ ]
+}

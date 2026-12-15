@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8" />
+  <script>try{if(sessionStorage.getItem("hxl"))document.documentElement.classList.add("ld-quick")}catch(e){}</script><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>資安事件發生後 24 小時內該做什麼？企業應變步驟與清單 — Hexion Networks</title>
+  <meta name="description" content="懷疑中毒或帳號被盜時，先做什麼很關鍵。本文依時間順序整理隔離、保存證據、通報與復原的步驟，並附事前準備清單。" />
+  <meta name="keywords" content="資安事件應變,資安事件處理流程,資安通報,勒索軟體處理,證據保存,事件應變計畫,中小企業資安" />
+  <meta name="language" content="zh-TW" />
+  <meta name="geo.region" content="TW-KHH" />
+  <meta name="geo.placename" content="高雄市, 台灣" />
+  <meta name="geo.position" content="22.627;120.302" />
+  <meta name="ICBM" content="22.627, 120.302" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://hexionnetworks.com/blog/incident-response-first-24-hours/" />
+  <link rel="alternate" hreflang="zh-TW" href="https://hexionnetworks.com/blog/incident-response-first-24-hours/" />
+  <link rel="alternate" hreflang="en" href="https://hexionnetworks.com/en/blog/incident-response-first-24-hours/" />
+  <link rel="alternate" hreflang="ja" href="https://hexionnetworks.com/ja/blog/incident-response-first-24-hours/" />
+  <link rel="alternate" hreflang="x-default" href="https://hexionnetworks.com/blog/incident-response-first-24-hours/" />
+  <meta property="og:title" content="資安事件發生後 24 小時內該做什麼？企業應變步驟與清單 — Hexion Networks" />
+  <meta property="og:description" content="懷疑中毒或帳號被盜時，先做什麼很關鍵。本文依時間順序整理隔離、保存證據、通報與復原的步驟，並附事前準備清單。" />
+  <meta property="og:type" content="article" />
+  <meta property="article:published_time" content="2026-12-15" />
+  <meta property="article:modified_time" content="2026-12-15" />
+  <meta property="article:section" content="資安" />
+  <meta property="og:locale" content="zh_TW" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:locale:alternate" content="ja_JP" />
+  <meta property="og:url" content="https://hexionnetworks.com/blog/incident-response-first-24-hours/" />
+  <meta property="og:image" content="https://hexionnetworks.com/brand_assets/og/site-zh.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="資安事件發生後 24 小時內該做什麼？企業應變步驟與清單 — Hexion Networks" />
+  <meta name="twitter:description" content="懷疑中毒或帳號被盜時，先做什麼很關鍵。本文依時間順序整理隔離、保存證據、通報與復原的步驟，並附事前準備清單。" />
+  <meta name="twitter:image" content="https://hexionnetworks.com/brand_assets/og/site-zh.png" />
+  <link rel="icon" href="/brand_assets/favicon.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&display=swap" rel="stylesheet" />
+  <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-78TQ277930"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  if(/(^|.)hexionnetworks.com$/.test(location.hostname)){gtag('config','G-78TQ277930');document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'',m=/line.me|lin.ee/.test(h)?'line':/^mailto:/.test(h)?'email':/^tel:/.test(h)?'phone':'';if(m)gtag('event','contact_click',{method:m});},true);}
+</script>
+<script src="/lang.js"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"資安事件發生後 24 小時內該做什麼？企業應變步驟與清單","description":"懷疑中毒或帳號被盜時，先做什麼很關鍵。本文依時間順序整理隔離、保存證據、通報與復原的步驟，並附事前準備清單。","inLanguage":"zh-TW","datePublished":"2026-12-15","dateModified":"2026-12-15","url":"https://hexionnetworks.com/blog/incident-response-first-24-hours/","mainEntityOfPage":{"@type":"WebPage","@id":"https://hexionnetworks.com/blog/incident-response-first-24-hours/"},"image":"https://hexionnetworks.com/brand_assets/og/site-zh.png","articleSection":"資安","keywords":"資安事件應變,資安事件處理流程,資安通報,勒索軟體處理,證據保存,事件應變計畫,中小企業資安","about":["事件應變","資安通報","證據保存","勒索軟體","中小企業資安"],"author":{"@type":"Organization","name":"Hexion Networks","url":"https://hexionnetworks.com"},"publisher":{"@type":"Organization","name":"Hexion Networks","url":"https://hexionnetworks.com","logo":{"@type":"ImageObject","url":"https://hexionnetworks.com/brand_assets/logo.png"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"電腦中毒應該先關機還是拔網路線？","acceptedAnswer":{"@type":"Answer","text":"通常先斷開網路並保持開機，讓調查人員可以取得記憶體中的線索。如果檔案正在被加密又無法隔離，關機可以減少損失，請記錄關機時間。"}},{"@type":"Question","name":"遇到勒索軟體應該付贖金嗎？","acceptedAnswer":{"@type":"Answer","text":"不建議把付款當成解決方案，因為付款後仍可能拿不回資料，也可能再次成為目標。應先確認備份能否還原，並諮詢法務、警方與專業應變團隊。"}},{"@type":"Question","name":"中小企業沒有資安人員，誰來統籌？","acceptedAnswer":{"@type":"Answer","text":"可以由了解業務且有決策權的主管擔任，再由資訊廠商或外部團隊提供技術支援。重點是事先指定，並安排代理人。"}},{"@type":"Question","name":"事件結束後還需要做什麼？","acceptedAnswer":{"@type":"Answer","text":"在一到兩週內召開檢討會，整理時間軸、根本原因與改善項目，並為每一項指定負責人和期限。檢討的目的是修正流程，不是追究個人。"}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://hexionnetworks.com/"},{"@type":"ListItem","position":2,"name":"部落格","item":"https://hexionnetworks.com/blog/"},{"@type":"ListItem","position":3,"name":"資安事件前 24 小時應變","item":"https://hexionnetworks.com/blog/incident-response-first-24-hours/"}]}</script>
+</head>
+<body>
+<div id="page-loader" aria-hidden="true"><div class="ld-core"><svg viewBox="0 0 140 140" aria-hidden="true"><path class="ld-corner" d="M1 15V1H15M125 1H139V15M139 125V139H125M15 139H1V125"/><circle class="ld-orbit" cx="70" cy="70" r="60"/><circle class="ld-arc" cx="70" cy="70" r="54"/><polygon class="ld-hex" points="70,24 109.8,47 109.8,93 70,116 30.2,93 30.2,47"/><polygon class="ld-hex-in" points="70,40 96,55 96,85 70,100 44,85 44,55"/><circle class="ld-node" cx="70" cy="24" r="3.5"/><circle class="ld-node" cx="109.8" cy="47" r="3.5"/><circle class="ld-node" cx="109.8" cy="93" r="3.5"/><circle class="ld-node" cx="70" cy="116" r="3.5"/><circle class="ld-node" cx="30.2" cy="93" r="3.5"/><circle class="ld-node" cx="30.2" cy="47" r="3.5"/><circle class="ld-dot" cx="70" cy="70" r="5"/></svg></div><img src="/brand_assets/logo.webp" alt="" class="loader-logo" width="270" height="112" /><div class="ld-meta"><span class="ld-state"><span>Handshake</span><span>Verified</span></span><span class="ld-pct"></span></div><div class="loader-ring-wrap"></div></div>
+<div class="topbar">
+  <div class="topbar-social-group"><a href="https://www.facebook.com/profile.php?id=61576794144217" target="_blank" rel="noopener noreferrer" class="topbar-social" aria-label="Facebook"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a><a href="https://www.instagram.com/tdb_lab/" target="_blank" rel="noopener noreferrer" class="topbar-social" aria-label="Instagram"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a></div><a href="/contact/">聯絡我們</a>
+  <a href="/blog/" class="topbar-highlight">最新資安報告</a>
+  <a href="#" id="lang-toggle" class="lang-btn">EN</a>
+  <a href="#" id="ja-toggle" class="lang-btn">JA</a>
+</div>
+<nav>
+  <a href="/" class="nav-logo"><img src="/brand_assets/logo.webp" alt="Hexion Networks" width="270" height="112" /></a>
+  <div class="nav-links">
+    <div class="nav-item"><a href="/services/">服務</a></div>
+    <div class="nav-item">
+      <button>
+        產品
+        <svg aria-hidden="true" class="nav-chevron" viewBox="0 0 16 16" fill="currentColor"><path d="M8 11L3 6h10z"/></svg>
+      </button>
+      <div class="mega" style="width:840px;grid-template-columns:1fr 1fr 1fr">
+        <div class="mega-col" style="border-right:1px solid color-mix(in oklch, var(--color-ink) 10%, transparent)">
+          <a href="/products/lionic/" class="mega-label" style="color:var(--color-ink-2)">LIONIC NGFW 系列</a>
+          <a href="/products/pico-utm-100/" class="mega-link mega-link-product">
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--color-accent) 15%, transparent);color:var(--color-accent-ink)">IT</span>
+            Pico-UTM 100
+          </a>
+          <a href="/products/dual-ark-utm-16/" class="mega-link mega-link-product">
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--color-ink) 7%, transparent);color:var(--color-ink-2)">IoT</span>
+            Ark-UTM 16
+          </a>
+          <a href="/products/tera-utm-12/" class="mega-link mega-link-product">
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--color-accent) 12%, transparent);color:var(--color-accent-ink)">OT</span>
+            Tera-UTM 12
+          </a>
+          <a href="/products/lionfilter-200/" class="mega-link mega-link-product">
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--c-violet) 12%, transparent);color:var(--c-violet)">NET</span>
+            Lionfilter 200
+          </a>
+        </div>
+        <div class="mega-col" style="background:color-mix(in oklch, var(--c-green) 3%, transparent)">
+          <div class="mega-label" style="color:var(--c-green)">端點偵測回應</div>
+          <a href="/products/endblock/" class="mega-link mega-link-product">
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--c-green) 15%, transparent);color:var(--c-green)">EDR</span>
+            Endblock
+          </a>
+          <a href="/products/teamt5/" class="mega-link mega-link-product">
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--c-green) 12%, transparent);color:var(--c-green)">TI</span>
+            TeamT5
+          </a>
+          <a href="/products/cycraft/" class="mega-link mega-link-product">
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--c-green) 10%, transparent);color:var(--c-green)">AI</span>
+            奧義智慧 CyCraft
+          </a>
+          <a href="/products/defender-xdr/" class="mega-link mega-link-product">
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--c-blue) 15%, transparent);color:var(--c-blue)">XDR</span>
+            Microsoft Defender XDR
+          </a>
+        </div>
+        <div class="mega-col" style="background:color-mix(in oklch, var(--c-red) 3%, transparent)">
+          <div class="mega-label" style="color:var(--c-red)">Fortinet 整合方案</div>
+          <a href="/products/fortigate/" class="mega-link mega-link-product">
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--c-red) 15%, transparent);color:var(--c-red)">FW</span>
+            FortiGate NGFW
+          </a>
+          <a href="/products/fortiedr/" class="mega-link mega-link-product">
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--c-red) 12%, transparent);color:var(--c-red)">EDR</span>
+            FortiEDR
+          </a>
+          <a href="/products/fortianalyzer/" class="mega-link mega-link-product">
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--c-red) 10%, transparent);color:var(--c-red)">SOC</span>
+            FortiAnalyzer
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="nav-item" style="display:none"><a href="/research/">研究</a></div>
+    <div class="nav-item active"><a href="/blog/">部落格</a></div>
+    <div class="nav-item"><a href="/about/">關於</a></div>
+  </div>
+  <div class="nav-cta">
+    <a href="https://line.me/R/ti/p/@278zhddk" target="_blank" class="nav-line-btn">LINE 諮詢</a>
+    <a href="/contact/" class="btn btn-orange btn-sm">取得報價</a>
+  </div>
+</nav>
+
+<div class="page-hero article-hero">
+  <div class="article-head">
+    <div class="article-crumb" role="navigation" aria-label="Breadcrumb"><a href="/blog/">部落格</a><span aria-hidden="true">/</span><span>資安</span></div>
+    <h1>資安事件發生後 24 小時內該做什麼？企業應變步驟與清單</h1>
+    <p class="article-lead">懷疑中毒或帳號被盜時，先做什麼很關鍵。本文依時間順序整理隔離、保存證據、通報與復原的步驟，並附事前準備清單。</p>
+    <div class="article-byline"><span>Hexion Networks 資安研究團隊</span><time datetime="2026-12-15">2026-12-15</time><span>8 分鐘閱讀</span></div>
+  </div>
+</div>
+
+<article class="article-body article-geo">
+  <div class="article-cover"><svg class="cv" aria-hidden="true" viewBox="0 0 800 350" preserveAspectRatio="xMidYMid meet"><rect class="cv-bg" width="800" height="350"/><g transform="translate(85.0 17.5) scale(1.5750)"><circle class="cv-card" cx="200" cy="100" r="72"/><path class="cv-accs" d="M200 100V28A72 72 0 0 1 272 100Z"/><path class="cv-ln" d="M200 36v10M264 100h-10M200 164v-10M136 100h10"/><path class="cv-accl" d="M200 100V54"/><path class="cv-ln" d="M200 100L230 118"/><circle class="cv-ink" cx="200" cy="100" r="5"/></g></svg></div>
+  <section class="article-summary" aria-labelledby="tldr">
+    <h2 id="tldr">重點摘要</h2>
+    <p>先隔離受影響的設備，但不要急著關機或重灌；指定一個人統籌並記錄時間軸；保存日誌後再清除威脅；同時確認是否需要通報主管機關、客戶與合作夥伴。確認入侵管道已封閉，才開始復原。</p>
+  </section>
+  <div class="article-toc" role="navigation" aria-label="本文目錄">
+    <strong>本文目錄</strong>
+    <ol><li><a href="#s1">怎麼判斷這是不是資安事件？</a></li><li><a href="#s2">第 1 小時：先控制範圍</a></li><li><a href="#s3">第 2 到 8 小時：保存證據並釐清影響</a></li><li><a href="#s4">第 8 到 24 小時：該通知誰？</a></li><li><a href="#s5">什麼時候可以開始復原？</a></li><li><a href="#s6">平時要準備什麼，事件發生時才不會慌？</a></li><li><a href="#faq">常見問題</a></li></ol>
+  </div>
+  <section aria-labelledby="s1">
+    <h2 id="s1">怎麼判斷這是不是資安事件？</h2>
+    <p>多數事件一開始並不明顯。可能是同事說檔案打不開、客戶反應收到奇怪的信，或是有人在凌晨登入系統。重點不是馬上確定發生什麼事，而是有人願意回報，而且知道要找誰。</p>
+    <ul><li>檔案無法開啟、副檔名改變，或出現要求付款的訊息</li><li>帳號在陌生地點或非上班時間登入，或收到沒有發起的驗證要求</li><li>客戶或供應商收到以公司名義寄出的可疑信件</li><li>防毒或端點防護軟體被關閉，或出現沒看過的程式</li><li>網路流量突然變大，或主機連線到不明位址</li><li>信箱被新增了自動轉寄規則</li></ul>
+    <p>只要符合其中一項，就先當成事件處理。事後發現是誤判，損失的只是一點時間；晚了幾個小時才處理，影響可能已經擴散到其他設備。</p>
+  </section>
+  <section aria-labelledby="s2">
+    <h2 id="s2">第 1 小時：先控制範圍</h2>
+    <p>第一個小時的目標是阻止擴散，不是找出兇手，也不是馬上恢復服務。請先指定一位統籌者，由他決定行動順序，其他人依指示執行，避免好幾個人同時動手而破壞線索。</p>
+    <ol class="article-steps"><li><strong>指定統籌者並開始記錄</strong><span>寫下發現時間、發現者、受影響設備與每一個動作。時間軸之後會用在調查、通報與保險。</span></li><li><strong>隔離設備</strong><span>拔除網路線、關閉 Wi-Fi，或用端點防護工具做網路隔離。盡量保持開機，因為記憶體中的線索會在關機後消失。</span></li><li><strong>保護帳號</strong><span>停用可疑帳號、重設密碼並登出所有連線階段，優先處理系統管理員與電子郵件帳號。</span></li><li><strong>保護備份</strong><span>確認備份與正式環境斷開，避免備份也被加密或刪除。</span></li><li><strong>改用安全的聯絡方式</strong><span>如果公司信箱可能已被入侵，改用電話或其他管道溝通處理進度。</span></li></ol>
+    <aside class="article-note"><strong>檔案正在被加密怎麼辦？</strong><p>如果無法立即斷開網路，而加密仍在進行，關機以保住剩餘資料可能是合理的選擇。請把這個決定和時間記下來，並讓後續調查人員知道。</p></aside>
+  </section>
+  <section aria-labelledby="s3">
+    <h2 id="s3">第 2 到 8 小時：保存證據並釐清影響</h2>
+    <p>範圍控制住之後，才開始弄清楚發生什麼事。在清除惡意程式或重灌電腦之前，先把證據留下來，否則很難知道對方從哪裡進來，也就無法確定漏洞是否已經補上。</p>
+    <div class="article-table"><table><thead><tr><th scope="col">要保存的資料</th><th scope="col">從哪裡取得</th><th scope="col">可以回答的問題</th></tr></thead><tbody><tr><th scope="row">防火牆與網路設備日誌</th><td>設備管理介面或日誌伺服器</td><td>連到哪些外部位址，何時開始</td></tr><tr><th scope="row">端點防護紀錄</th><td>端點防護主控台</td><td>執行了哪些程式，影響哪些設備</td></tr><tr><th scope="row">帳號登入紀錄</th><td>雲端服務或目錄服務後台</td><td>哪個帳號被使用，從哪裡登入</td></tr><tr><th scope="row">電子郵件紀錄</th><td>郵件系統管理後台</td><td>是否為釣魚信，還有誰收到</td></tr><tr><th scope="row">畫面與檔案樣本</th><td>受影響設備的截圖或映像檔</td><td>攻擊類型與留下的訊息</td></tr></tbody></table></div>
+    <p>有些日誌只保留很短的時間，請儘早匯出並存到另一個安全的位置。接著列出三份清單：確定受影響、可能受影響、確認未受影響，並隨調查進度更新。特別留意受影響的設備裡有沒有客戶個資、合約或財務資料。</p>
+  </section>
+  <section aria-labelledby="s4">
+    <h2 id="s4">第 8 到 24 小時：該通知誰？</h2>
+    <p>通報義務依產業、資料類型與合約而不同，建議儘早請法務或外部律師確認。以下是台灣企業常需要評估的對象。</p>
+    <ul><li><strong>主管機關</strong>：屬於資通安全管理法適用對象的單位，需依規定通報；特定行業也可能有主管機關的要求。</li><li><strong>當事人</strong>：涉及個人資料外洩時，個人資料保護法要求查明後以適當方式通知當事人。</li><li><strong>客戶與供應商</strong>：檢查合約中的資安通報條款，尤其是供應鏈或代工合約。</li><li><strong>警方</strong>：涉及勒索、詐騙或財務損失時，可以報案並保留紀錄。</li><li><strong>TWCERT/CC</strong>：民間企業可以向台灣電腦網路危機處理暨協調中心通報並尋求協助。</li><li><strong>保險公司</strong>：如果投保資安險，先確認通知方式，再決定是否委外處理。</li></ul>
+    <p>對外說明時，只講已經確認的事實：發生什麼事、目前做了什麼、對方需要採取什麼行動、下次更新的時間。不要猜測原因，也不要在調查完成前承諾沒有資料外洩。</p>
+  </section>
+  <section aria-labelledby="s5">
+    <h2 id="s5">什麼時候可以開始復原？</h2>
+    <p>復原太早是常見的錯誤。如果入侵管道還在，重新上線的系統很可能再次受害。開始復原前，請逐項確認以下條件。</p>
+    <ul><li>已經知道或合理推定入侵管道，並且已經封閉</li><li>受影響的帳號都已重設，管理員帳號啟用多因素驗證</li><li>備份經過掃描，並確認時間點早於入侵</li><li>先在隔離環境還原並測試，再接回正式網路</li><li>依業務重要性排定復原順序，不必全部同時上線</li><li>復原後加強監控一段時間，留意相同的異常行為</li></ul>
+    <p>勒索軟體的復原與備份策略，可以進一步參考<a href="/blog/ransomware-defense/">勒索軟體防禦完整策略</a>。</p>
+  </section>
+  <section aria-labelledby="s6">
+    <h2 id="s6">平時要準備什麼，事件發生時才不會慌？</h2>
+    <p>前 24 小時的表現，大多取決於事件發生前的準備。下面的項目不需要大筆預算，一間中小企業可以在幾週內完成。</p>
+    <ul><li>一頁式聯絡清單：統籌者、代理人、資訊廠商、法務、保險公司，並列印一份紙本</li><li>設備與系統清單，標示哪些存放重要資料</li><li>日誌集中保存，並確認保留期間夠長</li><li>至少一份與正式環境隔離的備份，並定期測試還原</li><li>端點偵測與回應工具，可以遠端隔離設備</li><li>每年至少一次桌上演練，用一個情境走完整個流程</li></ul>
+    <p>端點防護的選擇可以參考 <a href="/products/edr/">EDR 方案總覽</a>；如果不確定目前的準備是否足夠，也可以<a href="/contact/">和我們聯絡</a>，從盤點現況開始。</p>
+  </section>
+  <section class="article-faq" aria-labelledby="faq">
+    <h2 id="faq">常見問題</h2>
+    <div class="article-qa"><h3>電腦中毒應該先關機還是拔網路線？</h3><p>通常先斷開網路並保持開機，讓調查人員可以取得記憶體中的線索。如果檔案正在被加密又無法隔離，關機可以減少損失，請記錄關機時間。</p></div>
+    <div class="article-qa"><h3>遇到勒索軟體應該付贖金嗎？</h3><p>不建議把付款當成解決方案，因為付款後仍可能拿不回資料，也可能再次成為目標。應先確認備份能否還原，並諮詢法務、警方與專業應變團隊。</p></div>
+    <div class="article-qa"><h3>中小企業沒有資安人員，誰來統籌？</h3><p>可以由了解業務且有決策權的主管擔任，再由資訊廠商或外部團隊提供技術支援。重點是事先指定，並安排代理人。</p></div>
+    <div class="article-qa"><h3>事件結束後還需要做什麼？</h3><p>在一到兩週內召開檢討會，整理時間軸、根本原因與改善項目，並為每一項指定負責人和期限。檢討的目的是修正流程，不是追究個人。</p></div>
+  </section>
+  <ul class="article-tags"><li>事件應變</li><li>資安通報</li><li>證據保存</li><li>勒索軟體</li><li>中小企業資安</li></ul>
+  <div class="article-cta">
+    <h2>想確認公司的資安防護夠不夠？</h2>
+    <p>告訴 Hexion Networks 你的環境，我們會建議從哪裡開始補強。</p>
+    <div class="article-cta-actions"><a href="/contact/?topic=security" class="btn btn-orange">免費諮詢</a><a href="/services/cybersecurity/" class="btn btn-ghost">了解相關服務</a></div>
+  </div>
+</article>
+
+<aside class="article-related" aria-labelledby="related">
+  <div class="article-related-head"><h2 id="related">相關文章</h2><a href="/blog/">查看全部</a></div>
+  <div class="article-related-grid">
+    <a href="/blog/ransomware-defense/" class="article-related-card"><span class="article-related-art"><svg class="cv" aria-hidden="true" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet"><rect class="cv-bg" width="400" height="200"/><g transform="translate(20.0 10.0) scale(0.9000)"><rect class="cv-card" x="58" y="64" width="44" height="60" rx="3"/><path class="cv-mu" d="M67 80h26M67 90h26M67 100h18"/><rect class="cv-card" x="118" y="64" width="44" height="60" rx="3"/><path class="cv-mu" d="M127 80h26M127 90h26M127 100h18"/><rect class="cv-card" x="178" y="64" width="44" height="60" rx="3"/><path class="cv-mu" d="M187 80h26M187 90h26M187 100h18"/><rect class="cv-acc" x="238" y="54" width="44" height="60" rx="3"/><path class="cv-wh" d="M253 90v-7a7 7 0 0 1 14 0v7M249 90h22v18h-22z"/><rect class="cv-card" x="298" y="64" width="44" height="60" rx="3"/><path class="cv-mu" d="M307 80h26M307 90h26M307 100h18"/><path class="cv-mu" d="M30 150H370"/></g></svg></span><span class="article-related-title">2026 年勒索軟體防禦完整策略：分層防護與應變計畫</span></a>
+    <a href="/blog/social-engineering-attacks/" class="article-related-card"><span class="article-related-art"><svg class="cv" aria-hidden="true" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet"><rect class="cv-bg" width="400" height="200"/><g transform="translate(20.0 10.0) scale(0.9000)"><rect class="cv-card" x="80" y="76" width="160" height="100" rx="4"/><path class="cv-ln" d="M80 82l80 54l80-54"/><path class="cv-accl" d="M300 22V112a30 30 0 1 1 -60 0V100"/><path class="cv-accl" d="M240 100l-10 10"/></g></svg></span><span class="article-related-title">社交工程攻擊完全解析：從釣魚郵件到 AI 深偽的新型威脅</span></a>
+    <a href="/blog/mfa-identity-security/" class="article-related-card"><span class="article-related-art"><svg class="cv" aria-hidden="true" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet"><rect class="cv-bg" width="400" height="200"/><g transform="translate(20.0 10.0) scale(0.9000)"><circle class="cv-ln" cx="166" cy="84" r="58"/><circle class="cv-ln" cx="234" cy="84" r="58"/><circle class="cv-ln" cx="200" cy="140" r="58"/><circle class="cv-acc" cx="200" cy="104" r="12"/></g></svg></span><span class="article-related-title">多因素驗證（MFA）全解析：從 OTP 到無密碼驗證的身分安全策略</span></a>
+  </div>
+</aside>
+
+<footer>
+  <div class="footer-top">
+    <div><a href="/"><img src="/brand_assets/logo.webp" alt="Hexion Networks" style="height:36px;width:auto;filter:brightness(0) invert(1);opacity:0.85" width="270" height="112" loading="lazy" decoding="async" /></a><p class="footer-brand-desc">結合商業策略、品牌顧問、資訊科技與資安的整合型服務公司。</p></div>
+    <div><div class="f-col-title">產品</div><a href="/products/lionic/" class="f-link">LIONIC 授權經銷</a><a href="/products/pico-utm-100/" class="f-link">Pico-UTM 100</a><a href="/products/dual-ark-utm-16/" class="f-link">Ark-UTM 16</a><a href="/products/tera-utm-12/" class="f-link">Tera-UTM 12</a><a href="/products/lionfilter-200/" class="f-link">Lionfilter 200</a><a href="/products/endblock/" class="f-link">Endblock</a><a href="/products/teamt5/" class="f-link">TeamT5</a><a href="/products/cycraft/" class="f-link">奧義智慧 CyCraft</a><a href="/products/defender-xdr/" class="f-link">Defender XDR</a></div>
+    <div><div class="f-col-title">服務</div><a href="/services/" class="f-link">商業策略</a><a href="/services/" class="f-link">品牌顧問</a><a href="/services/" class="f-link">資安評估</a></div>
+    <div><div class="f-col-title">公司</div><a href="/about/" class="f-link">關於我們</a><a href="/blog/" class="f-link">部落格</a><a href="/contact/" class="f-link">聯絡我們</a></div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2026 Hexion Networks.</span>
+    <div class="footer-legal"><a href="#">隱私政策</a><a href="#">服務條款</a></div>
+  </div>
+</footer>
+<script>const ro=new IntersectionObserver(e=>{e.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');ro.unobserve(e.target)}})},{threshold:0.08});document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));</script>
+<script>var _ls=Date.now();window.addEventListener("load",function(){var l=document.getElementById("page-loader");if(!l)return;var elapsed=Date.now()-_ls,first=0;try{first=!sessionStorage.getItem("hxl");sessionStorage.setItem("hxl","1")}catch(e){}var wait=Math.max(0,(first?1000:0)-elapsed);setTimeout(function(){l.classList.add("out");setTimeout(function(){l.remove()},520)},wait)});</script>
+</body></html>
