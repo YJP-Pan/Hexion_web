@@ -82,10 +82,10 @@ node tools/articles/build.mjs tools/articles/batches/<date>.json
 node tools/articles/check.mjs
 ```
 
-- `build.mjs` validates the batch first; fix the batch and run it again until it passes. It writes the 9 pages, blog list cards, sitemap entries, llms.txt lines, covers and `log.json`.
+- `build.mjs` validates the batch first; fix the batch and run it again until it passes. It writes the article pages, blog list cards, the three newest-article cards on each homepage (`index.html`, `en/index.html`, `ja/index.html`, via `home-latest.mjs`), sitemap entries, llms.txt lines, covers and `log.json`.
 - `check.mjs` must report **0 errors**. Read every warning: each listed figure must have a named source in its sentence or be removed.
 - If a build half-ran and you need to start over: `git checkout -- . && git clean -fd blog en/blog ja/blog brand_assets/og`.
-- Then commit everything (pages, list pages, sitemap.xml, llms.txt, tools/articles/*, brand_assets/og/*) in one commit and push to `main`:
+- Then commit everything (pages, list pages, homepages, sitemap.xml, llms.txt, tools/articles/*, brand_assets/og/*) in one commit and push to `main`:
 
 ```bash
 git add -A

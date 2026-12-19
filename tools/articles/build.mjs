@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { cover, COVERS, EXTRA, saveExtra, COVER_CSS } from './covers.mjs';
+import { updateHomeLatest } from './home-latest.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const R = path.resolve(HERE, '../..') + '/';
@@ -276,8 +277,9 @@ for (const code of Object.keys(LANG)) {
   cards += listCards(code);
 }
 const sm = sitemap(), ll = llms();
+const homepages = updateHomeLatest();
 const logPath = path.join(HERE, 'log.json');
 const log = fs.existsSync(logPath) ? JSON.parse(fs.readFileSync(logPath, 'utf8')) : [];
 for (const a of arts) if (!log.some((e) => e.slug === a.slug)) log.push({ date, slug: a.slug, cat: a.cat, topic: a.topic || null, title: a.zh.title, keywords: a.zh.keywords });
 fs.writeFileSync(logPath, JSON.stringify(log, null, 2) + '\n');
-console.log({ pages, cards, sitemap: sm, llms: ll, shareImages: Object.values(og).some((u) => !u.includes('/site-')) ? 'rendered' : 'site card' });
+console.log({ pages, cards, homepages, sitemap: sm, llms: ll, shareImages: Object.values(og).some((u) => !u.includes('/site-')) ? 'rendered' : 'site card' });
