@@ -2,7 +2,7 @@
 
 > Hexion Networks is an authorized LIONIC reseller in Taiwan, based in Kaohsiung, offering LIONIC next-generation firewalls (Pico-UTM 100, Ark-UTM 16, Tera-UTM 12, Lionfilter 200), EDR solutions (TeamT5, CyCraft, Endblock, Microsoft Defender XDR, Fortinet), and consulting in business strategy, branding, digital transformation and cybersecurity. The site is published in Traditional Chinese (/), English (/en/) and Japanese (/ja/).
 
-Contact: support@hexionnetworks.com · Address: 7F, No. 89, Fuxing 1st Rd., Xinxing Dist., Kaohsiung, Taiwan（高雄市新興區復興一路89號7樓） · LINE: @278zhddk
+Contact: support@hexionnetworks.com · Address: 7F, No. 89, Fuxing 1st Rd., Xinxing Dist., Kaohsiung, Taiwan（高雄市新興區復興一路89號7樓） · Hours: every day 09:00–18:00 (GMT+8); security emergencies via LINE 24/7 · LINE: @278zhddk
 
 ## LIONIC firewalls (specifications from LIONIC's official datasheets)
 

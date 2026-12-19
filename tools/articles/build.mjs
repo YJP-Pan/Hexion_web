@@ -82,7 +82,7 @@ for (const a of arts) {
     if (!(t.read > 0)) fail(a, `${code}.read (minutes) is required`);
     if (!Array.isArray(t.sections) || t.sections.length < 4) fail(a, `${code}.sections needs 4+ sections`);
     if (!Array.isArray(t.faq) || t.faq.length < 3) fail(a, `${code}.faq needs 3+ questions`);
-    if (code === 'en' && t.title.length + ' — Hexion Networks'.length > 75) fail(a, 'en.title is too long for search results (keep it under ~55 characters)');
+    if (code === 'en' && t.title.length + ' | Hexion'.length > 70) fail(a, 'en.title is too long for search results (keep it under ~55 characters)');
     if (code === 'en' && t.desc.length > 160) fail(a, 'en.desc must be 160 characters or fewer');
     if (code !== 'en' && t.desc.length > 120) fail(a, `${code}.desc must be 120 characters or fewer`);
     t.sections.forEach((s) => s.blocks.forEach((b) => block(b, '')));
@@ -110,7 +110,7 @@ function page(code, a, titles, ogImage) {
   if (bodyStart < 0 || footerAt < 0) throw new Error('template markers missing in ' + code);
 
   let head = head0.split(TEMPLATE_SLUG).join(a.slug);
-  const fullTitle = `${t.title} — Hexion Networks`;
+  const fullTitle = `${t.title} | Hexion`;
   head = head.replace(/<title>[^]*?<\/title>/, `<title>${esc(fullTitle)}</title>`)
     .replace(/(<meta name="description" content=")[^"]*(")/, `$1${esc(t.desc)}$2`)
     .replace(/(<meta name="keywords" content=")[^"]*(")/, `$1${esc(t.keywords)}$2`)
