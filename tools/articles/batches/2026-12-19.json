@@ -1,0 +1,1453 @@
+{
+  "date": "2026-12-19",
+  "articles": [
+    {
+      "slug": "b2b-keyword-research-guide",
+      "cat": "digital",
+      "topic": "SEO",
+      "related": [
+        "google-search-console-b2b-checklist",
+        "seo-technical-guide-2026",
+        "b2b-content-marketing-strategy"
+      ],
+      "cover": "<rect class=\"cv-card\" x=\"60\" y=\"40\" width=\"150\" height=\"34\" rx=\"6\"/><rect class=\"cv-card\" x=\"60\" y=\"86\" width=\"190\" height=\"34\" rx=\"6\"/><rect class=\"cv-card\" x=\"60\" y=\"132\" width=\"120\" height=\"34\" rx=\"6\"/><path class=\"cv-mu\" d=\"M76 57H170M76 103H220M76 149H150\"/><circle class=\"cv-accs\" cx=\"290\" cy=\"96\" r=\"40\"/><circle class=\"cv-accl\" cx=\"290\" cy=\"96\" r=\"40\"/><path class=\"cv-ln cv-thick\" d=\"M319 125L352 160\"/>",
+      "zh": {
+        "title": "B2B 關鍵字研究怎麼做？找出會帶來詢價的搜尋字詞",
+        "short": "B2B 關鍵字研究",
+        "desc": "B2B 網站流量不大，選錯關鍵字就白寫。本文說明關鍵字從哪裡找、怎麼判斷值不值得做、如何對應到頁面，並附追蹤檢查清單。",
+        "keywords": "B2B 關鍵字研究,關鍵字研究,關鍵字規劃,搜尋意圖,SEO 關鍵字,B2B SEO,內容規劃",
+        "tags": [
+          "關鍵字研究",
+          "B2B SEO",
+          "搜尋意圖",
+          "內容規劃",
+          "Search Console"
+        ],
+        "tldr": "B2B 關鍵字研究的重點不是找搜尋量最大的字，而是找出潛在客戶在採購過程中會搜尋的問題。先從業務、客服與 Search Console 收集真實用語，再依搜尋意圖分組，每一組只指定一個主要頁面負責。",
+        "read": 8,
+        "sections": [
+          {
+            "h": "B2B 關鍵字研究和一般的有什麼不同？",
+            "blocks": [
+              [
+                "p",
+                "消費品網站常追求搜尋量大的字詞，因為流量多、轉換的機會就多。B2B 不一樣：會搜尋「中小企業防火牆怎麼選」的人可能不多，但每一位都可能是真正在評估採購的人。關鍵字研究的目標，是找到這些人會用的字，而不是把流量做大。"
+              ],
+              [
+                "table",
+                [
+                  "面向",
+                  "一般消費品網站",
+                  "B2B 網站"
+                ],
+                [
+                  [
+                    "搜尋量",
+                    "常見字詞的搜尋量大",
+                    "多數字詞搜尋量小，工具常顯示很低或沒有資料"
+                  ],
+                  [
+                    "搜尋的人",
+                    "多半是最終使用者",
+                    "IT 主管、採購、老闆，常是好幾個人一起評估"
+                  ],
+                  [
+                    "決策時間",
+                    "短，常在一次瀏覽內決定",
+                    "長，會多次回訪、比較規格與詢價"
+                  ],
+                  [
+                    "有價值的字詞",
+                    "產品名、促銷、評價",
+                    "問題、規格、比較、導入方式、法規要求"
+                  ],
+                  [
+                    "衡量方式",
+                    "流量與訂單",
+                    "詢問單數量與品質"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "因此，不要因為工具顯示搜尋量低就放棄一個字詞。只要它和你的業務直接相關，而且搜尋的人帶著明確需求，就值得做。"
+              ]
+            ]
+          },
+          {
+            "h": "關鍵字清單要從哪裡開始找？",
+            "blocks": [
+              [
+                "p",
+                "最好的關鍵字來源通常不在工具裡，而在公司內部。客戶描述問題的方式，往往和公司內部的產品用語差很多，先把客戶的原話收集起來，再用工具補充。"
+              ],
+              [
+                "ul",
+                [
+                  "**業務與客服**：請他們列出最常被問的十個問題，以及客戶第一次聯絡時怎麼描述需求。",
+                  "**詢價表單與 email**：整理過去的詢問內容，標出反覆出現的產品名稱、規格與情境。",
+                  "**Search Console 查詢報表**：已經帶來曝光的字詞，是最可靠的起點。",
+                  "**Google 自動完成與「其他人也問了」**：輸入核心字詞，記下延伸的問題。",
+                  "**原廠與同業網站**：看他們用哪些分類名稱與規格用語，但不要直接照抄。",
+                  "**產業術語**：例如法規名稱、標準名稱、技術縮寫，這些常是專業買家搜尋的字。"
+                ]
+              ],
+              [
+                "p",
+                "收集階段先不要篩選，把所有候選字詞放進同一張表，標註來源。來源本身就是重要的判斷依據：業務常聽到的字，通常比工具推薦的字更接近成交。"
+              ]
+            ]
+          },
+          {
+            "h": "怎麼判斷一個關鍵字值不值得做？",
+            "blocks": [
+              [
+                "p",
+                "候選清單通常很長，需要排出優先順序。與其只看搜尋量，不如對每個字詞問以下幾個問題。"
+              ],
+              [
+                "table",
+                [
+                  "判斷面向",
+                  "要問的問題",
+                  "怎麼確認"
+                ],
+                [
+                  [
+                    "搜尋意圖",
+                    "搜尋的人想了解、比較，還是準備購買？",
+                    "實際搜尋一次，看前幾名是文章、產品頁還是比較表"
+                  ],
+                  [
+                    "業務相關性",
+                    "搜尋的人是不是我們的目標客戶？",
+                    "請業務判斷這個問題是否常出現在採購前期"
+                  ],
+                  [
+                    "目前排名",
+                    "我們已經有排名，還是完全沒有出現？",
+                    "查 Search Console 的平均排名與曝光"
+                  ],
+                  [
+                    "內容能力",
+                    "我們能不能寫得比現有結果更具體？",
+                    "確認公司有實際經驗、規格資料或案例可以寫"
+                  ],
+                  [
+                    "競爭難度",
+                    "前幾名是大型媒體、原廠，還是小型網站？",
+                    "觀察結果頁的網站類型與內容深度"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "優先處理「業務相關性高、我們有內容能力、而且目前已經排在第二頁附近」的字詞。這類字詞改善一個頁面就可能看到變化，比從零開始搶熱門字更實際。"
+              ]
+            ]
+          },
+          {
+            "h": "如何把關鍵字分組，對應到頁面？",
+            "blocks": [
+              [
+                "p",
+                "常見的錯誤是一個關鍵字寫一篇文章，結果好幾篇內容幾乎一樣，彼此搶排名。比較好的做法是先依搜尋意圖分組，再決定由哪一個頁面負責。"
+              ],
+              [
+                "ol",
+                [
+                  [
+                    "依搜尋意圖分群",
+                    "把意思相同、只是說法不同的字詞放在一起，例如「防火牆推薦」和「防火牆怎麼選」通常是同一群。"
+                  ],
+                  [
+                    "每一群指定一個主要頁面",
+                    "同一群字詞只由一個頁面負責，其他頁面用內部連結指過去。"
+                  ],
+                  [
+                    "決定頁面類型",
+                    "了解型的問題適合文章，比較型適合比較表或選購指南，購買型則應該導向產品頁或服務頁。"
+                  ],
+                  [
+                    "寫進標題與內容",
+                    "主要字詞放在標題與第一段，相關字詞自然出現在小標與內文，不要硬塞。"
+                  ],
+                  [
+                    "建立對照表",
+                    "記錄每一群字詞、負責的網址、目前排名與最後更新日期，之後才能追蹤。"
+                  ]
+                ]
+              ],
+              [
+                "note",
+                "避免自己和自己競爭",
+                "如果 Search Console 顯示同一個查詢有兩個以上的網址輪流出現，通常代表內容重疊。可以合併頁面，或調整其中一頁的主題與標題。"
+              ]
+            ]
+          },
+          {
+            "h": "多語網站的關鍵字要怎麼處理？",
+            "blocks": [
+              [
+                "p",
+                "有英文或日文版網站時，不能把中文關鍵字直接翻譯。同一個概念在不同語言的搜尋習慣可能完全不同，有些產業在台灣習慣直接用英文縮寫，日文則常用片假名或另一個專有名詞。"
+              ],
+              [
+                "ul",
+                [
+                  "每個語言都要用該語言的搜尋結果重新驗證，不要只靠翻譯工具。",
+                  "請熟悉當地用語的同事或合作夥伴確認專業術語的說法。",
+                  "各語言版本的頁面要互相標示語言版本（hreflang），避免被當成重複內容。",
+                  "多語網站的技術設定可以參考[技術 SEO 指南](/blog/seo-technical-guide-2026/)。"
+                ]
+              ]
+            ]
+          },
+          {
+            "h": "做完之後要怎麼追蹤成效？",
+            "blocks": [
+              [
+                "p",
+                "關鍵字研究不是一次性的工作。頁面上線後，要定期確認排名、點擊與詢問是否有改變，並把新出現的查詢補回清單。"
+              ],
+              [
+                "ul",
+                [
+                  "每月在 Search Console 依網頁篩選，確認每個主要頁面帶來哪些查詢",
+                  "找出曝光多但點閱率低的查詢，改寫標題與描述",
+                  "把新出現、但目前沒有頁面負責的查詢加進候選清單",
+                  "每季請業務回饋客戶最近常問的新問題",
+                  "確認詢問單來源頁面，看哪些字詞群真的帶來詢價",
+                  "內容過時就更新，不要另外寫一篇重複的新文章"
+                ]
+              ],
+              [
+                "p",
+                "Search Console 的報表怎麼看，可以參考 [Search Console 每週檢查清單](/blog/google-search-console-b2b-checklist/)；關鍵字確定後如何規劃內容，則可以延伸閱讀 [B2B 內容行銷策略](/blog/b2b-content-marketing-strategy/)。如果想請人一起整理關鍵字與頁面規劃，歡迎[聯絡 Hexion Networks](/contact/)。"
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "B2B 關鍵字一定要找搜尋量大的嗎？",
+            "不需要。B2B 的關鍵字搜尋量通常不大，重要的是搜尋的人是否為目標客戶，以及字詞是否接近採購需求。"
+          ],
+          [
+            "關鍵字工具顯示沒有搜尋量，還要寫嗎？",
+            "如果業務常聽到客戶這樣問，就值得寫。工具對小眾的專業字詞常估得偏低，實際成效可以上線後用 Search Console 確認。"
+          ],
+          [
+            "一個頁面可以鎖定幾個關鍵字？",
+            "一個頁面負責一群意思相近的字詞，而不是單一字詞。只要搜尋意圖相同，同一頁可以涵蓋多種說法。"
+          ],
+          [
+            "關鍵字研究多久要重做一次？",
+            "建議每季更新一次清單，並在推出新產品、新服務或進入新市場時重新整理。"
+          ],
+          [
+            "英文版網站可以直接翻譯中文關鍵字嗎？",
+            "不建議。不同語言的搜尋用語差異很大，應該用該語言的搜尋結果重新確認。"
+          ]
+        ]
+      },
+      "en": {
+        "title": "B2B Keyword Research: Find Terms That Bring Leads",
+        "short": "B2B keyword research",
+        "desc": "Where to find B2B keywords, how to decide which are worth a page, how to map them to your site, and a checklist for tracking results.",
+        "keywords": "B2B keyword research,keyword research,search intent,keyword mapping,B2B SEO,content planning",
+        "tags": [
+          "Keyword research",
+          "B2B SEO",
+          "Search intent",
+          "Content planning",
+          "Search Console"
+        ],
+        "tldr": "B2B keyword research is not about finding the biggest search volume. It is about finding the questions buyers search for while they evaluate a purchase. Collect real wording from sales, support and Search Console, group terms by intent, and give each group one main page.",
+        "read": 8,
+        "sections": [
+          {
+            "h": "How is B2B keyword research different?",
+            "blocks": [
+              [
+                "p",
+                "Consumer sites often chase high-volume terms because more traffic means more chances to sell. B2B works differently. Few people may search for 'how to choose a firewall for a small business', but each of them may be actively evaluating a purchase. The goal is to find the words those people use, not to maximise traffic."
+              ],
+              [
+                "table",
+                [
+                  "Aspect",
+                  "Consumer website",
+                  "B2B website"
+                ],
+                [
+                  [
+                    "Search volume",
+                    "Common terms are searched a lot",
+                    "Most terms are small; tools often show little or no data"
+                  ],
+                  [
+                    "Who searches",
+                    "Mostly the end user",
+                    "IT leads, buyers and owners, often several people at once"
+                  ],
+                  [
+                    "Decision time",
+                    "Short, often one visit",
+                    "Long, with repeat visits, spec comparisons and quotes"
+                  ],
+                  [
+                    "Valuable terms",
+                    "Product names, deals, reviews",
+                    "Problems, specs, comparisons, deployment, compliance"
+                  ],
+                  [
+                    "How to measure",
+                    "Traffic and orders",
+                    "Number and quality of enquiries"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "So do not drop a term just because a tool says the volume is low. If it relates directly to your business and the searcher has a clear need, it is worth a page."
+              ]
+            ]
+          },
+          {
+            "h": "Where should your keyword list come from?",
+            "blocks": [
+              [
+                "p",
+                "The best sources are usually inside the company, not in a tool. Customers describe problems differently from how you name your products, so collect their wording first and use tools to fill the gaps."
+              ],
+              [
+                "ul",
+                [
+                  "**Sales and support:** ask for the ten questions they hear most and how customers describe their need on first contact.",
+                  "**Enquiry forms and email:** note product names, specs and situations that keep coming up.",
+                  "**Search Console queries:** terms that already earn impressions are the most reliable starting point.",
+                  "**Google autocomplete and 'People also ask':** type your core terms and record the questions around them.",
+                  "**Vendor and peer websites:** see which category names and spec terms they use, without copying them.",
+                  "**Industry terms:** names of laws, standards and technical abbreviations that professional buyers search for."
+                ]
+              ],
+              [
+                "p",
+                "Do not filter yet. Put every candidate in one sheet and note where it came from. The source matters: a phrase your sales team hears every week is usually closer to a deal than one a tool suggests."
+              ]
+            ]
+          },
+          {
+            "h": "How do you decide which keywords are worth it?",
+            "blocks": [
+              [
+                "p",
+                "The list will be long, so you need priorities. Instead of looking only at volume, ask these questions about each term."
+              ],
+              [
+                "table",
+                [
+                  "Factor",
+                  "Question to ask",
+                  "How to check"
+                ],
+                [
+                  [
+                    "Search intent",
+                    "Does the searcher want to learn, compare or buy?",
+                    "Search it yourself and see whether the top results are articles, product pages or comparisons"
+                  ],
+                  [
+                    "Business fit",
+                    "Is the searcher our target customer?",
+                    "Ask sales whether the question comes up early in buying"
+                  ],
+                  [
+                    "Current position",
+                    "Do we already rank, or not appear at all?",
+                    "Check average position and impressions in Search Console"
+                  ],
+                  [
+                    "Content ability",
+                    "Can we write something more specific than what ranks now?",
+                    "Confirm you have real experience, spec data or examples"
+                  ],
+                  [
+                    "Difficulty",
+                    "Are the top results big media, vendors or small sites?",
+                    "Look at the type and depth of the ranking pages"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "Start with terms that fit the business, that you can write about with authority, and where you already sit around page two. Improving one page there often shows results sooner than competing for a popular term from scratch."
+              ]
+            ]
+          },
+          {
+            "h": "How do you group keywords and map them to pages?",
+            "blocks": [
+              [
+                "p",
+                "A common mistake is writing one article per keyword, which leaves several near-identical pages competing with each other. Group by intent first, then decide which page owns each group."
+              ],
+              [
+                "ol",
+                [
+                  [
+                    "Cluster by intent",
+                    "Put terms that mean the same thing together, such as 'best firewall' and 'how to choose a firewall'."
+                  ],
+                  [
+                    "Give each cluster one main page",
+                    "Only one page owns a cluster; other pages link to it."
+                  ],
+                  [
+                    "Choose the page type",
+                    "Learning questions suit articles, comparisons suit guides or tables, and buying terms should lead to product or service pages."
+                  ],
+                  [
+                    "Use the terms naturally",
+                    "Put the main term in the title and first paragraph and let related terms appear in headings and text. Do not stuff."
+                  ],
+                  [
+                    "Keep a mapping sheet",
+                    "Record each cluster, the URL that owns it, its position and the last update date so you can track it."
+                  ]
+                ]
+              ],
+              [
+                "note",
+                "Avoid competing with yourself",
+                "If Search Console shows two or more of your URLs taking turns for the same query, the content probably overlaps. Merge the pages or change the focus and title of one of them."
+              ]
+            ]
+          },
+          {
+            "h": "How should a multilingual site handle keywords?",
+            "blocks": [
+              [
+                "p",
+                "If you have English or Japanese pages, do not simply translate your Chinese keywords. Search habits differ by language: some industries in Taiwan search with English abbreviations, while Japanese searchers often use katakana or a different technical term."
+              ],
+              [
+                "ul",
+                [
+                  "Check every language against its own search results, not only a translation tool.",
+                  "Ask colleagues or partners who know the local wording to confirm technical terms.",
+                  "Mark language versions of each page with hreflang so they are not treated as duplicates.",
+                  "For the technical setup of multilingual sites, see our [technical SEO guide](/blog/seo-technical-guide-2026/)."
+                ]
+              ]
+            ]
+          },
+          {
+            "h": "How do you track results afterwards?",
+            "blocks": [
+              [
+                "p",
+                "Keyword research is not a one-off task. After pages go live, check regularly whether positions, clicks and enquiries change, and add new queries back to your list."
+              ],
+              [
+                "ul",
+                [
+                  "Each month, filter Search Console by page to see which queries each main page earns",
+                  "Rewrite titles and descriptions for queries with many impressions but few clicks",
+                  "Add new queries that no page owns yet to your candidate list",
+                  "Each quarter, ask sales which new questions customers are asking",
+                  "Check which pages enquiries come from to see which clusters bring leads",
+                  "Update outdated pages instead of writing a duplicate new article"
+                ]
+              ],
+              [
+                "p",
+                "For reading the reports, see our [weekly Search Console checklist](/blog/google-search-console-b2b-checklist/). For turning keywords into a content plan, read [B2B content marketing strategy](/blog/b2b-content-marketing-strategy/). If you would like help with keyword and page planning, [contact Hexion Networks](/contact/)."
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "Do B2B keywords need high search volume?",
+            "No. B2B terms are usually searched less often. What matters is whether the searcher is a target customer and how close the term is to a buying need."
+          ],
+          [
+            "Should I write for a term that tools show no volume for?",
+            "Yes, if your sales team often hears customers ask it. Tools tend to underestimate niche professional terms, and you can confirm results in Search Console after publishing."
+          ],
+          [
+            "How many keywords can one page target?",
+            "One page owns a cluster of terms with the same meaning rather than a single term. If the intent is the same, one page can cover several phrasings."
+          ],
+          [
+            "How often should keyword research be redone?",
+            "Update the list every quarter and again when you launch a new product or service or enter a new market."
+          ],
+          [
+            "Can I translate Chinese keywords for my English site?",
+            "It is better not to. Search wording differs a lot between languages, so confirm terms against results in that language."
+          ]
+        ]
+      },
+      "ja": {
+        "title": "B2Bのキーワード調査：問い合わせにつながる検索語の見つけ方",
+        "short": "B2Bキーワード調査",
+        "desc": "B2Bサイトのキーワードをどこで集め、どう選び、どのページに割り当てるかを解説。成果を追うためのチェックリスト付きです。",
+        "keywords": "B2B キーワード調査,キーワード選定,検索意図,キーワードマッピング,B2B SEO,コンテンツ設計",
+        "tags": [
+          "キーワード調査",
+          "B2B SEO",
+          "検索意図",
+          "コンテンツ設計",
+          "Search Console"
+        ],
+        "tldr": "B2Bのキーワード調査で大切なのは検索数の多さではなく、購買を検討する人が実際に検索する質問を見つけることです。営業・サポート・Search Consoleから実際の言葉を集め、検索意図ごとにまとめて、各グループを担当するページを一つに決めます。",
+        "read": 8,
+        "sections": [
+          {
+            "h": "B2Bのキーワード調査は何が違う？",
+            "blocks": [
+              [
+                "p",
+                "消費者向けサイトでは検索数の多い語句が狙われがちです。B2Bでは事情が異なり、「中小企業 ファイアウォール 選び方」と検索する人は多くなくても、その一人ひとりが導入を検討している可能性があります。目的はアクセスを増やすことではなく、そうした人が使う言葉を見つけることです。"
+              ],
+              [
+                "table",
+                [
+                  "観点",
+                  "消費者向けサイト",
+                  "B2Bサイト"
+                ],
+                [
+                  [
+                    "検索数",
+                    "一般的な語句は検索が多い",
+                    "多くの語句は少なく、ツールではデータなしと出ることも多い"
+                  ],
+                  [
+                    "検索する人",
+                    "主に利用者本人",
+                    "情報システム担当、購買担当、経営者など複数人"
+                  ],
+                  [
+                    "検討期間",
+                    "短く、一度の訪問で決まることも",
+                    "長く、再訪や仕様比較、見積もり依頼を経る"
+                  ],
+                  [
+                    "価値のある語句",
+                    "商品名、セール、レビュー",
+                    "課題、仕様、比較、導入方法、法令対応"
+                  ],
+                  [
+                    "成果の測り方",
+                    "アクセス数と注文",
+                    "問い合わせの数と質"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "ツール上の検索数が少ないという理由だけで語句を捨てないでください。事業に直結し、検索する人に明確なニーズがあれば、ページを作る価値があります。"
+              ]
+            ]
+          },
+          {
+            "h": "キーワード候補はどこから集める？",
+            "blocks": [
+              [
+                "p",
+                "良いキーワードはツールよりも社内にあることが多いものです。顧客が課題を説明する言葉は、社内の製品名とはかなり違います。まず顧客の言葉を集め、ツールは補助として使います。"
+              ],
+              [
+                "ul",
+                [
+                  "**営業・サポート**：よく聞かれる質問を十個と、最初の問い合わせで顧客がどう説明するかを挙げてもらう。",
+                  "**問い合わせフォームとメール**：繰り返し出てくる製品名、仕様、状況を整理する。",
+                  "**Search Consoleの検索クエリ**：すでに表示されている語句は最も確かな出発点。",
+                  "**Googleのサジェストと「他の人はこちらも質問」**：主要語句を入力し、関連する質問を記録する。",
+                  "**メーカーや同業他社のサイト**：分類名や仕様の言い方を参考にし、そのまま写さない。",
+                  "**業界用語**：法令や規格の名称、技術略語など、専門の購買担当者が検索する語句。"
+                ]
+              ],
+              [
+                "p",
+                "この段階では絞り込まず、すべての候補を一つの表に入れて出所を記録します。営業が毎週耳にする言葉は、ツールが勧める語句よりも成約に近いことが多いからです。"
+              ]
+            ]
+          },
+          {
+            "h": "そのキーワードは取り組む価値がある？",
+            "blocks": [
+              [
+                "p",
+                "候補は多くなるため、優先順位が必要です。検索数だけでなく、次の観点で一つずつ確認します。"
+              ],
+              [
+                "table",
+                [
+                  "観点",
+                  "確認すること",
+                  "確認方法"
+                ],
+                [
+                  [
+                    "検索意図",
+                    "知りたいのか、比較したいのか、買いたいのか",
+                    "実際に検索し、上位が記事か製品ページか比較表かを見る"
+                  ],
+                  [
+                    "事業との関連",
+                    "検索する人は自社の顧客層か",
+                    "購買の初期段階でよく出る質問か営業に確認する"
+                  ],
+                  [
+                    "現在の順位",
+                    "すでに表示されているか、まったく出ていないか",
+                    "Search Consoleの平均掲載順位と表示回数を見る"
+                  ],
+                  [
+                    "書ける内容",
+                    "上位ページより具体的に書けるか",
+                    "実務経験、仕様データ、事例があるか確認する"
+                  ],
+                  [
+                    "競合の強さ",
+                    "上位は大手メディア、メーカー、小規模サイトのどれか",
+                    "上位ページの種類と内容の深さを見る"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "まずは事業との関連が強く、自社が詳しく書け、すでに2ページ目付近にいる語句から着手します。人気語句をゼロから狙うより、早く変化が見えることが多いです。"
+              ]
+            ]
+          },
+          {
+            "h": "キーワードをまとめ、ページに割り当てるには？",
+            "blocks": [
+              [
+                "p",
+                "よくある失敗は、キーワードごとに記事を書き、似たページ同士が順位を奪い合うことです。先に検索意図でまとめ、担当ページを決めましょう。"
+              ],
+              [
+                "ol",
+                [
+                  [
+                    "検索意図でまとめる",
+                    "「ファイアウォール おすすめ」と「ファイアウォール 選び方」のように、意味が同じ語句を一つのグループにする。"
+                  ],
+                  [
+                    "グループごとに担当ページを一つ決める",
+                    "一つのグループは一ページが担当し、他のページは内部リンクでそこへ誘導する。"
+                  ],
+                  [
+                    "ページの種類を決める",
+                    "知りたい質問は記事、比較は比較表や選び方ガイド、購入意図の語句は製品ページやサービスページへ。"
+                  ],
+                  [
+                    "自然に盛り込む",
+                    "主要語句はタイトルと冒頭に入れ、関連語句は見出しや本文に自然に使う。詰め込みは避ける。"
+                  ],
+                  [
+                    "対応表を作る",
+                    "グループ、担当URL、順位、最終更新日を記録し、後から追えるようにする。"
+                  ]
+                ]
+              ],
+              [
+                "note",
+                "自社ページ同士の競合に注意",
+                "Search Consoleで同じ検索語に自社の複数URLが交互に表示される場合、内容が重なっている可能性があります。ページを統合するか、一方のテーマとタイトルを変えましょう。"
+              ]
+            ]
+          },
+          {
+            "h": "多言語サイトのキーワードはどう扱う？",
+            "blocks": [
+              [
+                "p",
+                "英語版や日本語版がある場合、中国語のキーワードをそのまま翻訳するのは避けましょう。検索の言い方は言語ごとに大きく違い、台湾では英語の略語で検索される分野でも、日本語ではカタカナや別の専門用語が使われることがあります。"
+              ],
+              [
+                "ul",
+                [
+                  "各言語の検索結果で確認し、翻訳ツールだけに頼らない。",
+                  "現地の言い回しに詳しい同僚やパートナーに専門用語を確認してもらう。",
+                  "各言語のページにhreflangを設定し、重複コンテンツと見なされないようにする。",
+                  "多言語サイトの技術的な設定は[テクニカルSEOガイド](/blog/seo-technical-guide-2026/)を参照。"
+                ]
+              ]
+            ]
+          },
+          {
+            "h": "公開後の成果はどう追う？",
+            "blocks": [
+              [
+                "p",
+                "キーワード調査は一度で終わりません。公開後は順位、クリック、問い合わせの変化を定期的に確認し、新しく出てきた検索語を候補リストに戻します。"
+              ],
+              [
+                "ul",
+                [
+                  "毎月Search Consoleをページで絞り込み、各ページがどの検索語で表示されているか確認する",
+                  "表示回数が多くクリック率が低い検索語は、タイトルと説明文を書き直す",
+                  "担当ページのない新しい検索語を候補リストに追加する",
+                  "四半期ごとに、顧客から最近よく聞かれる質問を営業に聞く",
+                  "問い合わせがどのページから来たかを確認し、成果につながるグループを把握する",
+                  "古くなった内容は更新し、重複する新記事を増やさない"
+                ]
+              ],
+              [
+                "p",
+                "レポートの見方は[Search Console週次チェックリスト](/blog/google-search-console-b2b-checklist/)、キーワードをコンテンツ計画に落とし込む方法は[B2Bコンテンツマーケティング戦略](/blog/b2b-content-marketing-strategy/)をご覧ください。キーワードとページ設計の整理を相談したい場合は、[Hexion Networksにお問い合わせ](/contact/)ください。"
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "B2Bでは検索数の多いキーワードを選ぶべき？",
+            "その必要はありません。B2Bの語句は検索数が少ないのが普通です。検索する人が顧客層か、購買ニーズに近い語句かが大切です。"
+          ],
+          [
+            "ツールで検索数がゼロと出る語句も書くべき？",
+            "営業がよく耳にする質問なら書く価値があります。専門的な語句はツールで少なく見積もられがちで、公開後にSearch Consoleで確認できます。"
+          ],
+          [
+            "一つのページで狙えるキーワードはいくつ？",
+            "一ページが担当するのは単語ではなく、意味の近い語句のグループです。検索意図が同じなら複数の言い方をまとめて扱えます。"
+          ],
+          [
+            "キーワード調査はどのくらいの頻度で見直す？",
+            "四半期ごとにリストを更新し、新製品や新サービスの開始時、新しい市場に出るときにも見直します。"
+          ],
+          [
+            "中国語のキーワードを翻訳して英語版に使える？",
+            "おすすめしません。言語によって検索の言い方が大きく違うため、その言語の検索結果で確認しましょう。"
+          ]
+        ]
+      }
+    },
+    {
+      "slug": "ai-visibility-self-check",
+      "cat": "digital",
+      "topic": "GEO",
+      "related": [
+        "generative-engine-optimization-brand",
+        "brand-equity-measurement",
+        "local-seo-google-business-profile"
+      ],
+      "cover": "<rect class=\"cv-card\" x=\"70\" y=\"36\" width=\"190\" height=\"100\" rx=\"10\"/><path class=\"cv-ln\" d=\"M110 136L100 164L136 136\"/><path class=\"cv-mu\" d=\"M92 66H236M92 88H236M92 110H190\"/><circle class=\"cv-acc\" cx=\"214\" cy=\"110\" r=\"9\"/><rect class=\"cv-card\" x=\"280\" y=\"74\" width=\"64\" height=\"84\" rx=\"6\"/><path class=\"cv-ln\" d=\"M294 98L302 106L316 90M294 128L302 136L316 120\"/><path class=\"cv-mu\" d=\"M322 100H336M322 130H336\"/>",
+      "zh": {
+        "title": "品牌在 AI 回答中被提到嗎？ChatGPT、Gemini 能見度自我檢查",
+        "short": "AI 能見度自我檢查",
+        "desc": "不用買工具，也能檢查品牌在 ChatGPT、Gemini、Perplexity 的能見度。本文提供問題清單、檢查步驟、結果判讀方式與修正順序。",
+        "keywords": "AI 能見度,AI 搜尋能見度,GEO 檢查,ChatGPT 品牌,Gemini,Perplexity,生成式引擎優化,品牌監測",
+        "tags": [
+          "GEO",
+          "AI 能見度",
+          "ChatGPT",
+          "品牌監測",
+          "生成式搜尋"
+        ],
+        "tldr": "準備一份客戶真正會問的問題清單，在幾個主要 AI 服務各問數次，記錄品牌有沒有被提到、描述是否正確、引用了哪些來源，以及被一起推薦的是誰。依結果先修正錯誤資訊，再補強官網缺少的內容，並定期重複同一份清單。",
+        "read": 8,
+        "sections": [
+          {
+            "h": "為什麼要檢查品牌在 AI 回答中的樣子？",
+            "blocks": [
+              [
+                "p",
+                "越來越多買家在搜尋之前，會先問 ChatGPT、Gemini 或 Perplexity：「有哪些廠商可以做這件事？」「這兩家有什麼差別？」這些回答不一定會帶來點擊，所以不會出現在網站流量報表裡，但會影響買家心中的候選名單。"
+              ],
+              [
+                "p",
+                "自我檢查要回答三個問題：AI 有沒有提到你、提到時說得對不對、它的資訊從哪裡來。前兩個決定品牌是否進入考慮名單，第三個告訴你該去哪裡修。GEO 的基本概念可以先參考 [GEO 生成式引擎優化](/blog/generative-engine-optimization-brand/)。"
+              ],
+              [
+                "p",
+                "對 B2B 企業來說，這件事特別重要。採購前期的研究常由一位同事先做，他把 AI 給的名單整理後交給主管討論；如果品牌一開始就不在名單上，後面的業務拜訪與報價就很難有機會發生。定期檢查，至少能讓你知道自己目前站在哪裡。"
+              ]
+            ]
+          },
+          {
+            "h": "檢查前要準備哪些問題？",
+            "blocks": [
+              [
+                "p",
+                "問題清單決定了檢查的品質。不要只問「某某公司是誰」，而是模擬客戶在不同採購階段會問的話。建議準備 15 到 30 題，分成以下幾類，並固定下來，之後每次都用同一份清單比較。"
+              ],
+              [
+                "table",
+                [
+                  "問題類型",
+                  "範例（僅為示意）",
+                  "要看什麼"
+                ],
+                [
+                  [
+                    "品牌問題",
+                    "「某某公司是做什麼的？」",
+                    "描述是否正確、是否過時"
+                  ],
+                  [
+                    "類別推薦",
+                    "「高雄有哪些企業防火牆經銷商？」",
+                    "品牌有沒有被列入、排在第幾個"
+                  ],
+                  [
+                    "比較問題",
+                    "「A 和 B 這兩種方案差在哪？」",
+                    "產品特色是否被正確說明"
+                  ],
+                  [
+                    "問題解決",
+                    "「中小企業怎麼防勒索軟體？」",
+                    "內容是否引用你的文章"
+                  ],
+                  [
+                    "購買問題",
+                    "「這類產品要去哪裡買、怎麼詢價？」",
+                    "是否指向正確的購買管道"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "問題的用語要來自客戶，而不是公司內部的說法。業務與客服常聽到的問題，是最好的來源。"
+              ]
+            ]
+          },
+          {
+            "h": "一次完整的檢查要怎麼做？",
+            "blocks": [
+              [
+                "p",
+                "AI 的回答每次都可能不同，所以檢查要有固定的做法，結果才能互相比較。"
+              ],
+              [
+                "ol",
+                [
+                  [
+                    "選定要檢查的服務",
+                    "至少涵蓋客戶常用的幾個，例如 ChatGPT、Gemini、Perplexity，以及 Google 搜尋結果中的 AI 摘要。"
+                  ],
+                  [
+                    "使用乾淨的環境",
+                    "用沒有對話紀錄的新對話；有記憶或個人化功能的帳號，可能讓回答偏向你自己的公司。"
+                  ],
+                  [
+                    "每題問幾次",
+                    "同一題在不同時間問兩到三次，只出現一次的結果不要當成結論。"
+                  ],
+                  [
+                    "記錄四件事",
+                    "有沒有提到品牌、描述是否正確、引用或連結了哪些來源、一起被推薦的是哪些公司。"
+                  ],
+                  [
+                    "保存原文",
+                    "截圖或複製回答全文並註明日期與服務名稱，之後比較時才有依據。"
+                  ]
+                ]
+              ],
+              [
+                "note",
+                "注意語言與地區",
+                "同一題用繁體中文、英文或日文問，結果可能完全不同。有多語網站的企業，應該針對每個主要市場的語言各做一次檢查。"
+              ]
+            ]
+          },
+          {
+            "h": "檢查結果怎麼判讀？",
+            "blocks": [
+              [
+                "p",
+                "把結果整理成表格後，常見的狀況大致有以下幾種，每一種對應的處理方式不同。"
+              ],
+              [
+                "table",
+                [
+                  "看到的狀況",
+                  "可能的原因",
+                  "下一步"
+                ],
+                [
+                  [
+                    "品牌問題答錯或資訊過時",
+                    "網路上的公開資料不一致，或舊資料比新資料多",
+                    "先統一官網、商家檔案與第三方平台上的基本資料"
+                  ],
+                  [
+                    "類別問題完全沒被提到",
+                    "官網沒有清楚說明你屬於哪一類、服務哪些地區",
+                    "在首頁、關於頁與產品頁明確寫出類別與服務範圍"
+                  ],
+                  [
+                    "有提到，但引用的是別人的網站",
+                    "第三方內容比官網更完整，或官網難以讀取",
+                    "補強官網對應頁面，並確認重要內容不是只放在圖片裡"
+                  ],
+                  [
+                    "被描述成錯誤的業務",
+                    "官網用詞太抽象，或不同頁面說法互相矛盾",
+                    "用具體名詞改寫公司介紹，讓每一頁說法一致"
+                  ],
+                  [
+                    "總是推薦固定幾家競爭者",
+                    "那些公司有更多被引用的內容與第三方提及",
+                    "研究它們被引用的頁面類型，找出你能寫得更具體的主題"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "判讀時要記得，單次結果的波動很大。真正有意義的是同一份清單在數個月內的變化趨勢。"
+              ]
+            ]
+          },
+          {
+            "h": "發現問題後該先修什麼？",
+            "blocks": [
+              [
+                "p",
+                "修正的順序很重要：先處理錯誤，再處理缺漏，最後才是擴大內容。錯誤資訊會直接影響買家的判斷，而缺漏只是少了機會，所以兩者的急迫性不同。以下清單可以依序檢查。"
+              ],
+              [
+                "ul",
+                [
+                  "官網「關於我們」用一段具體文字說明公司名稱、所在地、業務類別與主要產品",
+                  "公司名稱、地址、電話在官網、Google 商家檔案與各平台上完全一致",
+                  "產品頁寫清楚規格、適用情境與購買或詢價方式，而不是只有形象文字",
+                  "常見問題用完整句子回答，每一題都能單獨被引用",
+                  "加入 Organization、Product、FAQPage 等結構化資料，並與頁面內容一致",
+                  "重要資訊不要只放在圖片或 PDF 裡，網頁本身要有文字",
+                  "考慮提供 llms.txt，用簡短文字整理網站重點頁面，但不要期待它單獨帶來效果"
+                ]
+              ],
+              [
+                "p",
+                "商家檔案與 NAP 一致性的做法，可以參考[在地 SEO 與 Google 商家檔案](/blog/local-seo-google-business-profile/)。"
+              ]
+            ]
+          },
+          {
+            "h": "多久檢查一次？怎麼留紀錄？",
+            "blocks": [
+              [
+                "p",
+                "建議每月或每季用同一份問題清單檢查一次，並在官網大改版、推出新產品後加做一次。記錄不需要複雜，一張試算表就夠。"
+              ],
+              [
+                "ul",
+                [
+                  "欄位包含日期、服務名稱、語言、問題、是否提及、描述是否正確、引用來源、一同出現的公司",
+                  "每次修改官網後，在表上註記修改內容與日期",
+                  "把 AI 回答中常被引用的外部網站列出來，作為之後經營的目標",
+                  "比較品牌在 AI 回答中的變化與 Search Console 的品牌搜尋量"
+                ]
+              ],
+              [
+                "p",
+                "品牌能見度也可以和其他品牌指標一起追蹤，作法可參考[品牌資產怎麼衡量](/blog/brand-equity-measurement/)。如果需要有人協助設計問題清單或解讀結果，歡迎[聯絡 Hexion Networks](/contact/)。"
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "檢查 AI 能見度一定要買工具嗎？",
+            "不一定。用固定的問題清單手動檢查並記錄在試算表，就能看出大致狀況；問題數量變多或需要長期追蹤時，再考慮工具。"
+          ],
+          [
+            "為什麼同一個問題每次答案都不一樣？",
+            "生成式 AI 的回答本來就有隨機性，也會受到搜尋到的資料影響。所以每題要問多次，並看長期趨勢。"
+          ],
+          [
+            "AI 說錯了我們公司的資訊，可以直接要求修正嗎？",
+            "多數服務提供回報錯誤的功能，但更根本的做法是修正網路上的公開資料，讓官網與各平台的說法一致。"
+          ],
+          [
+            "llms.txt 放了就會被 AI 引用嗎？",
+            "不會保證。llms.txt 是整理網站重點的提案格式，各家 AI 服務是否讀取並沒有一致的公開說明，應把它當作輔助。"
+          ],
+          [
+            "GEO 檢查和 SEO 檢查要分開做嗎？",
+            "可以一起規劃。兩者都依賴清楚、正確、可讀取的網站內容，只是 GEO 另外要看 AI 回答中的提及與描述。"
+          ]
+        ]
+      },
+      "en": {
+        "title": "Is Your Brand in AI Answers? A Visibility Self-Check",
+        "short": "AI visibility self-check",
+        "desc": "Check how ChatGPT, Gemini and Perplexity describe your brand without buying a tool: a question list, test steps, how to read results and what to fix first.",
+        "keywords": "AI visibility,AI search visibility,GEO audit,brand in ChatGPT,Gemini,Perplexity,generative engine optimization",
+        "tags": [
+          "GEO",
+          "AI visibility",
+          "ChatGPT",
+          "Brand monitoring",
+          "Generative search"
+        ],
+        "tldr": "Prepare a list of questions real buyers ask, put each to a few major AI services several times, and record whether your brand appears, whether it is described correctly, which sources are cited and who is recommended alongside you. Fix wrong information first, then fill gaps on your site, and repeat the same list regularly.",
+        "read": 8,
+        "sections": [
+          {
+            "h": "Why check how AI answers describe your brand?",
+            "blocks": [
+              [
+                "p",
+                "More buyers now ask ChatGPT, Gemini or Perplexity before they search: 'Which vendors can do this?' or 'What is the difference between these two?' Those answers do not always lead to a click, so they do not show up in your traffic reports, yet they shape the buyer's shortlist."
+              ],
+              [
+                "p",
+                "A self-check answers three questions: does AI mention you, is what it says correct, and where does its information come from. The first two decide whether you make the shortlist; the third tells you where to fix things. For the basics of GEO, start with [generative engine optimization](/blog/generative-engine-optimization-brand/)."
+              ]
+            ]
+          },
+          {
+            "h": "Which questions should you prepare?",
+            "blocks": [
+              [
+                "p",
+                "The question list decides the quality of the check. Do not only ask who your company is; imitate what buyers ask at each stage. Prepare 15 to 30 questions in the groups below and keep the list fixed so you can compare each round."
+              ],
+              [
+                "table",
+                [
+                  "Question type",
+                  "Example (illustrative)",
+                  "What to look for"
+                ],
+                [
+                  [
+                    "Brand",
+                    "'What does Company X do?'",
+                    "Whether the description is correct and current"
+                  ],
+                  [
+                    "Category",
+                    "'Which firewall resellers serve businesses in Kaohsiung?'",
+                    "Whether you are listed, and where"
+                  ],
+                  [
+                    "Comparison",
+                    "'How do these two approaches differ?'",
+                    "Whether your product features are described correctly"
+                  ],
+                  [
+                    "Problem",
+                    "'How can a small business defend against ransomware?'",
+                    "Whether your articles are cited"
+                  ],
+                  [
+                    "Buying",
+                    "'Where can I buy this and request a quote?'",
+                    "Whether the answer points to the right channel"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "Use the words customers use, not your internal terms. Questions your sales and support teams hear are the best source."
+              ]
+            ]
+          },
+          {
+            "h": "How do you run a full check?",
+            "blocks": [
+              [
+                "p",
+                "AI answers can change every time, so use a fixed method that makes rounds comparable."
+              ],
+              [
+                "ol",
+                [
+                  [
+                    "Choose the services",
+                    "Cover those your buyers use, such as ChatGPT, Gemini, Perplexity and the AI summaries in Google Search."
+                  ],
+                  [
+                    "Use a clean session",
+                    "Start a new conversation with no history. Accounts with memory or personalisation may lean towards your own company."
+                  ],
+                  [
+                    "Ask more than once",
+                    "Ask each question two or three times at different moments. Do not draw conclusions from a single result."
+                  ],
+                  [
+                    "Record four things",
+                    "Whether the brand is mentioned, whether the description is right, which sources are cited or linked, and which companies appear alongside you."
+                  ],
+                  [
+                    "Save the full answer",
+                    "Take a screenshot or copy the text with the date and service name so later comparisons have evidence."
+                  ]
+                ]
+              ],
+              [
+                "note",
+                "Mind language and region",
+                "The same question asked in Traditional Chinese, English or Japanese can give very different answers. If you have a multilingual site, check each main market in its own language."
+              ]
+            ]
+          },
+          {
+            "h": "How should you read the results?",
+            "blocks": [
+              [
+                "p",
+                "Once the results are in a table, most situations fall into a few patterns, each with a different fix."
+              ],
+              [
+                "table",
+                [
+                  "What you see",
+                  "Likely cause",
+                  "Next step"
+                ],
+                [
+                  [
+                    "Brand answers are wrong or outdated",
+                    "Public information is inconsistent, or old sources outnumber new ones",
+                    "Align basic facts on your site, business profile and third-party platforms"
+                  ],
+                  [
+                    "You never appear for category questions",
+                    "Your site does not clearly say what category you are in or which area you serve",
+                    "State your category and service area on the home, about and product pages"
+                  ],
+                  [
+                    "You are mentioned, but via someone else's site",
+                    "Third-party content is fuller than yours, or your site is hard to read",
+                    "Strengthen the matching page and keep key content out of images"
+                  ],
+                  [
+                    "You are described as a different business",
+                    "Wording on the site is vague or contradicts itself",
+                    "Rewrite the company description in concrete terms and keep pages consistent"
+                  ],
+                  [
+                    "The same competitors are always recommended",
+                    "They have more citable content and third-party mentions",
+                    "Study which of their pages are cited and pick topics you can cover more specifically"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "Single results vary a lot. What matters is how the same list changes over several months."
+              ]
+            ]
+          },
+          {
+            "h": "What should you fix first?",
+            "blocks": [
+              [
+                "p",
+                "Order matters: fix errors first, then gaps, and only then expand content. Work through this list."
+              ],
+              [
+                "ul",
+                [
+                  "An about page with one concrete paragraph on your name, location, business category and main products",
+                  "The same company name, address and phone number on your site, Google Business Profile and other platforms",
+                  "Product pages with specs, use cases and how to buy or request a quote, not only brand copy",
+                  "FAQ answers written as complete sentences that can be quoted on their own",
+                  "Organization, Product and FAQPage structured data that matches the visible content",
+                  "Key information in page text, not only in images or PDFs",
+                  "An llms.txt file summarising your key pages, without expecting it to work on its own"
+                ]
+              ],
+              [
+                "p",
+                "For business profiles and NAP consistency, see [local SEO and Google Business Profile](/blog/local-seo-google-business-profile/)."
+              ]
+            ]
+          },
+          {
+            "h": "How often should you check, and how do you record it?",
+            "blocks": [
+              [
+                "p",
+                "Check monthly or quarterly with the same list, and again after a site redesign or product launch. A spreadsheet is enough."
+              ],
+              [
+                "ul",
+                [
+                  "Columns for date, service, language, question, mentioned or not, correct or not, cited sources and companies shown alongside",
+                  "A note of each site change and its date",
+                  "A list of outside sites AI answers cite often, as targets for future work",
+                  "A comparison of AI mentions with branded search in Search Console"
+                ]
+              ],
+              [
+                "p",
+                "You can track AI visibility alongside other brand metrics; see [how to measure brand equity](/blog/brand-equity-measurement/). If you would like help designing the question list or reading the results, [contact Hexion Networks](/contact/)."
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "Do I need a paid tool to check AI visibility?",
+            "Not necessarily. A fixed question list checked by hand and logged in a spreadsheet shows the overall picture. Consider a tool once the list grows or you need long-term tracking."
+          ],
+          [
+            "Why does the same question get different answers?",
+            "Generative AI answers are partly random and depend on what the service retrieves at the time. Ask each question several times and look at trends."
+          ],
+          [
+            "Can I ask an AI service to correct wrong facts about us?",
+            "Most services let you report a wrong answer, but the lasting fix is to correct public information so your site and other platforms say the same thing."
+          ],
+          [
+            "Will adding llms.txt get us cited by AI?",
+            "There is no guarantee. llms.txt is a proposed format for summarising a site, and AI services have not published a common position on reading it, so treat it as a supporting step."
+          ],
+          [
+            "Should GEO and SEO checks be done separately?",
+            "They can be planned together. Both depend on clear, correct and readable site content; GEO also looks at mentions and descriptions in AI answers."
+          ]
+        ]
+      },
+      "ja": {
+        "title": "AIの回答に自社ブランドは出ている？ChatGPT・Geminiでの可視性セルフチェック",
+        "short": "AI可視性セルフチェック",
+        "desc": "ツールを買わずに、ChatGPT・Gemini・Perplexityでの自社の見え方を確認する方法。質問リスト、手順、結果の読み方、直す順番を解説します。",
+        "keywords": "AI 可視性,AI検索 ブランド,GEO チェック,ChatGPT ブランド,Gemini,Perplexity,生成エンジン最適化",
+        "tags": [
+          "GEO",
+          "AI可視性",
+          "ChatGPT",
+          "ブランドモニタリング",
+          "生成AI検索"
+        ],
+        "tldr": "顧客が実際にする質問をリストにし、主要なAIサービスで数回ずつ質問します。ブランドが挙がるか、説明は正しいか、どの情報源が引用されているか、誰と一緒に推薦されているかを記録します。まず誤った情報を直し、次に自社サイトの不足を補い、同じリストで定期的に確認しましょう。",
+        "read": 8,
+        "sections": [
+          {
+            "h": "なぜAIの回答での見え方を確認する？",
+            "blocks": [
+              [
+                "p",
+                "検索する前にChatGPT、Gemini、Perplexityに「この分野の会社はどこがある？」「この二つの違いは？」と聞く人が増えています。こうした回答はクリックにつながるとは限らず、アクセス解析には表れませんが、購買担当者の候補リストに影響します。"
+              ],
+              [
+                "p",
+                "セルフチェックで答えるのは三つの問いです。AIが自社に触れているか、その内容は正しいか、情報はどこから来ているか。最初の二つは候補に入れるかを左右し、三つ目は直すべき場所を教えてくれます。GEOの基本は[生成エンジン最適化（GEO）](/blog/generative-engine-optimization-brand/)をご覧ください。"
+              ]
+            ]
+          },
+          {
+            "h": "どんな質問を用意する？",
+            "blocks": [
+              [
+                "p",
+                "質問リストの質がチェックの質を決めます。「〇〇社とは」だけでなく、購買の各段階で顧客がする質問を再現しましょう。15〜30問を次の種類に分けて用意し、毎回同じリストで比較します。"
+              ],
+              [
+                "table",
+                [
+                  "質問の種類",
+                  "例（説明用）",
+                  "確認すること"
+                ],
+                [
+                  [
+                    "ブランド",
+                    "「〇〇社は何をしている会社？」",
+                    "説明が正しく最新か"
+                  ],
+                  [
+                    "カテゴリー",
+                    "「高雄で企業向けファイアウォールを扱う販売店は？」",
+                    "名前が挙がるか、何番目か"
+                  ],
+                  [
+                    "比較",
+                    "「この二つの方式の違いは？」",
+                    "製品の特徴が正しく説明されているか"
+                  ],
+                  [
+                    "課題解決",
+                    "「中小企業はランサムウェアにどう備える？」",
+                    "自社の記事が引用されているか"
+                  ],
+                  [
+                    "購入",
+                    "「どこで買える？見積もりはどう頼む？」",
+                    "正しい購入窓口が示されているか"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "質問の言葉は社内用語ではなく顧客の言葉を使います。営業やサポートがよく聞く質問が一番の材料です。"
+              ]
+            ]
+          },
+          {
+            "h": "チェックはどう進める？",
+            "blocks": [
+              [
+                "p",
+                "AIの回答は毎回変わる可能性があるため、比較できるよう手順を固定します。"
+              ],
+              [
+                "ol",
+                [
+                  [
+                    "対象サービスを決める",
+                    "ChatGPT、Gemini、Perplexity、Google検索のAIによる概要など、顧客が使うものを含める。"
+                  ],
+                  [
+                    "まっさらな環境で聞く",
+                    "履歴のない新しい会話を使う。メモリーやパーソナライズ機能のあるアカウントは自社寄りの回答になることがある。"
+                  ],
+                  [
+                    "一問を複数回聞く",
+                    "時間を変えて2〜3回質問し、一度だけの結果で判断しない。"
+                  ],
+                  [
+                    "四つを記録する",
+                    "ブランドへの言及、説明の正しさ、引用・リンクされた情報源、一緒に挙がった会社。"
+                  ],
+                  [
+                    "回答を保存する",
+                    "日付とサービス名を添えてスクリーンショットか全文を残し、比較の根拠にする。"
+                  ]
+                ]
+              ],
+              [
+                "note",
+                "言語と地域に注意",
+                "同じ質問でも繁体字中国語、英語、日本語で結果が大きく変わることがあります。多言語サイトを持つ企業は、主要市場の言語ごとに確認しましょう。"
+              ]
+            ]
+          },
+          {
+            "h": "結果はどう読む？",
+            "blocks": [
+              [
+                "p",
+                "結果を表にまとめると、多くは次のいずれかに当てはまり、それぞれ対処が異なります。"
+              ],
+              [
+                "table",
+                [
+                  "見られる状況",
+                  "考えられる原因",
+                  "次の一手"
+                ],
+                [
+                  [
+                    "ブランドの説明が誤っている・古い",
+                    "公開情報が不統一、または古い情報が多い",
+                    "自社サイト、ビジネスプロフィール、外部サイトの基本情報をそろえる"
+                  ],
+                  [
+                    "カテゴリーの質問で一度も挙がらない",
+                    "どの分野でどの地域に対応するかがサイトで明確でない",
+                    "トップ、会社概要、製品ページに分野と対応範囲を明記する"
+                  ],
+                  [
+                    "挙がるが、他社サイト経由",
+                    "第三者の情報の方が充実している、またはサイトが読み取りにくい",
+                    "該当ページを充実させ、重要な情報を画像だけにしない"
+                  ],
+                  [
+                    "別の業種として説明される",
+                    "表現が抽象的、またはページ間で矛盾している",
+                    "具体的な言葉で会社説明を書き直し、表現を統一する"
+                  ],
+                  [
+                    "いつも同じ競合が推薦される",
+                    "引用されやすい内容や第三者の言及が多い",
+                    "引用されているページの種類を調べ、より具体的に書けるテーマを探す"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "一回ごとの結果はぶれが大きいものです。意味があるのは、同じリストで数か月にわたって見た変化です。"
+              ]
+            ]
+          },
+          {
+            "h": "見つかった問題は何から直す？",
+            "blocks": [
+              [
+                "p",
+                "順番が大切です。まず誤りを直し、次に不足を補い、最後に内容を広げます。次のリストで確認しましょう。"
+              ],
+              [
+                "ul",
+                [
+                  "会社概要に、社名、所在地、事業分野、主な製品を具体的に書いた段落がある",
+                  "社名・住所・電話番号が、自社サイト、Googleビジネスプロフィール、各サイトで一致している",
+                  "製品ページに仕様、利用場面、購入・見積もりの方法が書かれている",
+                  "よくある質問が、単独で引用できる完全な文で答えられている",
+                  "Organization、Product、FAQPageなどの構造化データがページ内容と一致している",
+                  "重要な情報が画像やPDFだけでなく、ページ本文にもある",
+                  "主要ページをまとめたllms.txtを用意する。ただし単独での効果は期待しない"
+                ]
+              ],
+              [
+                "p",
+                "ビジネスプロフィールとNAPの統一については[ローカルSEOとGoogleビジネスプロフィール](/blog/local-seo-google-business-profile/)をご覧ください。"
+              ]
+            ]
+          },
+          {
+            "h": "どのくらいの頻度で、どう記録する？",
+            "blocks": [
+              [
+                "p",
+                "同じ質問リストで月に一度か四半期に一度確認し、サイトの大幅な改修や新製品の公開後にも実施します。記録は表計算ソフトで十分です。"
+              ],
+              [
+                "ul",
+                [
+                  "日付、サービス、言語、質問、言及の有無、説明の正誤、引用元、一緒に挙がった会社を列にする",
+                  "サイトを変更したら、内容と日付を表に書き込む",
+                  "AIの回答でよく引用される外部サイトを一覧にし、今後の取り組み先とする",
+                  "AIでの言及の変化を、Search Consoleの指名検索と比べる"
+                ]
+              ],
+              [
+                "p",
+                "AIでの見え方は他のブランド指標と一緒に追うこともできます。[ブランド資産の測り方](/blog/brand-equity-measurement/)も参考にしてください。質問リストの設計や結果の読み解きを相談したい場合は、[Hexion Networksにお問い合わせ](/contact/)ください。"
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "AIでの可視性を調べるには有料ツールが必要？",
+            "必ずしも必要ありません。固定の質問リストで手作業で確認し、表に記録すれば全体像はつかめます。質問が増えたり長期で追う必要が出てきたら、ツールを検討しましょう。"
+          ],
+          [
+            "同じ質問でも毎回答えが違うのはなぜ？",
+            "生成AIの回答にはランダム性があり、そのとき取得した情報にも左右されます。一問を複数回聞き、傾向で判断します。"
+          ],
+          [
+            "AIが自社について誤った説明をしたら、修正を依頼できる？",
+            "多くのサービスには誤りを報告する機能がありますが、根本的には公開情報を直し、自社サイトと各サイトの説明をそろえることが大切です。"
+          ],
+          [
+            "llms.txtを置けばAIに引用される？",
+            "保証はありません。llms.txtはサイトの要点をまとめるための提案段階の形式で、各AIサービスが読むかどうかは統一的に公表されていないため、補助的な手段と考えましょう。"
+          ],
+          [
+            "GEOとSEOのチェックは別々に行うべき？",
+            "一緒に計画できます。どちらも明確で正しく読み取りやすいサイトの内容が土台で、GEOではさらにAIの回答での言及と説明を確認します。"
+          ]
+        ]
+      }
+    }
+  ]
+}
