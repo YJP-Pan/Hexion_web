@@ -1461,4 +1461,58 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://hexionnetworks.com/ja/blog/ai-visibility-self-check/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://hexionnetworks.com/blog/ai-visibility-self-check/" />
   </url>
+  <url>
+    <loc>https://hexionnetworks.com/privacy/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://hexionnetworks.com/privacy/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://hexionnetworks.com/en/privacy/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://hexionnetworks.com/ja/privacy/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hexionnetworks.com/privacy/" />
+  </url>
+  <url>
+    <loc>https://hexionnetworks.com/en/privacy/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://hexionnetworks.com/privacy/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://hexionnetworks.com/en/privacy/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://hexionnetworks.com/ja/privacy/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hexionnetworks.com/privacy/" />
+  </url>
+  <url>
+    <loc>https://hexionnetworks.com/ja/privacy/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://hexionnetworks.com/privacy/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://hexionnetworks.com/en/privacy/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://hexionnetworks.com/ja/privacy/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hexionnetworks.com/privacy/" />
+  </url>
+  <url>
+    <loc>https://hexionnetworks.com/terms/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://hexionnetworks.com/terms/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://hexionnetworks.com/en/terms/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://hexionnetworks.com/ja/terms/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hexionnetworks.com/terms/" />
+  </url>
+  <url>
+    <loc>https://hexionnetworks.com/en/terms/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://hexionnetworks.com/terms/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://hexionnetworks.com/en/terms/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://hexionnetworks.com/ja/terms/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hexionnetworks.com/terms/" />
+  </url>
+  <url>
+    <loc>https://hexionnetworks.com/ja/terms/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://hexionnetworks.com/terms/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://hexionnetworks.com/en/terms/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://hexionnetworks.com/ja/terms/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hexionnetworks.com/terms/" />
+  </url>
 </urlset>
