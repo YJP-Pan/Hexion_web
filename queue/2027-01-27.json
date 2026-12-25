@@ -1,0 +1,2546 @@
+{
+  "date": "2027-01-27",
+  "articles": [
+    {
+      "slug": "ai-browser-extension-risks",
+      "cat": "security",
+      "topic": "security",
+      "related": [
+        "generative-ai-usage-policy",
+        "prompt-injection-business-guide",
+        "ai-agent-permission-control"
+      ],
+      "cover": "<rect class=\"cv-card\" x=\"70\" y=\"40\" width=\"260\" height=\"120\" rx=\"8\"/><path class=\"cv-ln\" d=\"M70 66H330\"/><circle class=\"cv-ln\" cx=\"86\" cy=\"53\" r=\"4\"/><circle class=\"cv-ln\" cx=\"100\" cy=\"53\" r=\"4\"/><path class=\"cv-mu\" d=\"M90 88H210M90 106H210M90 124H170\"/><path class=\"cv-acc\" d=\"M250 84H268A9 9 0 0 1 286 84H304V104A9 9 0 0 1 304 122V140H250Z\"/>",
+      "zh": {
+        "title": "AI 瀏覽器外掛安全嗎？企業該怎麼盤點、核准與限制",
+        "short": "AI 瀏覽器外掛風險",
+        "desc": "翻譯、摘要、寫信的 AI 外掛很方便，但它可能看得到你開啟的每個網頁。本文說明權限怎麼看、風險分級、盤點步驟與管理政策。",
+        "keywords": "AI 瀏覽器外掛,瀏覽器擴充功能,外掛權限,AI 瀏覽器,Chrome 外掛安全,影子 IT,AI 資安",
+        "tags": [
+          "AI 資安",
+          "瀏覽器外掛",
+          "權限管理",
+          "影子 IT",
+          "企業政策"
+        ],
+        "tldr": "外掛的風險取決於權限，而不是名氣。能「讀取及變更所有網站資料」的外掛，可能接觸到郵件、客戶系統與後台內容。企業應盤點已安裝的外掛，建立核准清單，限制高權限項目，並在每次更新或換手之後重新檢查。",
+        "read": 8,
+        "sections": [
+          {
+            "h": "AI 外掛為什麼需要特別留意？",
+            "blocks": [
+              [
+                "p",
+                "瀏覽器是多數人一整天待最久的地方：郵件、客戶管理系統、雲端硬碟、會計軟體與內部後台都在裡面。AI 外掛為了摘要網頁或協助回信，往往需要讀取畫面上的內容，因此它看到的不只是新聞，也包括這些系統裡的資料。"
+              ],
+              [
+                "p",
+                "和一般軟體相比，外掛的安裝門檻很低，點兩下就完成，不需要管理員權限，也不會經過採購流程。資訊人員常常是在出事之後，才知道公司裡有這個外掛。"
+              ],
+              [
+                "p",
+                "這不代表外掛都有問題，許多外掛由可靠的公司開發，也確實能節省時間。重點是知道裝了哪些、給了什麼權限，以及是否值得。"
+              ]
+            ]
+          },
+          {
+            "h": "權限說明怎麼看？",
+            "blocks": [
+              [
+                "p",
+                "安裝時跳出的權限視窗，是最重要、也最常被略過的資訊。以下是常見說法代表的意思。"
+              ],
+              [
+                "table",
+                [
+                  "權限",
+                  "實際代表",
+                  "留意程度"
+                ],
+                [
+                  [
+                    "讀取及變更你在所有網站上的資料",
+                    "可以看到並修改你開啟的任何網頁內容",
+                    "高"
+                  ],
+                  [
+                    "讀取及變更特定網站上的資料",
+                    "範圍限於列出的網站",
+                    "依網站而定"
+                  ],
+                  [
+                    "讀取剪貼簿內容",
+                    "可能取得你複製的密碼或客戶資料",
+                    "高"
+                  ],
+                  [
+                    "讀取瀏覽紀錄",
+                    "知道你去過哪些網站",
+                    "中到高"
+                  ],
+                  [
+                    "只在點擊時存取目前的分頁",
+                    "使用者主動觸發才會讀取",
+                    "較低"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "Chrome 等瀏覽器可以調整外掛的網站存取權，把「所有網站」改成「點擊時」或「特定網站」。如果一個翻譯外掛改成點擊時才啟用仍然好用，就沒有理由讓它全天候讀取。"
+              ]
+            ]
+          },
+          {
+            "h": "可能出現的五種問題",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "**資料送到外部**：網頁內容被傳到外掛公司的伺服器，或再轉給背後的 AI 服務",
+                  "**外掛換手**：原本可靠的外掛被出售，新的擁有者透過更新加入追蹤或廣告",
+                  "**開發者帳號被盜**：攻擊者發布惡意更新，使用者會自動收到",
+                  "**仿冒外掛**：名稱與圖示和知名 AI 服務相似，實際上由陌生人發布",
+                  "**被網頁內容操縱**：網頁中隱藏的文字影響 AI 的行為，也就是提示詞注入"
+                ]
+              ],
+              [
+                "p",
+                "第二與第三種情況特別麻煩，因為安裝當時的檢查結果是安全的。外掛會自動更新，所以核准不能只做一次。最後一種的原理，可以參考[提示詞注入是什麼](/blog/prompt-injection-business-guide/)。"
+              ],
+              [
+                "note",
+                "AI 瀏覽器也適用相同的判斷",
+                "有些瀏覽器內建能代替你點擊與填表的 AI 功能。它們使用你已經登入的身分操作網站，因此在處理付款、管理後台或客戶資料時，應該先關閉或改用另一個瀏覽器設定檔。"
+              ]
+            ]
+          },
+          {
+            "h": "怎麼盤點公司現有的外掛？",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "說明目的",
+                    "告訴同仁這是為了保護資料，不是追究，請大家不要先行刪除。"
+                  ],
+                  [
+                    "蒐集清單",
+                    "有集中管理工具時直接匯出；沒有的話，請每人截圖外掛管理頁面。"
+                  ],
+                  [
+                    "合併與統計",
+                    "列出名稱、開發者、使用人數、權限與最近更新時間。"
+                  ],
+                  [
+                    "分成三類",
+                    "核准、限制使用、移除，並寫下理由。"
+                  ],
+                  [
+                    "提供替代方案",
+                    "移除常用的外掛時，同時告訴大家可以改用什麼。"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "十到三十人的公司，通常一個下午就能完成。第一次盤點時，常會發現沒人記得為什麼安裝的外掛，以及功能完全重複的項目，光是移除這些就能明顯降低風險。"
+              ]
+            ]
+          },
+          {
+            "h": "核准外掛時的檢查項目",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "開發者是誰？有沒有公司網站、聯絡方式與隱私權政策？",
+                  "要求的權限是否和功能相符？計算機外掛不需要讀取所有網站",
+                  "網頁內容是否會送到外部？保存多久？是否用於訓練模型？",
+                  "最近一年內有沒有更新？評論中有沒有人提到行為改變？",
+                  "是否由官方網站連結過去安裝，而不是從搜尋廣告進入？",
+                  "有沒有企業版或集中管理方式？",
+                  "能不能用已經核准的工具完成同樣的工作？"
+                ]
+              ],
+              [
+                "p",
+                "最後一題最有效。許多 AI 外掛提供的摘要與改寫功能，公司核准的 AI 工具本來就做得到，只是同仁不知道。提供一份簡短的使用教學，往往比禁止更有用。"
+              ]
+            ]
+          },
+          {
+            "h": "用技術設定落實政策",
+            "blocks": [
+              [
+                "table",
+                [
+                  "做法",
+                  "適合對象",
+                  "說明"
+                ],
+                [
+                  [
+                    "以群組原則或雲端管理設定允許清單",
+                    "有集中管理的公司",
+                    "未列入清單的外掛無法安裝"
+                  ],
+                  [
+                    "禁止特定高風險權限",
+                    "中型以上公司",
+                    "例如阻擋要求讀取所有網站的外掛"
+                  ],
+                  [
+                    "分開瀏覽器設定檔",
+                    "所有公司",
+                    "管理後台與網路銀行使用沒有外掛的設定檔"
+                  ],
+                  [
+                    "關閉不需要的瀏覽器同步",
+                    "使用個人帳號的裝置",
+                    "避免家中安裝的外掛同步到公司電腦"
+                  ],
+                  [
+                    "每季檢查",
+                    "所有公司",
+                    "比對清單、權限變動與使用人數"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "如果公司沒有管理工具，先做第三項就有明顯效果：為財務與系統管理人員建立一個「乾淨」的設定檔，不安裝任何外掛，只用來處理敏感系統。"
+              ]
+            ]
+          },
+          {
+            "h": "可以直接使用的政策文字",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "只能安裝核准清單上的外掛，新需求請填寫申請表，三個工作天內回覆",
+                  "外掛的網站存取權預設為「點擊時」",
+                  "登入網路銀行、管理後台與人資系統時，使用不含外掛的設定檔",
+                  "不得在個人帳號與公司帳號之間同步外掛",
+                  "發現外掛要求新的權限、出現廣告或行為異常時，停用並回報",
+                  "離職或更換電腦時，一併移除授權"
+                ]
+              ],
+              [
+                "p",
+                "這份內容可以附在[生成式 AI 使用規範](/blog/generative-ai-usage-policy/)之後。若工具會代替使用者操作網站，則應一併參考[AI 代理程式權限管理](/blog/ai-agent-permission-control/)。需要協助盤點或設定瀏覽器政策時，歡迎[和我們聯絡](/contact/)。"
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "從官方商店下載的外掛就一定安全嗎？",
+            "不一定。商店會進行審查，但仍可能有惡意或過度蒐集資料的外掛通過。應同時檢查開發者、權限與更新紀錄。"
+          ],
+          [
+            "移除外掛之後，資料就刪除了嗎？",
+            "移除只會停止之後的存取。先前送到外部的資料仍可能保留，應到該服務的帳號設定中申請刪除，並撤銷授權。"
+          ],
+          [
+            "無痕模式可以避免外掛讀取資料嗎？",
+            "多數瀏覽器預設不會在無痕模式啟用外掛，但使用者可以手動允許。建議檢查設定，或使用沒有外掛的設定檔。"
+          ],
+          [
+            "公司應該全面禁止外掛嗎？",
+            "通常不需要。允許清單搭配快速的申請流程，比全面禁止更容易長期執行，也能減少私下安裝。"
+          ]
+        ]
+      },
+      "en": {
+        "title": "Are AI Browser Extensions Safe for Business?",
+        "short": "AI browser extension risks",
+        "desc": "AI extensions that translate, summarise or write may see every page you open. Learn to read permissions, audit what is installed and set a simple policy.",
+        "keywords": "AI browser extension security,Chrome extension permissions,AI browser,shadow IT,extension allowlist,AI security",
+        "tags": [
+          "AI security",
+          "Browser extensions",
+          "Permissions",
+          "Shadow IT",
+          "Policy"
+        ],
+        "tldr": "Risk depends on permissions, not fame. An extension that can read and change data on all websites may reach mail, customer systems and admin pages. List what is installed, keep an approved list, restrict high permissions and check again after updates or changes of ownership.",
+        "read": 7,
+        "sections": [
+          {
+            "h": "Why do AI extensions need attention?",
+            "blocks": [
+              [
+                "p",
+                "Most people spend the working day in a browser: mail, customer systems, cloud storage, accounting and internal tools are all there. To summarise a page or help with a reply, an AI extension often has to read what is on screen, which includes the data in those systems."
+              ],
+              [
+                "p",
+                "Installing one takes two clicks, needs no administrator and passes through no purchasing. IT often learns of it only after something goes wrong."
+              ],
+              [
+                "p",
+                "That does not make extensions bad. Many come from reliable companies and save real time. What matters is knowing which you have, what access they hold and whether it is worth it."
+              ]
+            ]
+          },
+          {
+            "h": "How do you read the permissions?",
+            "blocks": [
+              [
+                "p",
+                "The pop-up at installation is the most important information and the most ignored. Here is what common wording means."
+              ],
+              [
+                "table",
+                [
+                  "Permission",
+                  "What it means",
+                  "Concern"
+                ],
+                [
+                  [
+                    "Read and change all your data on all websites",
+                    "It can see and alter any page you open",
+                    "High"
+                  ],
+                  [
+                    "Read and change data on specific sites",
+                    "Limited to the sites listed",
+                    "Depends on the site"
+                  ],
+                  [
+                    "Read the clipboard",
+                    "It may obtain copied passwords or customer data",
+                    "High"
+                  ],
+                  [
+                    "Read browsing history",
+                    "It knows where you have been",
+                    "Medium to high"
+                  ],
+                  [
+                    "Access the current tab only when clicked",
+                    "Reads only when you trigger it",
+                    "Lower"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "Chrome and similar browsers let you change site access from all sites to on click or specific sites. If a translator works just as well on click, there is no reason to let it read all day."
+              ]
+            ]
+          },
+          {
+            "h": "Five problems that can occur",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "**Data leaves the company:** page content goes to the developer's servers or on to an AI service",
+                  "**Ownership changes:** a trusted extension is sold, and an update adds tracking or ads",
+                  "**A developer account is stolen:** a malicious update installs itself automatically",
+                  "**Imitations:** a name and icon close to a famous AI service, published by a stranger",
+                  "**Steering by page content:** hidden text influences the AI, known as prompt injection"
+                ]
+              ],
+              [
+                "p",
+                "The second and third are awkward because the extension was safe when you checked. Updates are automatic, so one approval is not enough. For the last, see [what prompt injection is](/blog/prompt-injection-business-guide/)."
+              ],
+              [
+                "note",
+                "The same judgement applies to AI browsers",
+                "Some browsers include AI that clicks and fills in forms for you. It acts with your signed-in identity, so switch it off or use a separate profile for payments, admin pages and customer data."
+              ]
+            ]
+          },
+          {
+            "h": "How do you audit what is installed?",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "Explain the purpose",
+                    "It protects data and is not a hunt for culprits; ask people not to delete anything first."
+                  ],
+                  [
+                    "Collect the list",
+                    "Export it from a management tool, or ask everyone for a screenshot of the extensions page."
+                  ],
+                  [
+                    "Combine and count",
+                    "Record name, developer, users, permissions and last update."
+                  ],
+                  [
+                    "Sort into three groups",
+                    "Approved, restricted or removed, with a reason."
+                  ],
+                  [
+                    "Offer alternatives",
+                    "When you remove something popular, say what to use instead."
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "A company of ten to thirty can finish in an afternoon. The first audit usually finds extensions nobody remembers installing and several doing the same job. Removing those alone lowers the risk."
+              ]
+            ]
+          },
+          {
+            "h": "What do you check before approving one?",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "Who is the developer, with a website, contact and privacy policy?",
+                  "Do permissions match the function? A calculator need not read every website",
+                  "Is page content sent outside, for how long is it kept and is it used for training?",
+                  "Was it updated in the past year, and do reviews mention changed behaviour?",
+                  "Did you reach it from the official website rather than a search ad?",
+                  "Is there a business version or central management?",
+                  "Can an approved tool already do the job?"
+                ]
+              ],
+              [
+                "p",
+                "The last question helps most. Your approved AI tool can often summarise and rewrite already, but staff do not know. A short how-to guide usually achieves more than a ban."
+              ]
+            ]
+          },
+          {
+            "h": "Enforcing the policy with settings",
+            "blocks": [
+              [
+                "table",
+                [
+                  "Method",
+                  "For",
+                  "Note"
+                ],
+                [
+                  [
+                    "Allowlist through group policy or cloud management",
+                    "Companies with central management",
+                    "Unlisted extensions cannot be installed"
+                  ],
+                  [
+                    "Block specific high-risk permissions",
+                    "Medium and larger companies",
+                    "Such as reading all websites"
+                  ],
+                  [
+                    "Separate browser profiles",
+                    "Everyone",
+                    "Use a profile without extensions for admin pages and banking"
+                  ],
+                  [
+                    "Turn off browser sync you do not need",
+                    "Devices with personal accounts",
+                    "Keeps extensions from home off work computers"
+                  ],
+                  [
+                    "Quarterly check",
+                    "Everyone",
+                    "Compare list, permission changes and users"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "Without management tools, start with the third. A clean profile with no extensions for finance and administrators makes a clear difference."
+              ]
+            ]
+          },
+          {
+            "h": "Policy wording you can use",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "Install only approved extensions; request new ones by form, with a reply in three working days",
+                  "Set site access to on click by default",
+                  "Use a profile without extensions for banking, admin and HR systems",
+                  "Do not sync extensions between personal and company accounts",
+                  "Disable and report an extension that asks for new permissions, shows ads or behaves oddly",
+                  "Revoke access when someone leaves or changes computer"
+                ]
+              ],
+              [
+                "p",
+                "Attach this to your [generative AI policy](/blog/generative-ai-usage-policy/). If a tool operates websites for the user, also read about [AI agent permissions](/blog/ai-agent-permission-control/). For help with audits or browser policy, [contact us](/contact/)."
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "Are extensions from the official store always safe?",
+            "No. Stores review them, but malicious or overreaching ones can still get through. Check developer, permissions and update history too."
+          ],
+          [
+            "Does removing an extension delete my data?",
+            "It only stops future access. Data already sent may remain, so request deletion in that service's account and revoke its access."
+          ],
+          [
+            "Does private browsing stop extensions reading data?",
+            "Most browsers disable them there by default, but users can allow them. Check the setting or use a profile without extensions."
+          ],
+          [
+            "Should we ban extensions completely?",
+            "Usually not. An allowlist with quick requests is easier to sustain and reduces hidden installation."
+          ]
+        ]
+      },
+      "ja": {
+        "title": "AIブラウザー拡張機能は安全？企業の棚卸し、承認、制限の方法",
+        "short": "AIブラウザー拡張のリスク",
+        "desc": "翻訳や要約に便利なAI拡張機能は、開いた全ページを読める場合があります。権限の見方、よくある問題、棚卸しの手順、設定、社内ルールの文例を解説します。",
+        "keywords": "AI ブラウザー拡張機能,Chrome拡張 セキュリティ,拡張機能 権限,AIブラウザー,シャドーIT,AIセキュリティ",
+        "tags": [
+          "AIセキュリティ",
+          "ブラウザー拡張",
+          "権限",
+          "シャドーIT",
+          "社内ルール"
+        ],
+        "tldr": "リスクは知名度ではなく権限で決まります。「すべてのサイトのデータの読み取りと変更」ができる拡張機能は、メール、顧客システム、管理画面にも触れ得ます。導入済みのものを洗い出し、承認リストを作り、強い権限を制限し、更新や所有者の変更後にも見直しましょう。",
+        "read": 8,
+        "sections": [
+          {
+            "h": "AI拡張機能に注意が必要な理由",
+            "blocks": [
+              [
+                "p",
+                "多くの人は一日の大半をブラウザーで過ごします。メール、顧客管理、クラウド、会計、社内の管理画面もそこにあります。ページの要約や返信を手伝うAI拡張は画面の内容を読む必要があるため、ニュースだけでなく、これらのシステムのデータにも触れることがあります。"
+              ],
+              [
+                "p",
+                "導入は2回のクリックで済み、管理者権限も購買手続きも不要です。情報システム担当は、問題が起きて初めて存在を知ることも少なくありません。"
+              ],
+              [
+                "p",
+                "拡張機能が悪いわけではありません。信頼できる会社が作り、時間を節約できるものも多くあります。何が入り、どんな権限を持ち、それに見合う価値があるかを把握することが大切です。"
+              ]
+            ]
+          },
+          {
+            "h": "権限の説明の見方",
+            "blocks": [
+              [
+                "p",
+                "導入時に出る権限の画面は最も重要な情報ですが、最も読み飛ばされています。よくある表現の意味は次のとおりです。"
+              ],
+              [
+                "table",
+                [
+                  "権限",
+                  "意味",
+                  "注意度"
+                ],
+                [
+                  [
+                    "全サイトのデータの読み取りと変更",
+                    "開いたどのページも見て変更できる",
+                    "高"
+                  ],
+                  [
+                    "特定サイトのデータの読み取りと変更",
+                    "表示されたサイトに限られる",
+                    "サイトによる"
+                  ],
+                  [
+                    "クリップボードの読み取り",
+                    "コピーしたパスワードや顧客情報を取得し得る",
+                    "高"
+                  ],
+                  [
+                    "閲覧履歴の読み取り",
+                    "訪れたサイトが分かる",
+                    "中〜高"
+                  ],
+                  [
+                    "クリック時だけ現在のタブにアクセス",
+                    "利用者が操作したときだけ読む",
+                    "比較的低い"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "Chromeなどでは、サイトへのアクセスを「すべてのサイト」から「クリックされた場合」や「特定のサイト」に変えられます。翻訳がクリック時だけでも十分使えるなら、常に読ませる理由はありません。"
+              ]
+            ]
+          },
+          {
+            "h": "起こり得る5つの問題",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "**外部への送信**：ページの内容が開発会社や、その先のAIサービスに送られる",
+                  "**所有者の変更**：信頼できた拡張機能が売却され、更新で追跡や広告が加わる",
+                  "**開発者アカウントの乗っ取り**：悪意ある更新が自動で配信される",
+                  "**偽物**：有名なAIに似た名前とアイコンで、無関係な人が公開している",
+                  "**ページの内容による操作**：隠された文字がAIの動作に影響する（プロンプトインジェクション）"
+                ]
+              ],
+              [
+                "p",
+                "2番目と3番目は、導入時の確認では安全だった点が厄介です。更新は自動で行われるため、承認は一度では足りません。最後の仕組みは[プロンプトインジェクションとは](/blog/prompt-injection-business-guide/)をご覧ください。"
+              ],
+              [
+                "note",
+                "AIブラウザーにも同じ考え方を",
+                "クリックや入力を代行するAIを備えたブラウザーもあります。ログイン済みの本人として操作するため、支払い、管理画面、顧客情報を扱うときは機能を切るか、別のプロファイルを使いましょう。"
+              ]
+            ]
+          },
+          {
+            "h": "導入済みの拡張機能を棚卸しする方法",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "目的を説明する",
+                    "責任追及ではなくデータ保護のためと伝え、先に削除しないよう頼みます。"
+                  ],
+                  [
+                    "一覧を集める",
+                    "管理ツールから書き出すか、各自に拡張機能の画面を送ってもらいます。"
+                  ],
+                  [
+                    "まとめて集計する",
+                    "名称、開発者、利用人数、権限、最終更新を記録します。"
+                  ],
+                  [
+                    "3つに分ける",
+                    "承認、制限付き、削除に分け、理由を書きます。"
+                  ],
+                  [
+                    "代わりを示す",
+                    "よく使われるものを外すときは、代替手段も伝えます。"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "10〜30人の会社なら、半日ほどで終わることが多いでしょう。初回は、誰も導入理由を覚えていないものや、機能が重なるものが見つかりがちです。それらを外すだけでもリスクは下がります。"
+              ]
+            ]
+          },
+          {
+            "h": "承認時の確認項目",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "開発者は誰か。会社のサイト、連絡先、プライバシーポリシーがあるか",
+                  "権限が機能に見合うか。電卓に全サイトの読み取りは不要",
+                  "ページの内容を外部に送るか、保存期間、学習への利用はどうか",
+                  "1年以内に更新されたか。挙動の変化を指摘する評価がないか",
+                  "検索広告ではなく公式サイトから導入したか",
+                  "法人向けの版や一元管理の方法があるか",
+                  "承認済みのツールで同じことができないか"
+                ]
+              ],
+              [
+                "p",
+                "最も効果的なのは最後の質問です。要約や書き換えは、承認済みのAIツールですでにできることが多く、社員が知らないだけの場合があります。短い使い方の案内は、禁止より役立つことが少なくありません。"
+              ]
+            ]
+          },
+          {
+            "h": "設定でルールを守る",
+            "blocks": [
+              [
+                "table",
+                [
+                  "方法",
+                  "対象",
+                  "説明"
+                ],
+                [
+                  [
+                    "グループポリシーやクラウド管理で許可リストを設定",
+                    "一元管理のある会社",
+                    "一覧にないものは導入できない"
+                  ],
+                  [
+                    "危険度の高い権限を禁止",
+                    "中規模以上",
+                    "全サイトを読むものを止めるなど"
+                  ],
+                  [
+                    "ブラウザーのプロファイルを分ける",
+                    "全社",
+                    "管理画面やネット銀行は拡張なしで使う"
+                  ],
+                  [
+                    "不要な同期を切る",
+                    "個人アカウントを使う端末",
+                    "自宅の拡張が会社の端末に入るのを防ぐ"
+                  ],
+                  [
+                    "四半期ごとの確認",
+                    "全社",
+                    "一覧、権限の変化、利用人数を比べる"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "管理ツールがない会社は、3番目から始めましょう。経理とシステム管理者に、拡張機能のない専用プロファイルを用意するだけでも大きく違います。"
+              ]
+            ]
+          },
+          {
+            "h": "そのまま使えるルールの文例",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "承認リストの拡張機能だけを使う。新しい希望は申請し、3営業日以内に回答する",
+                  "サイトへのアクセスは「クリックされた場合」を標準とする",
+                  "ネット銀行、管理画面、人事システムは拡張機能のないプロファイルで使う",
+                  "個人と会社のアカウント間で拡張機能を同期しない",
+                  "新しい権限の要求、広告、不審な動作があれば、停止して報告する",
+                  "退職や端末の交換時に許可を取り消す"
+                ]
+              ],
+              [
+                "p",
+                "[生成AI利用ルール](/blog/generative-ai-usage-policy/)の別紙として使えます。サイトの操作を代行するツールは[AIエージェントの権限管理](/blog/ai-agent-permission-control/)も参考にしてください。棚卸しや設定のご相談は[お問い合わせ](/contact/)から承ります。"
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "公式ストアの拡張機能なら安全ですか？",
+            "必ずしもそうではありません。審査を通り抜けるものもあるため、開発者、権限、更新履歴も確認しましょう。"
+          ],
+          [
+            "削除すればデータも消えますか？",
+            "以後のアクセスが止まるだけです。送信済みのデータは残り得るため、サービス側で削除を申請し、許可を取り消してください。"
+          ],
+          [
+            "シークレットモードなら読まれませんか？",
+            "多くのブラウザーでは初期設定で無効ですが、利用者が許可できます。設定を確認するか、拡張機能のないプロファイルを使いましょう。"
+          ],
+          [
+            "全面的に禁止すべきですか？",
+            "通常は不要です。許可リストと速い申請手順の方が続けやすく、隠れた導入も減らせます。"
+          ]
+        ]
+      }
+    },
+    {
+      "slug": "content-refresh-seo-guide",
+      "cat": "digital",
+      "topic": "SEO",
+      "related": [
+        "google-search-console-b2b-checklist",
+        "internal-linking-seo-guide",
+        "b2b-content-marketing-strategy"
+      ],
+      "cover": "<rect class=\"cv-card\" x=\"80\" y=\"40\" width=\"110\" height=\"120\" rx=\"6\"/><path class=\"cv-mu\" d=\"M98 66H172M98 86H172M98 106H150\"/><path class=\"cv-ln\" d=\"M210 82C224 64 246 64 256 78M256 78L258 62M256 78L241 76M256 118C242 136 220 136 210 122M210 122L208 138M210 122L225 124\"/><rect class=\"cv-card\" x=\"274\" y=\"40\" width=\"60\" height=\"120\" rx=\"6\"/><path class=\"cv-accl cv-thick\" d=\"M286 128L300 104L310 114L324 82\"/>",
+      "zh": {
+        "title": "舊文章要怎麼更新？內容翻新的 SEO 判斷與操作步驟",
+        "short": "舊文章更新 SEO",
+        "desc": "與其一直寫新文章，不如先救舊文章。本文說明哪些該更新、合併或刪除，如何用 Search Console 找機會，並附更新步驟與檢查清單。",
+        "keywords": "舊文章更新,內容翻新,Content Refresh,SEO,Search Console,內容合併,文章優化",
+        "tags": [
+          "SEO",
+          "內容更新",
+          "Search Console",
+          "內容策略",
+          "文章優化"
+        ],
+        "tldr": "優先更新已經有曝光、但點擊少或排名下滑的文章。對照現在的搜尋結果，補上缺少的答案，修正過時內容與連結，再更新日期。主題重複的文章合併並轉址，沒有價值又無法改善的才移除。不要只改日期而沒有真正更新。",
+        "read": 8,
+        "sections": [
+          {
+            "h": "為什麼要更新舊文章？",
+            "blocks": [
+              [
+                "p",
+                "文章發布之後不會一直維持原樣。產品改版、法規變動、競爭者寫出更完整的內容，讀者的問題也會改變。兩年前寫得很好的文章，現在可能連截圖都對不上。"
+              ],
+              [
+                "p",
+                "舊文章已經有一些優勢：搜尋引擎認識它、可能累積了外部連結，你也有真實的資料可以判斷讀者在找什麼。因此花三小時改善一篇有基礎的文章，常常比從零開始寫一篇更划算。"
+              ],
+              [
+                "ul",
+                [
+                  "文章帶來曝光，但點擊很少",
+                  "曾經有流量，最近幾個月持續下滑",
+                  "內容提到過時的年份、版本或價格",
+                  "好幾篇文章談的是同一個主題",
+                  "業務不敢把文章傳給客戶，因為資訊已經不對"
+                ]
+              ]
+            ]
+          },
+          {
+            "h": "用 Search Console 找出優先順序",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "設定比較期間",
+                    "比較最近三個月與前三個月，或與去年同期，避免被季節因素誤導。"
+                  ],
+                  [
+                    "匯出頁面資料",
+                    "包含點擊、曝光、點閱率與平均排名。"
+                  ],
+                  [
+                    "標出三種機會",
+                    "曝光高而點擊低、排名在第一頁尾端到第二頁、點擊明顯下降。"
+                  ],
+                  [
+                    "查看每頁的搜尋字詞",
+                    "確認實際出現的字詞和文章主題是否相符。"
+                  ],
+                  [
+                    "加入業務價值",
+                    "能帶來詢問的主題優先，單純流量高的排在後面。"
+                  ]
+                ]
+              ],
+              [
+                "table",
+                [
+                  "資料樣貌",
+                  "可能的問題",
+                  "先做什麼"
+                ],
+                [
+                  [
+                    "曝光高、點閱率低",
+                    "標題不吸引人，或和意圖不符",
+                    "改寫標題與描述"
+                  ],
+                  [
+                    "平均排名約 8 到 20",
+                    "內容不夠完整，或缺少內部連結",
+                    "補充內容並加上連結"
+                  ],
+                  [
+                    "排名與點擊都下滑",
+                    "內容過時，或競爭者更好",
+                    "對照目前的搜尋結果全面更新"
+                  ],
+                  [
+                    "出現許多不相關的字詞",
+                    "主題不清楚",
+                    "重新聚焦，或拆成兩篇"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "資料量小的網站，數字會大幅波動。如果一個頁面一個月只有二十次曝光，先不要急著下結論。基本操作可以參考[Search Console 每週檢查清單](/blog/google-search-console-b2b-checklist/)。"
+              ]
+            ]
+          },
+          {
+            "h": "更新、合併、保留還是刪除？",
+            "blocks": [
+              [
+                "table",
+                [
+                  "決定",
+                  "適合的情況",
+                  "做法"
+                ],
+                [
+                  [
+                    "更新",
+                    "主題仍重要，內容部分過時",
+                    "保留網址，改善內容"
+                  ],
+                  [
+                    "合併",
+                    "兩篇以上回答相同的問題",
+                    "選出較好的一篇，整合後將其他網址 301 轉址"
+                  ],
+                  [
+                    "保留",
+                    "內容正確，表現穩定",
+                    "只檢查連結與事實"
+                  ],
+                  [
+                    "移除",
+                    "沒有流量、沒有連結、與業務無關",
+                    "刪除，或轉址到真正相關的頁面"
+                  ]
+                ]
+              ],
+              [
+                "note",
+                "刪除前先確認",
+                "檢查是否有外部網站連結、業務是否仍在使用，以及是否帶來過詢問。不要把所有刪除的頁面都轉到首頁，這對讀者沒有幫助。"
+              ],
+              [
+                "p",
+                "多數公司適合更新與合併，大量刪除則應該謹慎。內容少不是問題，內容沒有用才是問題。"
+              ]
+            ]
+          },
+          {
+            "h": "更新一篇文章的步驟",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "重新搜尋主要關鍵字",
+                    "閱讀目前排在前面的五個結果，記下它們回答了哪些你沒有回答的問題。"
+                  ],
+                  [
+                    "確認搜尋意圖",
+                    "讀者想要教學、比較、價格，還是定義？格式不同時就調整。"
+                  ],
+                  [
+                    "更新事實",
+                    "檢查數字、版本、法規、截圖與產品名稱，並補上來源。"
+                  ],
+                  [
+                    "改善開頭",
+                    "前兩三句直接回答標題的問題。"
+                  ],
+                  [
+                    "補充獨特內容",
+                    "加入這段期間累積的實務經驗、常見錯誤或檢查表。"
+                  ],
+                  [
+                    "刪除多餘段落",
+                    "不再有用的內容直接拿掉，不必為了字數保留。"
+                  ],
+                  [
+                    "調整標題與描述",
+                    "說明讀者能得到什麼，並避免誇大。"
+                  ],
+                  [
+                    "更新連結",
+                    "修正失效連結，並從其他相關文章連過來。"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "最後一步常被忽略。更新之後，請從兩三篇有流量的文章加上連結，做法可以參考[內部連結實作步驟](/blog/internal-linking-seo-guide/)。"
+              ]
+            ]
+          },
+          {
+            "h": "網址與日期該怎麼處理？",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "**盡量保留原本的網址**：換網址會失去累積的基礎，必須更換時要設定 301 轉址",
+                  "**網址不要放年份**：否則明年又需要處理一次",
+                  "**有實質修改才更新日期**：只修正錯字時不需要更動",
+                  "**同時顯示發布與更新日期**：讓讀者知道內容的新舊",
+                  "**結構化資料保持一致**：dateModified 要和頁面上的日期相同"
+                ]
+              ],
+              [
+                "p",
+                "只改日期、內容完全沒有變動，是一種沒有幫助的做法。讀者點進來會發現資訊仍然過時，也會懷疑其他文章是否可信。"
+              ]
+            ]
+          },
+          {
+            "h": "更新前後的檢查清單",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "記錄更新前的曝光、點擊、排名與詢問數，以及更新日期",
+                  "保留舊版內容的備份",
+                  "標題中的問題在開頭就得到回答",
+                  "所有數據都有來源與年份",
+                  "圖片與截圖是目前的版本，並有替代文字",
+                  "沒有連到 404 或停售產品的連結",
+                  "結尾有一個清楚而相關的下一步",
+                  "英文與日文版本是否需要同步修改",
+                  "在 Search Console 要求重新建立索引"
+                ]
+              ],
+              [
+                "p",
+                "如果網站有多種語言，事實類的修改應該同步進行，否則不同語言的客戶會看到互相矛盾的規格。"
+              ]
+            ]
+          },
+          {
+            "h": "怎麼安排成固定工作？",
+            "blocks": [
+              [
+                "p",
+                "建議把內容工作的一部分時間固定留給舊文章，例如每寫兩篇新的，就更新一篇舊的。文章累積到五十篇以上之後，可以提高比例。"
+              ],
+              [
+                "table",
+                [
+                  "頻率",
+                  "工作"
+                ],
+                [
+                  [
+                    "每月",
+                    "更新一到兩篇優先文章"
+                  ],
+                  [
+                    "每季",
+                    "匯出資料，重新排列優先順序，檢查失效連結"
+                  ],
+                  [
+                    "每半年",
+                    "確認產品、價格、法規與聯絡資訊"
+                  ],
+                  [
+                    "每年",
+                    "完整盤點，決定更新、合併與移除"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "更新之後，搜尋結果的變化通常要觀察四到八週，而且不一定每篇都會改善。記錄每次修改了什麼，才能慢慢找出對自己網站有效的做法。整體的內容安排，可以搭配[B2B 內容行銷策略](/blog/b2b-content-marketing-strategy/)。需要協助盤點舊內容時，歡迎[和我們聯絡](/contact/)。"
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "多久應該更新一次舊文章？",
+            "依內容性質決定。產品、法規與工具教學建議至少每半年檢查一次，觀念類文章則可以每年檢查。"
+          ],
+          [
+            "更新文章會讓排名下降嗎？",
+            "可能出現短期波動。為了降低風險，請保留網址與仍然有效的內容，並記錄修改前後的數據。"
+          ],
+          [
+            "可以用 AI 來更新舊文章嗎？",
+            "可以協助找出缺漏與整理段落，但事實、數據與實務經驗必須由人確認，避免加入錯誤或空泛的內容。"
+          ],
+          [
+            "沒有流量的文章都應該刪除嗎？",
+            "不一定。先確認是否剛發布、是否缺少內部連結，或是否對業務仍有用。沒有任何價值時，再考慮移除。"
+          ]
+        ]
+      },
+      "en": {
+        "title": "How to Refresh Old Content for SEO",
+        "short": "Refreshing old content for SEO",
+        "desc": "Fix old articles before writing new ones. Decide what to update, merge or delete, find chances in Search Console and follow an eight-step refresh list.",
+        "keywords": "content refresh,update old content SEO,Search Console,content pruning,merge articles,SEO content audit",
+        "tags": [
+          "SEO",
+          "Content refresh",
+          "Search Console",
+          "Content strategy",
+          "Optimisation"
+        ],
+        "tldr": "Start with articles that already get impressions but few clicks, or whose rankings are falling. Compare them with current results, add missing answers, correct outdated facts and links, then change the date. Merge and redirect duplicates, and remove only what has no value. Never change the date alone.",
+        "read": 7,
+        "sections": [
+          {
+            "h": "Why update old articles?",
+            "blocks": [
+              [
+                "p",
+                "An article does not stay good for ever. Products change, rules change, competitors write fuller answers and readers ask new questions. A strong piece from two years ago may no longer match its own screenshots."
+              ],
+              [
+                "p",
+                "Old articles have advantages. Search engines know them, they may have links from other sites and you have real data on what readers want. Three hours on a piece with a foundation often pays better than starting from nothing."
+              ],
+              [
+                "ul",
+                [
+                  "It gets impressions but few clicks",
+                  "It had traffic, which has fallen for months",
+                  "It mentions old years, versions or prices",
+                  "Several articles cover the same subject",
+                  "Sales will not send it to customers because facts are wrong"
+                ]
+              ]
+            ]
+          },
+          {
+            "h": "Find priorities in Search Console",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "Set a comparison",
+                    "Compare the last three months with the previous three, or with last year, to allow for season."
+                  ],
+                  [
+                    "Export page data",
+                    "Clicks, impressions, click-through rate and average position."
+                  ],
+                  [
+                    "Mark three opportunities",
+                    "High impressions with few clicks, positions from the end of page one to page two, and clear drops."
+                  ],
+                  [
+                    "Read the queries for each page",
+                    "See whether they match the subject."
+                  ],
+                  [
+                    "Add business value",
+                    "Topics that bring enquiries come before mere traffic."
+                  ]
+                ]
+              ],
+              [
+                "table",
+                [
+                  "Pattern",
+                  "Possible problem",
+                  "First step"
+                ],
+                [
+                  [
+                    "High impressions, low click rate",
+                    "Weak title or wrong intent",
+                    "Rewrite title and description"
+                  ],
+                  [
+                    "Average position around 8 to 20",
+                    "Incomplete, or few internal links",
+                    "Add content and links"
+                  ],
+                  [
+                    "Position and clicks both falling",
+                    "Outdated, or competitors are better",
+                    "Full update against current results"
+                  ],
+                  [
+                    "Many unrelated queries",
+                    "Unclear subject",
+                    "Refocus or split in two"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "Numbers swing widely on small sites. If a page has twenty impressions a month, do not rush to a conclusion. See our [Search Console checklist](/blog/google-search-console-b2b-checklist/) for the basics."
+              ]
+            ]
+          },
+          {
+            "h": "Update, merge, keep or delete?",
+            "blocks": [
+              [
+                "table",
+                [
+                  "Decision",
+                  "When",
+                  "How"
+                ],
+                [
+                  [
+                    "Update",
+                    "Subject still matters, parts are old",
+                    "Keep the address and improve"
+                  ],
+                  [
+                    "Merge",
+                    "Two or more answer the same question",
+                    "Combine into the best and 301 redirect the rest"
+                  ],
+                  [
+                    "Keep",
+                    "Correct and stable",
+                    "Check links and facts only"
+                  ],
+                  [
+                    "Remove",
+                    "No traffic, links or business relevance",
+                    "Delete, or redirect to a truly related page"
+                  ]
+                ]
+              ],
+              [
+                "note",
+                "Check before deleting",
+                "See whether other sites link to it, sales uses it or it ever brought an enquiry. Do not redirect everything to the homepage, which does not help readers."
+              ],
+              [
+                "p",
+                "Updating and merging suit most companies, while mass deletion calls for care. Having little content is not the problem. Having useless content is."
+              ]
+            ]
+          },
+          {
+            "h": "Eight steps to refresh an article",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "Search the main keyword again",
+                    "Read the top five and note questions they answer and you do not."
+                  ],
+                  [
+                    "Confirm intent",
+                    "Do readers want a tutorial, comparison, price or definition? Change format if needed."
+                  ],
+                  [
+                    "Update facts",
+                    "Figures, versions, rules, screenshots and product names, with sources."
+                  ],
+                  [
+                    "Improve the opening",
+                    "Answer the title in the first two or three sentences."
+                  ],
+                  [
+                    "Add something of your own",
+                    "Experience, common mistakes or a checklist gathered since."
+                  ],
+                  [
+                    "Cut what no longer helps",
+                    "Do not keep text for its length."
+                  ],
+                  [
+                    "Adjust title and description",
+                    "Say what readers gain, without exaggeration."
+                  ],
+                  [
+                    "Update links",
+                    "Fix broken ones and link from related articles."
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "The last is often missed. Add links from two or three articles with traffic, following our [internal linking guide](/blog/internal-linking-seo-guide/)."
+              ]
+            ]
+          },
+          {
+            "h": "What about the address and date?",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "**Keep the address if you can:** a new one gives up what it has built, so use a 301 redirect if you must change",
+                  "**Leave years out of addresses:** otherwise you face the same job next year",
+                  "**Change the date only for real changes:** not for a spelling fix",
+                  "**Show both published and updated dates:** readers can judge how current it is",
+                  "**Keep structured data consistent:** dateModified should match the page"
+                ]
+              ],
+              [
+                "p",
+                "Changing only the date helps nobody. Readers find the same old information and begin to doubt your other articles."
+              ]
+            ]
+          },
+          {
+            "h": "Checklist for before and after",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "Record impressions, clicks, position, enquiries and the update date",
+                  "Keep a copy of the old version",
+                  "The opening answers the title",
+                  "Every figure has a source and year",
+                  "Images and screenshots are current, with alternative text",
+                  "No links lead to 404s or discontinued products",
+                  "The ending has one clear, relevant next step",
+                  "Other language versions are checked for the same change",
+                  "Request indexing in Search Console"
+                ]
+              ],
+              [
+                "p",
+                "On a multilingual site, change facts in every language together. Otherwise customers see specifications that contradict each other."
+              ]
+            ]
+          },
+          {
+            "h": "How do you make it routine?",
+            "blocks": [
+              [
+                "p",
+                "Reserve part of your content time for old articles, such as one update for every two new pieces. Raise the share once you have more than fifty."
+              ],
+              [
+                "table",
+                [
+                  "Frequency",
+                  "Work"
+                ],
+                [
+                  [
+                    "Monthly",
+                    "Update one or two priority articles"
+                  ],
+                  [
+                    "Quarterly",
+                    "Export data, reorder priorities, check broken links"
+                  ],
+                  [
+                    "Half-yearly",
+                    "Confirm products, prices, rules and contacts"
+                  ],
+                  [
+                    "Yearly",
+                    "Full review: update, merge, remove"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "Watch results for four to eight weeks. Not every article improves. Record what you changed, and you will learn what works on your site. For the wider plan, see our [B2B content strategy](/blog/b2b-content-marketing-strategy/), or [contact us](/contact/) for help with a content review."
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "How often should old articles be updated?",
+            "It depends on content. Check products, rules and tool guides at least every six months, and concepts once a year."
+          ],
+          [
+            "Can an update lower rankings?",
+            "There may be short-term movement. Keep the address and what still works, and record data before and after."
+          ],
+          [
+            "Can AI update old articles?",
+            "It can find gaps and tidy paragraphs, but people must confirm facts, figures and experience so that no errors or empty text get in."
+          ],
+          [
+            "Should every article without traffic be deleted?",
+            "Not necessarily. Check whether it is new, lacks internal links or still helps sales. Remove it only if it has no value."
+          ]
+        ]
+      },
+      "ja": {
+        "title": "古い記事の更新方法：SEOのためのリライト判断と8つの手順",
+        "short": "古い記事の更新とSEO",
+        "desc": "新しい記事を増やす前に、古い記事を立て直しましょう。更新・統合・削除の判断、Search Consoleでの優先順位、8つの手順、確認項目を解説します。",
+        "keywords": "記事 リライト,古い記事 更新,SEO リライト,Search Console,コンテンツ統合,記事 改善",
+        "tags": [
+          "SEO",
+          "リライト",
+          "Search Console",
+          "コンテンツ戦略",
+          "記事改善"
+        ],
+        "tldr": "表示はされるのにクリックが少ない記事や、順位が下がっている記事から直します。今の検索結果と比べて足りない答えを補い、古い情報とリンクを直してから日付を更新しましょう。重複は統合して転送し、価値のないものだけ外します。日付だけの変更は避けてください。",
+        "read": 8,
+        "sections": [
+          {
+            "h": "古い記事を更新する理由",
+            "blocks": [
+              [
+                "p",
+                "記事は公開したままで価値を保てるわけではありません。製品や規制が変わり、競合がより充実した内容を出し、読者の疑問も変わります。2年前の良い記事が、今では画面の写真すら合わないこともあります。"
+              ],
+              [
+                "p",
+                "一方、古い記事には強みがあります。検索エンジンに知られ、外部からのリンクが付いている場合もあり、読者が何を探しているかを示す実データもあります。土台のある記事に3時間かける方が、ゼロから書くより効果的なことも少なくありません。"
+              ],
+              [
+                "ul",
+                [
+                  "表示回数はあるのにクリックが少ない",
+                  "以前は訪問があったのに数か月下がり続けている",
+                  "古い年、版、価格が書かれている",
+                  "同じテーマの記事が複数ある",
+                  "情報が正しくないため、営業が顧客に送れない"
+                ]
+              ]
+            ]
+          },
+          {
+            "h": "Search Consoleで優先順位を決める",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "比較期間を決める",
+                    "直近3か月と前の3か月、または前年同期を比べ、季節の影響を考えます。"
+                  ],
+                  [
+                    "ページのデータを書き出す",
+                    "クリック、表示回数、クリック率、平均順位です。"
+                  ],
+                  [
+                    "3つの機会に印を付ける",
+                    "表示が多くクリックが少ない、1ページ目の下から2ページ目にある、クリックが大きく減った、の3つです。"
+                  ],
+                  [
+                    "ページごとの検索語を見る",
+                    "記事のテーマと合っているか確かめます。"
+                  ],
+                  [
+                    "事業上の価値を加える",
+                    "訪問数だけでなく、問い合わせにつながるテーマを優先します。"
+                  ]
+                ]
+              ],
+              [
+                "table",
+                [
+                  "状況",
+                  "考えられる問題",
+                  "最初にすること"
+                ],
+                [
+                  [
+                    "表示が多くクリック率が低い",
+                    "タイトルが弱い、意図に合わない",
+                    "タイトルと説明文を書き直す"
+                  ],
+                  [
+                    "平均順位が8〜20位ほど",
+                    "内容不足、内部リンク不足",
+                    "内容とリンクを補う"
+                  ],
+                  [
+                    "順位もクリックも低下",
+                    "情報が古い、競合の方がよい",
+                    "今の検索結果と比べ全面的に更新する"
+                  ],
+                  [
+                    "無関係な検索語が多い",
+                    "テーマが不明確",
+                    "焦点を絞るか2本に分ける"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "小さなサイトでは数字が大きく揺れます。月20回の表示しかないページで結論を急がないでください。基本操作は[Search Consoleの週次チェック](/blog/google-search-console-b2b-checklist/)をご覧ください。"
+              ]
+            ]
+          },
+          {
+            "h": "更新、統合、維持、削除の判断",
+            "blocks": [
+              [
+                "table",
+                [
+                  "判断",
+                  "向いている場合",
+                  "方法"
+                ],
+                [
+                  [
+                    "更新",
+                    "テーマは重要だが一部が古い",
+                    "URLを残して改善する"
+                  ],
+                  [
+                    "統合",
+                    "複数の記事が同じ質問に答えている",
+                    "最もよいものにまとめ、他は301転送する"
+                  ],
+                  [
+                    "維持",
+                    "正確で成績が安定している",
+                    "リンクと事実だけ確認する"
+                  ],
+                  [
+                    "削除",
+                    "訪問もリンクも事業との関係もない",
+                    "削除するか、本当に関連するページへ転送する"
+                  ]
+                ]
+              ],
+              [
+                "note",
+                "削除の前に確認する",
+                "外部からのリンク、営業での利用、過去の問い合わせを調べます。すべてをトップページに転送しても、読者の役には立ちません。"
+              ],
+              [
+                "p",
+                "多くの会社には更新と統合が向いており、大量の削除は慎重に行うべきです。記事が少ないことより、役に立たないことの方が問題です。"
+              ]
+            ]
+          },
+          {
+            "h": "更新の8つの手順",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "主なキーワードで検索し直す",
+                    "上位5件を読み、自分の記事にない答えを書き出します。"
+                  ],
+                  [
+                    "検索意図を確かめる",
+                    "手順、比較、価格、定義のどれが求められているかを見て、必要なら形式を変えます。"
+                  ],
+                  [
+                    "事実を更新する",
+                    "数値、版、規制、画面、製品名を確認し、出典を付けます。"
+                  ],
+                  [
+                    "冒頭を改善する",
+                    "最初の2〜3文でタイトルの問いに答えます。"
+                  ],
+                  [
+                    "独自の内容を加える",
+                    "その後に得た経験、よくある失敗、確認表を入れます。"
+                  ],
+                  [
+                    "不要な段落を削る",
+                    "字数のために残す必要はありません。"
+                  ],
+                  [
+                    "タイトルと説明文を整える",
+                    "得られるものを示し、誇張を避けます。"
+                  ],
+                  [
+                    "リンクを更新する",
+                    "切れたリンクを直し、関連記事からもつなぎます。"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "最後は忘れられがちです。訪問のある2〜3本の記事からリンクしましょう。方法は[内部リンクの作り方](/blog/internal-linking-seo-guide/)で説明しています。"
+              ]
+            ]
+          },
+          {
+            "h": "URLと日付の扱い",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "**できるだけ元のURLを残す**：変える場合は301転送を設定する",
+                  "**URLに年を入れない**：翌年も同じ作業が必要になる",
+                  "**実質的に直したときだけ日付を変える**：誤字の修正だけなら変えない",
+                  "**公開日と更新日の両方を示す**：情報の新しさが分かる",
+                  "**構造化データをそろえる**：dateModifiedをページの日付と一致させる"
+                ]
+              ],
+              [
+                "p",
+                "内容を変えずに日付だけ新しくしても役に立ちません。読者は古い情報だと気づき、他の記事まで疑うようになります。"
+              ]
+            ]
+          },
+          {
+            "h": "更新前後のチェックリスト",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "更新前の表示、クリック、順位、問い合わせ数と更新日を記録した",
+                  "旧版の控えを残した",
+                  "冒頭でタイトルの問いに答えている",
+                  "すべての数値に出典と年がある",
+                  "画像と画面が最新で、代替テキストがある",
+                  "404や終売品へのリンクがない",
+                  "最後に関連する次の行動が一つ示されている",
+                  "他の言語版も同じ変更が必要か確かめた",
+                  "Search Consoleでインデックス登録をリクエストした"
+                ]
+              ],
+              [
+                "p",
+                "多言語サイトでは、事実に関わる変更を全言語で同時に行います。そうしないと、顧客が言語によって矛盾した仕様を見ることになります。"
+              ]
+            ]
+          },
+          {
+            "h": "決まった仕事にする方法",
+            "blocks": [
+              [
+                "p",
+                "新しい記事2本につき古い記事1本を更新するなど、時間の一部をあらかじめ割り当てましょう。50本を超えたら更新の割合を増やします。"
+              ],
+              [
+                "table",
+                [
+                  "頻度",
+                  "作業"
+                ],
+                [
+                  [
+                    "毎月",
+                    "優先度の高い記事を1〜2本更新"
+                  ],
+                  [
+                    "四半期",
+                    "データの書き出し、優先順位の見直し、リンク切れの確認"
+                  ],
+                  [
+                    "半年",
+                    "製品、価格、規制、連絡先の確認"
+                  ],
+                  [
+                    "毎年",
+                    "全体を棚卸しし、更新・統合・削除を決める"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "効果は4〜8週間見守ります。すべての記事が改善するとは限りません。変更内容を記録すれば、自社サイトに効く方法が少しずつ分かります。全体の計画は[BtoBコンテンツマーケティング戦略](/blog/b2b-content-marketing-strategy/)を、棚卸しのご相談は[お問い合わせ](/contact/)をご利用ください。"
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "どのくらいの頻度で更新すべきですか？",
+            "内容によります。製品、規制、ツールの記事は少なくとも半年ごと、考え方の記事は年1回確認しましょう。"
+          ],
+          [
+            "更新で順位が下がることはありますか？",
+            "一時的に変動することはあります。URLと有効な内容を残し、前後のデータを記録してリスクを抑えます。"
+          ],
+          [
+            "AIで更新してもよいですか？",
+            "不足の発見や段落の整理には役立ちますが、事実、数値、経験は人が確認し、誤りや中身のない文が入らないようにします。"
+          ],
+          [
+            "訪問のない記事はすべて削除すべきですか？",
+            "そうとは限りません。公開直後か、内部リンクが不足していないか、営業に役立っていないかを確かめ、価値がない場合だけ外します。"
+          ]
+        ]
+      }
+    },
+    {
+      "slug": "co-branding-partnership-guide",
+      "cat": "brand",
+      "topic": "marketing",
+      "related": [
+        "channel-partner-brand-guidelines",
+        "b2b-webinar-marketing-guide",
+        "brand-positioning-strategy"
+      ],
+      "cover": "<circle class=\"cv-card\" cx=\"164\" cy=\"100\" r=\"58\"/><circle class=\"cv-ln\" cx=\"236\" cy=\"100\" r=\"58\"/><path class=\"cv-acc\" d=\"M200 54.5A58 58 0 0 1 200 145.5A58 58 0 0 1 200 54.5Z\"/>",
+      "zh": {
+        "title": "B2B 聯名合作怎麼談？找夥伴、分工到成效衡量的完整流程",
+        "short": "B2B 聯名合作",
+        "desc": "兩家公司一起推廣，為什麼常常只有一方在做？本文說明夥伴挑選、合作形式、一頁合作書、名單與品牌使用規則，以及如何衡量成效。",
+        "keywords": "聯名合作,品牌合作,Co-branding,異業合作,聯合行銷,策略夥伴,B2B 行銷",
+        "tags": [
+          "聯名合作",
+          "策略夥伴",
+          "聯合行銷",
+          "品牌策略",
+          "B2B 行銷"
+        ],
+        "tldr": "好的 B2B 聯名，是兩家客群相同但不競爭的公司，一起解決一個更完整的問題。先從一次小型合作開始，用一頁合作書寫明目標、分工、費用、名單使用與品牌規則，並指定雙方負責人。成效以共同取得的有效商機衡量，而不是曝光。",
+        "read": 8,
+        "sections": [
+          {
+            "h": "B2B 聯名和消費品聯名有什麼不同？",
+            "blocks": [
+              [
+                "p",
+                "消費品牌的聯名常靠新鮮感與限量商品，B2B 客戶在意的則是能不能更完整地解決問題。一家做防火牆的公司與一家做備份的公司合作，客戶得到的不是一個漂亮的雙 Logo，而是一套從防護到復原的安排。"
+              ],
+              [
+                "p",
+                "聯名對中小型公司特別有價值：可以分攤成本、接觸已經信任對方的客戶，並借助彼此的專業。但它同時也把你的信譽和對方綁在一起，因此選對夥伴比活動形式更重要。"
+              ]
+            ]
+          },
+          {
+            "h": "怎麼挑選合作夥伴？",
+            "blocks": [
+              [
+                "table",
+                [
+                  "條件",
+                  "理想情況",
+                  "警訊"
+                ],
+                [
+                  [
+                    "客群",
+                    "高度重疊",
+                    "對方的客戶完全是不同產業"
+                  ],
+                  [
+                    "產品",
+                    "互補，常被一起購買",
+                    "有部分功能互相競爭"
+                  ],
+                  [
+                    "定位",
+                    "品質與價格水準相近",
+                    "一方強調頂級，另一方主打最低價"
+                  ],
+                  [
+                    "信譽",
+                    "客戶評價穩定，服務可靠",
+                    "有未解決的爭議或糾紛"
+                  ],
+                  [
+                    "投入",
+                    "有明確負責人與時間",
+                    "只想取得你的客戶名單"
+                  ],
+                  [
+                    "規模",
+                    "雙方都能從中得到價值",
+                    "一方會被另一方完全掩蓋"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "從現有客戶開始找最有效。詢問三位客戶：「買我們的服務時，你們還同時找了哪些廠商？」經常出現的名字，就是值得接觸的對象。"
+              ],
+              [
+                "note",
+                "先當客戶，再當夥伴",
+                "可能的話，先實際使用對方的產品，或共同服務一位客戶。這比看簡報更能了解對方在壓力之下怎麼做事。"
+              ]
+            ]
+          },
+          {
+            "h": "有哪些合作形式？",
+            "blocks": [
+              [
+                "table",
+                [
+                  "形式",
+                  "投入",
+                  "適合的階段"
+                ],
+                [
+                  [
+                    "互相撰寫文章或接受訪談",
+                    "低",
+                    "第一次合作，測試配合程度"
+                  ],
+                  [
+                    "聯合線上研討會",
+                    "中",
+                    "雙方都有名單，主題能互補"
+                  ],
+                  [
+                    "共同製作指南或檢查表",
+                    "中",
+                    "希望有能長期使用的素材"
+                  ],
+                  [
+                    "聯合參展",
+                    "中到高",
+                    "目標客群會出現在同一個展會"
+                  ],
+                  [
+                    "搭配方案或整合服務",
+                    "高",
+                    "已經共同服務過客戶"
+                  ],
+                  [
+                    "互相轉介客戶",
+                    "低到中",
+                    "彼此信任，並有清楚規則"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "建議由上而下逐步進行。直接從整合方案開始，往往要花數個月談合約，最後才發現雙方的工作步調完全不同。第一次合作可以選擇[線上研討會](/blog/b2b-webinar-marketing-guide/)，四週就能完成，也容易看出配合狀況。"
+              ]
+            ]
+          },
+          {
+            "h": "怎麼開口提出合作？",
+            "blocks": [
+              [
+                "p",
+                "多數合作邀約石沉大海，因為只寫了「希望有機會合作」。對方不知道要做什麼，也看不到好處。請在第一封信就提出具體的想法。"
+              ],
+              [
+                "ul",
+                [
+                  "一句話說明你們的共同客群與問題",
+                  "提出一個小而明確的構想，例如題目與日期",
+                  "說明對方能得到什麼，而不只是你想要什麼",
+                  "列出你願意負責的工作",
+                  "請對方做一個簡單的決定，例如通話二十分鐘"
+                ]
+              ],
+              [
+                "p",
+                "示範：「我們的客戶在更新網路設備時，常問到資料備份的問題，這正好是你們的專長。想邀請你們一起辦一場四十五分鐘的線上研討會，主題是設備更新時如何避免資料遺失。我們負責報名頁、主持與技術，下週是否有二十分鐘可以討論？」"
+              ]
+            ]
+          },
+          {
+            "h": "一頁合作書要寫什麼？",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "共同目標",
+                    "例如取得四十位目標產業的報名者，以及八個後續洽談。"
+                  ],
+                  [
+                    "內容與時程",
+                    "交付項目、日期與最後確認時間。"
+                  ],
+                  [
+                    "分工",
+                    "每一項工作只有一個主要負責公司與姓名。"
+                  ],
+                  [
+                    "費用",
+                    "誰支付哪些項目，超出預算時怎麼處理。"
+                  ],
+                  [
+                    "名單使用",
+                    "誰可以聯絡參加者、如何取得同意、哪些情況不能使用。"
+                  ],
+                  [
+                    "品牌使用",
+                    "Logo 位置、文字審核與使用期限。"
+                  ],
+                  [
+                    "成交歸屬與轉介",
+                    "客戶同時聯絡雙方時怎麼處理。"
+                  ],
+                  [
+                    "終止方式",
+                    "提前結束時，素材與名單如何處理。"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "小型活動用一頁信件確認即可，涉及營收分配、共同產品或智慧財產權時，則應該由法務擬定正式合約。"
+              ],
+              [
+                "p",
+                "名單是最容易發生爭議的地方。參加者必須清楚知道資料會提供給哪些公司、用於什麼目的，並能選擇是否同意，不能在活動結束之後才決定互相交換。"
+              ]
+            ]
+          },
+          {
+            "h": "雙品牌素材要注意什麼？",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "雙方 Logo 大小與留白相當，並遵守各自的使用規範",
+                  "標題說明共同解決的問題，而不是並列兩家公司介紹",
+                  "決定文字語氣由哪一方主導，避免讀起來像兩份文件拼接",
+                  "產品宣稱由各自負責確認，不替對方承諾",
+                  "標示聯絡窗口，讓客戶知道要找誰",
+                  "素材註明使用期限，合作結束後要能移除"
+                ]
+              ],
+              [
+                "p",
+                "如果之後會有許多夥伴一起使用素材，可以參考[經銷商品牌規範](/blog/channel-partner-brand-guidelines/)建立固定的做法。"
+              ]
+            ]
+          },
+          {
+            "h": "執行期間怎麼避免只有一方在做？",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "每週固定通話十五分鐘，只看進度、阻礙與下一步",
+                  "用一份共用表格記錄工作、負責人與日期",
+                  "把推廣工作寫成具體數字，例如各寄送兩封邀請信",
+                  "在公布之前設定確認點，任何一方沒有準備好就延期",
+                  "進度落後時立即說明，不要等到前一天"
+                ]
+              ],
+              [
+                "p",
+                "雙方投入不必完全相同，但要說清楚。一方提供名單，另一方提供技術與製作，也可以是公平的合作，只要兩邊都認為值得。"
+              ]
+            ]
+          },
+          {
+            "h": "怎麼衡量並決定是否繼續？",
+            "blocks": [
+              [
+                "table",
+                [
+                  "層次",
+                  "觀察項目"
+                ],
+                [
+                  [
+                    "活動成果",
+                    "報名、出席、下載與參與程度"
+                  ],
+                  [
+                    "商機",
+                    "雙方各自取得的有效洽談數"
+                  ],
+                  [
+                    "營收",
+                    "三到六個月後的成交與轉介"
+                  ],
+                  [
+                    "關係",
+                    "配合是否順利、是否準時、客戶反應如何"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "活動結束後一週內一起檢討，三個月後再確認一次業務結果。請雙方各自回答：「如果重來一次，還會願意合作嗎？」如果答案都是肯定的，再進入下一個較大的合作形式。"
+              ],
+              [
+                "p",
+                "合作之前，先確認自己的定位清楚，才知道什麼樣的夥伴能互補，可以參考[品牌定位策略](/blog/brand-positioning-strategy/)。需要協助規劃聯合行銷時，歡迎[和我們聯絡](/contact/)。"
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "小公司可以和大公司聯名嗎？",
+            "可以。關鍵是提供大公司需要的東西，例如專業內容、特定客群或在地服務，並從小型合作開始。"
+          ],
+          [
+            "合作一定要簽合約嗎？",
+            "小型活動可以用書面信件確認分工與規則。涉及費用、個資、智慧財產或營收分配時，建議簽訂正式合約。"
+          ],
+          [
+            "可以直接交換客戶名單嗎？",
+            "不應在未告知並取得同意的情況下交換。較好的做法是各自寄送邀請，由有興趣的人自行報名並同意資料用途。"
+          ],
+          [
+            "合作夥伴出現負面新聞怎麼辦？",
+            "先確認事實，依合作書中的條款暫停共同曝光，並準備一致的對外說明。因此事前就應寫明終止條件。"
+          ]
+        ]
+      },
+      "en": {
+        "title": "B2B Co-Branding: From Finding Partners to Results",
+        "short": "B2B co-branding",
+        "desc": "Why does one side do all the work in joint marketing? Choose the right partner, start small, agree on one page, handle contacts properly and measure it.",
+        "keywords": "co-branding,B2B partnership marketing,joint marketing,strategic partners,partner marketing plan",
+        "tags": [
+          "Co-branding",
+          "Partnerships",
+          "Joint marketing",
+          "Brand strategy",
+          "B2B marketing"
+        ],
+        "tldr": "Good B2B co-branding joins two companies with the same customers and no rivalry to solve a more complete problem. Begin with one small project, write goals, tasks, costs, contact use and brand rules on one page, and name an owner on each side. Measure qualified opportunities, not exposure.",
+        "read": 7,
+        "sections": [
+          {
+            "h": "How does it differ from consumer co-branding?",
+            "blocks": [
+              [
+                "p",
+                "Consumer brands rely on novelty and limited editions. B2B customers care whether their problem is solved more completely. When a firewall company works with a backup company, the value is not two logos side by side but a plan that runs from protection to recovery."
+              ],
+              [
+                "p",
+                "Smaller companies gain most. You share costs, reach people who already trust your partner and borrow each other's expertise. You also tie your reputation to theirs, so the partner matters more than the format."
+              ]
+            ]
+          },
+          {
+            "h": "How do you choose a partner?",
+            "blocks": [
+              [
+                "table",
+                [
+                  "Criterion",
+                  "Ideal",
+                  "Warning sign"
+                ],
+                [
+                  [
+                    "Customers",
+                    "Large overlap",
+                    "Their customers are in unrelated industries"
+                  ],
+                  [
+                    "Products",
+                    "Complementary, often bought together",
+                    "Some features compete"
+                  ],
+                  [
+                    "Positioning",
+                    "Similar quality and price level",
+                    "One is premium, the other cheapest"
+                  ],
+                  [
+                    "Reputation",
+                    "Steady reviews and reliable service",
+                    "Unresolved disputes"
+                  ],
+                  [
+                    "Commitment",
+                    "A named owner with time",
+                    "They only want your contact list"
+                  ],
+                  [
+                    "Size",
+                    "Both gain",
+                    "One would be completely overshadowed"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "Begin with your own customers. Ask three of them which other suppliers they used at the same time. Names that keep coming up are worth approaching."
+              ],
+              [
+                "note",
+                "Be a customer before a partner",
+                "If possible, use their product or serve one customer together first. It shows more about how they work under pressure than any presentation."
+              ]
+            ]
+          },
+          {
+            "h": "Which formats are there?",
+            "blocks": [
+              [
+                "table",
+                [
+                  "Format",
+                  "Effort",
+                  "Suitable stage"
+                ],
+                [
+                  [
+                    "Guest articles or interviews",
+                    "Low",
+                    "First project, to test cooperation"
+                  ],
+                  [
+                    "Joint webinar",
+                    "Medium",
+                    "Both have contacts and matching topics"
+                  ],
+                  [
+                    "Joint guide or checklist",
+                    "Medium",
+                    "You want lasting material"
+                  ],
+                  [
+                    "Shared trade show stand",
+                    "Medium to high",
+                    "Target customers attend the same show"
+                  ],
+                  [
+                    "Bundle or integrated service",
+                    "High",
+                    "You have already served customers together"
+                  ],
+                  [
+                    "Referrals",
+                    "Low to medium",
+                    "Trust and clear rules exist"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "Move step by step. Starting with an integrated offer can mean months of contracts before you find that you work at different speeds. A [webinar](/blog/b2b-webinar-marketing-guide/) takes four weeks and quickly shows how well you fit."
+              ]
+            ]
+          },
+          {
+            "h": "How do you make the first approach?",
+            "blocks": [
+              [
+                "p",
+                "Most invitations go unanswered because they only hope to work together some day. The reader sees neither task nor benefit. Put a concrete idea in the first email."
+              ],
+              [
+                "ul",
+                [
+                  "One sentence on the customers and problem you share",
+                  "One small, clear idea with topic and date",
+                  "What they gain, not only what you want",
+                  "The work you will take on",
+                  "One easy decision, such as a twenty-minute call"
+                ]
+              ],
+              [
+                "p",
+                "Example: \"When our customers replace network equipment, they often ask about backup, which is your specialty. Would you join us for a 45-minute webinar on avoiding data loss during upgrades? We'll handle registration, hosting and technology. Do you have twenty minutes next week?\""
+              ]
+            ]
+          },
+          {
+            "h": "What goes on the one-page agreement?",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "Shared goal",
+                    "Such as forty registrations from target industries and eight follow-up talks."
+                  ],
+                  [
+                    "Content and dates",
+                    "Deliverables, deadlines and final approval."
+                  ],
+                  [
+                    "Tasks",
+                    "One responsible company and person for each."
+                  ],
+                  [
+                    "Costs",
+                    "Who pays for what, and what happens if you overspend."
+                  ],
+                  [
+                    "Use of contacts",
+                    "Who may contact attendees, how consent is obtained and what is not allowed."
+                  ],
+                  [
+                    "Brand use",
+                    "Logo position, text approval and time limit."
+                  ],
+                  [
+                    "Deals and referrals",
+                    "What to do when a customer contacts both."
+                  ],
+                  [
+                    "Ending",
+                    "What happens to material and contacts if you stop early."
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "An email is enough for a small event. For revenue sharing, joint products or intellectual property, have a lawyer draw up a contract."
+              ],
+              [
+                "p",
+                "Contacts cause most disputes. Attendees must know which companies receive their data and why, and be able to choose. You cannot decide to swap lists after the event."
+              ]
+            ]
+          },
+          {
+            "h": "What about joint material?",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "Give both logos equal size and space, following each side's rules",
+                  "Let the headline state the shared problem, not introduce two companies",
+                  "Decide whose voice leads, so it does not read like two documents joined",
+                  "Each side checks its own product claims and makes none for the other",
+                  "Name contacts so that customers know whom to ask",
+                  "Add an end date and be able to remove material afterwards"
+                ]
+              ],
+              [
+                "p",
+                "If many partners will use your material, set up fixed rules with our [partner brand guidelines](/blog/channel-partner-brand-guidelines/)."
+              ]
+            ]
+          },
+          {
+            "h": "How do you keep both sides working?",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "A fifteen-minute call each week on progress, obstacles and next steps",
+                  "One shared table of tasks, owners and dates",
+                  "Promotion in concrete numbers, such as two invitations each",
+                  "A checkpoint before announcing, with a delay if either is not ready",
+                  "Say at once when you fall behind, not the day before"
+                ]
+              ],
+              [
+                "p",
+                "Contributions need not be identical, only clear. One side may bring contacts and the other technology and production, as long as both think it fair."
+              ]
+            ]
+          },
+          {
+            "h": "How do you measure it and decide what next?",
+            "blocks": [
+              [
+                "table",
+                [
+                  "Level",
+                  "Look at"
+                ],
+                [
+                  [
+                    "Activity",
+                    "Registrations, attendance, downloads, engagement"
+                  ],
+                  [
+                    "Opportunities",
+                    "Qualified talks each side gained"
+                  ],
+                  [
+                    "Revenue",
+                    "Deals and referrals after three to six months"
+                  ],
+                  [
+                    "Relationship",
+                    "Cooperation, punctuality and customer reaction"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "Review together within a week and check sales results after three months. Each side should answer: would we do this again? If both say yes, move to a larger format."
+              ],
+              [
+                "p",
+                "Know your own position first, so that you can see who complements you. Our [positioning guide](/blog/brand-positioning-strategy/) helps, or [contact us](/contact/) about joint marketing."
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "Can a small company co-brand with a large one?",
+            "Yes. Offer something they need, such as expertise, a particular audience or local service, and begin small."
+          ],
+          [
+            "Do we need a contract?",
+            "For a small event, written confirmation of tasks and rules may be enough. Sign a contract if money, personal data, intellectual property or revenue sharing is involved."
+          ],
+          [
+            "Can we simply exchange customer lists?",
+            "Not without notice and consent. Each side should send its own invitations, and people can sign up and agree to how data is used."
+          ],
+          [
+            "What if the partner gets bad press?",
+            "Confirm the facts, pause joint publicity under your agreement and prepare one consistent statement. That is why conditions for ending belong in the agreement."
+          ]
+        ]
+      },
+      "ja": {
+        "title": "BtoBの共同ブランディング：パートナー選びから効果測定までの進め方",
+        "short": "BtoBの共同ブランディング",
+        "desc": "共同マーケティングが一方だけの負担になるのはなぜか。相手の選び方、形式、1ページの合意書、名簿とブランドの扱い、効果測定を順を追って解説します。",
+        "keywords": "共同ブランディング,コブランディング,共同マーケティング,パートナーシップ,協業,BtoBマーケティング",
+        "tags": [
+          "共同ブランディング",
+          "協業",
+          "共同マーケティング",
+          "ブランド戦略",
+          "BtoB"
+        ],
+        "tldr": "よいBtoBの共同ブランディングは、顧客層が同じで競合しない2社が、より完全な形で課題を解決する取り組みです。小さく始め、目標、分担、費用、名簿の扱い、ブランドの規則を1ページにまとめ、双方の責任者を決めます。露出ではなく、得られた有効な商談で評価しましょう。",
+        "read": 8,
+        "sections": [
+          {
+            "h": "消費財のコラボとの違い",
+            "blocks": [
+              [
+                "p",
+                "消費財のコラボは目新しさや限定品に頼ることが多い一方、BtoBの顧客は課題がより完全に解決するかを気にします。ファイアウォールの会社とバックアップの会社が組めば、価値は2つのロゴではなく、防御から復旧までつながる提案にあります。"
+              ],
+              [
+                "p",
+                "中小企業には特に利点があります。費用を分担し、相手をすでに信頼している顧客に出会い、互いの専門性を生かせます。ただし自社の評判も相手と結び付くため、形式より相手選びが重要です。"
+              ]
+            ]
+          },
+          {
+            "h": "パートナーの選び方",
+            "blocks": [
+              [
+                "table",
+                [
+                  "条件",
+                  "望ましい状態",
+                  "注意すべき兆候"
+                ],
+                [
+                  [
+                    "顧客層",
+                    "大きく重なる",
+                    "まったく違う業界の顧客"
+                  ],
+                  [
+                    "製品",
+                    "補い合い、一緒に買われる",
+                    "一部の機能が競合する"
+                  ],
+                  [
+                    "位置づけ",
+                    "品質と価格の水準が近い",
+                    "一方が高級、他方が最安値"
+                  ],
+                  [
+                    "評判",
+                    "評価が安定しサービスが確実",
+                    "未解決の争いがある"
+                  ],
+                  [
+                    "取り組み",
+                    "責任者と時間がある",
+                    "顧客名簿だけが目的"
+                  ],
+                  [
+                    "規模",
+                    "双方に利点がある",
+                    "一方が完全に埋もれる"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "まず既存顧客から探しましょう。3社に「当社のサービスを買うとき、他にどの会社に依頼しましたか」と聞きます。何度も出る名前が候補です。"
+              ],
+              [
+                "note",
+                "パートナーの前に顧客になる",
+                "可能なら相手の製品を使うか、1社の顧客を一緒に担当してみます。資料を見るより、負担がかかったときの仕事ぶりがよく分かります。"
+              ]
+            ]
+          },
+          {
+            "h": "協業の形式",
+            "blocks": [
+              [
+                "table",
+                [
+                  "形式",
+                  "負担",
+                  "向いている段階"
+                ],
+                [
+                  [
+                    "寄稿や対談",
+                    "低",
+                    "最初の協業で相性を試す"
+                  ],
+                  [
+                    "共同ウェビナー",
+                    "中",
+                    "双方に名簿があり、テーマを補い合える"
+                  ],
+                  [
+                    "共同のガイドやチェックリスト",
+                    "中",
+                    "長く使える素材がほしい"
+                  ],
+                  [
+                    "共同出展",
+                    "中〜高",
+                    "対象顧客が同じ展示会に来る"
+                  ],
+                  [
+                    "組み合わせ提案や統合サービス",
+                    "高",
+                    "すでに共同で顧客を担当した"
+                  ],
+                  [
+                    "相互紹介",
+                    "低〜中",
+                    "信頼と明確な規則がある"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "上から順に進めるのが安全です。いきなり統合サービスから始めると、契約に数か月かけた後で仕事の速さが合わないと気づくことがあります。最初は4週間で実施でき、相性も分かる[ウェビナー](/blog/b2b-webinar-marketing-guide/)が向いています。"
+              ]
+            ]
+          },
+          {
+            "h": "最初の声のかけ方",
+            "blocks": [
+              [
+                "p",
+                "多くの誘いに返事がないのは「いつか協業できれば」としか書いていないからです。何をするのか、どんな利点があるのかが伝わりません。最初のメールで具体案を示しましょう。"
+              ],
+              [
+                "ul",
+                [
+                  "共通の顧客と課題を一文で書く",
+                  "テーマと日程のある小さな案を出す",
+                  "自分の希望だけでなく相手の利点を示す",
+                  "自社が引き受ける作業を挙げる",
+                  "20分の通話など、簡単に決められることを頼む"
+                ]
+              ],
+              [
+                "p",
+                "例：「当社のお客様はネットワーク機器の更新時に、バックアップについてよく質問されます。まさに御社の専門分野です。更新時のデータ消失を防ぐ方法をテーマに、45分のウェビナーを一緒に開きませんか。申込ページ、司会、技術面は当社が担当します。来週20分ほどお話しできますか。」"
+              ]
+            ]
+          },
+          {
+            "h": "1ページの合意書に書くこと",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "共通の目標",
+                    "例：対象業種から40名の申込と、その後の商談8件。"
+                  ],
+                  [
+                    "内容と日程",
+                    "成果物、期日、最終確認の時期。"
+                  ],
+                  [
+                    "分担",
+                    "作業ごとに主担当の会社と氏名を一つに決める。"
+                  ],
+                  [
+                    "費用",
+                    "誰が何を払い、超過時にどうするか。"
+                  ],
+                  [
+                    "名簿の扱い",
+                    "誰が連絡できるか、同意の取り方、禁止事項。"
+                  ],
+                  [
+                    "ブランドの扱い",
+                    "ロゴの位置、文章の確認、使用期限。"
+                  ],
+                  [
+                    "受注と紹介",
+                    "顧客が双方に連絡した場合の対応。"
+                  ],
+                  [
+                    "終了方法",
+                    "途中で終える場合の素材と名簿の扱い。"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "小さな催しならメールでの確認で足ります。収益の分配、共同製品、知的財産が関わる場合は、法務が正式な契約を作りましょう。"
+              ],
+              [
+                "p",
+                "最も争いになりやすいのは名簿です。参加者が、どの会社に何の目的で情報が渡るかを理解し、同意するか選べなければなりません。終了後に名簿を交換すると決めることはできません。"
+              ]
+            ]
+          },
+          {
+            "h": "共同素材の注意点",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "両社のロゴの大きさと余白をそろえ、それぞれの規定を守る",
+                  "見出しでは2社の紹介ではなく、共に解決する課題を示す",
+                  "文体をどちらに合わせるか決め、継ぎはぎに見えないようにする",
+                  "製品の主張は各社が確認し、相手の代わりに約束しない",
+                  "窓口を示し、誰に聞けばよいか分かるようにする",
+                  "使用期限を付け、終了後に外せるようにする"
+                ]
+              ],
+              [
+                "p",
+                "今後多くのパートナーが素材を使うなら、[代理店向けブランドガイド](/blog/channel-partner-brand-guidelines/)を参考に決まった方法を作りましょう。"
+              ]
+            ]
+          },
+          {
+            "h": "一方だけの負担にしないために",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "毎週15分、進み具合、障害、次の行動だけを話す",
+                  "作業、担当者、日付を一つの共有表で管理する",
+                  "告知は「各社2通の案内」のように数字で決める",
+                  "公表前に確認日を設け、準備不足なら延期する",
+                  "遅れたら前日まで待たず、すぐ伝える"
+                ]
+              ],
+              [
+                "p",
+                "負担は同じでなくても、明確であることが大切です。一方が名簿、他方が技術と制作を担う形でも、双方が納得すれば公平な協業です。"
+              ]
+            ]
+          },
+          {
+            "h": "評価と次の判断",
+            "blocks": [
+              [
+                "table",
+                [
+                  "段階",
+                  "見るもの"
+                ],
+                [
+                  [
+                    "活動",
+                    "申込、参加、ダウンロード、反応"
+                  ],
+                  [
+                    "商談",
+                    "各社が得た有効な商談数"
+                  ],
+                  [
+                    "売上",
+                    "3〜6か月後の受注と紹介"
+                  ],
+                  [
+                    "関係",
+                    "協力のしやすさ、期限の順守、顧客の反応"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "1週間以内に一緒に振り返り、3か月後に営業面の結果を確かめます。双方が「もう一度やりたいか」に答え、どちらも肯定的なら、より大きな形式に進みましょう。"
+              ],
+              [
+                "p",
+                "自社の位置づけが明確であれば、補い合える相手も分かります。[ポジショニング戦略](/blog/brand-positioning-strategy/)を参考にするか、共同マーケティングについて[お問い合わせ](/contact/)ください。"
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "小さな会社が大企業と組めますか？",
+            "組めます。専門的な内容、特定の顧客層、地域でのサービスなど、相手が必要とするものを示し、小さく始めましょう。"
+          ],
+          [
+            "契約は必要ですか？",
+            "小さな催しなら、分担と規則を書面で確認すれば足ります。費用、個人情報、知的財産、収益分配が関わる場合は正式な契約を勧めます。"
+          ],
+          [
+            "顧客名簿を交換してもよいですか？",
+            "告知と同意なしに交換すべきではありません。各社が自社の名簿に案内し、希望者が利用目的に同意して申し込む方法が適切です。"
+          ],
+          [
+            "相手に悪い報道が出たら？",
+            "事実を確かめ、合意書に沿って共同の露出を止め、そろった説明を用意します。そのためにも終了条件を事前に決めておきましょう。"
+          ]
+        ]
+      }
+    }
+  ]
+}
