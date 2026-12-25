@@ -1,0 +1,2639 @@
+{
+  "date": "2027-01-21",
+  "articles": [
+    {
+      "slug": "ai-phishing-drill-guide",
+      "cat": "security",
+      "topic": "security",
+      "related": [
+        "social-engineering-attacks",
+        "deepfake-payment-fraud-prevention",
+        "mfa-identity-security"
+      ],
+      "cover": "<rect class=\"cv-card\" x=\"80\" y=\"64\" width=\"150\" height=\"96\" rx=\"6\"/><path class=\"cv-ln\" d=\"M80 70L155 122L230 70\"/><path class=\"cv-ln cv-thick\" d=\"M290 30V104C290 134 250 134 250 108\"/><path class=\"cv-ln\" d=\"M250 108L240 120M250 108L262 118\"/><circle class=\"cv-acc\" cx=\"290\" cy=\"30\" r=\"9\"/>",
+      "zh": {
+        "title": "AI 釣魚信越來越像真的？員工釣魚演練的規劃與執行方法",
+        "short": "AI 時代的釣魚演練",
+        "desc": "錯字連篇的釣魚信正在消失。本文說明 AI 讓釣魚信有哪些改變、如何規劃演練、衡量回報率、處理點擊的同仁，並附 90 天執行計畫。",
+        "keywords": "釣魚演練,社交工程演練,AI 釣魚信,資安教育訓練,釣魚郵件,回報率,中小企業資安",
+        "tags": [
+          "AI 資安",
+          "釣魚演練",
+          "教育訓練",
+          "社交工程",
+          "回報文化"
+        ],
+        "tldr": "AI 讓釣魚信的文字更通順，也更容易針對個人，因此不能再教大家「找錯字」。演練應該訓練同仁辨認不尋常的要求，並養成立即回報的習慣。用回報率與回報速度衡量成效，不要公開點名或處罰點擊的人。",
+        "read": 8,
+        "sections": [
+          {
+            "h": "AI 讓釣魚信有哪些改變？",
+            "blocks": [
+              [
+                "p",
+                "過去的教育訓練常說：「注意錯字與奇怪的語句。」現在任何人都能用 AI 寫出通順的中文，甚至模仿公司公告或主管的語氣，這個提示已經不再可靠。"
+              ],
+              [
+                "table",
+                [
+                  "以前的特徵",
+                  "現在的情況",
+                  "應該改教什麼"
+                ],
+                [
+                  [
+                    "錯字與不通順的句子",
+                    "文字流暢，格式完整",
+                    "看要求是否合理，而不是看文筆"
+                  ],
+                  [
+                    "內容籠統，群發給所有人",
+                    "引用公開資訊，提到職稱與專案",
+                    "知道內部資訊不等於可信"
+                  ],
+                  [
+                    "只透過電子郵件",
+                    "結合簡訊、通訊軟體、電話與 QR Code",
+                    "所有管道使用相同的確認原則"
+                  ],
+                  [
+                    "連結明顯可疑",
+                    "使用正常的雲端服務或縮短網址",
+                    "從書籤或官方 App 自行登入"
+                  ],
+                  [
+                    "只用文字",
+                    "可能搭配偽造語音",
+                    "用既有的聯絡方式回撥"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "唯一不變的是攻擊者的目的：讓你登入、付款、開啟檔案或提供資料。因此與其記住每一種長相，不如記住四種應該停下來的要求。其他手法可以參考[社交工程攻擊完全解析](/blog/social-engineering-attacks/)。"
+              ]
+            ]
+          },
+          {
+            "h": "演練的目的不是抓到誰會點",
+            "blocks": [
+              [
+                "p",
+                "許多公司把點擊率當成唯一指標，結果同仁覺得被陷害，真的遇到問題時反而不敢說。無論訓練多好，總會有人在忙碌時點下去，所以真正決定損失大小的，是多快有人回報。"
+              ],
+              [
+                "ul",
+                [
+                  "**第一目標**：同仁知道如何回報，而且願意回報",
+                  "**第二目標**：遇到要求登入、付款、下載或提供資料時會先確認",
+                  "**第三目標**：找出流程弱點，例如回報信箱沒有人看",
+                  "**不是目標**：製作排行榜，或做為考績依據"
+                ]
+              ],
+              [
+                "note",
+                "一個人回報，可以保護所有人",
+                "如果十個人收到同一封釣魚信，只要第一個發現的人在五分鐘內回報，資訊人員就有機會在其他人點擊之前，先移除郵件並封鎖連結。"
+              ]
+            ]
+          },
+          {
+            "h": "演練前要準備什麼？",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "取得主管同意",
+                    "說明目的、範圍、期間與資料使用方式，並請人資與法務確認。"
+                  ],
+                  [
+                    "事先告知同仁",
+                    "說明公司會不定期進行演練，不必公布日期。這樣較公平，也不會影響效果。"
+                  ],
+                  [
+                    "建立簡單的回報方式",
+                    "一個按鈕或一個固定信箱，並確定有人會回覆。"
+                  ],
+                  [
+                    "通知必要的人",
+                    "讓資訊人員與電話總機知道，避免把演練當成真實事件處理。"
+                  ],
+                  [
+                    "確認技術設定",
+                    "使用授權的演練工具，測試郵件能送達，並且不蒐集真實密碼。"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "第五點特別重要。如果演練頁面要求輸入帳號密碼，系統只應記錄「有送出」這件事，不要保存實際內容，否則演練本身就會成為新的風險。"
+              ]
+            ]
+          },
+          {
+            "h": "怎麼設計情境？",
+            "blocks": [
+              [
+                "p",
+                "從容易的開始，再逐步提高難度。第一次就使用最精密的情境，只會讓大家覺得無力。"
+              ],
+              [
+                "table",
+                [
+                  "難度",
+                  "示範情境",
+                  "學習重點"
+                ],
+                [
+                  [
+                    "初級",
+                    "不認識的寄件者寄來包裹通知",
+                    "檢查寄件者與連結網址"
+                  ],
+                  [
+                    "中級",
+                    "假冒雲端服務，通知儲存空間即將用完",
+                    "從書籤登入，不點信中的連結"
+                  ],
+                  [
+                    "中級",
+                    "會議室公告上的 QR Code",
+                    "掃描前確認來源"
+                  ],
+                  [
+                    "進階",
+                    "假冒供應商通知變更匯款帳號",
+                    "改用既有電話確認"
+                  ],
+                  [
+                    "進階",
+                    "回覆既有主題的信件，附上「更新版檔案」",
+                    "留意不符合平常習慣的要求"
+                  ]
+                ]
+              ],
+              [
+                "ul",
+                [
+                  "避免使用裁員、獎金、健康檢查結果或家人出事等主題，這會傷害信任",
+                  "不要冒用真實的外部品牌或公家機關，以免引起混淆或法律問題",
+                  "依照部門調整，例如財務、人資與工程人員面對的風險不同",
+                  "不要在同一時間寄給所有人，避免互相提醒而失去參考價值"
+                ]
+              ]
+            ]
+          },
+          {
+            "h": "有人點擊之後怎麼做？",
+            "blocks": [
+              [
+                "p",
+                "點擊的那一刻，是最好的學習機會。請立即顯示簡短說明，指出這封信裡三個可以注意到的線索，閱讀時間控制在一分鐘內。"
+              ],
+              [
+                "ul",
+                [
+                  "私下通知，不公布姓名",
+                  "先詢問當時的情況，例如很忙、用手機閱讀，或信件和手上的工作剛好吻合",
+                  "多次點擊的人提供一對一協助，並檢查是否需要額外的技術保護",
+                  "公開感謝最早回報的人，或以部門為單位表揚",
+                  "主管如果也點了，願意主動分享會非常有幫助"
+                ]
+              ],
+              [
+                "p",
+                "請明確告訴大家：在真實事件中，點擊之後立刻回報不會受到處罰，隱瞞才會讓問題擴大。這句話需要主管親自說，並且真的做到。"
+              ]
+            ]
+          },
+          {
+            "h": "用哪些指標衡量成效？",
+            "blocks": [
+              [
+                "table",
+                [
+                  "指標",
+                  "代表什麼",
+                  "希望的方向"
+                ],
+                [
+                  [
+                    "回報率",
+                    "有多少人主動回報",
+                    "逐次提高"
+                  ],
+                  [
+                    "首次回報時間",
+                    "從寄出到第一個人回報",
+                    "越短越好"
+                  ],
+                  [
+                    "輸入資料的比例",
+                    "實際造成風險的行為",
+                    "逐次降低"
+                  ],
+                  [
+                    "點擊率",
+                    "受情境難度影響很大",
+                    "只比較難度相近的演練"
+                  ],
+                  [
+                    "處理時間",
+                    "資訊人員從收到回報到完成處置",
+                    "越短越好"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "比較時請記得標示難度。這次的點擊率比上次高，可能只是因為情境更逼真，而不是同仁退步。"
+              ],
+              [
+                "p",
+                "最後一項是檢查資安團隊自己。如果同仁回報之後三天都沒有回應，下次就不會有人再回報了。"
+              ]
+            ]
+          },
+          {
+            "h": "90 天執行計畫",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "第 1 到 3 週",
+                    "建立回報管道、取得同意，並向全體說明目的。"
+                  ],
+                  [
+                    "第 4 週",
+                    "第一次演練，使用初級情境，取得基準數字。"
+                  ],
+                  [
+                    "第 5 到 6 週",
+                    "分享整體結果與三個重點，不提個人。"
+                  ],
+                  [
+                    "第 7 到 8 週",
+                    "針對財務與人資等高風險部門安排三十分鐘練習。"
+                  ],
+                  [
+                    "第 9 到 10 週",
+                    "第二次演練，使用中級情境。"
+                  ],
+                  [
+                    "第 11 到 13 週",
+                    "比較結果、改善流程，並排定每季一次的時程。"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "演練不能取代技術防護。請同時啟用[多因素驗證](/blog/mfa-identity-security/)，設定郵件過濾與網域驗證，讓一次失誤不會直接變成帳號被盜。涉及付款的情境，則要搭配[付款驗證流程](/blog/deepfake-payment-fraud-prevention/)。需要協助規劃演練時，歡迎[和我們聯絡](/contact/)。"
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "釣魚演練多久做一次比較好？",
+            "多數公司可以每季一次，並搭配簡短的提醒。太密集會造成疲勞，一年只有一次則容易忘記。"
+          ],
+          [
+            "演練前告訴員工，會不會失去效果？",
+            "告知公司會進行演練，但不公布時間與內容，仍然能得到有用的結果，也能降低被欺騙的感受。"
+          ],
+          [
+            "小公司沒有預算，也可以做嗎？",
+            "可以。先用真實釣魚信的截圖做十五分鐘討論，建立回報信箱，再視需要使用演練工具。"
+          ],
+          [
+            "可以把演練結果列入考績嗎？",
+            "不建議。這會讓人隱瞞錯誤，降低回報意願。應該用來改善訓練、流程與技術保護。"
+          ]
+        ]
+      },
+      "en": {
+        "title": "Phishing Drills in the AI Era: A Practical Plan",
+        "short": "Phishing drills in the AI era",
+        "desc": "Badly spelled phishing is fading. See what AI changes, how to plan a fair drill, which measures count, how to treat people who click, and a 90-day plan.",
+        "keywords": "phishing drill,phishing simulation,AI phishing,security awareness training,reporting rate,SME cybersecurity",
+        "tags": [
+          "AI security",
+          "Phishing drills",
+          "Awareness training",
+          "Social engineering",
+          "Reporting culture"
+        ],
+        "tldr": "AI makes phishing fluent and easier to personalise, so \"look for spelling mistakes\" no longer works. Train people to notice unusual requests and report at once. Measure reporting rate and speed, and never name or punish those who click.",
+        "read": 7,
+        "sections": [
+          {
+            "h": "What has AI changed about phishing?",
+            "blocks": [
+              [
+                "p",
+                "Training used to say \"watch for spelling mistakes and odd phrases\". Now anyone can write fluently with AI and even copy the style of a company notice or manager, so that advice is no longer dependable."
+              ],
+              [
+                "table",
+                [
+                  "Before",
+                  "Now",
+                  "Teach instead"
+                ],
+                [
+                  [
+                    "Mistakes and awkward sentences",
+                    "Fluent, well formatted text",
+                    "Judge the request, not the writing"
+                  ],
+                  [
+                    "Generic mass mail",
+                    "Uses public details, job titles and projects",
+                    "Knowing internal facts is not proof"
+                  ],
+                  [
+                    "Email only",
+                    "Text messages, chat, calls and QR codes too",
+                    "Use one checking rule everywhere"
+                  ],
+                  [
+                    "Obviously strange links",
+                    "Normal cloud services or short links",
+                    "Sign in from a bookmark or official app"
+                  ],
+                  [
+                    "Text only",
+                    "May come with a faked voice",
+                    "Call back on a known number"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "The aim has not changed: to make you sign in, pay, open a file or give information. Remembering those four requests is easier than remembering every disguise. See our guide to [social engineering](/blog/social-engineering-attacks/) for other methods."
+              ]
+            ]
+          },
+          {
+            "h": "The aim is not to catch people",
+            "blocks": [
+              [
+                "p",
+                "Many companies measure clicks alone. Staff feel trapped and stay silent when something real happens. However good the training, somebody busy will click. What decides the damage is how fast someone reports it."
+              ],
+              [
+                "ul",
+                [
+                  "**First goal:** people know how to report and are willing to",
+                  "**Second goal:** they check before signing in, paying, downloading or giving data",
+                  "**Third goal:** weak points in the process appear, such as a report mailbox nobody reads",
+                  "**Not a goal:** rankings or performance reviews"
+                ]
+              ],
+              [
+                "note",
+                "One report can protect everyone",
+                "If ten people receive the same message and the first to notice reports it within five minutes, IT may remove it and block the link before the others click."
+              ]
+            ]
+          },
+          {
+            "h": "What do you prepare beforehand?",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "Get management approval",
+                    "Explain aim, scope, period and use of data, and have HR and legal check."
+                  ],
+                  [
+                    "Tell staff in advance",
+                    "Say that drills will happen from time to time without giving dates. It is fairer and does not spoil the result."
+                  ],
+                  [
+                    "Make reporting easy",
+                    "One button or mailbox, and someone who replies."
+                  ],
+                  [
+                    "Inform those who need to know",
+                    "IT and reception should not treat it as a real incident."
+                  ],
+                  [
+                    "Check the technical setup",
+                    "Use an authorised tool, test delivery and never collect real passwords."
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "The last point matters. If a page asks for a password, record only that something was submitted, not what. Otherwise the drill becomes a new risk."
+              ]
+            ]
+          },
+          {
+            "h": "How do you design scenarios?",
+            "blocks": [
+              [
+                "p",
+                "Begin with easy ones and raise the level. Starting with the most sophisticated trick only makes people feel helpless."
+              ],
+              [
+                "table",
+                [
+                  "Level",
+                  "Example",
+                  "Lesson"
+                ],
+                [
+                  [
+                    "Basic",
+                    "Parcel notice from an unknown sender",
+                    "Check sender and link"
+                  ],
+                  [
+                    "Medium",
+                    "Cloud service warning that storage is full",
+                    "Sign in from a bookmark, not the link"
+                  ],
+                  [
+                    "Medium",
+                    "QR code on a meeting room notice",
+                    "Confirm who posted it before scanning"
+                  ],
+                  [
+                    "Advanced",
+                    "Supplier announcing a new bank account",
+                    "Confirm on a known number"
+                  ],
+                  [
+                    "Advanced",
+                    "Reply in an existing thread with an \"updated file\"",
+                    "Notice requests that break normal habits"
+                  ]
+                ]
+              ],
+              [
+                "ul",
+                [
+                  "Avoid layoffs, bonuses, medical results or family emergencies, which damage trust",
+                  "Do not pose as real outside brands or public bodies, which may cause confusion or legal trouble",
+                  "Adapt to finance, HR and engineering, which face different risks",
+                  "Do not send to everyone at once, or people will warn each other and results lose meaning"
+                ]
+              ]
+            ]
+          },
+          {
+            "h": "What happens when someone clicks?",
+            "blocks": [
+              [
+                "p",
+                "The moment after a click is the best time to learn. Show a short page at once with three clues they could have noticed, readable within a minute."
+              ],
+              [
+                "ul",
+                [
+                  "Tell them privately and never publish names",
+                  "Ask about the situation: busy, on a phone, or did it match their work?",
+                  "Give repeat clickers personal help, and check whether they need extra technical protection",
+                  "Thank early reporters publicly, or praise by department",
+                  "If a manager clicked too, sharing it openly helps a great deal"
+                ]
+              ],
+              [
+                "p",
+                "Say clearly that in a real incident nobody is punished for clicking and reporting at once, and that hiding it is what makes things worse. Management should say so in person, and mean it."
+              ]
+            ]
+          },
+          {
+            "h": "Which measures show progress?",
+            "blocks": [
+              [
+                "table",
+                [
+                  "Measure",
+                  "Meaning",
+                  "Direction"
+                ],
+                [
+                  [
+                    "Reporting rate",
+                    "How many reported by themselves",
+                    "Up each time"
+                  ],
+                  [
+                    "Time to first report",
+                    "From sending to the first report",
+                    "Shorter"
+                  ],
+                  [
+                    "Data submitted",
+                    "Behaviour that causes real risk",
+                    "Down each time"
+                  ],
+                  [
+                    "Click rate",
+                    "Depends heavily on difficulty",
+                    "Compare only similar drills"
+                  ],
+                  [
+                    "Handling time",
+                    "From report to action by IT",
+                    "Shorter"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "Always note the difficulty. A higher click rate may mean a more convincing scenario, not weaker staff."
+              ],
+              [
+                "p",
+                "The last measure tests the security team itself. If a report gets no answer for three days, people will not bother next time."
+              ]
+            ]
+          },
+          {
+            "h": "A 90-day plan",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "Weeks 1 to 3",
+                    "Set up reporting, get approval and explain the purpose to everyone."
+                  ],
+                  [
+                    "Week 4",
+                    "First drill at basic level for a baseline."
+                  ],
+                  [
+                    "Weeks 5 to 6",
+                    "Share overall results and three lessons, with no names."
+                  ],
+                  [
+                    "Weeks 7 to 8",
+                    "Thirty-minute practice for higher-risk teams such as finance and HR."
+                  ],
+                  [
+                    "Weeks 9 to 10",
+                    "Second drill at medium level."
+                  ],
+                  [
+                    "Weeks 11 to 13",
+                    "Compare, improve the process and plan one drill a quarter."
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "Drills do not replace technical protection. Turn on [multi-factor authentication](/blog/mfa-identity-security/), filter mail and set up domain checks, so that one mistake does not become a stolen account. For payment scenarios, add a [payment check](/blog/deepfake-payment-fraud-prevention/). For help planning, [contact us](/contact/)."
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "How often should we run drills?",
+            "Quarterly suits most companies, with short reminders between. Too many cause fatigue, and once a year is easily forgotten."
+          ],
+          [
+            "Does telling staff in advance spoil it?",
+            "No. Say that drills will happen but not when or how. You still get useful results, and people feel less deceived."
+          ],
+          [
+            "Can a small company do this without a budget?",
+            "Yes. Discuss screenshots of real phishing for fifteen minutes, set up a report mailbox and add a tool later if needed."
+          ],
+          [
+            "Should results count in performance reviews?",
+            "We advise against it. It makes people hide mistakes and report less. Use results to improve training, process and protection."
+          ]
+        ]
+      },
+      "ja": {
+        "title": "AI時代の標的型メール訓練：計画、実施、効果測定の進め方",
+        "short": "AI時代のメール訓練",
+        "desc": "誤字だらけの詐欺メールは減っています。AIによる変化、公平な訓練の計画、報告率の測り方、クリックした社員への対応を、90日間の計画とともに解説します。",
+        "keywords": "標的型メール訓練,フィッシング訓練,AI フィッシング,セキュリティ教育,報告率,ソーシャルエンジニアリング,中小企業",
+        "tags": [
+          "AIセキュリティ",
+          "メール訓練",
+          "教育",
+          "ソーシャルエンジニアリング",
+          "報告文化"
+        ],
+        "tldr": "AIにより詐欺メールの文章は自然になり、個人に合わせやすくなりました。「誤字を探す」という教え方は通用しません。不自然な要求に気づき、すぐ報告する習慣を育てましょう。効果は報告率と速さで測り、クリックした人を公表したり罰したりしないことが大切です。",
+        "read": 8,
+        "sections": [
+          {
+            "h": "AIでフィッシングはどう変わったか",
+            "blocks": [
+              [
+                "p",
+                "以前の教育では「誤字や不自然な文に注意」と教えていました。今は誰でもAIで自然な文章を書け、社内通知や上司の文体までまねられるため、この方法は当てになりません。"
+              ],
+              [
+                "table",
+                [
+                  "以前",
+                  "現在",
+                  "教えるべきこと"
+                ],
+                [
+                  [
+                    "誤字や不自然な文",
+                    "文章も書式も整っている",
+                    "文章ではなく要求の内容で判断する"
+                  ],
+                  [
+                    "不特定多数への同じ内容",
+                    "公開情報を使い、役職や案件に触れる",
+                    "社内の事情を知っていても信用の根拠にしない"
+                  ],
+                  [
+                    "メールだけ",
+                    "SMS、チャット、電話、QRコードも使う",
+                    "どの経路でも同じ確認をする"
+                  ],
+                  [
+                    "明らかに怪しいリンク",
+                    "通常のクラウドや短縮URLを使う",
+                    "ブックマークや公式アプリからログインする"
+                  ],
+                  [
+                    "文字だけ",
+                    "偽の音声を伴うことがある",
+                    "登録済みの番号へかけ直す"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "変わらないのは目的です。ログイン、支払い、ファイルの開封、情報の提供をさせようとします。見た目をすべて覚えるより、この4つの要求で立ち止まる方が実践的です。他の手口は[ソーシャルエンジニアリングの解説](/blog/social-engineering-attacks/)をご覧ください。"
+              ]
+            ]
+          },
+          {
+            "h": "目的は誰かを捕まえることではない",
+            "blocks": [
+              [
+                "p",
+                "クリック率だけを指標にすると、社員はわなにかけられたと感じ、本当に問題が起きたときに黙ってしまいます。どれほど教育しても、忙しいときにクリックする人は必ずいます。被害の大きさを左右するのは、どれだけ早く報告されるかです。"
+              ],
+              [
+                "ul",
+                [
+                  "**第一の目標**：報告の方法を知り、進んで報告する",
+                  "**第二の目標**：ログイン、支払い、ダウンロード、情報提供の前に確認する",
+                  "**第三の目標**：誰も見ていない報告窓口など、手順の弱点を見つける",
+                  "**目標ではないこと**：順位表の作成や人事評価への利用"
+                ]
+              ],
+              [
+                "note",
+                "一人の報告が全員を守る",
+                "10人に同じメールが届いても、最初に気づいた人が5分以内に報告すれば、他の人がクリックする前に、担当者がメールの削除やリンクの遮断を行える可能性があります。"
+              ]
+            ]
+          },
+          {
+            "h": "事前の準備",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "経営層の承認を得る",
+                    "目的、範囲、期間、データの扱いを説明し、人事と法務にも確認します。"
+                  ],
+                  [
+                    "社員に予告する",
+                    "日付は伝えず、随時訓練を行うことを知らせます。公平で、効果も損ないません。"
+                  ],
+                  [
+                    "報告方法を簡単にする",
+                    "ボタン一つか専用の宛先を設け、必ず誰かが返信します。"
+                  ],
+                  [
+                    "必要な人に知らせる",
+                    "情報システム担当や受付が本物の事故として対応しないようにします。"
+                  ],
+                  [
+                    "技術面を確認する",
+                    "許可された訓練ツールを使い、到達を試し、本物のパスワードは集めません。"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "最後の点は特に重要です。訓練ページでパスワードを求める場合も「送信した」という事実だけを記録し、内容は保存しないでください。訓練自体が新しい危険になってしまいます。"
+              ]
+            ]
+          },
+          {
+            "h": "シナリオの作り方",
+            "blocks": [
+              [
+                "p",
+                "簡単なものから始めて徐々に難しくします。最初から最も巧妙なものを使うと、無力感を与えるだけです。"
+              ],
+              [
+                "table",
+                [
+                  "難度",
+                  "例",
+                  "学ぶこと"
+                ],
+                [
+                  [
+                    "初級",
+                    "知らない差出人からの荷物の通知",
+                    "差出人とリンク先を確認する"
+                  ],
+                  [
+                    "中級",
+                    "クラウドの容量不足を装う通知",
+                    "リンクではなくブックマークからログインする"
+                  ],
+                  [
+                    "中級",
+                    "会議室の掲示にあるQRコード",
+                    "読み取る前に掲示した人を確かめる"
+                  ],
+                  [
+                    "上級",
+                    "取引先を装う振込先変更の連絡",
+                    "登録済みの番号で確認する"
+                  ],
+                  [
+                    "上級",
+                    "既存のやり取りへの返信に「更新版」を添付",
+                    "普段と違う要求に気づく"
+                  ]
+                ]
+              ],
+              [
+                "ul",
+                [
+                  "解雇、賞与、健康診断の結果、家族の事故など、信頼を傷つける題材は避ける",
+                  "実在する外部ブランドや公的機関を装わない（混乱や法的問題のおそれがある）",
+                  "経理、人事、技術など部門ごとの危険に合わせる",
+                  "全員に同時に送らない（互いに知らせ合い、結果の意味が薄れる）"
+                ]
+              ]
+            ]
+          },
+          {
+            "h": "クリックした人への対応",
+            "blocks": [
+              [
+                "p",
+                "クリック直後は最もよい学習の機会です。気づけたはずの手がかりを3つ示す短いページをすぐ表示し、1分以内で読めるようにします。"
+              ],
+              [
+                "ul",
+                [
+                  "個別に伝え、名前を公表しない",
+                  "忙しかった、スマートフォンで見た、仕事の内容と重なったなど、状況を聞く",
+                  "繰り返す人には個別に支援し、技術的な保護の追加も検討する",
+                  "早く報告した人に公に感謝するか、部門単位でたたえる",
+                  "管理職もクリックしたなら、自ら話すと大きな助けになる"
+                ]
+              ],
+              [
+                "p",
+                "本当の事故でも、クリックしてすぐ報告すれば罰せられないこと、隠すと被害が広がることを明確に伝えましょう。経営層が自ら話し、実際に守ることが必要です。"
+              ]
+            ]
+          },
+          {
+            "h": "効果を測る指標",
+            "blocks": [
+              [
+                "table",
+                [
+                  "指標",
+                  "意味",
+                  "目指す方向"
+                ],
+                [
+                  [
+                    "報告率",
+                    "自ら報告した人の割合",
+                    "回を重ねて上げる"
+                  ],
+                  [
+                    "最初の報告までの時間",
+                    "送信から最初の報告まで",
+                    "短くする"
+                  ],
+                  [
+                    "情報を入力した割合",
+                    "実際に危険を生む行動",
+                    "回を重ねて下げる"
+                  ],
+                  [
+                    "クリック率",
+                    "難度に大きく左右される",
+                    "同程度の訓練とだけ比べる"
+                  ],
+                  [
+                    "対応時間",
+                    "報告から担当者の処置まで",
+                    "短くする"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "比べるときは必ず難度を記録します。クリック率が上がったのは社員の後退ではなく、内容が巧妙だったためかもしれません。"
+              ],
+              [
+                "p",
+                "最後の指標は、セキュリティ担当者自身を確認するものです。報告に3日も返事がなければ、次からは誰も報告しなくなります。"
+              ]
+            ]
+          },
+          {
+            "h": "90日間の計画",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "1〜3週目",
+                    "報告窓口を設け、承認を得て、全員に目的を説明します。"
+                  ],
+                  [
+                    "4週目",
+                    "初級の訓練を行い、基準となる数字を得ます。"
+                  ],
+                  [
+                    "5〜6週目",
+                    "個人名を出さず、全体の結果と3つの学びを共有します。"
+                  ],
+                  [
+                    "7〜8週目",
+                    "経理や人事など、危険の高い部門で30分の練習を行います。"
+                  ],
+                  [
+                    "9〜10週目",
+                    "中級の訓練を行います。"
+                  ],
+                  [
+                    "11〜13週目",
+                    "結果を比べ、手順を改善し、四半期ごとの予定を組みます。"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "訓練は技術的な防御の代わりにはなりません。[多要素認証](/blog/mfa-identity-security/)、メールの絞り込み、送信ドメイン認証を併用し、一度の失敗が乗っ取りに直結しないようにします。支払いに関わる場合は[支払いの確認手順](/blog/deepfake-payment-fraud-prevention/)も必要です。計画のご相談は[お問い合わせ](/contact/)から承ります。"
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "どのくらいの頻度がよいですか？",
+            "多くの会社では四半期に1回と、短い注意喚起が目安です。多すぎると疲れ、年1回では忘れやすくなります。"
+          ],
+          [
+            "予告すると効果がなくなりませんか？",
+            "時期と内容を伏せて実施することだけを伝えれば、有用な結果が得られ、だまされたという不満も減らせます。"
+          ],
+          [
+            "予算のない小さな会社でもできますか？",
+            "できます。実際の詐欺メールの画面を使って15分話し合い、報告用の宛先を設け、必要に応じてツールを加えましょう。"
+          ],
+          [
+            "結果を人事評価に使ってもよいですか？",
+            "お勧めしません。失敗を隠し、報告をためらう原因になります。教育、手順、技術の改善に使いましょう。"
+          ]
+        ]
+      }
+    },
+    {
+      "slug": "b2b-product-page-seo",
+      "cat": "digital",
+      "topic": "SEO",
+      "related": [
+        "b2b-website-conversion",
+        "internal-linking-seo-guide",
+        "b2b-keyword-research-guide"
+      ],
+      "cover": "<rect class=\"cv-card\" x=\"70\" y=\"36\" width=\"260\" height=\"128\" rx=\"8\"/><path class=\"cv-ln\" d=\"M70 58H330\"/><rect class=\"cv-soft\" x=\"88\" y=\"72\" width=\"96\" height=\"74\" rx=\"4\"/><path class=\"cv-ln\" d=\"M204 82H312\"/><path class=\"cv-mu\" d=\"M204 98H312M204 112H290\"/><rect class=\"cv-acc\" x=\"204\" y=\"126\" width=\"64\" height=\"20\" rx=\"4\"/>",
+      "zh": {
+        "title": "B2B 產品頁 SEO 怎麼做？讓搜尋型號與規格的買家找到你",
+        "short": "B2B 產品頁 SEO",
+        "desc": "產品頁只有一張照片與一份 PDF？本文說明 B2B 產品頁需要的內容、標題寫法、規格表、結構化資料、重複內容處理與檢查清單。",
+        "keywords": "產品頁 SEO,B2B 產品頁,規格表,商品結構化資料,產品頁內容,經銷商 SEO,詢價頁面",
+        "tags": [
+          "SEO",
+          "產品頁",
+          "B2B 網站",
+          "結構化資料",
+          "規格表"
+        ],
+        "tldr": "B2B 買家常用型號、規格與應用情境搜尋。產品頁應該在開頭說明適合誰與解決什麼問題，用文字呈現規格表，回答選型、相容性、交期與詢價流程，並加入原廠頁面沒有的在地資訊。經銷商尤其要避免直接複製原廠文案。",
+        "read": 8,
+        "sections": [
+          {
+            "h": "B2B 買家怎麼搜尋產品？",
+            "blocks": [
+              [
+                "p",
+                "一般消費者可能搜尋「好用的吸塵器」，企業買家的搜尋則具體得多。同一個採購案裡，不同角色在不同階段會輸入完全不同的字詞。"
+              ],
+              [
+                "table",
+                [
+                  "角色與階段",
+                  "可能的搜尋",
+                  "產品頁要回答"
+                ],
+                [
+                  [
+                    "使用單位，剛發現問題",
+                    "工廠網路 設備老舊 風險",
+                    "這類產品能解決什麼"
+                  ],
+                  [
+                    "工程師，比較規格",
+                    "型號加上規格、尺寸、相容性",
+                    "完整而且可以複製的規格"
+                  ],
+                  [
+                    "採購，準備詢價",
+                    "型號加上報價、經銷商、交期",
+                    "如何購買、保固與聯絡方式"
+                  ],
+                  [
+                    "主管，最後確認",
+                    "品牌加上評價、案例、保固",
+                    "風險、支援與實績"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "如果一頁只有照片、三行形容詞與一個 PDF 下載連結，這四種人都得不到答案。搜尋字詞的蒐集方式，可以參考[B2B 關鍵字研究](/blog/b2b-keyword-research-guide/)。"
+              ]
+            ]
+          },
+          {
+            "h": "一個完整的產品頁需要哪些內容？",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "一句話說明",
+                    "適合誰、用在哪裡、解決什麼問題。放在頁面最上方，不要只寫「業界領先」。"
+                  ],
+                  [
+                    "適合與不適合的情況",
+                    "明確寫出限制，能減少不合適的詢問，也能提高可信度。"
+                  ],
+                  [
+                    "主要特色與對應的好處",
+                    "每一項規格都說明對使用者代表什麼。"
+                  ],
+                  [
+                    "完整規格表",
+                    "使用網頁文字，而不是圖片，並標明單位與資料來源。"
+                  ],
+                  [
+                    "選型協助",
+                    "和相近型號比較，說明什麼時候應該選哪一款。"
+                  ],
+                  [
+                    "安裝、相容性與維護",
+                    "需要哪些條件、由誰安裝、多久更新一次。"
+                  ],
+                  [
+                    "購買資訊",
+                    "詢價需要提供哪些資料、大約多久回覆、保固與支援範圍。"
+                  ],
+                  [
+                    "常見問題",
+                    "從業務與客服實際收到的問題整理。"
+                  ]
+                ]
+              ],
+              [
+                "note",
+                "規格放在 PDF 裡還不夠",
+                "PDF 可以被搜尋到，但在手機上不容易閱讀，也難以引導詢價。請把重要內容放在網頁上，PDF 則作為補充下載。"
+              ]
+            ]
+          },
+          {
+            "h": "標題與描述怎麼寫？",
+            "blocks": [
+              [
+                "p",
+                "頁面標題是搜尋結果中最先被看到的文字。建議依照「品牌與型號、產品類型、重要差異」的順序撰寫，讓人一眼確認找對了頁面。"
+              ],
+              [
+                "table",
+                [
+                  "不理想",
+                  "改寫示範"
+                ],
+                [
+                  [
+                    "產品介紹 | 某某公司",
+                    "AB-200 工業級交換器：8 埠、寬溫 | 某某公司"
+                  ],
+                  [
+                    "AB-200",
+                    "AB-200 規格、適用情境與詢價 | 某某公司"
+                  ],
+                  [
+                    "最佳交換器、最便宜、第一品牌",
+                    "AB-200 與 AB-300 比較：工廠該選哪一款？"
+                  ]
+                ]
+              ],
+              [
+                "ul",
+                [
+                  "每一頁的標題都不同，並包含使用者會輸入的完整型號",
+                  "描述寫出適用對象、關鍵規格與下一步，不要堆疊關鍵字",
+                  "一頁只有一個主標題，內容和頁面標題一致",
+                  "網址使用型號與簡短英文，不要用難以理解的代碼"
+                ]
+              ],
+              [
+                "p",
+                "搜尋引擎不一定會採用你寫的描述，但清楚的文字仍然能提高被正確理解與點擊的機會。"
+              ]
+            ]
+          },
+          {
+            "h": "經銷商怎麼避免和原廠內容重複？",
+            "blocks": [
+              [
+                "p",
+                "如果十家經銷商都貼上同一段原廠介紹，搜尋引擎很難判斷為什麼要顯示你的頁面。規格本來就會相同，差異要從原廠沒有寫的地方建立。"
+              ],
+              [
+                "ul",
+                [
+                  "在地的安裝、教育訓練、維修與支援方式",
+                  "台灣常見的應用情境與網路環境",
+                  "實際導入時常遇到的問題與準備事項",
+                  "和你代理的其他型號做比較",
+                  "詢價時需要準備的資料清單",
+                  "經客戶同意的在地案例"
+                ]
+              ],
+              [
+                "p",
+                "同時請標示你的身分，例如授權經銷商，並連到正式的產品資料。引用規格時註明文件版本，才不會在型號更新之後出現矛盾。"
+              ]
+            ]
+          },
+          {
+            "h": "結構化資料與圖片要注意什麼？",
+            "blocks": [
+              [
+                "p",
+                "結構化資料能幫助搜尋引擎理解頁面中的產品、品牌與麵包屑。不過 B2B 產品常常沒有公開價格，使用時要特別小心。"
+              ],
+              [
+                "ul",
+                [
+                  "只標記頁面上實際看得到的內容",
+                  "沒有公開價格時，不要填入虛構的數字或零元",
+                  "不要自行編造評分與評論，這違反 Google 的結構化資料規範",
+                  "用 Google 的複合式搜尋結果測試工具檢查錯誤",
+                  "圖片使用包含型號的檔名，並填寫描述用途的替代文字",
+                  "壓縮圖片，並提供產品的多個角度、接孔與尺寸圖"
+                ]
+              ],
+              [
+                "p",
+                "如果 Search Console 顯示產品標記缺少價格或評論欄位，請先判斷這個標記是否適合該頁面。資料不足時，保留公司、麵包屑等正確的標記，會比填入假資料更好。"
+              ]
+            ]
+          },
+          {
+            "h": "型號很多或停產時怎麼處理？",
+            "blocks": [
+              [
+                "table",
+                [
+                  "情況",
+                  "建議做法"
+                ],
+                [
+                  [
+                    "只有顏色或長度不同",
+                    "放在同一頁，用表格列出選項"
+                  ],
+                  [
+                    "規格與用途明顯不同",
+                    "各自建立頁面，並互相比較"
+                  ],
+                  [
+                    "暫時缺貨",
+                    "保留頁面，說明預計供應時間與替代品"
+                  ],
+                  [
+                    "已經停產，但仍有人搜尋",
+                    "保留頁面，標示停產，並連到後繼型號與支援資訊"
+                  ],
+                  [
+                    "停產且有直接後繼型號",
+                    "考慮 301 轉址到新型號"
+                  ],
+                  [
+                    "大量篩選產生的網址",
+                    "控制哪些可以被收錄，避免大量相似頁面"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "不要一停產就刪除頁面。舊型號的使用者往往正準備更換設備，正是很有價值的潛在客戶。"
+              ]
+            ]
+          },
+          {
+            "h": "發布前檢查清單",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "開頭兩句說得出適合誰與解決什麼問題",
+                  "規格是文字表格，有單位、來源與日期",
+                  "標題包含完整型號，而且不和其他頁面重複",
+                  "至少有三項原廠頁面沒有的資訊",
+                  "手機上能順利閱讀表格與按下詢價按鈕",
+                  "從相關文章、分類頁與相近產品都有連結",
+                  "詢價表單會自動帶入產品名稱",
+                  "結構化資料通過測試，沒有虛構的價格或評論"
+                ]
+              ],
+              [
+                "p",
+                "先從帶來最多詢問的三個產品開始，改善後觀察四到八週的曝光、點擊與詢價。詢價步驟可以搭配[官網轉換率優化](/blog/b2b-website-conversion/)一起調整，並依照[內部連結做法](/blog/internal-linking-seo-guide/)補上連結。需要協助時，歡迎[和我們聯絡](/contact/)。"
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "沒有公開價格，產品頁還能做好 SEO 嗎？",
+            "可以。說明影響價格的因素、詢價需要的資料與回覆時間，同樣能滿足採購人員的需求，不必虛構價格。"
+          ],
+          [
+            "產品頁的文字要多長？",
+            "沒有固定字數。能回答選型、規格、相容性與購買問題即可。簡單的產品可以短，複雜的設備則需要較完整的說明。"
+          ],
+          [
+            "可以直接使用原廠的產品介紹嗎？",
+            "請先確認授權。即使可以使用，也應加入自己的選型建議、在地支援與應用說明，讓頁面有獨立的價值。"
+          ],
+          [
+            "規格表用圖片可以嗎？",
+            "不建議。圖片中的文字較難搜尋、複製與在手機上閱讀，也不利於使用螢幕報讀軟體的訪客。"
+          ]
+        ]
+      },
+      "en": {
+        "title": "B2B Product Page SEO: Reach Spec-Driven Buyers",
+        "short": "B2B product page SEO",
+        "desc": "Is your product page one photo and a PDF? Learn what B2B buyers need: titles, spec tables, structured data, reseller content and a publishing checklist.",
+        "keywords": "B2B product page SEO,product page content,specification table,product structured data,reseller SEO,quote request",
+        "tags": [
+          "SEO",
+          "Product pages",
+          "B2B websites",
+          "Structured data",
+          "Specifications"
+        ],
+        "tldr": "B2B buyers search by model, specification and use. Say at the top whom the product suits and what it solves, show specifications as text, answer questions on selection, compatibility and quotes, and add local information the manufacturer does not have. Resellers above all should avoid copying the manufacturer's text.",
+        "read": 7,
+        "sections": [
+          {
+            "h": "How do B2B buyers search for products?",
+            "blocks": [
+              [
+                "p",
+                "A consumer may search for a good vacuum cleaner. Business searches are far more specific, and different people in one purchase type quite different words."
+              ],
+              [
+                "table",
+                [
+                  "Role and stage",
+                  "Possible search",
+                  "The page should answer"
+                ],
+                [
+                  [
+                    "User team, noticing a problem",
+                    "Old factory network equipment risk",
+                    "What this type of product solves"
+                  ],
+                  [
+                    "Engineer, comparing",
+                    "Model plus specification, size, compatibility",
+                    "Full specifications that can be copied"
+                  ],
+                  [
+                    "Purchasing, seeking quotes",
+                    "Model plus quote, reseller, lead time",
+                    "How to buy, warranty and contact"
+                  ],
+                  [
+                    "Manager, final check",
+                    "Brand plus reviews, cases, warranty",
+                    "Risk, support and track record"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "A page with a photo, three lines of adjectives and a PDF link answers none of them. Our [keyword research guide](/blog/b2b-keyword-research-guide/) explains how to collect these terms."
+              ]
+            ]
+          },
+          {
+            "h": "What does a complete product page contain?",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "One-sentence description",
+                    "Whom it suits, where it is used and what it solves, at the very top."
+                  ],
+                  [
+                    "Suitable and unsuitable cases",
+                    "Clear limits reduce poor enquiries and build trust."
+                  ],
+                  [
+                    "Main features and benefits",
+                    "Say what each specification means to the user."
+                  ],
+                  [
+                    "Full specification table",
+                    "As text rather than an image, with units and source."
+                  ],
+                  [
+                    "Help with selection",
+                    "Compare close models and say when to choose each."
+                  ],
+                  [
+                    "Installation, compatibility and maintenance",
+                    "Requirements, who installs it and how often it is updated."
+                  ],
+                  [
+                    "Buying information",
+                    "What to include in a request, response time, warranty and support."
+                  ],
+                  [
+                    "FAQ",
+                    "From questions sales and support really receive."
+                  ]
+                ]
+              ],
+              [
+                "note",
+                "A PDF alone is not enough",
+                "Search engines can find PDFs, but they are awkward on phones and lead nobody to a quote form. Put key content on the page and offer the PDF as an extra."
+              ]
+            ]
+          },
+          {
+            "h": "How do you write titles and descriptions?",
+            "blocks": [
+              [
+                "p",
+                "The title is the first text people see in results. Use brand and model, product type, then key difference, so that they know at once it is the right page."
+              ],
+              [
+                "table",
+                [
+                  "Weak",
+                  "Rewritten example"
+                ],
+                [
+                  [
+                    "Products | Company",
+                    "AB-200 Industrial Switch: 8 Ports, Wide Temp | Company"
+                  ],
+                  [
+                    "AB-200",
+                    "AB-200 Specs, Uses and Quotes | Company"
+                  ],
+                  [
+                    "Best switch, cheapest, number one",
+                    "AB-200 vs AB-300: Which Suits a Factory?"
+                  ]
+                ]
+              ],
+              [
+                "ul",
+                [
+                  "Make each title unique, with the full model people type",
+                  "Describe audience, key specification and next step, without piling up keywords",
+                  "Use one main heading that matches the title",
+                  "Use the model and short words in the address, not obscure codes"
+                ]
+              ],
+              [
+                "p",
+                "Search engines may not use your description, but clear text still improves the chance of being understood and clicked."
+              ]
+            ]
+          },
+          {
+            "h": "How do resellers avoid duplicating the manufacturer?",
+            "blocks": [
+              [
+                "p",
+                "If ten resellers paste the same introduction, a search engine has little reason to show yours. Specifications will match, so build the difference from what the manufacturer does not cover."
+              ],
+              [
+                "ul",
+                [
+                  "Local installation, training, repair and support",
+                  "Common uses and network conditions in Taiwan",
+                  "Problems and preparation in real deployments",
+                  "Comparison with other models you carry",
+                  "A list of what to prepare for a quote",
+                  "Local cases, with customer consent"
+                ]
+              ],
+              [
+                "p",
+                "State your role, such as authorised reseller, and link to official product data. Give the document version when quoting specifications so that nothing contradicts after an update."
+              ]
+            ]
+          },
+          {
+            "h": "What about structured data and images?",
+            "blocks": [
+              [
+                "p",
+                "Structured data helps search engines understand products, brands and breadcrumbs. B2B products often have no public price, so take care."
+              ],
+              [
+                "ul",
+                [
+                  "Mark up only what is visible on the page",
+                  "Without a public price, do not enter an invented figure or zero",
+                  "Never make up ratings or reviews, which breaks Google's structured data policies",
+                  "Check for errors with Google's Rich Results Test",
+                  "Put the model in image file names and describe the use in alternative text",
+                  "Compress images and show several angles, ports and dimensions"
+                ]
+              ],
+              [
+                "p",
+                "If Search Console reports missing price or review fields, first ask whether product markup suits the page. When data is lacking, keep correct markup such as company and breadcrumbs rather than adding false values."
+              ]
+            ]
+          },
+          {
+            "h": "What if there are many models, or one is discontinued?",
+            "blocks": [
+              [
+                "table",
+                [
+                  "Situation",
+                  "Suggested approach"
+                ],
+                [
+                  [
+                    "Only colour or length differs",
+                    "One page with a table of options"
+                  ],
+                  [
+                    "Clearly different specifications and uses",
+                    "Separate pages that compare each other"
+                  ],
+                  [
+                    "Temporarily unavailable",
+                    "Keep the page with expected supply and alternatives"
+                  ],
+                  [
+                    "Discontinued but still searched",
+                    "Keep it, mark it discontinued and link to the successor and support"
+                  ],
+                  [
+                    "Discontinued with a direct successor",
+                    "Consider a 301 redirect"
+                  ],
+                  [
+                    "Many addresses created by filters",
+                    "Control which are indexed to avoid masses of similar pages"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "Do not delete a page the moment a product ends. Owners of old models are often about to replace them, which makes them valuable prospects."
+              ]
+            ]
+          },
+          {
+            "h": "Checklist before publishing",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "The first two sentences say whom it suits and what it solves",
+                  "Specifications are a text table with units, source and date",
+                  "The title has the full model and is unique",
+                  "At least three items are not on the manufacturer's page",
+                  "Tables and the quote button work well on a phone",
+                  "Related articles, category pages and similar products link to it",
+                  "The quote form fills in the product name",
+                  "Structured data passes the test, with no invented price or review"
+                ]
+              ],
+              [
+                "p",
+                "Begin with the three products that bring most enquiries, then watch impressions, clicks and quotes for four to eight weeks. Improve the form with our [conversion guide](/blog/b2b-website-conversion/) and add links using our [internal linking guide](/blog/internal-linking-seo-guide/). For help, [contact us](/contact/)."
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "Can a page do well without a public price?",
+            "Yes. Explain what affects price, what to include in a request and when you reply. That meets buyers' needs without inventing a figure."
+          ],
+          [
+            "How long should a product page be?",
+            "There is no set length. Answer questions on selection, specifications, compatibility and buying. Simple products can be short, while complex equipment needs more."
+          ],
+          [
+            "Can we use the manufacturer's text?",
+            "Check permission first. Even then, add your own selection advice, local support and uses so that the page has value by itself."
+          ],
+          [
+            "Can the specification table be an image?",
+            "It is not advisable. Text in images is harder to search, copy and read on phones, and does not work well for people using screen readers."
+          ]
+        ]
+      },
+      "ja": {
+        "title": "BtoB製品ページのSEO：型番や仕様で探す買い手に見つけてもらう方法",
+        "short": "BtoB製品ページのSEO",
+        "desc": "写真1枚とPDFだけの製品ページになっていませんか。BtoBに必要な内容、タイトル、仕様表、構造化データ、代理店の独自情報、公開前の確認項目を解説します。",
+        "keywords": "製品ページ SEO,BtoB 製品ページ,仕様表,商品 構造化データ,販売代理店 SEO,見積依頼",
+        "tags": [
+          "SEO",
+          "製品ページ",
+          "BtoBサイト",
+          "構造化データ",
+          "仕様表"
+        ],
+        "tldr": "BtoBの買い手は型番、仕様、用途で検索します。冒頭で誰に向き何を解決するかを示し、仕様を文字の表で載せ、選び方、互換性、見積の流れに答えましょう。メーカーのページにない地域の情報も加えます。代理店は特に、メーカーの文章の丸写しを避けることが大切です。",
+        "read": 8,
+        "sections": [
+          {
+            "h": "BtoBの買い手はどう検索するか",
+            "blocks": [
+              [
+                "p",
+                "一般の消費者は「おすすめの掃除機」と検索しますが、企業の買い手はもっと具体的です。同じ購買でも、役割と段階によって入力する言葉はまったく異なります。"
+              ],
+              [
+                "table",
+                [
+                  "役割と段階",
+                  "検索の例",
+                  "ページが答えること"
+                ],
+                [
+                  [
+                    "利用部門：課題に気づいた",
+                    "工場 ネットワーク機器 老朽化 リスク",
+                    "この種の製品で何が解決するか"
+                  ],
+                  [
+                    "技術者：仕様を比べる",
+                    "型番と仕様、寸法、互換性",
+                    "コピーできる完全な仕様"
+                  ],
+                  [
+                    "購買：見積を取る",
+                    "型番と見積、代理店、納期",
+                    "購入方法、保証、連絡先"
+                  ],
+                  [
+                    "責任者：最終確認",
+                    "ブランドと評判、事例、保証",
+                    "リスク、支援体制、実績"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "写真1枚、形容詞が3行、PDFへのリンクだけでは、誰の疑問にも答えられません。検索語の集め方は[BtoBキーワード調査](/blog/b2b-keyword-research-guide/)をご覧ください。"
+              ]
+            ]
+          },
+          {
+            "h": "製品ページに必要な内容",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "一文の説明",
+                    "誰に向き、どこで使い、何を解決するか。最上部に置きます。"
+                  ],
+                  [
+                    "向く場合と向かない場合",
+                    "制約を示すと、合わない問い合わせが減り、信頼も高まります。"
+                  ],
+                  [
+                    "主な特長と利点",
+                    "各仕様が利用者にとって何を意味するか書きます。"
+                  ],
+                  [
+                    "完全な仕様表",
+                    "画像ではなく文字で、単位と出典を示します。"
+                  ],
+                  [
+                    "選び方の案内",
+                    "近い機種と比べ、どんなときに選ぶか説明します。"
+                  ],
+                  [
+                    "設置、互換性、保守",
+                    "必要な条件、設置する人、更新の頻度を書きます。"
+                  ],
+                  [
+                    "購入情報",
+                    "見積に必要な情報、返答の目安、保証と支援の範囲を示します。"
+                  ],
+                  [
+                    "よくある質問",
+                    "営業やサポートが実際に受けた質問からまとめます。"
+                  ]
+                ]
+              ],
+              [
+                "note",
+                "仕様はPDFだけでは不十分",
+                "PDFも検索に出ますが、スマートフォンでは読みにくく、見積にもつなげにくくなります。重要な内容はページに載せ、PDFは補足にしましょう。"
+              ]
+            ]
+          },
+          {
+            "h": "タイトルと説明文の書き方",
+            "blocks": [
+              [
+                "p",
+                "タイトルは検索結果で最初に見られる文字です。「ブランドと型番、製品の種類、重要な違い」の順にすると、探しているページだとすぐ分かります。"
+              ],
+              [
+                "table",
+                [
+                  "よくない例",
+                  "書き換え例"
+                ],
+                [
+                  [
+                    "製品紹介 | 会社名",
+                    "AB-200 産業用スイッチ：8ポート・広温度対応 | 会社名"
+                  ],
+                  [
+                    "AB-200",
+                    "AB-200の仕様・用途・見積 | 会社名"
+                  ],
+                  [
+                    "最高、最安、No.1のスイッチ",
+                    "AB-200とAB-300の比較：工場に向くのはどちら？"
+                  ]
+                ]
+              ],
+              [
+                "ul",
+                [
+                  "ページごとに異なるタイトルにし、入力される型番を正確に入れる",
+                  "説明文には対象、主な仕様、次の行動を書き、キーワードを詰め込まない",
+                  "主見出しは一つにし、タイトルと内容をそろえる",
+                  "URLは分かりにくい記号ではなく型番と短い英語にする"
+                ]
+              ],
+              [
+                "p",
+                "書いた説明文が必ず表示されるとは限りませんが、明確な文章は正しく理解され、クリックされる可能性を高めます。"
+              ]
+            ]
+          },
+          {
+            "h": "代理店がメーカーとの重複を避ける方法",
+            "blocks": [
+              [
+                "p",
+                "10社の代理店が同じ紹介文を載せれば、自社のページを表示する理由が見つかりにくくなります。仕様は同じで当然なので、メーカーが書いていない部分で違いを出しましょう。"
+              ],
+              [
+                "ul",
+                [
+                  "地域での設置、教育、修理、支援の方法",
+                  "台湾でよくある用途とネットワーク環境",
+                  "実際の導入で起きやすい問題と準備",
+                  "取り扱う他機種との比較",
+                  "見積に必要な情報の一覧",
+                  "顧客の同意を得た地域の事例"
+                ]
+              ],
+              [
+                "p",
+                "「正規販売代理店」などの立場を示し、公式の製品資料へリンクします。仕様を引用するときは文書の版も書き、機種の更新後に矛盾が出ないようにしましょう。"
+              ]
+            ]
+          },
+          {
+            "h": "構造化データと画像の注意点",
+            "blocks": [
+              [
+                "p",
+                "構造化データは、製品、ブランド、パンくずを検索エンジンに伝える助けになります。ただしBtoB製品は価格を公開しないことが多いため注意が必要です。"
+              ],
+              [
+                "ul",
+                [
+                  "ページ上で実際に見える内容だけを記述する",
+                  "価格を公開しない場合、架空の金額やゼロを入れない",
+                  "評価や口コミを作らない（Googleの構造化データのポリシーに反する）",
+                  "Googleのリッチリザルトテストで誤りを確認する",
+                  "画像のファイル名に型番を入れ、代替テキストで用途を説明する",
+                  "画像を圧縮し、複数の角度、端子、寸法を見せる"
+                ]
+              ],
+              [
+                "p",
+                "Search Consoleで価格や評価の不足が表示されたら、まず製品の記述がそのページに合うかを考えます。情報が足りないときは、偽の値を入れるより、会社やパンくずなど正しい記述だけを残す方が適切です。"
+              ]
+            ]
+          },
+          {
+            "h": "機種が多い場合や生産終了の場合",
+            "blocks": [
+              [
+                "table",
+                [
+                  "状況",
+                  "対応"
+                ],
+                [
+                  [
+                    "色や長さだけが違う",
+                    "一つのページに選択肢の表を載せる"
+                  ],
+                  [
+                    "仕様や用途が明らかに違う",
+                    "別々のページを作り、互いに比較する"
+                  ],
+                  [
+                    "一時的な欠品",
+                    "ページを残し、供給予定と代替品を示す"
+                  ],
+                  [
+                    "生産終了後も検索される",
+                    "残して終了を明記し、後継機と支援情報につなぐ"
+                  ],
+                  [
+                    "直接の後継機がある",
+                    "301転送を検討する"
+                  ],
+                  [
+                    "絞り込みで大量のURLができる",
+                    "登録対象を管理し、似たページの増加を防ぐ"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "生産終了と同時にページを消さないでください。旧機種の利用者は買い替えを考えていることが多く、価値の高い見込み客です。"
+              ]
+            ]
+          },
+          {
+            "h": "公開前のチェックリスト",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "最初の2文で、誰に向き何を解決するか分かる",
+                  "仕様は文字の表で、単位、出典、日付がある",
+                  "タイトルに正確な型番があり、他と重複しない",
+                  "メーカーのページにない情報が3つ以上ある",
+                  "スマートフォンで表を読め、見積ボタンを押せる",
+                  "関連記事、分類ページ、近い製品からリンクがある",
+                  "見積フォームに製品名が自動で入る",
+                  "構造化データが試験に通り、架空の価格や評価がない"
+                ]
+              ],
+              [
+                "p",
+                "問い合わせの多い3製品から始め、改善後は表示、クリック、見積を4〜8週間見ましょう。見積の流れは[サイトのコンバージョン改善](/blog/b2b-website-conversion/)、リンクは[内部リンクの作り方](/blog/internal-linking-seo-guide/)が参考になります。お手伝いが必要な場合は[お問い合わせ](/contact/)ください。"
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "価格を公開しなくてもSEOはできますか？",
+            "できます。価格を左右する要素、見積に必要な情報、返答の目安を説明すれば、架空の価格を載せなくても購買担当者の役に立ちます。"
+          ],
+          [
+            "文章の長さはどのくらい必要ですか？",
+            "決まった字数はありません。選び方、仕様、互換性、購入の疑問に答えられれば十分で、複雑な設備ほど詳しい説明が必要です。"
+          ],
+          [
+            "メーカーの紹介文を使ってもよいですか？",
+            "まず許可を確認します。使える場合も、選び方の助言、地域の支援、用途を加え、独自の価値を持たせましょう。"
+          ],
+          [
+            "仕様表は画像でもよいですか？",
+            "お勧めしません。画像の文字は検索、コピー、スマートフォンでの閲覧が難しく、画面読み上げソフトの利用者にも不便です。"
+          ]
+        ]
+      }
+    },
+    {
+      "slug": "founder-personal-brand-b2b",
+      "cat": "brand",
+      "topic": "marketing",
+      "related": [
+        "b2b-linkedin-brand-building",
+        "brand-storytelling-b2b",
+        "brand-voice-guidelines"
+      ],
+      "cover": "<circle class=\"cv-card\" cx=\"150\" cy=\"78\" r=\"32\"/><path class=\"cv-card\" d=\"M94 164C94 112 206 112 206 164Z\"/><path class=\"cv-ln\" d=\"M232 60H330V112H270L252 130V112H232Z\"/><path class=\"cv-mu\" d=\"M246 78H316M246 94H296\"/><circle class=\"cv-acc\" cx=\"150\" cy=\"140\" r=\"8\"/>",
+      "zh": {
+        "title": "B2B 創辦人要經營個人品牌嗎？定位、內容與時間分配",
+        "short": "創辦人個人品牌",
+        "desc": "客戶買的是信任，創辦人該不該站出來？本文說明適合的情況、主題選擇、每週兩小時做法、和公司品牌的分工，以及風險與界線。",
+        "keywords": "個人品牌,創辦人品牌,B2B 個人品牌,LinkedIn 經營,執行長品牌,思想領導,企業品牌",
+        "tags": [
+          "個人品牌",
+          "創辦人",
+          "LinkedIn",
+          "B2B 行銷",
+          "品牌策略"
+        ],
+        "tldr": "當成交仰賴信任與專業判斷時，創辦人出面說明觀點很有幫助。選一個和業務相關、自己真的有經驗的主題，每週投入兩小時穩定分享，並讓公司品牌承接詢問。不必展示私生活，也不要讓整間公司的形象只依賴一個人。",
+        "read": 8,
+        "sections": [
+          {
+            "h": "創辦人有必要經營個人品牌嗎？",
+            "blocks": [
+              [
+                "p",
+                "B2B 採購的風險高，買方會想知道這家公司背後是誰、是否真的懂這個領域。看到創辦人清楚說明問題與判斷，往往比看到企業形象廣告更容易建立信任。"
+              ],
+              [
+                "p",
+                "但這不是每個人都必須做的事。先用下列情況判斷。"
+              ],
+              [
+                "table",
+                [
+                  "適合投入",
+                  "可以先不做"
+                ],
+                [
+                  [
+                    "服務金額高，客戶重視專業判斷",
+                    "標準化商品，主要比較價格與交期"
+                  ],
+                  [
+                    "公司剛成立，知名度還不高",
+                    "創辦人準備在一年內離開或出售公司"
+                  ],
+                  [
+                    "創辦人本來就常和客戶討論問題",
+                    "完全沒有興趣，也抽不出固定時間"
+                  ],
+                  [
+                    "產業變化快，需要有人解釋",
+                    "公司有重大爭議正在處理"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "如果創辦人不適合，也可以由技術主管或資深顧問擔任。重點是讓客戶看見真正具有專業的人，而不是一定要由老闆出面。"
+              ]
+            ]
+          },
+          {
+            "h": "怎麼找到自己的主題？",
+            "blocks": [
+              [
+                "p",
+                "最常見的錯誤，是今天談管理、明天談投資、後天分享勵志語錄。看的人記不住你擅長什麼。請從三個圓圈的交集尋找主題。"
+              ],
+              [
+                "ul",
+                [
+                  "**你真的做過的事**：能說出細節、失敗與取捨",
+                  "**客戶正在煩惱的事**：業務每週都會被問到",
+                  "**公司能提供協助的事**：和提供的服務有自然的連結"
+                ]
+              ],
+              [
+                "p",
+                "用一句話測試：「大家遇到什麼問題時，會想到來問我？」例如「中小型工廠要更新設備，但是不能停工」。範圍小一點沒有關係，等大家記住之後再擴大。"
+              ],
+              [
+                "note",
+                "有觀點，才有辨識度",
+                "只轉貼新聞或重複大家都同意的話，很難留下印象。試著寫出你不同意的常見做法，並說明原因與適用條件。態度可以明確，但不要攻擊特定人士。"
+              ]
+            ]
+          },
+          {
+            "h": "可以分享哪些內容？",
+            "blocks": [
+              [
+                "table",
+                [
+                  "類型",
+                  "示範題目",
+                  "素材來源"
+                ],
+                [
+                  [
+                    "回答問題",
+                    "客戶最常問：設備還能用，為什麼要換？",
+                    "業務會議、客服信件"
+                  ],
+                  [
+                    "決策過程",
+                    "我們為什麼拒絕了一個大訂單",
+                    "實際經驗，去除可辨識資訊"
+                  ],
+                  [
+                    "失敗與修正",
+                    "第一次導入時，我們漏掉的三件事",
+                    "專案檢討"
+                  ],
+                  [
+                    "產業解讀",
+                    "新規定對三十人的公司代表什麼",
+                    "官方文件與自己的判斷"
+                  ],
+                  [
+                    "工具與清單",
+                    "評估供應商時，我會問的八個問題",
+                    "內部使用的表格"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "建議多數內容提供實用的知識，少部分談公司動態。如果每一篇的結尾都是產品介紹，讀者很快就會離開。如何把技術內容寫成故事，可以參考[B2B 品牌故事行銷](/blog/brand-storytelling-b2b/)。"
+              ]
+            ]
+          },
+          {
+            "h": "每週兩小時的做法",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "平時隨手記錄",
+                    "客戶問了好問題時，立刻用手機錄下三十秒的想法。"
+                  ],
+                  [
+                    "每週固定三十分鐘討論",
+                    "由行銷同仁提問，創辦人用說的回答，並錄音整理。"
+                  ],
+                  [
+                    "由同仁整理初稿",
+                    "保留原本的用詞與例子，不要改成公關稿。"
+                  ],
+                  [
+                    "創辦人修改二十分鐘",
+                    "確認事實與觀點，刪掉自己不會說的話。"
+                  ],
+                  [
+                    "發布並回覆留言",
+                    "每週一到兩篇，並由本人回覆有意義的提問。"
+                  ],
+                  [
+                    "每月重新利用",
+                    "把反應好的內容擴寫成文章、簡報或演講。"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "可以請同仁或 AI 協助整理，但觀點、經驗與最後確認必須來自本人。讀者遲早會在會議中見到你，如果文章和真人的想法完全不同，信任會立刻消失。"
+              ],
+              [
+                "p",
+                "平台不需要多。台灣 B2B 公司可以先選一個主要平台，持續三個月後再評估，選擇方式可以參考[LinkedIn 與 Facebook 的分工](/blog/b2b-linkedin-brand-building/)。"
+              ]
+            ]
+          },
+          {
+            "h": "個人品牌和公司品牌怎麼分工？",
+            "blocks": [
+              [
+                "table",
+                [
+                  "",
+                  "創辦人",
+                  "公司"
+                ],
+                [
+                  [
+                    "語氣",
+                    "第一人稱，有個人觀點",
+                    "代表團隊，較為一致"
+                  ],
+                  [
+                    "內容",
+                    "經驗、判斷、產業看法",
+                    "產品資訊、案例、公告與支援"
+                  ],
+                  [
+                    "目的",
+                    "建立信任與討論",
+                    "說明方案並承接詢問"
+                  ],
+                  [
+                    "帳號",
+                    "本人持有",
+                    "公司持有並管理"
+                  ]
+                ]
+              ],
+              [
+                "ul",
+                [
+                  "個人檔案清楚寫出職務，並連結到公司網站",
+                  "重要文章同時保留在公司部落格，不要只存在社群平台",
+                  "有人私訊詢問時，轉到固定的業務流程並留下紀錄",
+                  "核心訊息一致，表達方式可以不同"
+                ]
+              ],
+              [
+                "p",
+                "也請培養第二位、第三位能代表公司說明的人。當客戶只認得創辦人，每個專案都會要求他親自出席，公司就難以成長，未來交接也會更困難。"
+              ]
+            ]
+          },
+          {
+            "h": "有哪些風險與界線？",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "不公開客戶名稱、專案細節與未公布的消息，除非取得同意",
+                  "談到數據與法規時附上來源，並說明不是法律或投資建議",
+                  "避免評論競爭者的人格或散布未經證實的說法",
+                  "事先決定哪些私人事務不談，例如家庭、行蹤與住家",
+                  "啟用多因素驗證，並防範有人用你的照片與聲音冒充",
+                  "心情激動時先不要發文，隔天再看一次"
+                ]
+              ],
+              [
+                "p",
+                "公開影片與演講越多，被模仿的素材也越多。請同時告訴員工與客戶：不會透過社群私訊要求匯款或提供密碼。"
+              ],
+              [
+                "p",
+                "遇到批評時，先分辨是事實錯誤、不同意見或惡意攻擊。說錯了就更正，不同意見可以討論，惡意攻擊則不必回應每一則。"
+              ]
+            ]
+          },
+          {
+            "h": "怎麼知道有沒有效果？",
+            "blocks": [
+              [
+                "p",
+                "追蹤人數與按讚數容易查看，卻未必和生意有關。前三個月先看是否能穩定產出，之後再觀察下列訊號。"
+              ],
+              [
+                "ul",
+                [
+                  "會議中有人提到「我看過你的文章」",
+                  "目標客群的人開始追蹤、留言或私訊",
+                  "收到演講、訪談或合作邀請",
+                  "業務在洽談時會主動傳送這些內容",
+                  "搜尋創辦人或公司名稱的次數逐漸增加",
+                  "詢價表單的「從哪裡認識我們」出現相關答案"
+                ]
+              ],
+              [
+                "p",
+                "從這週開始，先寫下客戶最近問過的十個問題，選一個用三百字回答。如果想把創辦人的觀點整理成完整的內容計畫，歡迎[和我們聯絡](/contact/)。"
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "內向或不喜歡拍影片，也能經營個人品牌嗎？",
+            "可以。文字、圖表、專欄或小型討論會都適合。選擇能長期維持的形式，比追隨流行更重要。"
+          ],
+          [
+            "可以請別人代筆嗎？",
+            "可以協助整理與編輯，但經驗、觀點與最後確認應該來自本人，也要能親自回答相關問題。"
+          ],
+          [
+            "創辦人離開公司時怎麼辦？",
+            "事先約定公司內容與個人帳號的歸屬，並保留重要文章在公司網站，同時培養其他能代表公司發言的人。"
+          ],
+          [
+            "多久會看到成效？",
+            "通常需要數個月的穩定分享。可以先以三個月檢視習慣與回應，再以半年到一年觀察對業務的影響。"
+          ]
+        ]
+      },
+      "en": {
+        "title": "Should B2B Founders Build a Personal Brand?",
+        "short": "Founder personal brand",
+        "desc": "Buyers want trust, so should the founder be visible? See when it fits, how to choose a topic, a two-hour week, how to share roles and which limits to set.",
+        "keywords": "founder personal brand,B2B personal branding,CEO branding,LinkedIn for founders,thought leadership,corporate brand",
+        "tags": [
+          "Personal brand",
+          "Founders",
+          "LinkedIn",
+          "B2B marketing",
+          "Brand strategy"
+        ],
+        "tldr": "When sales depend on trust and expert judgement, a founder who explains their views helps. Choose one business-related topic you truly know, share steadily for about two hours a week and let the company brand handle enquiries. You need not show your private life, and the company should not rest on one person.",
+        "read": 7,
+        "sections": [
+          {
+            "h": "Do founders need a personal brand?",
+            "blocks": [
+              [
+                "p",
+                "B2B purchases carry risk, so buyers want to know who is behind a company and whether they really understand the field. A founder who explains problems and judgement clearly often builds trust better than corporate advertising."
+              ],
+              [
+                "p",
+                "It is not for everyone. Use this table to decide."
+              ],
+              [
+                "table",
+                [
+                  "Worth doing",
+                  "Can wait"
+                ],
+                [
+                  [
+                    "High-value services where judgement matters",
+                    "Standard goods compared on price and lead time"
+                  ],
+                  [
+                    "A young company few people know",
+                    "The founder plans to leave or sell within a year"
+                  ],
+                  [
+                    "The founder already discusses problems with customers",
+                    "No interest and no regular time"
+                  ],
+                  [
+                    "A fast-changing field that needs explaining",
+                    "The company is handling a serious dispute"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "A technical lead or senior consultant can take the role instead. What matters is that customers see someone with real expertise, not that it must be the boss."
+              ]
+            ]
+          },
+          {
+            "h": "How do you find your topic?",
+            "blocks": [
+              [
+                "p",
+                "The usual mistake is management today, investing tomorrow and quotations the day after. Nobody remembers what you are good at. Look where three circles meet."
+              ],
+              [
+                "ul",
+                [
+                  "**What you have really done:** you can describe details, failures and trade-offs",
+                  "**What worries customers:** sales hears it every week",
+                  "**What your company can help with:** a natural link to your services"
+                ]
+              ],
+              [
+                "p",
+                "Test it with one question: with which problem do people think of asking you? For example, \"replacing equipment in a small factory that cannot stop\". Narrow is fine. Widen it once people remember you."
+              ],
+              [
+                "note",
+                "A viewpoint makes you recognisable",
+                "Sharing news or repeating what everyone agrees on leaves little impression. Write about a common practice you disagree with, why and under which conditions. Be clear without attacking anyone."
+              ]
+            ]
+          },
+          {
+            "h": "What can you share?",
+            "blocks": [
+              [
+                "table",
+                [
+                  "Type",
+                  "Example title",
+                  "Source"
+                ],
+                [
+                  [
+                    "Answer a question",
+                    "\"It still works, so why replace it?\"",
+                    "Sales meetings, support mail"
+                  ],
+                  [
+                    "A decision",
+                    "Why we turned down a large order",
+                    "Real experience with identifying details removed"
+                  ],
+                  [
+                    "A failure and fix",
+                    "Three things we missed on our first deployment",
+                    "Project reviews"
+                  ],
+                  [
+                    "Industry reading",
+                    "What the new rule means for a company of thirty",
+                    "Official documents plus your judgement"
+                  ],
+                  [
+                    "Tool or checklist",
+                    "Eight questions I ask every supplier",
+                    "Internal forms"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "Most posts should offer practical knowledge, and only a few should be company news. If every one ends in a product pitch, readers leave. See our [B2B storytelling guide](/blog/brand-storytelling-b2b/) for turning technical material into stories."
+              ]
+            ]
+          },
+          {
+            "h": "A two-hour week",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "Capture ideas as they come",
+                    "When a customer asks a good question, record thirty seconds on your phone."
+                  ],
+                  [
+                    "Talk for thirty minutes a week",
+                    "A marketing colleague asks, you answer aloud, and it is recorded."
+                  ],
+                  [
+                    "A colleague drafts",
+                    "Keeping your words and examples, not turning them into a press release."
+                  ],
+                  [
+                    "Edit for twenty minutes",
+                    "Check facts and views, and delete anything you would not say."
+                  ],
+                  [
+                    "Publish and reply",
+                    "One or two posts a week, answering meaningful questions yourself."
+                  ],
+                  [
+                    "Reuse monthly",
+                    "Expand what worked into an article, slides or a talk."
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "Colleagues or AI can help with drafting, but views, experience and final approval must be yours. Readers will meet you one day, and trust disappears if the person and the posts do not match."
+              ],
+              [
+                "p",
+                "One main platform is enough. Keep going for three months before you judge. Our guide to [LinkedIn and Facebook](/blog/b2b-linkedin-brand-building/) helps you choose."
+              ]
+            ]
+          },
+          {
+            "h": "How do founder and company share the work?",
+            "blocks": [
+              [
+                "table",
+                [
+                  "",
+                  "Founder",
+                  "Company"
+                ],
+                [
+                  [
+                    "Voice",
+                    "First person with a viewpoint",
+                    "Speaks for the team, more consistent"
+                  ],
+                  [
+                    "Content",
+                    "Experience, judgement, industry views",
+                    "Products, cases, notices and support"
+                  ],
+                  [
+                    "Purpose",
+                    "Trust and discussion",
+                    "Explain solutions and handle enquiries"
+                  ],
+                  [
+                    "Account",
+                    "Owned by the person",
+                    "Owned and managed by the company"
+                  ]
+                ]
+              ],
+              [
+                "ul",
+                [
+                  "State your role in your profile and link to the company site",
+                  "Keep important articles on the company blog, not only on social media",
+                  "Move private enquiries into the normal sales process and record them",
+                  "Keep the core message the same even if the wording differs"
+                ]
+              ],
+              [
+                "p",
+                "Develop a second and third person who can speak for the company too. If customers know only the founder, they will want the founder at every meeting, which limits growth and makes a later handover harder."
+              ]
+            ]
+          },
+          {
+            "h": "Which risks and limits matter?",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "Do not reveal customer names, project details or unannounced news without consent",
+                  "Give sources for figures and rules, and say it is not legal or investment advice",
+                  "Do not comment on competitors' character or spread unconfirmed claims",
+                  "Decide in advance what stays private, such as family, whereabouts and home",
+                  "Turn on multi-factor authentication and watch for people using your photo or voice",
+                  "Do not post when upset; read it again the next day"
+                ]
+              ],
+              [
+                "p",
+                "The more videos and talks are public, the more material there is to imitate. Tell staff and customers that you will never ask for a transfer or password by private message."
+              ],
+              [
+                "p",
+                "When criticised, separate factual errors, different opinions and abuse. Correct errors, discuss opinions and do not answer every attack."
+              ]
+            ]
+          },
+          {
+            "h": "How do you know it works?",
+            "blocks": [
+              [
+                "p",
+                "Followers and likes are easy to see but may have little to do with business. For the first three months, check only that you can keep going. Then look for these signs."
+              ],
+              [
+                "ul",
+                [
+                  "People mention your posts in meetings",
+                  "Your target customers follow, comment or write to you",
+                  "You are invited to speak, be interviewed or work together",
+                  "Sales sends your posts during discussions",
+                  "Searches for you or the company rise",
+                  "\"How did you hear about us?\" brings related answers"
+                ]
+              ],
+              [
+                "p",
+                "This week, list ten questions customers have asked recently and answer one in about 200 words. To turn a founder's views into a full content plan, [contact us](/contact/)."
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "Can introverts or people who dislike video do this?",
+            "Yes. Text, charts, columns or small discussions all work. A format you can sustain matters more than a trend."
+          ],
+          [
+            "Can someone else write for me?",
+            "They can organise and edit, but experience, views and final approval should be yours, and you should be able to answer questions about them."
+          ],
+          [
+            "What if the founder leaves?",
+            "Agree in advance who owns company content and personal accounts, keep key articles on the company site and develop other spokespeople."
+          ],
+          [
+            "How long until it has an effect?",
+            "Usually several months of steady sharing. Review habits and response after three months, and business impact after six to twelve."
+          ]
+        ]
+      },
+      "ja": {
+        "title": "BtoBの創業者に個人ブランドは必要？テーマ、発信、時間の使い方",
+        "short": "創業者の個人ブランド",
+        "desc": "信頼が重視されるBtoBで、創業者は前に出るべきか。向いている場合、テーマの選び方、週2時間の進め方、会社との分担、リスクと線引きを解説します。",
+        "keywords": "個人ブランド,創業者 発信,経営者 ブランディング,BtoB 個人ブランド,LinkedIn 活用,ソートリーダーシップ,企業ブランド",
+        "tags": [
+          "個人ブランド",
+          "創業者",
+          "LinkedIn",
+          "BtoBマーケティング",
+          "ブランド戦略"
+        ],
+        "tldr": "受注が信頼と専門的な判断に左右される事業では、創業者が考えを説明することが役立ちます。事業に関わり、本当に経験のあるテーマを一つ選び、週2時間ほどで続け、問い合わせは会社が受け止めましょう。私生活を見せる必要はなく、会社の印象を一人に頼り切らないことも大切です。",
+        "read": 8,
+        "sections": [
+          {
+            "h": "創業者に個人ブランドは必要か",
+            "blocks": [
+              [
+                "p",
+                "BtoBの購買はリスクが大きいため、買い手は会社の背後に誰がいて、本当にその分野を理解しているかを知りたがります。創業者が課題と判断を明確に説明する方が、企業イメージの広告より信頼につながることも少なくありません。"
+              ],
+              [
+                "p",
+                "ただし、全員に必要なわけではありません。次の表で判断しましょう。"
+              ],
+              [
+                "table",
+                [
+                  "取り組む価値がある",
+                  "今はしなくてよい"
+                ],
+                [
+                  [
+                    "高額で、専門的な判断が重視されるサービス",
+                    "価格と納期で比べられる標準品"
+                  ],
+                  [
+                    "設立間もなく知名度が低い",
+                    "創業者が1年以内に退任や売却を予定している"
+                  ],
+                  [
+                    "普段から顧客と課題を話している",
+                    "関心がなく、決まった時間も取れない"
+                  ],
+                  [
+                    "変化が速く、解説する人が必要な業界",
+                    "会社が重大な争いに対応している"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "創業者が向いていなければ、技術責任者やベテランの担当者でも構いません。社長であることより、本当の専門家の姿が見えることが重要です。"
+              ]
+            ]
+          },
+          {
+            "h": "テーマの見つけ方",
+            "blocks": [
+              [
+                "p",
+                "今日は経営、明日は投資、明後日は名言では、何が得意な人か覚えてもらえません。次の3つが重なるところを探します。"
+              ],
+              [
+                "ul",
+                [
+                  "**本当に経験したこと**：細部、失敗、選択の理由を話せる",
+                  "**顧客が悩んでいること**：営業が毎週質問される",
+                  "**会社が手伝えること**：提供するサービスと自然につながる"
+                ]
+              ],
+              [
+                "p",
+                "「どんな問題のとき、自分に聞こうと思ってもらえるか」と問いかけます。例えば「止められない中小工場の設備更新」です。範囲は狭くてよく、覚えてもらってから広げましょう。"
+              ],
+              [
+                "note",
+                "意見があるから覚えられる",
+                "ニュースの転載や、誰もが賛成する話だけでは印象に残りません。よくある方法のうち賛成できないものを取り上げ、理由と条件を説明しましょう。立場は明確にしても、特定の人は攻撃しないことです。"
+              ]
+            ]
+          },
+          {
+            "h": "発信できる内容",
+            "blocks": [
+              [
+                "table",
+                [
+                  "種類",
+                  "題名の例",
+                  "素材"
+                ],
+                [
+                  [
+                    "質問に答える",
+                    "「まだ動くのに、なぜ交換するのですか」",
+                    "営業会議、問い合わせ"
+                  ],
+                  [
+                    "決断の過程",
+                    "大きな注文を断った理由",
+                    "特定できる情報を除いた実体験"
+                  ],
+                  [
+                    "失敗と改善",
+                    "最初の導入で見落とした3つのこと",
+                    "案件の振り返り"
+                  ],
+                  [
+                    "業界の読み解き",
+                    "新しい規制は30人の会社に何を意味するか",
+                    "公式文書と自分の判断"
+                  ],
+                  [
+                    "道具や一覧",
+                    "取引先を選ぶときに聞く8つの質問",
+                    "社内で使う書式"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "大半は実用的な知識にし、会社の話は一部にとどめます。毎回最後が製品紹介では、読者はすぐ離れます。技術を物語にする方法は[BtoBブランドストーリー](/blog/brand-storytelling-b2b/)をご覧ください。"
+              ]
+            ]
+          },
+          {
+            "h": "週2時間の進め方",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "思いついたら記録する",
+                    "よい質問を受けたら、その場で30秒、スマートフォンに録音します。"
+                  ],
+                  [
+                    "週30分話す",
+                    "マーケティング担当が質問し、創業者が口頭で答え、録音します。"
+                  ],
+                  [
+                    "担当者が下書きする",
+                    "言葉遣いや例を残し、広報文に変えません。"
+                  ],
+                  [
+                    "20分で直す",
+                    "事実と意見を確かめ、自分なら言わない表現を消します。"
+                  ],
+                  [
+                    "公開して返信する",
+                    "週1〜2本とし、意味のある質問には本人が答えます。"
+                  ],
+                  [
+                    "毎月再利用する",
+                    "反応のよかった内容を記事、資料、講演に広げます。"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "社員やAIに整理を手伝ってもらっても構いませんが、意見、経験、最終確認は本人が担います。読者はいずれ本人に会います。文章と人物が違いすぎれば、信頼はすぐに失われます。"
+              ],
+              [
+                "p",
+                "媒体は主なもの一つで十分です。3か月続けてから評価しましょう。選び方は[LinkedInとFacebookの使い分け](/blog/b2b-linkedin-brand-building/)が参考になります。"
+              ]
+            ]
+          },
+          {
+            "h": "会社ブランドとの分担",
+            "blocks": [
+              [
+                "table",
+                [
+                  "",
+                  "創業者",
+                  "会社"
+                ],
+                [
+                  [
+                    "語り方",
+                    "一人称で、個人の意見がある",
+                    "チームを代表し、より統一されている"
+                  ],
+                  [
+                    "内容",
+                    "経験、判断、業界の見方",
+                    "製品情報、事例、お知らせ、サポート"
+                  ],
+                  [
+                    "目的",
+                    "信頼と対話",
+                    "提案を説明し問い合わせを受ける"
+                  ],
+                  [
+                    "アカウント",
+                    "本人が所有",
+                    "会社が所有し管理"
+                  ]
+                ]
+              ],
+              [
+                "ul",
+                [
+                  "プロフィールに役職を書き、会社のサイトにリンクする",
+                  "重要な記事はSNSだけでなく会社のブログにも残す",
+                  "個別の問い合わせは通常の営業手順に移し、記録する",
+                  "中心のメッセージをそろえ、表現は変えてよい"
+                ]
+              ],
+              [
+                "p",
+                "会社を代表して話せる2人目、3人目も育てましょう。創業者しか知られていなければ、すべての案件で同席を求められ、会社の成長や将来の引き継ぎが難しくなります。"
+              ]
+            ]
+          },
+          {
+            "h": "リスクと線引き",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "同意なしに顧客名、案件の詳細、未発表の情報を出さない",
+                  "数値や規制には出典を付け、法律や投資の助言ではないと示す",
+                  "競合の人格を論じたり、未確認の話を広めたりしない",
+                  "家族、居場所、自宅など、話さない私事を決めておく",
+                  "多要素認証を設定し、写真や声を使ったなりすましに備える",
+                  "感情的なときは投稿せず、翌日に読み直す"
+                ]
+              ],
+              [
+                "p",
+                "動画や講演の公開が増えるほど、まねに使える素材も増えます。社員と顧客に「個別メッセージで送金やパスワードを求めることはない」と伝えておきましょう。"
+              ],
+              [
+                "p",
+                "批判を受けたら、事実の誤り、異なる意見、悪意ある攻撃を分けます。誤りは訂正し、意見は話し合い、攻撃のすべてに答える必要はありません。"
+              ]
+            ]
+          },
+          {
+            "h": "効果の確かめ方",
+            "blocks": [
+              [
+                "p",
+                "フォロワー数や「いいね」は見やすくても、事業に関係するとは限りません。最初の3か月は続けられるかを見て、その後に次の兆しを探します。"
+              ],
+              [
+                "ul",
+                [
+                  "商談で「記事を読みました」と言われる",
+                  "対象顧客がフォロー、コメント、連絡をしてくる",
+                  "講演、取材、協業の依頼が来る",
+                  "営業が商談でその内容を送る",
+                  "創業者や会社の名前での検索が増える",
+                  "「何で知りましたか」に関連する答えが出る"
+                ]
+              ],
+              [
+                "p",
+                "今週は、最近顧客から受けた質問を10個書き出し、一つに400字ほどで答えてみましょう。創業者の考えを内容の計画にまとめたい場合は[お問い合わせ](/contact/)ください。"
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "内向的な人や動画が苦手な人でもできますか？",
+            "できます。文章、図表、連載、小さな勉強会も適しています。流行より、続けられる形を選びましょう。"
+          ],
+          [
+            "代筆を頼んでもよいですか？",
+            "整理や編集は頼めますが、経験、意見、最終確認は本人が行い、質問にも自分で答えられる必要があります。"
+          ],
+          [
+            "創業者が会社を離れるときは？",
+            "会社の内容と個人アカウントの帰属を事前に決め、重要な記事を会社のサイトに残し、他の代表者も育てておきます。"
+          ],
+          [
+            "効果が出るまでの期間は？",
+            "通常は数か月の継続が必要です。3か月で習慣と反応を、半年から1年で事業への影響を確認しましょう。"
+          ]
+        ]
+      }
+    }
+  ]
+}
