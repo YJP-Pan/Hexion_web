@@ -1,0 +1,2507 @@
+{
+  "date": "2027-01-18",
+  "articles": [
+    {
+      "slug": "ai-meeting-recorder-privacy",
+      "cat": "security",
+      "topic": "security",
+      "related": [
+        "generative-ai-usage-policy",
+        "ai-vendor-security-questions",
+        "deepfake-payment-fraud-prevention"
+      ],
+      "cover": "<rect class=\"cv-card\" x=\"174\" y=\"36\" width=\"52\" height=\"82\" rx=\"26\"/><path class=\"cv-ln\" d=\"M156 94C156 150 244 150 244 94M200 136V160M176 160H224\"/><path class=\"cv-mu\" d=\"M187 60H213M187 74H213M187 88H213\"/><circle class=\"cv-acc\" cx=\"286\" cy=\"58\" r=\"12\"/><path class=\"cv-ln cv-dash\" d=\"M70 100H140M260 100H330\"/>",
+      "zh": {
+        "title": "會議可以用 AI 錄音做記錄嗎？告知同意、保存與資安重點",
+        "short": "AI 會議記錄資安",
+        "desc": "AI 會議記錄省時間，也可能把機密談話送到外部。本文整理告知同意、適合與不適合的會議、工具設定、保存期限與內部規則範本。",
+        "keywords": "AI 會議記錄,會議錄音,逐字稿,告知同意,個資保護,會議資安,AI 資安",
+        "tags": [
+          "AI 資安",
+          "會議記錄",
+          "個資保護",
+          "錄音同意",
+          "內部規範"
+        ],
+        "tldr": "可以使用，但要先讓所有參加者知道並同意，並避開人事、法律與高度機密的會議。由公司選定工具與帳號，關閉自動加入與公開分享，設定保存期限，並由人確認摘要之後再發送。錄下的內容要當成正式的敏感文件管理。",
+        "read": 8,
+        "sections": [
+          {
+            "h": "AI 會議記錄工具會處理哪些資料？",
+            "blocks": [
+              [
+                "p",
+                "這類工具通常會錄下聲音，轉成逐字稿，再產生摘要與待辦事項。表面上只是一份會議記錄，實際上留下的資料比傳統筆記多出很多。"
+              ],
+              [
+                "ul",
+                [
+                  "完整的錄音或錄影，包含閒聊與會議前後的對話",
+                  "每個人說了什麼的逐字稿，以及發言時間",
+                  "參加者姓名、電子郵件與行事曆資訊",
+                  "螢幕上分享的內容，視工具功能而定",
+                  "由 AI 推斷的摘要、結論，甚至情緒或參與程度"
+                ]
+              ],
+              [
+                "p",
+                "以前的會議記錄只寫下決議，現在則是把每一句未經修飾的話都保存下來。如果外洩，或在爭議中被提出，影響完全不同。這不代表不能使用，而是代表需要用管理正式文件的方式來管理它。"
+              ]
+            ]
+          },
+          {
+            "h": "需要先取得同意嗎？",
+            "blocks": [
+              [
+                "p",
+                "最安全的做法是一律事先告知，並取得所有參加者同意。各國對錄音的規定不同，有些地方要求所有參與者同意；聲音與可識別個人的內容也可能屬於個人資料。和國外客戶開會時，還要考慮對方所在地的規定。實際情況請由法務確認。"
+              ],
+              [
+                "table",
+                [
+                  "時間點",
+                  "應該做什麼"
+                ],
+                [
+                  [
+                    "寄送邀請時",
+                    "註明會使用哪個工具、用途、保存多久，以及可以拒絕"
+                  ],
+                  [
+                    "會議開始時",
+                    "口頭再說明一次，確認所有人同意後才啟動"
+                  ],
+                  [
+                    "有人中途加入",
+                    "重新告知，或確認畫面上有清楚的錄製提示"
+                  ],
+                  [
+                    "有人不同意",
+                    "不錄製，改由人員做筆記，不要求對方說明理由"
+                  ],
+                  [
+                    "會議結束",
+                    "停止錄製，並確認工具已經離開會議"
+                  ]
+                ]
+              ],
+              [
+                "note",
+                "可以直接使用的開場白",
+                "「為了方便整理，我想用 AI 工具錄音並產生摘要，只提供今天的與會者使用，三十天後刪除錄音。各位同意嗎？如果不方便，我們改用手寫記錄。」"
+              ],
+              [
+                "p",
+                "即使法律沒有要求，先問一聲也是基本的尊重。客戶事後才發現被錄音，傷害的是長期的信任。"
+              ]
+            ]
+          },
+          {
+            "h": "哪些會議不應該使用？",
+            "blocks": [
+              [
+                "table",
+                [
+                  "類型",
+                  "建議",
+                  "原因"
+                ],
+                [
+                  [
+                    "內部專案進度",
+                    "適合",
+                    "重複性高，摘要能節省時間"
+                  ],
+                  [
+                    "教育訓練",
+                    "適合",
+                    "方便日後複習，但仍要告知"
+                  ],
+                  [
+                    "一般客戶會議",
+                    "取得同意後使用",
+                    "可能涉及客戶的保密要求"
+                  ],
+                  [
+                    "徵才面試",
+                    "謹慎，先請法務與人資確認",
+                    "涉及個資與公平性問題"
+                  ],
+                  [
+                    "績效面談與申訴",
+                    "不建議",
+                    "內容敏感，會影響坦白程度"
+                  ],
+                  [
+                    "法律諮詢、併購與資安事件",
+                    "不使用，除非經專業人員核准",
+                    "可能影響保密義務或擴大外洩範圍"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "有一個簡單的判斷方式：如果這份逐字稿被寄給全公司，會不會造成問題？答案如果是會，就請改用人工記錄重點。"
+              ]
+            ]
+          },
+          {
+            "h": "選擇工具時要檢查什麼？",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "錄音與逐字稿是否會用於訓練模型，能否關閉",
+                  "資料存放在哪裡、保存多久、能否由管理員刪除",
+                  "是否支援公司帳號、多因素驗證與權限控管",
+                  "能否預設只有與會者可以查看",
+                  "是否會自動加入行事曆上的所有會議，能否關閉",
+                  "語音辨識對中文、台語夾雜或專有名詞的準確度",
+                  "離職員工帳號中的記錄如何移交或刪除"
+                ]
+              ],
+              [
+                "p",
+                "更完整的評估方式，可以參考[AI 供應商資安評估 15 題](/blog/ai-vendor-security-questions/)。"
+              ],
+              [
+                "p",
+                "特別留意「自動加入」這項功能。許多工具連接行事曆之後，會自己進入每一場會議，即使安裝的人沒有出席。這種情況經常讓其他公司的與會者感到錯愕，也可能錄下原本不應該錄的內容。"
+              ]
+            ]
+          },
+          {
+            "h": "建議的設定與保存規則",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "由公司統一開立帳號",
+                    "不使用個人免費帳號處理公事，離職時才能收回資料。"
+                  ],
+                  [
+                    "關閉自動加入",
+                    "改為每次由主持人手動啟動。"
+                  ],
+                  [
+                    "預設限制分享",
+                    "只提供給與會者，並關閉任何人都能開啟的公開連結。"
+                  ],
+                  [
+                    "錄音與摘要分開保存",
+                    "錄音在確認摘要後短期內刪除，例如三十天；摘要則依文件規定保存。"
+                  ],
+                  [
+                    "存放在公司的文件系統",
+                    "不要讓記錄長期散落在各個工具裡。"
+                  ],
+                  [
+                    "定期檢查",
+                    "每季確認分享連結、外掛授權與使用者名單。"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "保存期限不是越久越好。多保存一份不需要的錄音，就多一份外洩時需要處理的資料。"
+              ]
+            ]
+          },
+          {
+            "h": "摘要可以直接寄出嗎？",
+            "blocks": [
+              [
+                "p",
+                "不可以。AI 摘要讀起來通常很流暢，因此錯誤反而不容易被發現。它可能把討論中的想法寫成決議、把工作指派給錯的人，或漏掉「不」這個字。"
+              ],
+              [
+                "ul",
+                [
+                  "由主持人核對決議、負責人、日期與金額",
+                  "確認專有名詞、人名與產品型號",
+                  "刪除閒聊、對個人的評論與無關的敏感內容",
+                  "標示「由 AI 協助整理，已由某某確認」",
+                  "請與會者在期限內提出更正"
+                ]
+              ],
+              [
+                "p",
+                "對外寄送時，應該使用整理過的正式摘要，而不是附上完整逐字稿。逐字稿裡的口語、猜測與未定案的想法，很容易在日後被斷章取義。"
+              ]
+            ]
+          },
+          {
+            "h": "一頁內部規則範本",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "只能使用公司核准的工具與帳號",
+                  "錄製前必須告知，並取得所有人同意",
+                  "人事、法律、併購與資安事件的會議不得錄製",
+                  "主持人負責確認摘要，並在兩個工作天內發送",
+                  "錄音於三十天內刪除，例外須經主管同意",
+                  "不得將逐字稿貼到其他未核准的 AI 工具",
+                  "發現錯誤分享或外洩時，立即通知指定窗口"
+                ]
+              ],
+              [
+                "p",
+                "天數與會議類型請依公司的實際需求調整。這一頁可以直接附在[生成式 AI 使用規範](/blog/generative-ai-usage-policy/)之後，讓同仁只需要看一份文件。"
+              ],
+              [
+                "p",
+                "公開流傳的錄音與影片，也可能被用來模仿聲音，進行[深偽付款詐騙](/blog/deepfake-payment-fraud-prevention/)，這是限制分享範圍的另一個理由。如果需要協助訂定規則或檢查工具設定，歡迎[和我們聯絡](/contact/)。"
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "對方公司的 AI 工具自動加入會議，可以拒絕嗎？",
+            "可以。請禮貌地說明公司規定，請對方移除工具，或改用人工記錄。主持人也可以將它移出會議。"
+          ],
+          [
+            "只產生逐字稿、不保存錄音，也需要告知嗎？",
+            "建議一樣告知並取得同意。談話內容仍然被處理與保存，對參加者的影響相近。"
+          ],
+          [
+            "AI 會議記錄可以當成正式紀錄嗎？",
+            "經過人員確認並由與會者核對之後，才適合作為正式紀錄。未經確認的摘要可能有遺漏或錯誤。"
+          ],
+          [
+            "實體會議用手機錄音，再上傳到 AI 工具，也適用這些規則嗎？",
+            "適用。請先告知並取得同意，使用公司核准的工具，並刪除手機中的檔案。"
+          ]
+        ]
+      },
+      "en": {
+        "title": "AI Meeting Notes: Consent, Privacy and Security",
+        "short": "AI meeting notes and privacy",
+        "desc": "AI notetakers save time but can send private talks outside. Learn about consent, meetings to avoid, settings, retention and a one-page internal rule.",
+        "keywords": "AI meeting notes,AI notetaker privacy,meeting recording consent,transcription security,data protection,AI security",
+        "tags": [
+          "AI security",
+          "Meeting notes",
+          "Privacy",
+          "Recording consent",
+          "Internal policy"
+        ],
+        "tldr": "You can use AI notes if every participant knows and agrees, and if you avoid personnel, legal and highly confidential meetings. The company should choose the tool and accounts, switch off auto-join and public links, set a deletion date and have a person check each summary. Treat recordings as sensitive documents.",
+        "read": 7,
+        "sections": [
+          {
+            "h": "What data do these tools handle?",
+            "blocks": [
+              [
+                "p",
+                "Most record audio, turn it into a transcript and produce a summary with action items. It looks like ordinary minutes, but far more is kept than in handwritten notes."
+              ],
+              [
+                "ul",
+                [
+                  "Full audio or video, including small talk before and after",
+                  "A transcript of who said what and when",
+                  "Names, email addresses and calendar details",
+                  "Content shown on screen, depending on the tool",
+                  "Summaries and conclusions inferred by AI, sometimes even mood or participation"
+                ]
+              ],
+              [
+                "p",
+                "Traditional minutes record decisions. Now every unpolished sentence is stored, which matters a great deal if it leaks or is used in a dispute. That is no reason to avoid these tools, but it is a reason to manage the output like a formal document."
+              ]
+            ]
+          },
+          {
+            "h": "Do you need consent?",
+            "blocks": [
+              [
+                "p",
+                "The safest approach is always to give notice and obtain agreement from everyone. Recording rules differ by country, and some places require consent from all participants. Voices and identifiable content may also be personal data. With foreign clients, consider the rules where they are, and have counsel confirm."
+              ],
+              [
+                "table",
+                [
+                  "When",
+                  "What to do"
+                ],
+                [
+                  [
+                    "In the invitation",
+                    "Name the tool, purpose and retention, and say people may decline"
+                  ],
+                  [
+                    "At the start",
+                    "Explain again aloud and begin only after everyone agrees"
+                  ],
+                  [
+                    "Someone joins late",
+                    "Tell them, or make sure a clear recording notice is visible"
+                  ],
+                  [
+                    "Someone objects",
+                    "Do not record; take notes by hand and do not ask for a reason"
+                  ],
+                  [
+                    "At the end",
+                    "Stop recording and confirm that the tool has left"
+                  ]
+                ]
+              ],
+              [
+                "note",
+                "Words you can use",
+                "\"To help with notes, I'd like to use an AI tool to record and summarise. Only today's participants will see it, and the audio will be deleted after thirty days. Is that all right? If not, we'll take notes by hand.\""
+              ],
+              [
+                "p",
+                "Even where the law does not require it, asking is basic respect. A client who discovers a recording later may not trust you again."
+              ]
+            ]
+          },
+          {
+            "h": "Which meetings should you not record?",
+            "blocks": [
+              [
+                "table",
+                [
+                  "Type",
+                  "Advice",
+                  "Reason"
+                ],
+                [
+                  [
+                    "Internal project updates",
+                    "Suitable",
+                    "Repetitive, and summaries save time"
+                  ],
+                  [
+                    "Training",
+                    "Suitable",
+                    "Useful for review, with notice"
+                  ],
+                  [
+                    "Ordinary client meetings",
+                    "With consent",
+                    "The client may have confidentiality rules"
+                  ],
+                  [
+                    "Job interviews",
+                    "Care; check with legal and HR",
+                    "Personal data and fairness"
+                  ],
+                  [
+                    "Performance talks and complaints",
+                    "Not advised",
+                    "Sensitive, and people speak less openly"
+                  ],
+                  [
+                    "Legal advice, acquisitions, security incidents",
+                    "No, unless a professional approves",
+                    "May affect confidentiality or widen a leak"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "One simple test: would it cause trouble if this transcript were sent to the whole company? If so, write down the key points by hand."
+              ]
+            ]
+          },
+          {
+            "h": "What should you check in a tool?",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "Are recordings used for training, and can that be switched off?",
+                  "Where is data kept, for how long, and can administrators delete it?",
+                  "Are company accounts, multi-factor authentication and permissions supported?",
+                  "Can access default to participants only?",
+                  "Does it join every calendar meeting by itself, and can you stop that?",
+                  "How accurate is it with your languages, accents and technical terms?",
+                  "What happens to records when an employee leaves?"
+                ]
+              ],
+              [
+                "p",
+                "For a fuller review, use our [15 questions for AI vendors](/blog/ai-vendor-security-questions/)."
+              ],
+              [
+                "p",
+                "Look closely at auto-join. Once linked to a calendar, many tools enter every meeting, even if the person who installed them does not attend. That surprises people from other companies and may record what should never have been recorded."
+              ]
+            ]
+          },
+          {
+            "h": "Recommended settings and retention",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "Use company accounts",
+                    "No free personal accounts for work, so that data can be recovered when people leave."
+                  ],
+                  [
+                    "Turn off auto-join",
+                    "The host starts it by hand each time."
+                  ],
+                  [
+                    "Limit sharing by default",
+                    "Participants only, with public links disabled."
+                  ],
+                  [
+                    "Separate audio from summaries",
+                    "Delete audio soon after the summary is checked, for example within thirty days, and keep the summary under your document rules."
+                  ],
+                  [
+                    "Store in your own system",
+                    "Do not leave records scattered across tools."
+                  ],
+                  [
+                    "Check regularly",
+                    "Review links, add-on access and users every quarter."
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "Longer retention is not better. Every recording you do not need is one more item to deal with in a breach."
+              ]
+            ]
+          },
+          {
+            "h": "Can you send the summary straight away?",
+            "blocks": [
+              [
+                "p",
+                "No. AI summaries read smoothly, which makes errors harder to notice. They may turn an idea into a decision, give a task to the wrong person or drop the word \"not\"."
+              ],
+              [
+                "ul",
+                [
+                  "The host checks decisions, owners, dates and amounts",
+                  "Confirm technical terms, names and model numbers",
+                  "Remove small talk, remarks about people and unrelated sensitive content",
+                  "Mark it as prepared with AI and checked by a named person",
+                  "Give participants a deadline for corrections"
+                ]
+              ],
+              [
+                "p",
+                "Send outsiders the edited summary, not the full transcript. Guesses, casual speech and unfinished ideas are easily taken out of context later."
+              ]
+            ]
+          },
+          {
+            "h": "A one-page internal rule",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "Use only approved tools and accounts",
+                  "Give notice and get agreement from everyone before recording",
+                  "Do not record personnel, legal, acquisition or security incident meetings",
+                  "The host checks the summary and sends it within two working days",
+                  "Delete audio within thirty days unless a manager approves otherwise",
+                  "Do not paste transcripts into other unapproved AI tools",
+                  "Report wrong sharing or leaks to the named contact at once"
+                ]
+              ],
+              [
+                "p",
+                "Adjust days and meeting types to your needs. Attach this page to your [generative AI policy](/blog/generative-ai-usage-policy/) so that staff read only one document."
+              ],
+              [
+                "p",
+                "Recordings that circulate publicly can also be used to imitate voices for [deepfake payment fraud](/blog/deepfake-payment-fraud-prevention/), another reason to limit sharing. For help with rules or settings, [contact us](/contact/)."
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "Can we refuse another company's AI notetaker?",
+            "Yes. Politely explain your policy and ask them to remove it or take notes by hand. The host can also remove it from the meeting."
+          ],
+          [
+            "Is notice needed if only a transcript is kept?",
+            "We advise it. The conversation is still processed and stored, so the effect on participants is similar."
+          ],
+          [
+            "Can AI notes be the official record?",
+            "Only after a person has checked them and participants have confirmed. Unchecked summaries may contain gaps or errors."
+          ],
+          [
+            "Do these rules cover a phone recording uploaded to an AI tool?",
+            "Yes. Give notice, get consent, use an approved tool and delete the file from the phone."
+          ]
+        ]
+      },
+      "ja": {
+        "title": "会議をAIで録音してもよい？同意、保存、セキュリティの要点",
+        "short": "AI議事録とプライバシー",
+        "desc": "AI議事録は便利ですが、機密の会話が社外に渡るおそれもあります。同意の取り方、使うべきでない会議、設定、保存期間、社内ルールの例を解説します。",
+        "keywords": "AI議事録,会議 録音 同意,文字起こし セキュリティ,個人情報保護,会議 プライバシー,AIセキュリティ",
+        "tags": [
+          "AIセキュリティ",
+          "議事録",
+          "プライバシー",
+          "録音の同意",
+          "社内ルール"
+        ],
+        "tldr": "利用できますが、参加者全員に知らせて同意を得て、人事、法務、機密性の高い会議は避けます。会社がツールとアカウントを決め、自動参加と公開共有を止め、保存期間を設け、要約は人が確認してから送りましょう。録音は機密文書として管理します。",
+        "read": 8,
+        "sections": [
+          {
+            "h": "AI議事録ツールが扱うデータ",
+            "blocks": [
+              [
+                "p",
+                "多くのツールは音声を録音し、文字に起こし、要約とToDoを作ります。普通の議事録に見えても、手書きのメモよりはるかに多くの情報が残ります。"
+              ],
+              [
+                "ul",
+                [
+                  "雑談や会議前後の会話を含む録音・録画",
+                  "誰がいつ何を話したかの全文",
+                  "参加者の氏名、メールアドレス、予定の情報",
+                  "ツールによっては画面共有の内容",
+                  "AIが推測した要約や結論、場合によっては感情や参加度"
+                ]
+              ],
+              [
+                "p",
+                "従来の議事録は決定事項だけを書くものでしたが、今は推敲していない発言のすべてが残ります。漏えいや争いの際の影響は大きく変わります。使ってはいけないのではなく、正式な文書と同じように管理する必要があるということです。"
+              ]
+            ]
+          },
+          {
+            "h": "同意は必要か",
+            "blocks": [
+              [
+                "p",
+                "最も安全なのは、必ず事前に知らせ、全員の同意を得ることです。録音に関する規定は国によって異なり、全員の同意を求める地域もあります。声や個人を識別できる内容は個人情報に当たる場合もあります。海外の顧客との会議では相手の所在地の規定も考え、法務に確認しましょう。"
+              ],
+              [
+                "table",
+                [
+                  "時点",
+                  "すべきこと"
+                ],
+                [
+                  [
+                    "招待を送るとき",
+                    "ツール、目的、保存期間、断れることを書く"
+                  ],
+                  [
+                    "開始時",
+                    "口頭で改めて説明し、全員の同意後に始める"
+                  ],
+                  [
+                    "途中参加者がいるとき",
+                    "改めて伝えるか、録音中の表示が見えるか確認する"
+                  ],
+                  [
+                    "同意しない人がいるとき",
+                    "録音せず手書きにし、理由を求めない"
+                  ],
+                  [
+                    "終了時",
+                    "録音を止め、ツールが退出したことを確かめる"
+                  ]
+                ]
+              ],
+              [
+                "note",
+                "そのまま使える一言",
+                "「記録のため、AIツールで録音と要約を行いたいと思います。共有は本日の参加者だけとし、録音は30日後に削除します。よろしいでしょうか。難しければ手書きで記録します。」"
+              ],
+              [
+                "p",
+                "法律で求められていなくても、ひと言尋ねるのは基本的な礼儀です。後から録音に気づいた顧客は、長く不信感を持つかもしれません。"
+              ]
+            ]
+          },
+          {
+            "h": "使うべきでない会議",
+            "blocks": [
+              [
+                "table",
+                [
+                  "種類",
+                  "判断",
+                  "理由"
+                ],
+                [
+                  [
+                    "社内の進捗会議",
+                    "向いている",
+                    "定型的で、要約が時間の節約になる"
+                  ],
+                  [
+                    "研修",
+                    "向いている",
+                    "復習に便利（告知は必要）"
+                  ],
+                  [
+                    "通常の顧客との会議",
+                    "同意を得て使う",
+                    "顧客の守秘義務に関わることがある"
+                  ],
+                  [
+                    "採用面接",
+                    "慎重に。法務と人事に確認",
+                    "個人情報と公平性の問題がある"
+                  ],
+                  [
+                    "評価面談や苦情相談",
+                    "勧めない",
+                    "内容が機密で、率直に話しにくくなる"
+                  ],
+                  [
+                    "法律相談、買収、セキュリティ事故",
+                    "専門家の承認がなければ使わない",
+                    "守秘義務や漏えい範囲に影響し得る"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "簡単な判断方法があります。この文字起こしが全社員に送られたら困るでしょうか。困るなら、要点を手書きで残しましょう。"
+              ]
+            ]
+          },
+          {
+            "h": "ツール選びの確認点",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "録音が学習に使われるか、停止できるか",
+                  "保存場所と期間、管理者による削除の可否",
+                  "会社のアカウント、多要素認証、権限管理への対応",
+                  "初期設定で参加者だけが見られるようにできるか",
+                  "予定表のすべての会議に自動参加しないか、停止できるか",
+                  "使用する言語や専門用語をどの程度正確に認識するか",
+                  "退職者の記録をどう引き継ぎ、削除するか"
+                ]
+              ],
+              [
+                "p",
+                "より詳しい評価には[AIベンダーへの15の質問](/blog/ai-vendor-security-questions/)をお使いください。"
+              ],
+              [
+                "p",
+                "特に注意したいのは自動参加です。予定表と連携すると、導入した本人が欠席でも全会議に入るツールがあります。他社の参加者を驚かせ、録音すべきでない内容まで残すおそれがあります。"
+              ]
+            ]
+          },
+          {
+            "h": "推奨する設定と保存のルール",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "会社のアカウントを使う",
+                    "個人の無料アカウントを避け、退職時にデータを回収できるようにします。"
+                  ],
+                  [
+                    "自動参加を止める",
+                    "毎回、主催者が手動で開始します。"
+                  ],
+                  [
+                    "共有を初めから制限する",
+                    "参加者だけに限り、誰でも開ける公開リンクを無効にします。"
+                  ],
+                  [
+                    "録音と要約を分けて保存する",
+                    "要約の確認後、録音は30日以内などの短期間で削除し、要約は文書規定に従います。"
+                  ],
+                  [
+                    "自社の文書システムに保管する",
+                    "記録を各ツールに散らばらせません。"
+                  ],
+                  [
+                    "定期的に確認する",
+                    "四半期ごとに共有リンク、連携の許可、利用者を見直します。"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "長く残すほどよいわけではありません。不要な録音が増えるほど、漏えい時に対処すべきデータも増えます。"
+              ]
+            ]
+          },
+          {
+            "h": "要約をそのまま送ってよいか",
+            "blocks": [
+              [
+                "p",
+                "いけません。AIの要約は滑らかに読めるため、かえって誤りに気づきにくくなります。検討中の案を決定事項とする、担当者を取り違える、「〜しない」の否定を落とすといったことが起こります。"
+              ],
+              [
+                "ul",
+                [
+                  "主催者が決定事項、担当者、日付、金額を確認する",
+                  "専門用語、人名、型番を確かめる",
+                  "雑談、個人への評価、無関係な機密を削除する",
+                  "「AIで作成し、○○が確認済み」と記載する",
+                  "期限を決めて参加者に訂正を求める"
+                ]
+              ],
+              [
+                "p",
+                "社外には全文ではなく、整えた要約を送ります。口語、推測、未決定の案は、後で文脈から切り離されやすいからです。"
+              ]
+            ]
+          },
+          {
+            "h": "1ページの社内ルール例",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "承認されたツールとアカウントだけを使う",
+                  "録音前に知らせ、全員の同意を得る",
+                  "人事、法務、買収、セキュリティ事故の会議は録音しない",
+                  "主催者が要約を確認し、2営業日以内に送る",
+                  "録音は30日以内に削除し、例外は上長が承認する",
+                  "文字起こしを未承認の別のAIツールに貼り付けない",
+                  "誤共有や漏えいに気づいたら、すぐ指定の窓口に知らせる"
+                ]
+              ],
+              [
+                "p",
+                "日数や会議の種類は自社に合わせて変えてください。[生成AI利用ルール](/blog/generative-ai-usage-policy/)に添付すれば、社員が読む文書を一つにまとめられます。"
+              ],
+              [
+                "p",
+                "公開された録音や動画は、声をまねた[ディープフェイク送金詐欺](/blog/deepfake-payment-fraud-prevention/)に使われるおそれもあり、共有を限るもう一つの理由になります。ルール作りや設定の確認は[お問い合わせ](/contact/)からご相談ください。"
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "相手企業のAIツールが自動参加してきたら断れますか？",
+            "断れます。社内規定を丁寧に説明し、ツールを外すか手書きにしてもらいましょう。主催者が退出させることもできます。"
+          ],
+          [
+            "録音を残さず文字起こしだけでも告知は必要ですか？",
+            "同じように知らせ、同意を得ることを勧めます。会話が処理・保存される点は変わらないためです。"
+          ],
+          [
+            "AI議事録を正式な記録にできますか？",
+            "人が確認し、参加者も内容を確かめた後であれば適しています。未確認の要約には漏れや誤りがあり得ます。"
+          ],
+          [
+            "対面の会議をスマートフォンで録音し、AIに読み込ませる場合は？",
+            "同じルールを適用します。同意を得て承認済みのツールを使い、端末のファイルも削除しましょう。"
+          ]
+        ]
+      }
+    },
+    {
+      "slug": "write-content-ai-can-cite",
+      "cat": "digital",
+      "topic": "GEO",
+      "related": [
+        "generative-engine-optimization-brand",
+        "ai-visibility-self-check",
+        "b2b-content-marketing-strategy"
+      ],
+      "cover": "<rect class=\"cv-card\" x=\"66\" y=\"44\" width=\"120\" height=\"112\" rx=\"6\"/><path class=\"cv-mu\" d=\"M84 68H168M84 122H168M84 140H140\"/><rect class=\"cv-accs\" x=\"80\" y=\"82\" width=\"92\" height=\"26\" rx=\"3\"/><path class=\"cv-accl\" d=\"M86 95H164\"/><path class=\"cv-ln\" d=\"M196 95H232M222 85L232 95L222 105\"/><rect class=\"cv-card\" x=\"244\" y=\"56\" width=\"98\" height=\"78\" rx=\"12\"/><path class=\"cv-ln\" d=\"M270 134L264 156L292 134\"/><path class=\"cv-ln cv-thick\" d=\"M272 86V100M282 86V100\"/><path class=\"cv-mu\" d=\"M296 88H326M296 102H318\"/>",
+      "zh": {
+        "title": "怎麼寫出 AI 會引用的內容？GEO 寫作的 8 個原則與範例",
+        "short": "AI 會引用的內容寫法",
+        "desc": "想讓 ChatGPT、Gemini 等 AI 搜尋引用你的文章？本文說明先答後述、獨立段落、明確主詞、標示來源等 8 個寫作原則，附改寫前後對照。",
+        "keywords": "GEO 寫作,AI 引用,生成式引擎優化,AI 搜尋,內容優化,FAQ 寫法,AI 摘要",
+        "tags": [
+          "GEO",
+          "AI 搜尋",
+          "內容寫作",
+          "FAQ",
+          "內容優化"
+        ],
+        "tldr": "AI 搜尋傾向使用容易擷取、意思完整而且可以查證的段落。每一節先用兩三句直接回答標題的問題，寫清楚主詞、條件與適用範圍，數據附上來源，並加入自己的實務經驗。沒有任何寫法能確保被引用，但這些做法對讀者同樣有幫助。",
+        "read": 8,
+        "sections": [
+          {
+            "h": "AI 搜尋是怎麼使用網頁內容的？",
+            "blocks": [
+              [
+                "p",
+                "當使用者在具有搜尋功能的 AI 工具中提問時，系統通常會先尋找相關網頁，取出其中的片段，再整理成一段回答，並可能附上來源連結。也就是說，它使用的往往不是整篇文章，而是其中一兩個段落。"
+              ],
+              [
+                "p",
+                "這帶來一個重要的寫作觀念：每個段落都可能被單獨拿出來閱讀。如果一段話必須看過前面三段才懂，被取用時就會變得意思不清，也比較不容易被選上。"
+              ],
+              [
+                "p",
+                "各家工具的做法不同，也經常調整，而且沒有公開完整的選擇方式。以下原則來自一個比較穩定的基礎：內容要能被找到、被理解、被信任。基本觀念可以先參考[GEO 生成式引擎優化](/blog/generative-engine-optimization-brand/)。"
+              ]
+            ]
+          },
+          {
+            "h": "原則 1 到 3：讓答案容易被找到",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "先回答，再說明",
+                    "標題提出問題之後，第一段就用兩三句給出結論，背景與細節放在後面。"
+                  ],
+                  [
+                    "標題寫成真正的問題",
+                    "用「防火牆多久要更換？」取代「更換週期說明」，貼近使用者實際的問法。"
+                  ],
+                  [
+                    "一段只談一件事",
+                    "把定義、步驟與例外分開，讓每一段都有清楚的主題。"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "先回答的寫法常讓人擔心：「答案都說完了，還有人會往下讀嗎？」對 B2B 買方來說，正好相反。看到清楚的答案，才會相信這篇文章值得花時間，而細節、比較與判斷方法，才是他們真正需要點進來閱讀的內容。"
+              ]
+            ]
+          },
+          {
+            "h": "原則 4 到 6：讓段落能獨立存在",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "寫清楚主詞",
+                    "避免連續使用「它」、「這個」與「上述」。段落被單獨取出時，讀者仍要知道在談什麼。"
+                  ],
+                  [
+                    "說明條件與範圍",
+                    "寫出適用的對象、規模、地區或時間，不要把個別情況說成通則。"
+                  ],
+                  [
+                    "用結構呈現比較與步驟",
+                    "比較使用表格，步驟使用編號清單，並讓每一列都有完整的意思。"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "以下是改寫前後的對照，內容為示範。"
+              ],
+              [
+                "table",
+                [
+                  "改寫前",
+                  "改寫後"
+                ],
+                [
+                  [
+                    "它通常比較適合小公司，因為比較簡單。",
+                    "整合式威脅管理設備（UTM）通常適合沒有專職資安人員的小型公司，因為多種防護功能可以在同一個介面管理。"
+                  ],
+                  [
+                    "如上所述，建議定期做。",
+                    "中小企業建議至少每季測試一次備份還原，並記錄花費的時間。"
+                  ],
+                  [
+                    "我們的方案能大幅提升效率。",
+                    "導入單一登入之後，員工不必分別記住各個系統的密碼，資訊人員也能在一處停用離職帳號。"
+                  ]
+                ]
+              ],
+              [
+                "note",
+                "朗讀測試",
+                "把任何一段複製到空白文件，請沒有看過文章的同事閱讀。如果他問「這是在說什麼？」，就代表缺少主詞或條件。"
+              ]
+            ]
+          },
+          {
+            "h": "原則 7 到 8：讓內容值得信任",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "數據與說法附上來源",
+                    "寫出是哪個機構、哪一年的資料，並盡量引用原始出處，而不是轉述的文章。"
+                  ],
+                  [
+                    "加入別人沒有的內容",
+                    "實務經驗、判斷標準、常見錯誤、自製的檢查表，或經同意公開的案例。"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "第八項最重要，也最難模仿。如果一篇文章只是把其他網站的內容重新排列，AI 沒有理由特別引用你。請問自己：讀者能從這篇文章得到什麼，是在前十個搜尋結果裡找不到的？"
+              ],
+              [
+                "ul",
+                [
+                  "業務最常被問到的三個問題，以及你實際的回答",
+                  "客戶選錯產品時，最常見的原因",
+                  "你會建議客戶「不要買」的情況",
+                  "依照步驟執行時，現場常遇到的障礙"
+                ]
+              ],
+              [
+                "p",
+                "同時請保持誠實。捏造數據或案例，一旦被查證出來，失去的是整個網站的可信度。"
+              ]
+            ]
+          },
+          {
+            "h": "FAQ 該怎麼寫？",
+            "blocks": [
+              [
+                "p",
+                "常見問題的格式天生就適合被擷取，前提是問題真實，而且答案完整。"
+              ],
+              [
+                "ul",
+                [
+                  "問題使用客戶的原話，可以從客服信件與 Search Console 尋找",
+                  "答案控制在一到三句，第一句就直接回答",
+                  "每個答案都能單獨看懂，不寫「請見上文」",
+                  "不要把推銷文字包裝成問題，例如「為什麼我們是最佳選擇？」",
+                  "每頁放四到六題即可，不要為了數量重複相同的內容"
+                ]
+              ],
+              [
+                "p",
+                "可以為 FAQ 加上結構化資料，幫助機器理解內容，但它必須和頁面上看得到的文字一致。它不會讓搜尋引擎一定顯示特殊版位，也無法彌補空洞的答案。"
+              ]
+            ]
+          },
+          {
+            "h": "文字之外的必要條件",
+            "blocks": [
+              [
+                "table",
+                [
+                  "項目",
+                  "為什麼重要",
+                  "怎麼檢查"
+                ],
+                [
+                  [
+                    "頁面可以被抓取",
+                    "無法讀取就不可能被引用",
+                    "檢查 robots.txt 與伺服器是否封鎖相關爬蟲"
+                  ],
+                  [
+                    "主要內容不依賴腳本載入",
+                    "部分系統不會執行完整的程式碼",
+                    "關閉 JavaScript，看看文字是否仍然存在"
+                  ],
+                  [
+                    "作者與公司資訊清楚",
+                    "協助判斷內容由誰負責",
+                    "文章與關於頁標示名稱、專業與聯絡方式"
+                  ],
+                  [
+                    "標示發布與更新日期",
+                    "讀者與系統都需要判斷是否過時",
+                    "實際修改內容時才更新日期"
+                  ],
+                  [
+                    "各平台資訊一致",
+                    "減少對公司的誤解",
+                    "比對官網、商家檔案與社群簡介"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "是否允許 AI 爬蟲讀取內容，是一項商業決定。封鎖可以減少內容被使用，但也可能降低在相關工具中出現的機會，請依內容性質分別考量。"
+              ]
+            ]
+          },
+          {
+            "h": "怎麼改寫現有的文章？",
+            "blocks": [
+              [
+                "p",
+                "不需要全部重寫。先選出五篇和業務最相關、而且已經有曝光的文章，每篇花一小時調整。"
+              ],
+              [
+                "ul",
+                [
+                  "在開頭加上兩三句重點摘要",
+                  "把每個標題改成具體的問題，並在第一段直接回答",
+                  "補上不清楚的主詞、條件與單位",
+                  "為每個數據加上來源，找不到來源就刪除",
+                  "加入至少一項自己的經驗或判斷標準",
+                  "更新過時的內容與日期"
+                ]
+              ],
+              [
+                "p",
+                "修改後每月用固定的問題詢問幾種 AI 工具，記錄是否提到你、內容是否正確。答案每次可能不同，因此要看長期趨勢，方法可以參考[AI 能見度自我檢查](/blog/ai-visibility-self-check/)。需要協助規劃內容時，歡迎[和我們聯絡](/contact/)。"
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "GEO 寫作和 SEO 寫作有什麼不同？",
+            "兩者的基礎大致相同：回答需求、結構清楚、值得信任。GEO 更強調每個段落能單獨理解，以及事實與來源明確。"
+          ],
+          [
+            "文章越長，越容易被 AI 引用嗎？",
+            "不一定。能完整回答問題的清楚段落，比刻意拉長的文章更有用。長度應該由問題的複雜程度決定。"
+          ],
+          [
+            "用 AI 寫的文章，還會被 AI 引用嗎？",
+            "關鍵在內容是否正確、有用與獨特，而不是用什麼工具撰寫。未經查證或只重複常見說法的內容，較難凸顯價值。"
+          ],
+          [
+            "怎麼知道有沒有被 AI 引用？",
+            "可以定期用固定問題測試，並在網站分析中查看來自 AI 工具的流量。並非所有引用都會帶來點擊，因此兩者要一起看。"
+          ]
+        ]
+      },
+      "en": {
+        "title": "How to Write Content AI Can Cite: 8 GEO Rules",
+        "short": "Writing content AI can cite",
+        "desc": "Want ChatGPT, Gemini and other AI search tools to cite you? Use eight writing rules with before-and-after examples, FAQ tips and a plan for old articles.",
+        "keywords": "GEO writing,AI citations,generative engine optimization,AI search,content optimization,FAQ writing",
+        "tags": [
+          "GEO",
+          "AI search",
+          "Content writing",
+          "FAQ",
+          "Content optimisation"
+        ],
+        "tldr": "AI search tends to use passages that are easy to extract, complete in themselves and possible to verify. Answer each heading in the first two or three sentences, name the subject and conditions, cite sources for figures and add your own experience. Nothing ensures a citation, but these habits help readers too.",
+        "read": 7,
+        "sections": [
+          {
+            "h": "How does AI search use web pages?",
+            "blocks": [
+              [
+                "p",
+                "When someone asks an AI tool with search, it usually finds relevant pages, takes passages from them and writes an answer, sometimes with links. What it uses is often one or two paragraphs rather than the whole article."
+              ],
+              [
+                "p",
+                "So any paragraph may be read by itself. If it makes sense only after the three before it, it becomes unclear when extracted and is less likely to be chosen."
+              ],
+              [
+                "p",
+                "Tools work differently, change often and do not publish exactly how they choose. The rules below rest on a steadier base: content must be found, understood and trusted. For the basics, read our introduction to [generative engine optimization](/blog/generative-engine-optimization-brand/)."
+              ]
+            ]
+          },
+          {
+            "h": "Rules 1 to 3: make the answer easy to find",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "Answer first, explain later",
+                    "Give the conclusion in two or three sentences right after the heading, then background and detail."
+                  ],
+                  [
+                    "Use real questions as headings",
+                    "\"How often should you replace a firewall?\" is closer to how people ask than \"Replacement cycle\"."
+                  ],
+                  [
+                    "Keep one idea per paragraph",
+                    "Separate definitions, steps and exceptions."
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "Writers worry that nobody will read on once they have the answer. With B2B buyers the opposite is true. A clear answer convinces them that the article deserves their time, and details, comparisons and ways to judge are what they come to read."
+              ]
+            ]
+          },
+          {
+            "h": "Rules 4 to 6: make paragraphs stand alone",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "Name the subject",
+                    "Avoid strings of \"it\", \"this\" and \"the above\", so that an extracted passage still makes sense."
+                  ],
+                  [
+                    "State conditions and scope",
+                    "Say which customers, sizes, regions or dates apply, and do not present one case as a rule."
+                  ],
+                  [
+                    "Use structure for comparisons and steps",
+                    "Tables for comparison and numbered lists for steps, with each row complete in itself."
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "These before-and-after examples are illustrations."
+              ],
+              [
+                "table",
+                [
+                  "Before",
+                  "After"
+                ],
+                [
+                  [
+                    "It is usually better for small companies because it is simpler.",
+                    "A unified threat management (UTM) appliance usually suits small companies without security staff, because several protections are managed in one console."
+                  ],
+                  [
+                    "As mentioned, do this regularly.",
+                    "Smaller companies should test restoring from backup at least once a quarter and record how long it takes."
+                  ],
+                  [
+                    "Our solution greatly improves efficiency.",
+                    "With single sign-on, staff need not remember a password for each system, and IT can disable a leaver's access in one place."
+                  ]
+                ]
+              ],
+              [
+                "note",
+                "The copy test",
+                "Paste any paragraph into an empty document and show it to a colleague who has not read the article. If they ask what it is about, a subject or condition is missing."
+              ]
+            ]
+          },
+          {
+            "h": "Rules 7 and 8: make content worth trusting",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "Give sources for figures and claims",
+                    "Name the organisation and year, and cite the original rather than an article about it."
+                  ],
+                  [
+                    "Add what nobody else has",
+                    "Practical experience, criteria, common mistakes, your own checklist or a case shared with permission."
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "The eighth matters most and is hardest to copy. If your article only rearranges other sites, there is no reason to cite you. What can readers learn here that the first ten search results do not offer?"
+              ],
+              [
+                "ul",
+                [
+                  "The three questions sales hears most, and how you really answer",
+                  "The usual reason customers choose the wrong product",
+                  "When you would advise a customer not to buy",
+                  "Obstacles that come up when people follow the steps"
+                ]
+              ],
+              [
+                "p",
+                "Stay honest as well. If an invented figure or case is discovered, the whole site loses credibility."
+              ]
+            ]
+          },
+          {
+            "h": "How should you write an FAQ?",
+            "blocks": [
+              [
+                "p",
+                "The format suits extraction by nature, provided questions are real and answers complete."
+              ],
+              [
+                "ul",
+                [
+                  "Use customers' own words from support mail and Search Console",
+                  "Answer in one to three sentences, beginning with the answer",
+                  "Make each understandable alone, with no \"see above\"",
+                  "Do not dress up advertising as a question, such as \"Why are we the best choice?\"",
+                  "Four to six per page is enough; do not repeat yourself for volume"
+                ]
+              ],
+              [
+                "p",
+                "Structured data can help machines understand an FAQ, but it must match the visible text. It does not oblige search engines to show a special result and cannot rescue an empty answer."
+              ]
+            ]
+          },
+          {
+            "h": "What else is needed besides words?",
+            "blocks": [
+              [
+                "table",
+                [
+                  "Item",
+                  "Why",
+                  "How to check"
+                ],
+                [
+                  [
+                    "Pages can be crawled",
+                    "What cannot be read cannot be cited",
+                    "See whether robots.txt or the server blocks relevant crawlers"
+                  ],
+                  [
+                    "Main content does not depend on scripts",
+                    "Some systems do not run them fully",
+                    "Turn off JavaScript and look for the text"
+                  ],
+                  [
+                    "Author and company are clear",
+                    "Shows who is responsible",
+                    "Give name, expertise and contact on articles and the About page"
+                  ],
+                  [
+                    "Publication and update dates",
+                    "Readers and systems judge freshness",
+                    "Change the date only when content really changes"
+                  ],
+                  [
+                    "Consistent information everywhere",
+                    "Reduces misunderstanding",
+                    "Compare website, business profile and social pages"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "Whether to let AI crawlers read your content is a business decision. Blocking limits its use but may also reduce your presence in those tools, so decide by type of content."
+              ]
+            ]
+          },
+          {
+            "h": "How do you improve existing articles?",
+            "blocks": [
+              [
+                "p",
+                "You need not rewrite everything. Pick five that matter to the business and already get impressions, and spend an hour on each."
+              ],
+              [
+                "ul",
+                [
+                  "Add a two- or three-sentence summary at the top",
+                  "Turn headings into specific questions and answer at once",
+                  "Fill in unclear subjects, conditions and units",
+                  "Give every figure a source, or delete it",
+                  "Add at least one piece of your own experience or judgement",
+                  "Update old content and the date"
+                ]
+              ],
+              [
+                "p",
+                "Then ask several AI tools the same set of questions each month, and note whether you appear and whether the facts are right. Answers vary, so follow the long-term trend using our [AI visibility check](/blog/ai-visibility-self-check/). For help planning content, [contact us](/contact/)."
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "How does GEO writing differ from SEO writing?",
+            "The foundations are much the same: meet a need, be clear and be trustworthy. GEO puts more weight on self-contained paragraphs and explicit facts and sources."
+          ],
+          [
+            "Are longer articles cited more?",
+            "Not necessarily. A clear passage that fully answers a question is more useful than a padded article. Let complexity decide length."
+          ],
+          [
+            "Can AI-written articles be cited by AI?",
+            "What matters is whether content is correct, useful and distinctive, not the tool used. Unchecked or repetitive content has little to offer."
+          ],
+          [
+            "How do I know whether AI cites us?",
+            "Test a fixed set of questions regularly and look for visits from AI tools in analytics. Not every citation brings a click, so use both."
+          ]
+        ]
+      },
+      "ja": {
+        "title": "AIに引用される文章の書き方：GEOライティング8つの原則と例",
+        "short": "AIに引用される書き方",
+        "desc": "ChatGPTやGeminiなどのAI検索に引用されやすい文章とは。結論を先に書く、段落を独立させる、出典を示すなど8つの原則を、書き換え例とともに解説します。",
+        "keywords": "GEO ライティング,AI 引用,生成エンジン最適化,AI検索,コンテンツ最適化,FAQ 書き方",
+        "tags": [
+          "GEO",
+          "AI検索",
+          "ライティング",
+          "FAQ",
+          "コンテンツ最適化"
+        ],
+        "tldr": "AI検索は、取り出しやすく、それだけで意味が通り、確かめられる段落を使う傾向があります。見出しの問いに最初の2〜3文で答え、主語と条件を書き、数値に出典を付け、自社の経験を加えましょう。必ず引用される書き方はありませんが、読者にも役立つ方法です。",
+        "read": 8,
+        "sections": [
+          {
+            "h": "AI検索はWebページをどう使うか",
+            "blocks": [
+              [
+                "p",
+                "検索機能を持つAIに質問すると、多くの場合、関連ページを探し、一部を取り出して回答にまとめ、リンクを添えることもあります。使われるのは記事全体ではなく、1〜2段落であることが少なくありません。"
+              ],
+              [
+                "p",
+                "つまり、どの段落も単独で読まれる可能性があります。前の3段落を読まないと分からない文章は、取り出されたときに意味が曖昧になり、選ばれにくくなります。"
+              ],
+              [
+                "p",
+                "仕組みはツールによって異なり、頻繁に変わり、選び方のすべては公開されていません。次の原則は、見つけられ、理解され、信頼されるという、より変わりにくい土台に基づいています。基本は[GEOの解説](/blog/generative-engine-optimization-brand/)をご覧ください。"
+              ]
+            ]
+          },
+          {
+            "h": "原則1〜3：答えを見つけやすくする",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "先に答え、後で説明する",
+                    "見出しの直後の2〜3文で結論を示し、背景や詳細は後に回します。"
+                  ],
+                  [
+                    "見出しを実際の質問にする",
+                    "「更新周期について」より「ファイアウォールは何年ごとに交換すべきか」の方が、利用者の聞き方に近くなります。"
+                  ],
+                  [
+                    "一段落に一つの内容",
+                    "定義、手順、例外を分け、主題を明確にします。"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "「答えを先に書くと読まれなくなるのでは」と心配されますが、BtoBの買い手はむしろ逆です。明確な答えがあるからこそ読む価値を感じ、詳細、比較、判断方法を知るために読み進めます。"
+              ]
+            ]
+          },
+          {
+            "h": "原則4〜6：段落だけで意味が通るようにする",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "主語を書く",
+                    "「それ」「これ」「上記」を続けず、取り出されても何の話か分かるようにします。"
+                  ],
+                  [
+                    "条件と範囲を示す",
+                    "対象、規模、地域、時期を書き、個別の例を一般論にしません。"
+                  ],
+                  [
+                    "比較と手順は構造で見せる",
+                    "比較は表、手順は番号付きの一覧にし、各行だけでも意味が通るようにします。"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "次は書き換えの例です。"
+              ],
+              [
+                "table",
+                [
+                  "書き換え前",
+                  "書き換え後"
+                ],
+                [
+                  [
+                    "簡単なので、それは通常小さな会社に向いています。",
+                    "統合脅威管理（UTM）機器は、複数の防御機能を一つの画面で管理できるため、専任のセキュリティ担当がいない小規模企業に向いていることが多いです。"
+                  ],
+                  [
+                    "上記のとおり、定期的に行いましょう。",
+                    "中小企業は、少なくとも四半期に一度バックアップからの復元を試し、所要時間を記録しましょう。"
+                  ],
+                  [
+                    "当社の製品で効率が大幅に上がります。",
+                    "シングルサインオンを導入すると、社員はシステムごとのパスワードを覚える必要がなくなり、担当者は退職者の権限を一か所で停止できます。"
+                  ]
+                ]
+              ],
+              [
+                "note",
+                "コピーして確かめる",
+                "任意の段落を白紙の文書に貼り、記事を読んでいない同僚に見せます。「何の話ですか」と聞かれたら、主語か条件が足りません。"
+              ]
+            ]
+          },
+          {
+            "h": "原則7〜8：信頼できる内容にする",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "数値や主張に出典を付ける",
+                    "機関名と年を示し、紹介記事ではなく元の資料を引用します。"
+                  ],
+                  [
+                    "他にない内容を加える",
+                    "実務経験、判断基準、よくある失敗、自作の確認表、許可を得た事例などです。"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "最も重要で、まねされにくいのは8番目です。他サイトの内容を並べ替えただけなら、引用される理由はありません。検索結果の上位10件にはない何を、読者は得られるでしょうか。"
+              ],
+              [
+                "ul",
+                [
+                  "営業が最もよく受ける3つの質問と、実際の答え",
+                  "顧客が製品選びを誤る主な原因",
+                  "「買わない方がよい」と勧める場合",
+                  "手順どおりに進めたとき、現場で起きやすい障害"
+                ]
+              ],
+              [
+                "p",
+                "誠実さも欠かせません。作った数値や事例が発覚すれば、サイト全体の信頼を失います。"
+              ]
+            ]
+          },
+          {
+            "h": "FAQの書き方",
+            "blocks": [
+              [
+                "p",
+                "質問が本物で答えが完結していれば、FAQは取り出しに向いた形式です。"
+              ],
+              [
+                "ul",
+                [
+                  "問い合わせメールやSearch Consoleから顧客の言葉を使う",
+                  "1〜3文で答え、最初の文で結論を示す",
+                  "「上記参照」とせず、単独で分かるようにする",
+                  "「当社が最適な理由は？」のような宣伝を質問に見せかけない",
+                  "1ページ4〜6問で十分。数のために繰り返さない"
+                ]
+              ],
+              [
+                "p",
+                "構造化データは機械の理解を助けますが、画面に見える文章と一致させる必要があります。特別な検索表示が約束されるわけではなく、中身のない答えを補うこともできません。"
+              ]
+            ]
+          },
+          {
+            "h": "文章以外に必要なこと",
+            "blocks": [
+              [
+                "table",
+                [
+                  "項目",
+                  "理由",
+                  "確認方法"
+                ],
+                [
+                  [
+                    "クロールできる",
+                    "読めないものは引用されない",
+                    "robots.txtやサーバーが関連クローラーを止めていないか見る"
+                  ],
+                  [
+                    "主な内容がスクリプトに頼らない",
+                    "完全には実行しないシステムがある",
+                    "JavaScriptを切って文章が見えるか確かめる"
+                  ],
+                  [
+                    "著者と会社が明確",
+                    "誰の責任か判断できる",
+                    "記事と会社概要に名称、専門分野、連絡先を載せる"
+                  ],
+                  [
+                    "公開日と更新日",
+                    "古さを判断できる",
+                    "内容を実際に直したときだけ更新する"
+                  ],
+                  [
+                    "各媒体の情報が一致",
+                    "誤解を減らす",
+                    "サイト、ビジネスプロフィール、SNSを比べる"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "AIのクローラーに読ませるかは経営判断です。遮断すれば利用は減らせますが、AIツールに表示される機会も減る可能性があります。内容の種類ごとに考えましょう。"
+              ]
+            ]
+          },
+          {
+            "h": "既存の記事を直す方法",
+            "blocks": [
+              [
+                "p",
+                "すべて書き直す必要はありません。事業に関わりが深く、すでに検索で表示されている5本を選び、1本に1時間かけます。"
+              ],
+              [
+                "ul",
+                [
+                  "冒頭に2〜3文の要約を加える",
+                  "見出しを具体的な質問にし、最初の段落で答える",
+                  "曖昧な主語、条件、単位を補う",
+                  "数値に出典を付け、見つからなければ削除する",
+                  "自社の経験や判断基準を一つ以上加える",
+                  "古い内容と日付を更新する"
+                ]
+              ],
+              [
+                "p",
+                "その後は毎月同じ質問を複数のAIに投げ、自社が出るか、内容が正しいかを記録します。答えは毎回変わるため長期の傾向を見ましょう。方法は[AIでの見え方の自己診断](/blog/ai-visibility-self-check/)で紹介しています。内容の計画は[お問い合わせ](/contact/)からご相談ください。"
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "SEOの文章と何が違いますか？",
+            "要望に答え、分かりやすく、信頼できるという基礎はほぼ同じです。GEOでは段落が単独で通じること、事実と出典が明確なことをより重視します。"
+          ],
+          [
+            "長い記事ほど引用されますか？",
+            "そうとは限りません。無理に伸ばした記事より、質問に十分答える明確な段落の方が役立ちます。長さは内容の複雑さで決めましょう。"
+          ],
+          [
+            "AIで書いた記事もAIに引用されますか？",
+            "重要なのは道具ではなく、正確で役立ち、独自性があるかです。未確認の内容やよくある話の繰り返しでは価値を示しにくくなります。"
+          ],
+          [
+            "引用されたかを知る方法は？",
+            "決まった質問で定期的に試し、アクセス解析でAIツールからの訪問も見ます。引用がクリックにつながるとは限らないため、両方を確認しましょう。"
+          ]
+        ]
+      }
+    },
+    {
+      "slug": "channel-partner-brand-guidelines",
+      "cat": "brand",
+      "topic": "marketing",
+      "related": [
+        "brand-architecture-guide",
+        "brand-audit-checklist",
+        "brand-identity-design-guide"
+      ],
+      "cover": "<circle class=\"cv-acc\" cx=\"200\" cy=\"70\" r=\"22\"/><path class=\"cv-ln\" d=\"M184 88L122 126M200 92V126M216 88L278 126\"/><rect class=\"cv-card\" x=\"86\" y=\"126\" width=\"64\" height=\"38\" rx=\"5\"/><rect class=\"cv-card\" x=\"168\" y=\"126\" width=\"64\" height=\"38\" rx=\"5\"/><rect class=\"cv-card\" x=\"250\" y=\"126\" width=\"64\" height=\"38\" rx=\"5\"/><circle class=\"cv-accs\" cx=\"118\" cy=\"145\" r=\"7\"/><circle class=\"cv-accs\" cx=\"200\" cy=\"145\" r=\"7\"/><circle class=\"cv-accs\" cx=\"282\" cy=\"145\" r=\"7\"/>",
+      "zh": {
+        "title": "經銷商品牌規範怎麼訂？讓夥伴好用又不走樣的指南",
+        "short": "經銷商品牌規範",
+        "desc": "經銷商用舊 Logo、寫錯規格、宣稱過頭？本文說明品牌規範該包含什麼、素材包怎麼準備、審核流程與違規處理，並附一頁範本。",
+        "keywords": "經銷商管理,品牌規範,通路行銷,夥伴素材包,聯合行銷,品牌使用授權,B2B 通路",
+        "tags": [
+          "經銷商",
+          "品牌規範",
+          "通路行銷",
+          "素材包",
+          "品牌管理"
+        ],
+        "tldr": "經銷商走樣，多半不是故意，而是找不到正確素材。提供一頁規則與隨時可以下載的素材包，說清楚能做什麼、不能宣稱什麼、哪些需要審核，並承諾快速回覆。讓遵守規範比自己動手更省事，效果遠勝過事後糾正。",
+        "read": 8,
+        "sections": [
+          {
+            "h": "經銷商為什麼會把品牌用錯？",
+            "blocks": [
+              [
+                "p",
+                "原廠看到經銷商網頁上模糊的 Logo 與過時的規格時，第一個反應常是「他們不尊重品牌」。但從經銷商的角度看，情況往往是：業務明天要交提案，找不到檔案，只好從網路上截圖。"
+              ],
+              [
+                "table",
+                [
+                  "看到的問題",
+                  "背後常見的原因"
+                ],
+                [
+                  [
+                    "使用舊版或變形的 Logo",
+                    "不知道有新版，或只有低解析度檔案"
+                  ],
+                  [
+                    "產品規格錯誤",
+                    "型號更新時沒有收到通知"
+                  ],
+                  [
+                    "誇大功能或保證效果",
+                    "不清楚哪些說法不能使用"
+                  ],
+                  [
+                    "同一產品有好幾種名稱",
+                    "原廠自己的文件就不一致"
+                  ],
+                  [
+                    "看起來像原廠官方網站",
+                    "沒有說明應該如何標示身分"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "因此，訂規範之前先檢查自己的素材是否一致、容易取得。如果原廠都有三個版本，就很難要求經銷商做對。可以先用[品牌健檢清單](/blog/brand-audit-checklist/)檢查一次。"
+              ]
+            ]
+          },
+          {
+            "h": "一頁規範要寫哪些內容？",
+            "blocks": [
+              [
+                "p",
+                "完整的品牌手冊可能有五十頁，經銷商不會讀完。把最常用的規則放在一頁，其他細節放在連結裡。"
+              ],
+              [
+                "ol",
+                [
+                  [
+                    "如何稱呼彼此的關係",
+                    "例如「授權經銷商」，並附上正確的中英文寫法與可以使用的期間。"
+                  ],
+                  [
+                    "Logo 使用方式",
+                    "可使用的版本、最小尺寸、留白，以及三個錯誤示範。"
+                  ],
+                  [
+                    "產品名稱與介紹",
+                    "統一名稱、一句話介紹與一段標準說明，可以直接複製。"
+                  ],
+                  [
+                    "可以與不可以的宣稱",
+                    "列出具體句子，而不只是「不得誇大」。"
+                  ],
+                  [
+                    "價格與促銷",
+                    "哪些資訊可以公開、哪些需要事先確認，並符合當地公平交易相關法規。"
+                  ],
+                  [
+                    "哪些需要審核",
+                    "以及送給誰、多久會回覆。"
+                  ],
+                  [
+                    "聯絡窗口",
+                    "寫出姓名或專用信箱，而不是公司總機。"
+                  ]
+                ]
+              ],
+              [
+                "note",
+                "價格規定請先問法務",
+                "限制經銷商的轉售價格，在許多國家可能涉及公平交易或競爭法規。請由法務確認之後，再寫進規範或合約。"
+              ]
+            ]
+          },
+          {
+            "h": "「可以說」與「不可以說」的對照",
+            "blocks": [
+              [
+                "p",
+                "抽象的原則很難執行，具體的例句則一看就懂。以下是資安設備類產品的示範。"
+              ],
+              [
+                "table",
+                [
+                  "避免",
+                  "建議改為",
+                  "原因"
+                ],
+                [
+                  [
+                    "百分之百防止駭客入侵",
+                    "協助偵測並阻擋已知的惡意連線",
+                    "沒有產品能保證完全防護"
+                  ],
+                  [
+                    "業界第一",
+                    "寫出可以查證的規格或認證",
+                    "缺乏根據的比較可能誤導客戶"
+                  ],
+                  [
+                    "完全不需要維護",
+                    "說明更新方式與建議的檢查頻率",
+                    "避免日後產生客訴"
+                  ],
+                  [
+                    "效能比某品牌快兩倍",
+                    "引用官方規格表，並註明測試條件",
+                    "避免未經驗證的比較"
+                  ],
+                  [
+                    "原廠直營",
+                    "某某品牌授權經銷商",
+                    "避免誤導身分"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "規格數字一律引用最新的官方文件，並附上文件日期。這能避免網頁上的數字在型號更新之後，多年都沒有人修改。"
+              ]
+            ]
+          },
+          {
+            "h": "素材包要準備什麼？",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "各種格式的 Logo：網頁、印刷、深色與淺色背景",
+                  "高解析度產品照片與已取得授權的情境圖",
+                  "可以編輯的簡報、型錄與報價單範本，預留經銷商 Logo 的位置",
+                  "產品介紹文字，分成五十字、一百五十字與完整版",
+                  "社群貼文與電子報範例，標明有效期間",
+                  "常見問題與競品問答，標示「僅供內部使用」",
+                  "已取得同意、可以對外使用的客戶案例",
+                  "版本說明，列出這次更新了什麼"
+                ]
+              ],
+              [
+                "p",
+                "把素材放在同一個固定網址，不要每次用郵件寄附件。郵件裡的檔案會被轉寄與保存多年，固定網址則永遠是最新版本。檔名加上日期或版本，並移除舊檔。"
+              ],
+              [
+                "p",
+                "先從最常被要求的五項開始。詢問三位經銷商業務「上個月你自己動手做了哪些素材？」，他們的回答就是優先順序。"
+              ]
+            ]
+          },
+          {
+            "h": "審核流程怎麼設計，才不會拖慢業務？",
+            "blocks": [
+              [
+                "p",
+                "如果每張圖都要審核，而且要等兩週，經銷商就會停止送審。請依照風險分成三級。"
+              ],
+              [
+                "table",
+                [
+                  "等級",
+                  "例子",
+                  "處理方式"
+                ],
+                [
+                  [
+                    "不需審核",
+                    "使用未修改的範本與素材",
+                    "直接使用"
+                  ],
+                  [
+                    "快速確認",
+                    "更換文字、聯合舉辦活動、社群廣告",
+                    "兩個工作天內回覆"
+                  ],
+                  [
+                    "正式審核",
+                    "新聞稿、影片、新的產品宣稱、大型看板",
+                    "五個工作天，並由指定人員核准"
+                  ]
+                ]
+              ],
+              [
+                "ul",
+                [
+                  "提供固定的送審表單，列出用途、管道、期間與檔案",
+                  "超過承諾時間沒有回覆時，要有可以聯絡的代理人",
+                  "退回時說明具體原因，並直接提供修改建議",
+                  "把常被退回的問題補進規範，減少下次再發生"
+                ]
+              ]
+            ]
+          },
+          {
+            "h": "發現使用錯誤時怎麼處理？",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "先確認事實",
+                    "截圖並記錄網址與日期，確認對方是不是現任經銷商。"
+                  ],
+                  [
+                    "直接聯絡窗口",
+                    "說明哪裡需要修改，並附上正確檔案，多數情況到這裡就解決了。"
+                  ],
+                  [
+                    "訂出合理期限",
+                    "一般錯誤兩週，涉及錯誤功效或安全的內容則應立即修正。"
+                  ],
+                  [
+                    "正式通知",
+                    "重複發生或沒有回應時，依合約條款處理。"
+                  ],
+                  [
+                    "檢討原因",
+                    "如果多家經銷商犯同樣的錯，問題多半出在規範或素材。"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "對於已經終止合作的經銷商，要另外確認網站、招牌與搜尋廣告是否停止使用品牌名稱。這一步最好寫進終止程序，而不是等客戶反映才發現。"
+              ],
+              [
+                "p",
+                "假冒的網站或未經授權的賣家，則是另一回事。請保存證據並諮詢法務，同時在官網公布正式的經銷商名單，讓客戶可以查證。"
+              ]
+            ]
+          },
+          {
+            "h": "怎麼讓經銷商願意配合？",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "新夥伴加入時，用三十分鐘示範素材包的使用方式",
+                  "每季寄送一封簡短更新，只寫改了什麼、要做什麼",
+                  "公開分享做得好的例子，並徵求同意",
+                  "把聯合行銷資源與正確使用品牌連結在一起",
+                  "每年請經銷商為素材的實用程度評分一次"
+                ]
+              ],
+              [
+                "p",
+                "規範的目的是讓客戶不論向誰購買，都得到正確而一致的資訊，同時保留經銷商自己的特色。經銷商的在地服務與專業，正是客戶選擇他們的理由，不應該被要求看起來都一樣。"
+              ],
+              [
+                "p",
+                "如果公司同時經營多個產品品牌，請先整理[品牌架構](/blog/brand-architecture-guide/)，再訂立經銷規範。需要協助製作規範與素材包時，歡迎[和我們聯絡](/contact/)。"
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "經銷商可以在網域名稱中使用原廠品牌嗎？",
+            "應以書面授權與合約為準。為了避免客戶誤認為原廠網站，許多品牌會限制這種做法，建議事先向原廠確認。"
+          ],
+          [
+            "小型品牌也需要經銷商規範嗎？",
+            "需要，但一頁加上一個素材資料夾就足夠。越早開始，之後需要修正的地方就越少。"
+          ],
+          [
+            "經銷商可以修改原廠提供的範本嗎？",
+            "建議明確標示可以修改的區塊，例如聯絡方式、在地活動與經銷商 Logo，並鎖定產品宣稱與原廠標誌。"
+          ],
+          [
+            "多久應該更新一次素材包？",
+            "產品或規格有變動時立即更新，其餘每季檢查一次。每次更新都要說明變更內容，並移除舊檔案。"
+          ]
+        ]
+      },
+      "en": {
+        "title": "Channel Partner Brand Guidelines That Get Used",
+        "short": "Partner brand guidelines",
+        "desc": "Resellers using old logos, wrong specs or bold claims? Build a one-page guide, a partner kit, a fast approval process and a fair way to fix mistakes.",
+        "keywords": "channel partner brand guidelines,reseller marketing,partner marketing kit,co-branding,brand usage,B2B channel",
+        "tags": [
+          "Channel partners",
+          "Brand guidelines",
+          "Partner marketing",
+          "Marketing kit",
+          "Brand management"
+        ],
+        "tldr": "Resellers usually misuse a brand because they cannot find the right material, not on purpose. Provide one page of rules and a kit that is always available, say what may be done, claimed and approved, and answer quickly. Make compliance easier than improvising, and you will correct far less.",
+        "read": 7,
+        "sections": [
+          {
+            "h": "Why do partners get your brand wrong?",
+            "blocks": [
+              [
+                "p",
+                "A manufacturer sees a blurred logo and outdated specifications on a reseller's page and thinks they do not care. The reseller's view is often different: a proposal is due tomorrow, the file cannot be found and a screenshot has to do."
+              ],
+              [
+                "table",
+                [
+                  "What you see",
+                  "Common cause"
+                ],
+                [
+                  [
+                    "Old or distorted logo",
+                    "They do not know a new one exists, or have only a small file"
+                  ],
+                  [
+                    "Wrong specifications",
+                    "Nobody told them the model changed"
+                  ],
+                  [
+                    "Exaggerated claims or guarantees",
+                    "They do not know which statements are not allowed"
+                  ],
+                  [
+                    "Several names for one product",
+                    "Your own documents are inconsistent"
+                  ],
+                  [
+                    "It looks like your official site",
+                    "No rule on how to show who they are"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "So check that your own material is consistent and easy to get before writing rules. If you have three versions yourself, partners cannot get it right. Our [brand audit checklist](/blog/brand-audit-checklist/) is a good start."
+              ]
+            ]
+          },
+          {
+            "h": "What goes on the one page?",
+            "blocks": [
+              [
+                "p",
+                "A full brand manual may run to fifty pages, and partners will not finish it. Put the most used rules on one page and link to the rest."
+              ],
+              [
+                "ol",
+                [
+                  [
+                    "How to describe the relationship",
+                    "Such as \"authorised reseller\", with exact wording and the period it may be used."
+                  ],
+                  [
+                    "Logo use",
+                    "Approved versions, minimum size, clear space and three wrong examples."
+                  ],
+                  [
+                    "Product names and descriptions",
+                    "A fixed name, one sentence and a standard paragraph to copy."
+                  ],
+                  [
+                    "Claims allowed and not allowed",
+                    "Real sentences, not only \"do not exaggerate\"."
+                  ],
+                  [
+                    "Prices and promotions",
+                    "What may be published or needs checking, in line with local competition law."
+                  ],
+                  [
+                    "What needs approval",
+                    "And who handles it, within how many days."
+                  ],
+                  [
+                    "Contact",
+                    "A name or dedicated mailbox, not the switchboard."
+                  ]
+                ]
+              ],
+              [
+                "note",
+                "Ask legal before setting price rules",
+                "Restricting a reseller's selling price may raise competition law issues in many countries. Have counsel confirm before it enters guidelines or a contract."
+              ]
+            ]
+          },
+          {
+            "h": "Say this, not that",
+            "blocks": [
+              [
+                "p",
+                "Principles are hard to apply, while examples are clear at once. These are for security equipment."
+              ],
+              [
+                "table",
+                [
+                  "Avoid",
+                  "Use instead",
+                  "Why"
+                ],
+                [
+                  [
+                    "Stops 100% of hackers",
+                    "Helps detect and block known malicious connections",
+                    "No product can promise complete protection"
+                  ],
+                  [
+                    "Number one in the industry",
+                    "Specifications or certifications people can check",
+                    "Unsupported comparison may mislead"
+                  ],
+                  [
+                    "No maintenance needed",
+                    "How it is updated and how often to check it",
+                    "Prevents later complaints"
+                  ],
+                  [
+                    "Twice as fast as brand X",
+                    "Official data sheet figures with test conditions",
+                    "Avoids unverified comparison"
+                  ],
+                  [
+                    "The manufacturer's own store",
+                    "Authorised reseller of brand X",
+                    "Avoids confusion about identity"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "Always take figures from the latest official document and give its date. Numbers on a page will then not stay wrong for years after a model changes."
+              ]
+            ]
+          },
+          {
+            "h": "What belongs in the partner kit?",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "Logos for web, print, dark and light backgrounds",
+                  "High-resolution product photos and licensed scenes",
+                  "Editable slides, brochures and quotes with space for the partner's logo",
+                  "Product text in 50-word, 150-word and full versions",
+                  "Sample posts and newsletters with an end date",
+                  "FAQs and competitor answers marked for internal use",
+                  "Customer stories approved for public use",
+                  "Release notes listing what changed"
+                ]
+              ],
+              [
+                "p",
+                "Keep everything at one permanent address rather than sending attachments. Emailed files are forwarded and kept for years, while a fixed address is always current. Add a date or version to names and remove old files."
+              ],
+              [
+                "p",
+                "Begin with the five items requested most. Ask three reseller salespeople what they made themselves last month. Their answers are your priorities."
+              ]
+            ]
+          },
+          {
+            "h": "How do you approve without slowing sales?",
+            "blocks": [
+              [
+                "p",
+                "If every image needs approval and takes two weeks, partners will stop asking. Use three levels by risk."
+              ],
+              [
+                "table",
+                [
+                  "Level",
+                  "Examples",
+                  "Handling"
+                ],
+                [
+                  [
+                    "No approval",
+                    "Unchanged templates and materials",
+                    "Use at once"
+                  ],
+                  [
+                    "Quick check",
+                    "Changed text, joint events, social ads",
+                    "Reply within two working days"
+                  ],
+                  [
+                    "Formal review",
+                    "Press releases, video, new product claims, large signs",
+                    "Five working days, approved by a named person"
+                  ]
+                ]
+              ],
+              [
+                "ul",
+                [
+                  "Provide a form for purpose, channel, dates and file",
+                  "Name a deputy to contact if the deadline passes",
+                  "When rejecting, give the exact reason and a suggested fix",
+                  "Add frequent problems to the guide so they do not return"
+                ]
+              ]
+            ]
+          },
+          {
+            "h": "What if you find misuse?",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "Confirm the facts",
+                    "Capture the page with address and date, and check that they are a current partner."
+                  ],
+                  [
+                    "Contact them directly",
+                    "Say what to change and attach the right file. Most cases end here."
+                  ],
+                  [
+                    "Set a fair deadline",
+                    "Two weeks for ordinary errors, at once for false performance or safety claims."
+                  ],
+                  [
+                    "Give formal notice",
+                    "If it repeats or they do not respond, follow the contract."
+                  ],
+                  [
+                    "Review the cause",
+                    "If several partners make the same mistake, the guide or kit is probably at fault."
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "With former partners, check that websites, signs and search ads have stopped using your name. Make it part of the termination process instead of waiting for customers to tell you."
+              ],
+              [
+                "p",
+                "Fake sites and unauthorised sellers are a different matter. Save evidence, consult legal and publish your official partner list so that customers can check."
+              ]
+            ]
+          },
+          {
+            "h": "How do you win partners' cooperation?",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "Show new partners how to use the kit in thirty minutes",
+                  "Send a short quarterly update: what changed and what to do",
+                  "Share good examples, with permission",
+                  "Link joint marketing funds to correct brand use",
+                  "Ask partners once a year how useful the kit is"
+                ]
+              ],
+              [
+                "p",
+                "The aim is that customers get correct, consistent information wherever they buy, while partners keep their own character. Local service and expertise are why customers choose them, so they need not all look alike."
+              ],
+              [
+                "p",
+                "If you manage several product brands, sort out your [brand architecture](/blog/brand-architecture-guide/) first. For help with guidelines and kits, [contact us](/contact/)."
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "May resellers use our brand in a domain name?",
+            "That depends on written permission and the contract. Many brands restrict it so customers do not mistake the site for the official one."
+          ],
+          [
+            "Does a small brand need partner guidelines?",
+            "Yes, but one page and a folder are enough. The earlier you begin, the less there is to correct later."
+          ],
+          [
+            "May partners edit our templates?",
+            "Mark which areas they may change, such as contacts, local events and their logo, and lock product claims and your logo."
+          ],
+          [
+            "How often should the kit be updated?",
+            "At once when products or specifications change, and otherwise check it quarterly. Explain changes and remove old files each time."
+          ]
+        ]
+      },
+      "ja": {
+        "title": "販売代理店向けブランドガイドラインの作り方：使いやすく崩れない運用",
+        "short": "代理店向けブランドガイド",
+        "desc": "古いロゴ、誤った仕様、言い過ぎた宣伝に困っていませんか。代理店向けの1ページの規定、素材集、承認の流れ、誤用への対応、協力を得る方法を解説します。",
+        "keywords": "販売代理店 管理,ブランドガイドライン,パートナーマーケティング,販促素材,共同マーケティング,ロゴ使用規定,BtoB 販路",
+        "tags": [
+          "販売代理店",
+          "ガイドライン",
+          "パートナー",
+          "販促素材",
+          "ブランド管理"
+        ],
+        "tldr": "代理店でブランドが崩れる原因の多くは、悪意ではなく正しい素材が見つからないことです。1ページの規定といつでも入手できる素材集を用意し、できること、言えないこと、承認が必要なことを示し、早く返答します。自作するより守る方が楽な状態を作りましょう。",
+        "read": 8,
+        "sections": [
+          {
+            "h": "代理店がブランドを誤って使う理由",
+            "blocks": [
+              [
+                "p",
+                "代理店のページにぼやけたロゴや古い仕様を見つけると、「ブランドを大切にしていない」と感じるかもしれません。しかし代理店側では、明日が提案の締め切りなのにファイルが見つからず、画面を切り取って使っただけということがよくあります。"
+              ],
+              [
+                "table",
+                [
+                  "見えている問題",
+                  "よくある原因"
+                ],
+                [
+                  [
+                    "古い、または変形したロゴ",
+                    "新版を知らない、低解像度のものしかない"
+                  ],
+                  [
+                    "仕様の誤り",
+                    "機種の更新が知らされていない"
+                  ],
+                  [
+                    "誇張や効果の保証",
+                    "言ってはいけない表現が分からない"
+                  ],
+                  [
+                    "同じ製品に複数の名称",
+                    "メーカー自身の文書が統一されていない"
+                  ],
+                  [
+                    "公式サイトのように見える",
+                    "立場の示し方が決まっていない"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "規定を作る前に、自社の素材がそろっていて入手しやすいかを確かめましょう。メーカーに3つの版があれば、代理店が正しく使うのは困難です。[ブランド監査のチェックリスト](/blog/brand-audit-checklist/)が役立ちます。"
+              ]
+            ]
+          },
+          {
+            "h": "1ページの規定に書く内容",
+            "blocks": [
+              [
+                "p",
+                "50ページのブランドブックは読まれません。よく使う規則を1ページにまとめ、詳細はリンク先に置きます。"
+              ],
+              [
+                "ol",
+                [
+                  [
+                    "関係の表し方",
+                    "「正規販売代理店」などの正しい表記と使える期間。"
+                  ],
+                  [
+                    "ロゴの使い方",
+                    "使える版、最小サイズ、余白、誤った例を3つ。"
+                  ],
+                  [
+                    "製品名と説明",
+                    "統一した名称、一文の紹介、そのまま使える標準文。"
+                  ],
+                  [
+                    "言えることと言えないこと",
+                    "「誇張禁止」だけでなく具体的な文で示す。"
+                  ],
+                  [
+                    "価格と販促",
+                    "公開できる情報と事前確認が必要な情報。各国の競争法に沿うこと。"
+                  ],
+                  [
+                    "承認が必要なもの",
+                    "提出先と回答までの日数。"
+                  ],
+                  [
+                    "窓口",
+                    "代表番号ではなく担当者名か専用アドレス。"
+                  ]
+                ]
+              ],
+              [
+                "note",
+                "価格の規定は先に法務へ",
+                "代理店の再販売価格を制限すると、多くの国で競争法上の問題になる可能性があります。規定や契約に入れる前に法務に確認しましょう。"
+              ]
+            ]
+          },
+          {
+            "h": "「言えること」と「言えないこと」",
+            "blocks": [
+              [
+                "p",
+                "抽象的な原則より、具体例の方がすぐ伝わります。次はセキュリティ機器の例です。"
+              ],
+              [
+                "table",
+                [
+                  "避ける表現",
+                  "望ましい表現",
+                  "理由"
+                ],
+                [
+                  [
+                    "ハッカーの侵入を100%防ぐ",
+                    "既知の悪意ある通信の検知と遮断を支援する",
+                    "完全な防御を約束できる製品はない"
+                  ],
+                  [
+                    "業界No.1",
+                    "確認できる仕様や認証を示す",
+                    "根拠のない比較は誤解を招く"
+                  ],
+                  [
+                    "保守は一切不要",
+                    "更新方法と推奨する点検頻度を示す",
+                    "後の苦情を防ぐ"
+                  ],
+                  [
+                    "他社製品の2倍速い",
+                    "公式仕様書の数値と測定条件を引用する",
+                    "検証されていない比較を避ける"
+                  ],
+                  [
+                    "メーカー直営",
+                    "○○ブランド正規販売代理店",
+                    "立場の誤解を防ぐ"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "数値は必ず最新の公式文書から引用し、その日付も添えます。機種の更新後、誤った数字が何年も残るのを防げます。"
+              ]
+            ]
+          },
+          {
+            "h": "素材集に入れるもの",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "Web用、印刷用、濃い背景用、淡い背景用のロゴ",
+                  "高解像度の製品写真と使用許諾済みの場面写真",
+                  "代理店のロゴを入れられる編集可能な資料、カタログ、見積書",
+                  "製品説明の短文、中文、全文",
+                  "有効期限を記したSNS投稿とメールの例",
+                  "社内用と明記したFAQと競合への回答集",
+                  "公開の同意を得た導入事例",
+                  "変更点をまとめた更新履歴"
+                ]
+              ],
+              [
+                "p",
+                "添付メールで送らず、一つの固定URLに置きます。メールの添付は転送されて何年も残りますが、固定URLなら常に最新版です。ファイル名に日付か版を付け、古いものは外しましょう。"
+              ],
+              [
+                "p",
+                "まず要望の多い5点から始めます。代理店の営業3名に「先月、自分で作った素材は何ですか」と聞けば、優先順位が分かります。"
+              ]
+            ]
+          },
+          {
+            "h": "営業を遅らせない承認の流れ",
+            "blocks": [
+              [
+                "p",
+                "すべてに2週間の承認が必要なら、誰も申請しなくなります。リスクに応じて3段階に分けましょう。"
+              ],
+              [
+                "table",
+                [
+                  "段階",
+                  "例",
+                  "対応"
+                ],
+                [
+                  [
+                    "承認不要",
+                    "変更していないひな形と素材",
+                    "そのまま使用"
+                  ],
+                  [
+                    "簡易確認",
+                    "文章の変更、共同イベント、SNS広告",
+                    "2営業日以内に回答"
+                  ],
+                  [
+                    "正式審査",
+                    "プレスリリース、動画、新しい製品の主張、大型看板",
+                    "5営業日、指定の担当者が承認"
+                  ]
+                ]
+              ],
+              [
+                "ul",
+                [
+                  "用途、媒体、期間、ファイルを書く申請書式を用意する",
+                  "期限を過ぎた場合に連絡できる代理を決める",
+                  "差し戻すときは具体的な理由と修正案を示す",
+                  "よくある指摘を規定に加え、再発を減らす"
+                ]
+              ]
+            ]
+          },
+          {
+            "h": "誤用を見つけたとき",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "事実を確かめる",
+                    "画面、URL、日付を記録し、現在の代理店か確認します。"
+                  ],
+                  [
+                    "窓口に直接連絡する",
+                    "直す点を伝え、正しいファイルを添えます。多くはこれで解決します。"
+                  ],
+                  [
+                    "無理のない期限を決める",
+                    "通常の誤りは2週間、虚偽の性能や安全に関わる内容は直ちに修正してもらいます。"
+                  ],
+                  [
+                    "正式に通知する",
+                    "繰り返す場合や返答がない場合は契約に沿って対応します。"
+                  ],
+                  [
+                    "原因を見直す",
+                    "複数の代理店が同じ誤りをしているなら、規定か素材に問題があると考えられます。"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "契約が終わった代理店については、サイト、看板、検索広告でブランド名の使用が止まっているか確かめます。顧客の指摘を待たず、終了手続きに組み込みましょう。"
+              ],
+              [
+                "p",
+                "偽サイトや無許可の販売者は別の問題です。証拠を保存して法務に相談し、顧客が確認できるよう正規代理店の一覧を公式サイトに載せます。"
+              ]
+            ]
+          },
+          {
+            "h": "代理店の協力を得るには",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "新しい代理店に30分で素材集の使い方を見せる",
+                  "四半期ごとに、変更点とすべきことだけの短い案内を送る",
+                  "許可を得てよい使用例を紹介する",
+                  "共同マーケティングの支援と正しいブランド使用を結び付ける",
+                  "年1回、素材の使いやすさを評価してもらう"
+                ]
+              ],
+              [
+                "p",
+                "目的は、顧客がどこで買っても正確で一貫した情報を得られるようにしながら、代理店の個性を残すことです。地域での対応や専門性こそ選ばれる理由なので、すべて同じ見た目にする必要はありません。"
+              ],
+              [
+                "p",
+                "複数の製品ブランドを持つ場合は、先に[ブランド体系](/blog/brand-architecture-guide/)を整理してください。規定や素材集の作成は[お問い合わせ](/contact/)からご相談いただけます。"
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "代理店がドメイン名にブランド名を使ってもよいですか？",
+            "書面の許可と契約によります。公式サイトと誤解されないよう制限するブランドも多いため、事前にメーカーへ確認しましょう。"
+          ],
+          [
+            "小さなブランドにも必要ですか？",
+            "必要ですが、1ページと素材フォルダーで十分です。早く始めるほど、後で直すものが少なくなります。"
+          ],
+          [
+            "代理店がひな形を変更してもよいですか？",
+            "連絡先、地域のイベント、代理店ロゴなど変更できる部分を示し、製品の主張とメーカーのロゴは固定することを勧めます。"
+          ],
+          [
+            "素材集の更新頻度は？",
+            "製品や仕様が変わればすぐに更新し、それ以外は四半期ごとに確認します。変更点を伝え、古いファイルを外しましょう。"
+          ]
+        ]
+      }
+    }
+  ]
+}

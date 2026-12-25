@@ -1010,6 +1010,52 @@
             ]
           },
           {
+            "h": "實際範例：一家設備公司怎麼調整",
+            "blocks": [
+              [
+                "p",
+                "以下是為了說明而虛構的情境。一家工業設備公司有二十篇文章與六個產品頁，文章每月帶來一些訪客，產品頁卻幾乎沒有人看。"
+              ],
+              [
+                "table",
+                [
+                  "檢查結果",
+                  "調整方式"
+                ],
+                [
+                  [
+                    "六個產品頁只有選單連結",
+                    "從每頁對應的三篇文章，各加上一個內文連結"
+                  ],
+                  [
+                    "五篇文章都在談設備保養，彼此沒有連結",
+                    "新增一篇保養總覽，並讓五篇互相連結"
+                  ],
+                  [
+                    "四篇文章沒有任何內部連結指向",
+                    "兩篇補上連結，兩篇內容過時，合併到新文章"
+                  ],
+                  [
+                    "十二個連結的文字是「點這裡」",
+                    "改成描述目的地內容的文字"
+                  ],
+                  [
+                    "一篇舊活動頁獲得最多連結",
+                    "移除已經結束的活動連結，改為連到目前的服務頁"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "整個調整沒有寫任何全新的內容，除了那篇總覽之外，大約兩個工作天就能完成。完成之後，業務也多了一項好處：回覆客戶時，可以直接傳送總覽頁，而不是逐一貼上五個網址。"
+              ],
+              [
+                "p",
+                "建議像這樣把檢查結果與調整方式寫成兩欄表格，再分配負責人。只憑印象修改很容易遺漏，也無法在日後判斷哪一項改變帶來了效果。"
+              ]
+            ]
+          },
+          {
             "h": "連結要放多少？放在哪裡？",
             "blocks": [
               [
@@ -1063,7 +1109,7 @@
               ],
               [
                 "p",
-                "調整內部連結之後，搜尋結果的變化通常需要數週才看得出來，而且不能保證排名一定上升。記錄修改日期，才能在之後比較。如果需要協助規劃網站架構與內容，歡迎[和我們聯絡](/contact/)。"
+                "調整內部連結之後，搜尋結果的變化通常需要數週才看得出來，名次也不一定會上升。記錄修改日期，才能在之後比較。如果需要協助規劃網站架構與內容，歡迎[和我們聯絡](/contact/)。"
               ]
             ]
           }
@@ -1264,6 +1310,48 @@
               [
                 "p",
                 "A small site needs no tool. Open each article and search the site for pages that mention it. Up to fifty pages usually takes half a day. Our [technical SEO guide](/blog/seo-technical-guide-2026/) covers other checks."
+              ]
+            ]
+          },
+          {
+            "h": "A worked example",
+            "blocks": [
+              [
+                "p",
+                "This scenario is invented. An industrial equipment company has twenty articles and six product pages. Articles bring some visitors each month, while hardly anyone sees the products."
+              ],
+              [
+                "table",
+                [
+                  "Finding",
+                  "Change"
+                ],
+                [
+                  [
+                    "Six product pages linked only from the menu",
+                    "Add one body link from each of three matching articles"
+                  ],
+                  [
+                    "Five maintenance articles with no links between them",
+                    "Create a maintenance overview and connect all five"
+                  ],
+                  [
+                    "Four articles with no internal links",
+                    "Link to two and merge the two outdated ones into newer pieces"
+                  ],
+                  [
+                    "Twelve links reading \"click here\"",
+                    "Rewrite them to describe the destination"
+                  ],
+                  [
+                    "An old event page has the most links",
+                    "Remove links to the finished event and point to current services"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "Apart from the overview, nothing new was written, and the work takes about two days. Sales gains too: it can send one overview instead of five separate links. Record findings and changes in a table like this and assign owners, so that nothing is missed and you can later see what made a difference."
               ]
             ]
           },
@@ -1526,6 +1614,48 @@
             ]
           },
           {
+            "h": "具体例：ある設備会社の見直し",
+            "blocks": [
+              [
+                "p",
+                "説明用の架空の例です。産業設備の会社に記事20本と製品ページ6つがあり、記事には毎月訪問者が来るのに、製品はほとんど見られていません。"
+              ],
+              [
+                "table",
+                [
+                  "確認結果",
+                  "見直し"
+                ],
+                [
+                  [
+                    "製品ページへのリンクがメニューだけ",
+                    "対応する記事3本ずつの本文からリンクする"
+                  ],
+                  [
+                    "保守の記事5本が互いにつながっていない",
+                    "保守の総合記事を作り、5本をつなぐ"
+                  ],
+                  [
+                    "4本の記事に内部リンクがない",
+                    "2本にリンクを加え、古い2本は新しい記事に統合する"
+                  ],
+                  [
+                    "「こちら」というリンクが12個ある",
+                    "行き先の内容が分かる文字に変える"
+                  ],
+                  [
+                    "古い催しのページに最も多くリンクがある",
+                    "終了した催しのリンクを外し、現在のサービスにつなぐ"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "総合記事以外に新しい文章は書かず、2日ほどで終わる作業です。営業も、5つのURLを並べる代わりに総合ページを一つ送れるようになります。結果と見直しをこのような表にして担当者を決めれば、漏れを防ぎ、どの変更が効いたかも後で確認できます。"
+              ]
+            ]
+          },
+          {
             "h": "リンクの数と位置",
             "blocks": [
               [
@@ -1778,6 +1908,63 @@
               [
                 "p",
                 "客戶的原話往往是最好的素材。一位客戶說「終於不用再半夜接電話」，比任何會議室裡想出來的句子都更有力量，使用前請先取得對方同意。"
+              ]
+            ]
+          },
+          {
+            "h": "改寫過程示範：從平凡到具體",
+            "blocks": [
+              [
+                "p",
+                "以下用一家虛構的資訊維護公司，走一遍從說明到標語的過程，讓你看見每一步刪掉了什麼。"
+              ],
+              [
+                "table",
+                [
+                  "步驟",
+                  "內容",
+                  "發生了什麼"
+                ],
+                [
+                  [
+                    "客戶的原話",
+                    "以前電腦壞了要等三天，現在當天就有人來",
+                    "找到客戶真正在意的事：等待"
+                  ],
+                  [
+                    "平實說明",
+                    "我們替沒有資訊人員的小公司維護電腦與網路，多數問題當天處理",
+                    "完整但太長"
+                  ],
+                  [
+                    "圈出重點",
+                    "當天處理",
+                    "其他內容留給官網"
+                  ],
+                  [
+                    "第一版",
+                    "專業高效的資訊維護夥伴",
+                    "空泛，任何同業都能使用"
+                  ],
+                  [
+                    "第二版",
+                    "電腦問題，當天解決",
+                    "具體，但「解決」不一定每次都做得到"
+                  ],
+                  [
+                    "定稿",
+                    "今天報修，今天到場",
+                    "可以被檢驗，而且公司確實做得到"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "從第二版到定稿的差別很小，卻最重要。公司無法承諾每個問題都在當天解決，但可以承諾當天有人到場。寫標語時，請讓實際執行服務的同仁一起確認，他們最清楚哪些話說得太滿。"
+              ],
+              [
+                "p",
+                "另外也請保留沒有被選上的句子。它們常常很適合用在廣告標題、簡報開場或產品頁的小標，不會白費。"
               ]
             ]
           },
@@ -2038,6 +2225,59 @@
             ]
           },
           {
+            "h": "From plain to specific: a worked example",
+            "blocks": [
+              [
+                "p",
+                "Here is a fictional IT support company, step by step, so you can see what each stage removes."
+              ],
+              [
+                "table",
+                [
+                  "Step",
+                  "Text",
+                  "What happened"
+                ],
+                [
+                  [
+                    "Customer's words",
+                    "We used to wait three days; now someone comes the same day",
+                    "Found what matters: waiting"
+                  ],
+                  [
+                    "Plain sentence",
+                    "We look after computers and networks for small firms without IT staff, and handle most problems the same day",
+                    "Complete but long"
+                  ],
+                  [
+                    "Main point",
+                    "The same day",
+                    "The rest goes on the website"
+                  ],
+                  [
+                    "Version 1",
+                    "Your professional and efficient IT partner",
+                    "Empty; any rival could use it"
+                  ],
+                  [
+                    "Version 2",
+                    "IT problems solved today",
+                    "Specific, but not every problem can be solved in a day"
+                  ],
+                  [
+                    "Final",
+                    "Call today, we're there today",
+                    "Can be checked, and they really do it"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "The last change is small but matters most. The company cannot promise to solve everything in a day, but it can promise to arrive. Ask the people who deliver the service to check the line, as they know which words go too far. Keep the rejected lines as well, since they often suit ads, slides or subheadings."
+              ]
+            ]
+          },
+          {
             "h": "How do you evaluate and test it?",
             "blocks": [
               [
@@ -2290,6 +2530,59 @@
               [
                 "p",
                 "顧客の言葉は最良の素材です。「夜中の電話がなくなった」という一言は、会議室で考えた文より力があります。使う前に許可を得ましょう。"
+              ]
+            ]
+          },
+          {
+            "h": "平凡な文から具体的な一文へ：書き換えの例",
+            "blocks": [
+              [
+                "p",
+                "架空のIT保守会社を例に、各段階で何を削ったかを見てみましょう。"
+              ],
+              [
+                "table",
+                [
+                  "段階",
+                  "内容",
+                  "起きたこと"
+                ],
+                [
+                  [
+                    "顧客の言葉",
+                    "以前は3日待ったのに、今はその日に来てくれる",
+                    "顧客が気にしているのは待ち時間だと分かった"
+                  ],
+                  [
+                    "平易な文",
+                    "IT担当のいない小さな会社のパソコンとネットワークを保守し、多くの問題に当日対応する",
+                    "十分だが長い"
+                  ],
+                  [
+                    "重要な一点",
+                    "当日",
+                    "残りはサイトで説明する"
+                  ],
+                  [
+                    "第1案",
+                    "専門的で効率的なIT保守パートナー",
+                    "空虚で、同業なら誰でも使える"
+                  ],
+                  [
+                    "第2案",
+                    "ITの困りごと、当日解決。",
+                    "具体的だが、毎回解決できるとは限らない"
+                  ],
+                  [
+                    "決定",
+                    "今日の故障に、今日うかがう。",
+                    "確かめられ、実際に守れる"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "最後の違いは小さくても最も重要です。すべてを当日に解決するとは約束できませんが、当日に訪問することは約束できます。言い過ぎがないか、現場でサービスを行う社員にも確認してもらいましょう。選ばれなかった案も、広告の見出しや資料の冒頭に使えるため残しておきます。"
               ]
             ]
           },
