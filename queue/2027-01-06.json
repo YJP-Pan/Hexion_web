@@ -1,0 +1,2564 @@
+{
+  "date": "2027-01-06",
+  "articles": [
+    {
+      "slug": "ai-agent-permission-control",
+      "cat": "security",
+      "topic": "security",
+      "related": [
+        "prompt-injection-business-guide",
+        "zero-trust-implementation",
+        "ai-vendor-security-questions"
+      ],
+      "cover": "<circle class=\"cv-card\" cx=\"120\" cy=\"100\" r=\"42\"/><circle class=\"cv-ink\" cx=\"106\" cy=\"94\" r=\"5\"/><circle class=\"cv-ink\" cx=\"134\" cy=\"94\" r=\"5\"/><path class=\"cv-ln\" d=\"M106 114H134M162 100H214\"/><rect class=\"cv-accs\" x=\"214\" y=\"58\" width=\"16\" height=\"84\"/><path class=\"cv-accl cv-thick\" d=\"M222 58V142\"/><path class=\"cv-ln cv-dash\" d=\"M230 100H270\"/><rect class=\"cv-card\" x=\"272\" y=\"52\" width=\"70\" height=\"26\" rx=\"4\"/><rect class=\"cv-card\" x=\"272\" y=\"87\" width=\"70\" height=\"26\" rx=\"4\"/><rect class=\"cv-card\" x=\"272\" y=\"122\" width=\"70\" height=\"26\" rx=\"4\"/>",
+      "zh": {
+        "title": "AI 代理程式權限怎麼管？讓 AI 能做事又不闖禍的 6 個原則",
+        "short": "AI 代理程式權限管理",
+        "desc": "AI 代理程式能自己查資料、寄信、改設定，權限該給多少？本文整理身分、最小權限、人工核准、紀錄與停用的做法，附權限分級表。",
+        "keywords": "AI Agent,AI 代理程式,AI 權限管理,最小權限,AI 資安,人工核准,身分管理",
+        "tags": [
+          "AI 資安",
+          "AI 代理程式",
+          "最小權限",
+          "身分管理",
+          "自動化"
+        ],
+        "tldr": "把 AI 代理程式當成一位剛報到、動作很快但會誤解指示的新同事。給它自己的帳號、只開放任務需要的權限，把不可逆的動作交給人核准，完整記錄每一步，並確保任何時候都能立刻停用。先從唯讀開始，表現穩定後再逐步放寬。",
+        "read": 8,
+        "sections": [
+          {
+            "h": "AI 代理程式和聊天機器人差在哪裡？",
+            "blocks": [
+              [
+                "p",
+                "聊天機器人給你文字，由你決定要不要採用。代理程式則會自己拆解任務、選擇工具並執行動作，例如查詢庫存、建立工單、寄出通知，再根據結果決定下一步。價值來自它能動手，風險也來自同一個地方。"
+              ],
+              [
+                "p",
+                "聊天機器人答錯，後果通常是一段錯誤的文字；代理程式判斷錯誤，後果可能是寄錯的信、刪掉的檔案或改壞的設定，而且可能在幾分鐘內重複很多次。因此管理的重點會從「它說了什麼」轉移到「它能做什麼」。"
+              ]
+            ]
+          },
+          {
+            "h": "可能出現哪些問題？",
+            "blocks": [
+              [
+                "table",
+                [
+                  "問題",
+                  "例子",
+                  "造成的原因"
+                ],
+                [
+                  [
+                    "誤解指示",
+                    "要求清理舊檔案，卻刪除仍在使用的資料",
+                    "指示模糊，沒有設定範圍"
+                  ],
+                  [
+                    "權限過大",
+                    "只需要讀取報表，卻使用管理員帳號",
+                    "為了方便而共用帳號"
+                  ],
+                  [
+                    "被外部內容操縱",
+                    "讀取網頁後，照著隱藏的指令行動",
+                    "外部內容與敏感動作沒有分開"
+                  ],
+                  [
+                    "失控重複",
+                    "反覆重試，產生大量訂單或費用",
+                    "沒有次數與金額上限"
+                  ],
+                  [
+                    "無法追查",
+                    "只知道資料被改，不知道是誰改的",
+                    "沒有獨立身分與紀錄"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "其中第三種情況的原理，可以參考[提示詞注入是什麼](/blog/prompt-injection-business-guide/)。其餘四種和傳統的帳號管理問題很像，只是發生得更快。"
+              ]
+            ]
+          },
+          {
+            "h": "管理 AI 代理程式的 6 個原則",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "給它自己的身分",
+                    "建立專屬帳號，不要借用員工或管理員的帳號。這樣才能單獨限制、追查與停用。"
+                  ],
+                  [
+                    "只給完成任務所需的權限",
+                    "依任務而不是依部門開放。需要讀取一個資料夾，就不要開放整個硬碟。"
+                  ],
+                  [
+                    "讓權限會過期",
+                    "金鑰與授權設定有效期限；專案結束後自動失效，而不是等人想起來才移除。"
+                  ],
+                  [
+                    "不可逆的動作交給人核准",
+                    "刪除、付款、對外寄送與權限變更，都要顯示具體內容後等待確認。"
+                  ],
+                  [
+                    "設定上限",
+                    "限制每次任務的步驟數、執行時間、金額與影響的資料筆數，超過就停止。"
+                  ],
+                  [
+                    "記錄並能立即停用",
+                    "保存每一步的指示、工具與結果，並指定誰有權按下停止。"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "這些原則不是 AI 專屬的新發明，而是把既有的最小權限與零信任觀念，用在一種新的使用者身上。相關背景可以參考[零信任架構實作指南](/blog/zero-trust-implementation/)。"
+              ]
+            ]
+          },
+          {
+            "h": "哪些動作可以自動？用四個等級來分",
+            "blocks": [
+              [
+                "p",
+                "全部都要人核准，代理程式就失去意義；全部放行，又太危險。可以依照「能不能復原」與「會影響誰」來區分。"
+              ],
+              [
+                "table",
+                [
+                  "等級",
+                  "動作例子",
+                  "處理方式"
+                ],
+                [
+                  [
+                    "1 讀取",
+                    "查詢文件、整理報表",
+                    "自動執行並保留紀錄"
+                  ],
+                  [
+                    "2 可復原的內部變更",
+                    "建立草稿、新增待辦、加上標籤",
+                    "自動執行，定期抽查"
+                  ],
+                  [
+                    "3 影響他人或較難復原",
+                    "寄送外部郵件、修改客戶資料",
+                    "執行前由人確認"
+                  ],
+                  [
+                    "4 高風險",
+                    "付款、刪除、修改權限、更改防火牆規則",
+                    "由人執行，AI 只準備建議"
+                  ]
+                ]
+              ],
+              [
+                "note",
+                "小心核准疲勞",
+                "如果每天要按五十次同意，人很快就會不看內容直接按。請減少需要核准的項目，並在畫面上清楚顯示對象、數量與影響，讓每一次確認都有意義。"
+              ]
+            ]
+          },
+          {
+            "h": "導入順序：先觀察，再放手",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "**第一階段，只提建議**：讓它說明打算怎麼做，由人執行，並比較兩者的差異",
+                  "**第二階段，唯讀加草稿**：可以讀取資料與準備內容，但不能送出",
+                  "**第三階段，有限度執行**：開放等級 2 的動作，範圍限於一個部門或一種任務",
+                  "**第四階段，擴大範圍**：依據紀錄中的錯誤率與類型，決定是否放寬"
+                ]
+              ],
+              [
+                "p",
+                "每個階段至少維持幾週，並事先寫下可以進入下一階段的條件，例如連續多少次任務沒有需要人工修正的錯誤。沒有事先寫下條件時，很容易因為展示效果很好，就跳過觀察期。"
+              ],
+              [
+                "p",
+                "測試時也要刻意給它不清楚的指示、過期的資料與沒有權限的任務，看它會停下來詢問，還是自行猜測。會停下來的代理程式，比動作更快的代理程式值得信任。"
+              ]
+            ]
+          },
+          {
+            "h": "出事的時候怎麼辦？",
+            "blocks": [
+              [
+                "p",
+                "請假設某一天它會做錯事，並在那之前準備好處理步驟。"
+              ],
+              [
+                "ol",
+                [
+                  [
+                    "停用",
+                    "撤銷它的帳號與金鑰，而不只是關閉對話視窗。背景工作可能仍在執行。"
+                  ],
+                  [
+                    "確認範圍",
+                    "從紀錄找出它在這段時間做過的所有動作，而不只是被發現的那一個。"
+                  ],
+                  [
+                    "復原",
+                    "依紀錄逐項還原，並確認備份可用。"
+                  ],
+                  [
+                    "通知",
+                    "如果影響到客戶或外部對象，說明發生什麼事與後續處理。"
+                  ],
+                  [
+                    "修正原因",
+                    "判斷問題出在指示、權限、資料或外部操縱，再決定是否重新啟用。"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "如果懷疑是遭到攻擊，請依照[資安事件前 24 小時應變步驟](/blog/incident-response-first-24-hours/)處理，並先保存紀錄。"
+              ]
+            ]
+          },
+          {
+            "h": "啟用前檢查清單",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "代理程式有專屬帳號，而且有一位指定的負責人",
+                  "列出它能使用的每一個工具，並刪除用不到的",
+                  "沒有任何管理員等級的權限，除非有書面理由",
+                  "等級 3 與 4 的動作已設定核准或禁止",
+                  "設有步驟數、金額與筆數上限",
+                  "紀錄保存在代理程式無法修改的地方",
+                  "已經實際演練過一次停用"
+                ]
+              ],
+              [
+                "p",
+                "如果只能先做一件事，請先盤點公司裡已經在執行的自動化工具與 AI 助理，看看它們使用誰的帳號。這一步常常就會發現需要立即處理的問題。需要協助時，歡迎[和我們聯絡](/contact/)。"
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "AI 代理程式可以使用員工的帳號嗎？",
+            "不建議。共用帳號會讓紀錄無法區分是人還是 AI 做的，權限通常也過大。應建立專屬帳號，並指定負責人。"
+          ],
+          [
+            "每個動作都要人工核准才安全嗎？",
+            "不需要。讀取與可復原的內部動作可以自動執行，把人的注意力留給不可逆、影響外部或涉及金錢的動作。"
+          ],
+          [
+            "小公司使用現成的 AI 代理工具，也要管理權限嗎？",
+            "要。連接信箱、行事曆或雲端硬碟時，請檢查授權範圍，選擇最小的選項，並定期移除不再使用的連線。"
+          ],
+          [
+            "怎麼知道可以放寬權限了？",
+            "依據紀錄判斷，而不是感覺。事先訂好條件，例如一段期間內沒有需要修正的錯誤，並一次只放寬一種動作。"
+          ]
+        ]
+      },
+      "en": {
+        "title": "AI Agent Permissions: 6 Rules for Safe Automation",
+        "short": "AI agent permissions",
+        "desc": "AI agents can look up data, send mail and change settings. Learn how to set identity, least privilege, approval, limits and a stop switch, with levels.",
+        "keywords": "AI agent security,AI agent permissions,least privilege,human approval,AI governance,identity management",
+        "tags": [
+          "AI security",
+          "AI agents",
+          "Least privilege",
+          "Identity",
+          "Automation"
+        ],
+        "tldr": "Treat an AI agent like a new colleague who works fast and sometimes misunderstands. Give it its own account and only the access a task needs, have people approve irreversible actions, log every step and make sure you can stop it at once. Begin read-only and widen access as it proves reliable.",
+        "read": 7,
+        "sections": [
+          {
+            "h": "How does an agent differ from a chatbot?",
+            "blocks": [
+              [
+                "p",
+                "A chatbot gives you text and you decide what to do with it. An agent breaks a task down, picks tools and acts. It may check stock, open a ticket, send a notice and choose the next step from the result. Its value comes from being able to act, and so does its risk."
+              ],
+              [
+                "p",
+                "A chatbot's mistake is usually a wrong paragraph. An agent's mistake may be a misdirected email, a deleted file or a broken setting, repeated many times within minutes. The question shifts from what it says to what it can do."
+              ]
+            ]
+          },
+          {
+            "h": "What can go wrong?",
+            "blocks": [
+              [
+                "table",
+                [
+                  "Problem",
+                  "Example",
+                  "Cause"
+                ],
+                [
+                  [
+                    "Misread instructions",
+                    "Asked to clear old files, it deletes current ones",
+                    "Vague request, no scope"
+                  ],
+                  [
+                    "Too much access",
+                    "Needs one report but uses an administrator account",
+                    "Shared accounts for convenience"
+                  ],
+                  [
+                    "Steered by outside content",
+                    "Follows hidden instructions on a web page",
+                    "Outside content not separated from sensitive actions"
+                  ],
+                  [
+                    "Runaway repetition",
+                    "Retries create many orders or high costs",
+                    "No limit on count or amount"
+                  ],
+                  [
+                    "No trail",
+                    "Data changed, but nobody knows by whom",
+                    "No separate identity or logs"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "Our article on [prompt injection](/blog/prompt-injection-business-guide/) explains the third. The other four resemble familiar account management problems, only faster."
+              ]
+            ]
+          },
+          {
+            "h": "Six rules for managing agents",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "Give it its own identity",
+                    "Create a dedicated account rather than borrowing an employee's or administrator's. You can then limit, trace and disable it separately."
+                  ],
+                  [
+                    "Grant only what the task needs",
+                    "Decide by task, not department. If it needs one folder, do not open the whole drive."
+                  ],
+                  [
+                    "Let access expire",
+                    "Set end dates for keys and permissions so they lapse with the project."
+                  ],
+                  [
+                    "Have people approve the irreversible",
+                    "Deleting, paying, sending outside and changing permissions should show details and wait."
+                  ],
+                  [
+                    "Set limits",
+                    "Cap steps, time, money and records affected, and stop when a cap is reached."
+                  ],
+                  [
+                    "Log it and be able to stop it",
+                    "Keep every instruction, tool and result, and name who may stop it."
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "None of this is unique to AI. It applies least privilege and zero trust to a new kind of user. See our [zero trust guide](/blog/zero-trust-implementation/) for background."
+              ]
+            ]
+          },
+          {
+            "h": "Which actions can be automatic? Four levels",
+            "blocks": [
+              [
+                "p",
+                "If everything needs approval, an agent is pointless. If nothing does, it is dangerous. Sort actions by whether they can be undone and whom they affect."
+              ],
+              [
+                "table",
+                [
+                  "Level",
+                  "Examples",
+                  "Treatment"
+                ],
+                [
+                  [
+                    "1 Read",
+                    "Search documents, compile a report",
+                    "Automatic, with logs"
+                  ],
+                  [
+                    "2 Reversible internal change",
+                    "Create a draft, add a task or label",
+                    "Automatic, with spot checks"
+                  ],
+                  [
+                    "3 Affects others or is hard to undo",
+                    "Send external email, edit customer records",
+                    "A person confirms first"
+                  ],
+                  [
+                    "4 High risk",
+                    "Pay, delete, change permissions or firewall rules",
+                    "A person does it; the AI only prepares advice"
+                  ]
+                ]
+              ],
+              [
+                "note",
+                "Beware of approval fatigue",
+                "People who click approve fifty times a day soon stop reading. Ask less often, and show the target, quantity and effect clearly each time."
+              ]
+            ]
+          },
+          {
+            "h": "Roll out by watching first",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "**Stage 1, suggest only:** it explains its plan, a person does the work, and you compare",
+                  "**Stage 2, read and draft:** it can read data and prepare content but not send",
+                  "**Stage 3, limited action:** level 2 actions for one team or one kind of task",
+                  "**Stage 4, expand:** use error rates and types in the logs to decide"
+                ]
+              ],
+              [
+                "p",
+                "Stay at each stage for at least a few weeks, and write down in advance what allows the next one, such as a run of tasks with no error needing correction. Otherwise an impressive demonstration tempts everyone to skip the observation."
+              ],
+              [
+                "p",
+                "Test it with unclear requests, outdated data and tasks beyond its access. Does it stop and ask, or guess? An agent that stops deserves more trust than one that is merely quick."
+              ]
+            ]
+          },
+          {
+            "h": "What if something goes wrong?",
+            "blocks": [
+              [
+                "p",
+                "Assume that one day it will make a mistake, and prepare these steps beforehand."
+              ],
+              [
+                "ol",
+                [
+                  [
+                    "Disable",
+                    "Revoke its account and keys. Closing the chat window may leave background work running."
+                  ],
+                  [
+                    "Find the extent",
+                    "Use logs to list everything it did in the period, not just the action you noticed."
+                  ],
+                  [
+                    "Restore",
+                    "Undo each item and confirm that backups work."
+                  ],
+                  [
+                    "Notify",
+                    "If customers or others were affected, tell them what happened and what follows."
+                  ],
+                  [
+                    "Fix the cause",
+                    "Decide whether it was instructions, access, data or outside manipulation before restarting."
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "If you suspect an attack, save the logs and follow our guide to the [first 24 hours of an incident](/blog/incident-response-first-24-hours/)."
+              ]
+            ]
+          },
+          {
+            "h": "Checklist before you switch it on",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "It has its own account and a named owner",
+                  "Every tool it can use is listed, and unused ones are removed",
+                  "It has no administrator rights without a written reason",
+                  "Level 3 and 4 actions require approval or are blocked",
+                  "Steps, money and record counts have limits",
+                  "Logs are stored where the agent cannot edit them",
+                  "You have practised disabling it once"
+                ]
+              ],
+              [
+                "p",
+                "If you can do only one thing now, list the automations and AI assistants already running and see whose accounts they use. That step alone often reveals something urgent. For help, [contact us](/contact/)."
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "Can an agent use an employee's account?",
+            "It is not advisable. Logs could not show whether a person or the AI acted, and access is usually too broad. Create a dedicated account with an owner."
+          ],
+          [
+            "Must every action be approved?",
+            "No. Reading and reversible internal actions can be automatic. Save human attention for actions that are irreversible, external or financial."
+          ],
+          [
+            "Do small companies using ready-made agents need this?",
+            "Yes. When connecting mail, calendar or storage, choose the narrowest access offered and regularly remove connections you no longer use."
+          ],
+          [
+            "How do we know when to widen access?",
+            "Use logs, not impressions. Set a condition in advance, such as a period with no corrections, and widen one type of action at a time."
+          ]
+        ]
+      },
+      "ja": {
+        "title": "AIエージェントの権限管理：安全に任せるための6つの原則",
+        "short": "AIエージェントの権限管理",
+        "desc": "自分で検索し、メールを送り、設定も変えるAIエージェント。どこまで権限を与えるべきか、専用ID、最小権限、承認、記録、停止方法を段階表とともに解説します。",
+        "keywords": "AIエージェント,AIエージェント セキュリティ,権限管理,最小権限,人による承認,ID管理,AIガバナンス",
+        "tags": [
+          "AIセキュリティ",
+          "AIエージェント",
+          "最小権限",
+          "ID管理",
+          "自動化"
+        ],
+        "tldr": "AIエージェントは、仕事は速いものの指示を誤解することもある新人と考えましょう。専用アカウントと必要最小限の権限を与え、元に戻せない操作は人が承認し、すべて記録し、いつでも止められるようにします。読み取り専用から始め、安定してから広げてください。",
+        "read": 8,
+        "sections": [
+          {
+            "h": "チャットボットとの違い",
+            "blocks": [
+              [
+                "p",
+                "チャットボットは文章を返し、使うかどうかは人が決めます。エージェントは作業を分解し、道具を選び、在庫の確認、チケットの作成、通知の送信などを実行し、結果を見て次の行動を決めます。価値もリスクも「実行できること」から生まれます。"
+              ],
+              [
+                "p",
+                "チャットボットの誤りは多くの場合、間違った文章で終わります。エージェントの誤りは、誤送信、ファイルの削除、設定の破損となり、数分で何度も繰り返されることがあります。管理の焦点は「何を言うか」から「何ができるか」に移ります。"
+              ]
+            ]
+          },
+          {
+            "h": "起こり得る問題",
+            "blocks": [
+              [
+                "table",
+                [
+                  "問題",
+                  "例",
+                  "原因"
+                ],
+                [
+                  [
+                    "指示の誤解",
+                    "古いファイルの整理を頼み、使用中のものまで消す",
+                    "指示が曖昧で範囲がない"
+                  ],
+                  [
+                    "権限が広すぎる",
+                    "報告書を読むだけなのに管理者アカウントを使う",
+                    "便利さを優先した共用"
+                  ],
+                  [
+                    "外部の内容に操られる",
+                    "Webページに隠された指示に従う",
+                    "外部の内容と重要な操作が分かれていない"
+                  ],
+                  [
+                    "繰り返しの暴走",
+                    "再試行で大量の注文や費用が発生する",
+                    "回数や金額の上限がない"
+                  ],
+                  [
+                    "追跡できない",
+                    "変更されたが誰が行ったか分からない",
+                    "専用IDと記録がない"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "3つ目の仕組みは[プロンプトインジェクションの解説](/blog/prompt-injection-business-guide/)で説明しています。残りは従来のアカウント管理と似ていますが、進行がはるかに速い点が異なります。"
+              ]
+            ]
+          },
+          {
+            "h": "管理の6原則",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "専用のIDを与える",
+                    "社員や管理者のアカウントを使わせません。個別に制限、追跡、停止できるようにします。"
+                  ],
+                  [
+                    "作業に必要な権限だけにする",
+                    "部門ではなく作業単位で決めます。一つのフォルダーで足りるなら全体を開放しません。"
+                  ],
+                  [
+                    "権限に期限を付ける",
+                    "鍵や許可は、計画の終了とともに自動で失効させます。"
+                  ],
+                  [
+                    "元に戻せない操作は人が承認する",
+                    "削除、支払い、社外への送信、権限変更は内容を示して確認を待ちます。"
+                  ],
+                  [
+                    "上限を設ける",
+                    "手順数、時間、金額、件数を制限し、超えたら止めます。"
+                  ],
+                  [
+                    "記録し、すぐ止められるようにする",
+                    "指示、使った道具、結果を残し、停止する権限を持つ人を決めます。"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "AIだけの新しい考えではなく、最小権限とゼロトラストを新しい種類の利用者に適用するものです。背景は[ゼロトラスト導入ガイド](/blog/zero-trust-implementation/)をご覧ください。"
+              ]
+            ]
+          },
+          {
+            "h": "どこまで自動化できるか：4段階の区分",
+            "blocks": [
+              [
+                "p",
+                "すべてに承認が必要では意味がなく、すべて自由では危険です。元に戻せるか、誰に影響するかで分けます。"
+              ],
+              [
+                "table",
+                [
+                  "段階",
+                  "操作の例",
+                  "扱い"
+                ],
+                [
+                  [
+                    "1 読み取り",
+                    "文書の検索、報告書の整理",
+                    "自動で実行し記録する"
+                  ],
+                  [
+                    "2 戻せる社内の変更",
+                    "下書き、ToDo、ラベルの追加",
+                    "自動で実行し定期的に確認する"
+                  ],
+                  [
+                    "3 他者に影響、戻しにくい",
+                    "社外メール、顧客情報の変更",
+                    "実行前に人が確認する"
+                  ],
+                  [
+                    "4 高リスク",
+                    "支払い、削除、権限やファイアウォール規則の変更",
+                    "人が実行し、AIは提案だけ行う"
+                  ]
+                ]
+              ],
+              [
+                "note",
+                "承認疲れに注意",
+                "1日に50回も承認を求められれば、内容を見ずに押すようになります。確認の回数を絞り、対象、数量、影響を画面に分かりやすく示しましょう。"
+              ]
+            ]
+          },
+          {
+            "h": "導入の順序：まず観察する",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "**第1段階、提案だけ**：計画を説明させ、人が実行して違いを比べる",
+                  "**第2段階、読み取りと下書き**：内容の準備まで認め、送信はさせない",
+                  "**第3段階、限定的な実行**：一つの部門や作業に限り段階2の操作を認める",
+                  "**第4段階、範囲の拡大**：記録にある誤りの割合と種類で判断する"
+                ]
+              ],
+              [
+                "p",
+                "各段階は少なくとも数週間続け、次に進む条件を先に書いておきます。例えば、一定回数の作業で修正が必要な誤りがないことです。条件がないと、見事な実演に引かれて観察を省いてしまいがちです。"
+              ],
+              [
+                "p",
+                "曖昧な指示、古いデータ、権限外の作業も試し、立ち止まって尋ねるか、推測で進めるかを確かめます。速いだけのものより、止まって確認するエージェントの方が信頼できます。"
+              ]
+            ]
+          },
+          {
+            "h": "問題が起きたとき",
+            "blocks": [
+              [
+                "p",
+                "いつか誤ると想定し、手順を先に用意しておきます。"
+              ],
+              [
+                "ol",
+                [
+                  [
+                    "停止する",
+                    "画面を閉じるだけでなく、アカウントと鍵を無効にします。裏で処理が続いている場合があります。"
+                  ],
+                  [
+                    "範囲を調べる",
+                    "気づいた操作だけでなく、その期間の全操作を記録から洗い出します。"
+                  ],
+                  [
+                    "元に戻す",
+                    "項目ごとに復旧し、バックアップが使えることを確認します。"
+                  ],
+                  [
+                    "知らせる",
+                    "顧客などに影響があれば、状況と今後の対応を伝えます。"
+                  ],
+                  [
+                    "原因を直す",
+                    "指示、権限、データ、外部からの操作のどれかを見極めてから再開します。"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "攻撃が疑われる場合は記録を保存し、[事故発生後24時間の対応手順](/blog/incident-response-first-24-hours/)に沿って進めてください。"
+              ]
+            ]
+          },
+          {
+            "h": "稼働前のチェックリスト",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "専用アカウントと責任者がある",
+                  "使える道具を一覧にし、不要なものを外した",
+                  "書面の理由がない限り管理者権限を与えていない",
+                  "段階3と4の操作に承認または禁止を設定した",
+                  "手順数、金額、件数の上限がある",
+                  "記録をエージェントが変更できない場所に保存している",
+                  "実際に停止する練習を一度行った"
+                ]
+              ],
+              [
+                "p",
+                "まず一つだけ行うなら、すでに動いている自動化ツールとAIアシスタントが誰のアカウントを使っているか調べてください。急ぎの課題が見つかることがよくあります。お手伝いが必要な場合は[お問い合わせ](/contact/)ください。"
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "社員のアカウントを使わせてもよいですか？",
+            "お勧めしません。人とAIの操作を区別できず、権限も広くなりがちです。専用アカウントを作り、責任者を決めましょう。"
+          ],
+          [
+            "すべての操作に承認が必要ですか？",
+            "必要ありません。読み取りや戻せる社内操作は自動にし、戻せない操作、社外への影響、金銭に関わる操作に人の注意を向けます。"
+          ],
+          [
+            "既製のツールを使う小さな会社にも必要ですか？",
+            "必要です。メール、予定表、クラウドと接続するときは最小の許可を選び、使わない接続は定期的に外します。"
+          ],
+          [
+            "権限を広げる時期はどう判断しますか？",
+            "印象ではなく記録で判断します。一定期間修正が不要だったなどの条件を先に決め、一度に一種類ずつ広げましょう。"
+          ]
+        ]
+      }
+    },
+    {
+      "slug": "utm-campaign-tracking-guide",
+      "cat": "brand",
+      "topic": "marketing",
+      "related": [
+        "google-ads-b2b-guide",
+        "google-search-console-b2b-checklist",
+        "b2b-marketing-budget"
+      ],
+      "cover": "<path class=\"cv-ln\" d=\"M70 60H150C190 60 190 100 230 100M70 100H230M70 140H150C190 140 190 100 230 100\"/><circle class=\"cv-card\" cx=\"70\" cy=\"60\" r=\"14\"/><circle class=\"cv-card\" cx=\"70\" cy=\"100\" r=\"14\"/><circle class=\"cv-card\" cx=\"70\" cy=\"140\" r=\"14\"/><rect class=\"cv-card\" x=\"230\" y=\"54\" width=\"110\" height=\"92\" rx=\"8\"/><path class=\"cv-mu\" d=\"M246 76H324M246 124H296\"/><path class=\"cv-accl cv-thick\" d=\"M246 100H312\"/>",
+      "zh": {
+        "title": "UTM 參數怎麼設定？看懂每個行銷管道帶來多少詢問",
+        "short": "UTM 追蹤設定指南",
+        "desc": "電子報、社群、展會 QR Code，哪個真的帶來詢價？本文說明 UTM 五個參數、命名規則、常見錯誤，以及怎麼在 GA4 看結果。",
+        "keywords": "UTM 參數,UTM 追蹤,GA4,行銷成效,流量來源,活動追蹤,命名規則,B2B 行銷",
+        "tags": [
+          "UTM",
+          "GA4",
+          "行銷成效",
+          "流量來源",
+          "數據分析"
+        ],
+        "tldr": "UTM 是加在網址後面的標籤，用來告訴分析工具訪客從哪裡來。至少填寫來源、媒介與活動三項，全部使用小寫與固定名稱，並用一張共用表格管理。不要用在自己網站的內部連結，也不要放入個人資料。",
+        "read": 7,
+        "sections": [
+          {
+            "h": "為什麼需要 UTM？",
+            "blocks": [
+              [
+                "p",
+                "你寄出一封電子報，同時在 LinkedIn 發文，業務也用通訊軟體傳了相同的連結。一週後官網多了三十位訪客，但分析工具只顯示其中一大部分是「直接流量」。到底哪個管道有效？沒有標籤，就只能猜。"
+              ],
+              [
+                "p",
+                "分析工具會從瀏覽器的資訊判斷來源，但從郵件軟體、通訊軟體、PDF 或 QR Code 打開的連結，常常沒有留下可以辨識的資訊。UTM 就是由你主動在網址上註明來源。"
+              ],
+              [
+                "p",
+                "它特別適合 B2B 公司，因為流量不大，每一筆詢問都很重要。知道某筆詢價來自展會手冊而不是廣告，會直接影響明年的預算。"
+              ]
+            ]
+          },
+          {
+            "h": "五個參數各是什麼意思？",
+            "blocks": [
+              [
+                "table",
+                [
+                  "參數",
+                  "回答的問題",
+                  "是否必填",
+                  "例子"
+                ],
+                [
+                  [
+                    "utm_source",
+                    "從哪裡來？",
+                    "建議必填",
+                    "newsletter、linkedin、line"
+                  ],
+                  [
+                    "utm_medium",
+                    "屬於哪種管道？",
+                    "建議必填",
+                    "email、social、cpc、qr"
+                  ],
+                  [
+                    "utm_campaign",
+                    "哪一次活動？",
+                    "建議必填",
+                    "2027-spring-expo"
+                  ],
+                  [
+                    "utm_content",
+                    "點了哪個版本或位置？",
+                    "選填",
+                    "top-button、footer-link"
+                  ],
+                  [
+                    "utm_term",
+                    "哪個關鍵字？",
+                    "選填",
+                    "主要用於付費搜尋"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "組合起來，一個電子報按鈕的連結會像這樣：網址後面加上問號，再接 utm_source=newsletter，用 & 符號連接 utm_medium=email 與 utm_campaign=2027-spring-expo。"
+              ],
+              [
+                "p",
+                "不必自己手打。Google 提供免費的活動網址產生工具，也可以在試算表用公式自動組合，減少打錯字的機會。"
+              ]
+            ]
+          },
+          {
+            "h": "命名規則怎麼訂？",
+            "blocks": [
+              [
+                "p",
+                "UTM 最常見的失敗不是沒有使用，而是每個人的寫法不同。分析工具會把 Facebook、facebook 與 fb 當成三個不同的來源，報表因此變得零碎。"
+              ],
+              [
+                "ul",
+                [
+                  "一律使用小寫英文與數字",
+                  "用連字號取代空格，不要使用中文，避免網址變成很長的編碼",
+                  "來源與媒介只能從固定清單中選擇",
+                  "活動名稱以年份或年月開頭，方便排序",
+                  "名稱要讓一年後的自己仍然看得懂"
+                ]
+              ],
+              [
+                "p",
+                "可以從以下清單開始，再依需要增加。"
+              ],
+              [
+                "table",
+                [
+                  "管道",
+                  "utm_source",
+                  "utm_medium"
+                ],
+                [
+                  [
+                    "電子報",
+                    "newsletter",
+                    "email"
+                  ],
+                  [
+                    "業務個人信件",
+                    "sales",
+                    "email"
+                  ],
+                  [
+                    "LinkedIn 一般貼文",
+                    "linkedin",
+                    "social"
+                  ],
+                  [
+                    "Facebook 廣告",
+                    "facebook",
+                    "paid-social"
+                  ],
+                  [
+                    "展會手冊 QR Code",
+                    "expo-brochure",
+                    "qr"
+                  ],
+                  [
+                    "合作夥伴網站",
+                    "夥伴的固定代號",
+                    "referral"
+                  ]
+                ]
+              ],
+              [
+                "note",
+                "GA4 會依媒介分類管道",
+                "GA4 的預設管道分組會參考來源與媒介的值。使用 email、social、cpc、referral 這類常見寫法，比較容易被歸到正確的類別；自創的寫法可能會落在「未指派」。"
+              ]
+            ]
+          },
+          {
+            "h": "建立流程：5 個步驟",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "建立共用試算表",
+                    "欄位包含日期、負責人、目標網頁、五個參數、完整網址與用途。"
+                  ],
+                  [
+                    "設定下拉選單",
+                    "來源與媒介只能選擇清單內的項目，避免自由輸入。"
+                  ],
+                  [
+                    "用公式產生網址",
+                    "減少手動組合，並自動轉成小寫。"
+                  ],
+                  [
+                    "點擊測試",
+                    "確認頁面能正常打開，而且參數在轉址之後沒有消失。"
+                  ],
+                  [
+                    "縮短與發布",
+                    "印刷品或 QR Code 使用自己網域的短網址，日後還能更改目的地。"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "印刷品一旦印出就無法修改，因此手冊、名片與展場看板的 QR Code，務必在送印前用不同的手機各測試一次。"
+              ]
+            ]
+          },
+          {
+            "h": "哪些地方不要用 UTM？",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "**自己網站的內部連結**：首頁按鈕連到產品頁時加上 UTM，會覆蓋訪客原本的來源，讓資料失真",
+                  "**已經有自動標記的 Google 廣告**：通常不需要再手動加入，否則可能造成重複或衝突",
+                  "**含有個人資料的內容**：不要放入姓名、電子郵件或客戶編號，因為網址會出現在紀錄與報表裡",
+                  "**搜尋引擎會收錄的連結**：請確認頁面設定了標準網址，避免同一頁被當成多個網址"
+                ]
+              ],
+              [
+                "p",
+                "第一點是最常見的錯誤。如果想知道網站內哪個按鈕比較多人點擊，應該使用事件追蹤，而不是 UTM。"
+              ]
+            ]
+          },
+          {
+            "h": "在 GA4 怎麼看結果？",
+            "blocks": [
+              [
+                "p",
+                "到「報表」中的「流量開發」，查看工作階段的來源、媒介與活動。介面名稱可能隨版本調整，但重點一樣：不要只看有多少人來，還要看他們做了什麼。"
+              ],
+              [
+                "table",
+                [
+                  "看到的情況",
+                  "可能的原因",
+                  "可以怎麼做"
+                ],
+                [
+                  [
+                    "流量多、詢問少",
+                    "對象不符，或頁面沒有回答問題",
+                    "檢查文案與到達頁面是否一致"
+                  ],
+                  [
+                    "流量少、詢問多",
+                    "對象精準",
+                    "嘗試增加投入"
+                  ],
+                  [
+                    "來源出現多種拼法",
+                    "沒有遵守命名規則",
+                    "修正範本並提醒同事"
+                  ],
+                  [
+                    "大量直接流量",
+                    "連結沒有加上標籤",
+                    "檢查郵件簽名、PDF 與通訊軟體"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "前提是已經把填寫表單或撥打電話設定為重要事件。設定完成後，也可以把 UTM 的值寫進表單的隱藏欄位，讓業務在客戶資料中看到來源，日後就能比對實際成交。"
+              ]
+            ]
+          },
+          {
+            "h": "解讀數據時要注意什麼？",
+            "blocks": [
+              [
+                "p",
+                "UTM 告訴你的是「這次從哪裡來」，不是「為什麼決定購買」。B2B 客戶可能先在展會認識你，兩個月後看到文章，最後搜尋公司名稱才填表。如果只看最後一次來源，展會的貢獻就會被低估。"
+              ],
+              [
+                "ul",
+                [
+                  "在詢價表單加入一題「您從哪裡認識我們」，並和數據一起看",
+                  "部分訪客會拒絕追蹤或使用阻擋工具，因此數字一定會少於實際情況",
+                  "樣本很少時，不要因為一兩筆差異就調整預算",
+                  "隱私權政策應說明使用分析工具與追蹤的目的"
+                ]
+              ],
+              [
+                "p",
+                "先從下一封電子報開始，把連結全部加上標籤，累積一季之後再回頭檢視。預算如何依成效調整，可以參考[B2B 行銷預算規劃](/blog/b2b-marketing-budget/)；若需要協助設定追蹤，歡迎[和我們聯絡](/contact/)。"
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "UTM 會影響 SEO 排名嗎？",
+            "一般不會直接影響。為了避免同一頁產生多個網址版本，請設定標準網址，並且不要在網站內部連結使用 UTM。"
+          ],
+          [
+            "UTM 參數有大小寫之分嗎？",
+            "有。GA4 會把 Email 與 email 視為不同的值，因此建議一律使用小寫。"
+          ],
+          [
+            "沒有使用 GA4，也可以用 UTM 嗎？",
+            "可以。UTM 是通用的做法，多數網站分析、CRM 與行銷工具都能讀取。"
+          ],
+          [
+            "已經發出去的連結可以補上 UTM 嗎？",
+            "已寄出的郵件無法修改。如果當初使用自己的短網址，可以更改它的目的地；其他情況只能從下次開始。"
+          ]
+        ]
+      },
+      "en": {
+        "title": "UTM Tracking Guide: See Which Channels Bring Leads",
+        "short": "UTM tracking guide",
+        "desc": "Newsletter, social post or trade show QR code: which brings enquiries? Learn the five UTM parameters, naming rules, common errors and how to read GA4.",
+        "keywords": "UTM parameters,UTM tracking,GA4,campaign tracking,traffic source,naming convention,B2B marketing",
+        "tags": [
+          "UTM",
+          "GA4",
+          "Marketing measurement",
+          "Traffic sources",
+          "Analytics"
+        ],
+        "tldr": "UTMs are labels added to a link so that analytics can tell where visitors came from. Fill in at least source, medium and campaign, use lower case and fixed names, and manage them in one shared sheet. Never use them on internal links or put personal data in them.",
+        "read": 7,
+        "sections": [
+          {
+            "h": "Why use UTMs?",
+            "blocks": [
+              [
+                "p",
+                "You send a newsletter, post on LinkedIn and sales shares the same link in a chat app. A week later the site has thirty more visitors, and analytics calls most of them direct traffic. Which channel worked? Without labels you can only guess."
+              ],
+              [
+                "p",
+                "Analytics relies on information from the browser. Links opened from mail software, chat apps, PDFs or QR codes often carry nothing useful. A UTM lets you state the source yourself."
+              ],
+              [
+                "p",
+                "This suits B2B, where traffic is small and every enquiry counts. Knowing that a request came from a trade show brochure rather than an ad can change next year's budget."
+              ]
+            ]
+          },
+          {
+            "h": "What do the five parameters mean?",
+            "blocks": [
+              [
+                "table",
+                [
+                  "Parameter",
+                  "Question",
+                  "Needed?",
+                  "Example"
+                ],
+                [
+                  [
+                    "utm_source",
+                    "Where from?",
+                    "Recommended",
+                    "newsletter, linkedin, line"
+                  ],
+                  [
+                    "utm_medium",
+                    "What kind of channel?",
+                    "Recommended",
+                    "email, social, cpc, qr"
+                  ],
+                  [
+                    "utm_campaign",
+                    "Which campaign?",
+                    "Recommended",
+                    "2027-spring-expo"
+                  ],
+                  [
+                    "utm_content",
+                    "Which version or position?",
+                    "Optional",
+                    "top-button, footer-link"
+                  ],
+                  [
+                    "utm_term",
+                    "Which keyword?",
+                    "Optional",
+                    "Mainly paid search"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "For a newsletter button, add a question mark to the address, then utm_source=newsletter, and join utm_medium=email and utm_campaign=2027-spring-expo with & signs."
+              ],
+              [
+                "p",
+                "There is no need to type this by hand. Google has a free campaign URL builder, and a spreadsheet formula can assemble links and avoid typing errors."
+              ]
+            ]
+          },
+          {
+            "h": "What naming rules should you set?",
+            "blocks": [
+              [
+                "p",
+                "UTMs usually fail because everyone writes them differently. Analytics treats Facebook, facebook and fb as three sources, and the report falls apart."
+              ],
+              [
+                "ul",
+                [
+                  "Use lower-case letters and numbers only",
+                  "Use hyphens instead of spaces, and avoid non-Latin characters that turn into long codes",
+                  "Choose source and medium only from a fixed list",
+                  "Begin campaign names with the year or month so they sort well",
+                  "Pick names you will still understand in a year"
+                ]
+              ],
+              [
+                "p",
+                "Start with this list and extend it when needed."
+              ],
+              [
+                "table",
+                [
+                  "Channel",
+                  "utm_source",
+                  "utm_medium"
+                ],
+                [
+                  [
+                    "Newsletter",
+                    "newsletter",
+                    "email"
+                  ],
+                  [
+                    "Personal sales email",
+                    "sales",
+                    "email"
+                  ],
+                  [
+                    "LinkedIn post",
+                    "linkedin",
+                    "social"
+                  ],
+                  [
+                    "Facebook ad",
+                    "facebook",
+                    "paid-social"
+                  ],
+                  [
+                    "Trade show brochure QR code",
+                    "expo-brochure",
+                    "qr"
+                  ],
+                  [
+                    "Partner website",
+                    "a fixed partner code",
+                    "referral"
+                  ]
+                ]
+              ],
+              [
+                "note",
+                "GA4 groups channels by these values",
+                "Its default channel groups look at source and medium. Common values such as email, social, cpc and referral are more likely to be grouped correctly, while invented ones may appear as unassigned."
+              ]
+            ]
+          },
+          {
+            "h": "Five steps to set it up",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "Create a shared sheet",
+                    "Include date, owner, target page, the five parameters, the full link and its purpose."
+                  ],
+                  [
+                    "Add drop-down lists",
+                    "Let people choose source and medium rather than type them."
+                  ],
+                  [
+                    "Build links with a formula",
+                    "It saves work and can convert everything to lower case."
+                  ],
+                  [
+                    "Click and test",
+                    "Check that the page opens and that parameters survive any redirect."
+                  ],
+                  [
+                    "Shorten and publish",
+                    "For print and QR codes, use a short link on your own domain so that you can change its target later."
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "Print cannot be corrected. Test QR codes for brochures, cards and stands on several phones before sending them to the printer."
+              ]
+            ]
+          },
+          {
+            "h": "Where should you not use UTMs?",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "**Links within your own site:** they overwrite the visitor's original source and distort the data",
+                  "**Google Ads with automatic tagging:** manual tags are usually unnecessary and may conflict",
+                  "**Anything with personal data:** keep names, email addresses and customer numbers out, since links appear in logs and reports",
+                  "**Links search engines may index:** make sure the page has a canonical URL so that it is not seen as several addresses"
+                ]
+              ],
+              [
+                "p",
+                "The first is the most common mistake. To learn which button on your site gets clicked, use event tracking."
+              ]
+            ]
+          },
+          {
+            "h": "How do you read the results in GA4?",
+            "blocks": [
+              [
+                "p",
+                "Open the traffic acquisition report and look at session source, medium and campaign. Labels may change between versions, but the point stays the same: look at what people did, not only how many came."
+              ],
+              [
+                "table",
+                [
+                  "You see",
+                  "Possible reason",
+                  "Try"
+                ],
+                [
+                  [
+                    "Many visits, few enquiries",
+                    "Wrong audience, or the page does not answer them",
+                    "Match the message and the landing page"
+                  ],
+                  [
+                    "Few visits, many enquiries",
+                    "Well-matched audience",
+                    "Invest more"
+                  ],
+                  [
+                    "Several spellings of one source",
+                    "Naming rules ignored",
+                    "Fix the template and remind the team"
+                  ],
+                  [
+                    "A lot of direct traffic",
+                    "Unlabelled links",
+                    "Check signatures, PDFs and chat apps"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "This depends on marking form submissions or calls as key events. You can also save UTM values in hidden form fields, so that sales sees the source in the customer record and you can compare it with real deals."
+              ]
+            ]
+          },
+          {
+            "h": "What are the limits of the data?",
+            "blocks": [
+              [
+                "p",
+                "A UTM tells you where a visit came from, not why someone bought. A buyer may meet you at a show, read an article two months later and finally search for your name. Looking only at the last source undervalues the show."
+              ],
+              [
+                "ul",
+                [
+                  "Ask \"how did you hear about us?\" on the form and read it alongside the data",
+                  "Some visitors decline tracking or use blockers, so numbers are always lower than reality",
+                  "Do not change budgets over one or two enquiries",
+                  "Explain analytics and tracking in your privacy policy"
+                ]
+              ],
+              [
+                "p",
+                "Begin with your next newsletter, label every link and review after a quarter. Our [marketing budget guide](/blog/b2b-marketing-budget/) shows how to act on results. For help with tracking, [contact us](/contact/)."
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "Do UTMs affect SEO?",
+            "Not directly as a rule. Set a canonical URL so that versions of a page are not treated as separate, and keep UTMs off internal links."
+          ],
+          [
+            "Are UTM values case-sensitive?",
+            "Yes. GA4 treats Email and email as different, so always use lower case."
+          ],
+          [
+            "Can I use UTMs without GA4?",
+            "Yes. They are a common convention that most analytics, CRM and marketing tools can read."
+          ],
+          [
+            "Can I add UTMs to links already sent?",
+            "Not to a sent email. If you used your own short link, you can change its target. Otherwise, begin with the next one."
+          ]
+        ]
+      },
+      "ja": {
+        "title": "UTMパラメータの設定方法：どの施策が問い合わせにつながったか見る",
+        "short": "UTMパラメータ設定ガイド",
+        "desc": "メール、SNS、展示会のQRコード。どれが問い合わせを生んだのかを知るために、UTMの5つの項目、命名規則、よくある失敗、GA4での見方を解説します。",
+        "keywords": "UTMパラメータ,UTM 設定,GA4,流入元,効果測定,命名規則,BtoBマーケティング",
+        "tags": [
+          "UTM",
+          "GA4",
+          "効果測定",
+          "流入元",
+          "データ分析"
+        ],
+        "tldr": "UTMはURLの末尾に付ける目印で、訪問者がどこから来たかを分析ツールに伝えます。最低でも参照元、媒体、キャンペーンの3つを、小文字と決めた名称で入力し、共有の表で管理しましょう。自社サイト内のリンクには使わず、個人情報も入れないでください。",
+        "read": 8,
+        "sections": [
+          {
+            "h": "UTMが必要な理由",
+            "blocks": [
+              [
+                "p",
+                "メールマガジンを送り、LinkedInに投稿し、営業も同じリンクをチャットで送りました。1週間後、訪問者は30人増えましたが、分析ツールでは大半が「直接流入」です。目印がなければ、どれが効いたかは推測するしかありません。"
+              ],
+              [
+                "p",
+                "分析ツールはブラウザーの情報から流入元を判断しますが、メールソフト、チャット、PDF、QRコードから開いたリンクには手がかりが残らないことがよくあります。UTMを使えば、自分で流入元を示せます。"
+              ],
+              [
+                "p",
+                "訪問者が少なく、1件の問い合わせが重要なBtoBには特に向いています。見積依頼が広告ではなく展示会の冊子から来たと分かれば、翌年の予算の判断も変わります。"
+              ]
+            ]
+          },
+          {
+            "h": "5つの項目の意味",
+            "blocks": [
+              [
+                "table",
+                [
+                  "項目",
+                  "答える問い",
+                  "必要性",
+                  "例"
+                ],
+                [
+                  [
+                    "utm_source",
+                    "どこから来たか",
+                    "入力を推奨",
+                    "newsletter、linkedin、line"
+                  ],
+                  [
+                    "utm_medium",
+                    "どの種類の経路か",
+                    "入力を推奨",
+                    "email、social、cpc、qr"
+                  ],
+                  [
+                    "utm_campaign",
+                    "どの施策か",
+                    "入力を推奨",
+                    "2027-spring-expo"
+                  ],
+                  [
+                    "utm_content",
+                    "どの版や位置か",
+                    "任意",
+                    "top-button、footer-link"
+                  ],
+                  [
+                    "utm_term",
+                    "どのキーワードか",
+                    "任意",
+                    "主に有料検索で使う"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "メールのボタンなら、URLの後に疑問符とutm_source=newsletterを付け、utm_medium=emailとutm_campaign=2027-spring-expoを&でつなぎます。"
+              ],
+              [
+                "p",
+                "手入力する必要はありません。Googleの無料のURL作成ツールを使うか、表計算ソフトの数式で組み立てれば、入力ミスを減らせます。"
+              ]
+            ]
+          },
+          {
+            "h": "命名規則の決め方",
+            "blocks": [
+              [
+                "p",
+                "よくある失敗は、人によって書き方が違うことです。Facebook、facebook、fbは別の流入元として扱われ、レポートが細切れになります。"
+              ],
+              [
+                "ul",
+                [
+                  "小文字の英数字に統一する",
+                  "空白の代わりにハイフンを使い、長い符号になる日本語は避ける",
+                  "参照元と媒体は決めた一覧から選ぶ",
+                  "キャンペーン名は年または年月で始める",
+                  "1年後の自分にも分かる名前にする"
+                ]
+              ],
+              [
+                "p",
+                "次の一覧から始め、必要に応じて増やしましょう。"
+              ],
+              [
+                "table",
+                [
+                  "経路",
+                  "utm_source",
+                  "utm_medium"
+                ],
+                [
+                  [
+                    "メールマガジン",
+                    "newsletter",
+                    "email"
+                  ],
+                  [
+                    "営業の個別メール",
+                    "sales",
+                    "email"
+                  ],
+                  [
+                    "LinkedInの投稿",
+                    "linkedin",
+                    "social"
+                  ],
+                  [
+                    "Facebook広告",
+                    "facebook",
+                    "paid-social"
+                  ],
+                  [
+                    "展示会冊子のQRコード",
+                    "expo-brochure",
+                    "qr"
+                  ],
+                  [
+                    "提携先のサイト",
+                    "提携先ごとの固定コード",
+                    "referral"
+                  ]
+                ]
+              ],
+              [
+                "note",
+                "GA4はこれらの値で経路を分類する",
+                "標準のチャネル分類は参照元と媒体の値を参考にします。email、social、cpc、referralなど一般的な値なら正しく分類されやすく、独自の値は「未割り当て」になることがあります。"
+              ]
+            ]
+          },
+          {
+            "h": "設定の5つの手順",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "共有の表を作る",
+                    "日付、担当者、対象ページ、5項目、完成したURL、用途を記録します。"
+                  ],
+                  [
+                    "選択式にする",
+                    "参照元と媒体は一覧から選び、自由入力を避けます。"
+                  ],
+                  [
+                    "数式でURLを作る",
+                    "手作業を減らし、自動で小文字にします。"
+                  ],
+                  [
+                    "クリックして試す",
+                    "ページが開き、転送後も項目が残るか確認します。"
+                  ],
+                  [
+                    "短縮して公開する",
+                    "印刷物やQRコードには自社ドメインの短縮URLを使い、後で行き先を変えられるようにします。"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "印刷後は直せません。冊子、名刺、展示パネルのQRコードは、入稿前に複数のスマートフォンで試してください。"
+              ]
+            ]
+          },
+          {
+            "h": "UTMを使ってはいけない場所",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "**自社サイト内のリンク**：本来の流入元が上書きされ、データがゆがむ",
+                  "**自動タグを使うGoogle広告**：通常は手動の追加が不要で、重複や矛盾の原因になる",
+                  "**個人情報を含むもの**：URLは記録やレポートに残るため、氏名、メールアドレス、顧客番号を入れない",
+                  "**検索結果に載り得るリンク**：正規URLを設定し、同じページが複数と見なされないようにする"
+                ]
+              ],
+              [
+                "p",
+                "最も多いのは1番目の誤りです。サイト内のどのボタンが押されたかを知るには、イベント計測を使います。"
+              ]
+            ]
+          },
+          {
+            "h": "GA4での見方",
+            "blocks": [
+              [
+                "p",
+                "「トラフィック獲得」のレポートで、セッションの参照元、媒体、キャンペーンを見ます。画面の名称は変わることがありますが、訪問者数だけでなく、その後の行動を見るという要点は同じです。"
+              ],
+              [
+                "table",
+                [
+                  "状況",
+                  "考えられる理由",
+                  "対応"
+                ],
+                [
+                  [
+                    "訪問は多いが問い合わせが少ない",
+                    "対象のずれ、ページが疑問に答えていない",
+                    "訴求とページの内容をそろえる"
+                  ],
+                  [
+                    "訪問は少ないが問い合わせが多い",
+                    "対象が合っている",
+                    "投資を増やしてみる"
+                  ],
+                  [
+                    "同じ流入元に複数の表記がある",
+                    "命名規則が守られていない",
+                    "ひな形を直し周知する"
+                  ],
+                  [
+                    "直接流入が非常に多い",
+                    "目印のないリンクがある",
+                    "署名、PDF、チャットを確認する"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "フォーム送信や電話をキーイベントに設定しておくことが前提です。UTMの値をフォームの非表示項目に保存すれば、営業も流入元を確認でき、実際の受注と比べられます。"
+              ]
+            ]
+          },
+          {
+            "h": "データを読むときの注意",
+            "blocks": [
+              [
+                "p",
+                "UTMが示すのは「今回どこから来たか」であり、「なぜ買ったか」ではありません。展示会で知り、2か月後に記事を読み、最後に社名を検索して問い合わせる顧客もいます。最後の経路だけを見ると、展示会の貢献を過小評価します。"
+              ],
+              [
+                "ul",
+                [
+                  "フォームに「何で知りましたか」を加え、データと合わせて見る",
+                  "計測を拒否する人や遮断ツールを使う人がいるため、数字は実際より少なくなる",
+                  "1〜2件の差で予算を変えない",
+                  "分析ツールの利用目的をプライバシーポリシーに書く"
+                ]
+              ],
+              [
+                "p",
+                "次のメールマガジンからすべてのリンクに目印を付け、四半期後に見直しましょう。予算への生かし方は[BtoBマーケティング予算](/blog/b2b-marketing-budget/)を、設定のご相談は[お問い合わせ](/contact/)をご利用ください。"
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "SEOに影響しますか？",
+            "通常、直接の影響はありません。複数のURLと見なされないよう正規URLを設定し、サイト内リンクには使わないでください。"
+          ],
+          [
+            "大文字と小文字は区別されますか？",
+            "区別されます。GA4ではEmailとemailが別の値になるため、小文字に統一しましょう。"
+          ],
+          [
+            "GA4を使っていなくても利用できますか？",
+            "できます。UTMは一般的な方法で、多くの分析ツール、CRM、マーケティングツールで読み取れます。"
+          ],
+          [
+            "送信済みのリンクに追加できますか？",
+            "送ったメールは変更できません。自社の短縮URLなら行き先を変えられますが、それ以外は次回から始めましょう。"
+          ]
+        ]
+      }
+    },
+    {
+      "slug": "brand-crisis-communication-plan",
+      "cat": "brand",
+      "topic": "marketing",
+      "related": [
+        "incident-response-first-24-hours",
+        "brand-voice-guidelines",
+        "brand-equity-measurement"
+      ],
+      "cover": "<path class=\"cv-ln cv-thick\" d=\"M70 130C110 90 130 160 170 120S230 60 260 100S310 130 340 100\"/><path class=\"cv-card\" d=\"M150 34H270V90H222L204 110V90H150Z\"/><path class=\"cv-accl cv-thick\" d=\"M210 46V66\"/><circle class=\"cv-acc\" cx=\"210\" cy=\"78\" r=\"4\"/>",
+      "zh": {
+        "title": "品牌危機怎麼處理？第一份聲明、溝通順序與事前準備",
+        "short": "品牌危機溝通計畫",
+        "desc": "產品出錯、負評擴散或資料外洩時，第一句話該怎麼說？本文提供危機分級、前 24 小時步驟、聲明架構、溝通順序與事前準備清單。",
+        "keywords": "品牌危機,危機處理,危機公關,公關聲明,負評處理,危機溝通,B2B 品牌",
+        "tags": [
+          "品牌危機",
+          "危機溝通",
+          "公關聲明",
+          "負評處理",
+          "品牌管理"
+        ],
+        "tldr": "危機發生時，先確認事實與影響，再快速發出簡短聲明，說明已知的情況、正在做什麼、下次何時更新。先通知受影響的人，不要讓他們從新聞得知。不猜測、不推卸，也不刪除合理的批評。平時準備好負責人、範本與聯絡清單，才能在壓力下做對判斷。",
+        "read": 8,
+        "sections": [
+          {
+            "h": "什麼情況算是品牌危機？",
+            "blocks": [
+              [
+                "p",
+                "一則負評不等於危機，而真正的危機一開始也可能只是一通客戶電話。如果把所有問題都當成危機，團隊會疲於奔命；反應太慢，又可能錯過說明的時機。先分級，才知道該動用多少資源。"
+              ],
+              [
+                "table",
+                [
+                  "等級",
+                  "例子",
+                  "處理方式"
+                ],
+                [
+                  [
+                    "1 一般客訴",
+                    "單一客戶不滿、個別負評",
+                    "客服依流程處理，一個工作天內回覆"
+                  ],
+                  [
+                    "2 需要關注",
+                    "多位客戶反映同一問題，或貼文開始被轉傳",
+                    "主管介入，統一說法，每天檢視"
+                  ],
+                  [
+                    "3 危機",
+                    "人身安全、資料外洩、法律爭議、媒體報導",
+                    "啟動危機小組，暫停行銷活動"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "判斷時問三件事：有沒有人受到傷害或損失？範圍是否正在擴大？是否動搖客戶信任你的核心理由？任何一題答案是肯定的，就先往上提升一級。"
+              ]
+            ]
+          },
+          {
+            "h": "前 24 小時的處理順序",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "集合核心成員",
+                    "決策者、對外發言人、了解事實的人與法務。人數越少，決定越快。"
+                  ],
+                  [
+                    "確認已知與未知",
+                    "分成兩欄寫下來，並標示資訊來源。不要把推測寫成事實。"
+                  ],
+                  [
+                    "先處理傷害",
+                    "停止出貨、關閉功能或協助受影響的人。行動永遠比文字重要。"
+                  ],
+                  [
+                    "暫停排程內容",
+                    "停止廣告、社群貼文與電子報，避免在問題發生時推播促銷訊息。"
+                  ],
+                  [
+                    "發出第一份聲明",
+                    "簡短、誠實，並說明下次更新的時間。"
+                  ],
+                  [
+                    "準時更新",
+                    "即使沒有新進展，也要在約定的時間說明目前狀況。"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "如果起因是資安事件，技術處理必須同步進行，請參考[資安事件前 24 小時應變](/blog/incident-response-first-24-hours/)。對外說明之前，先和調查人員確認哪些內容公開後不會增加風險。"
+              ]
+            ]
+          },
+          {
+            "h": "第一份聲明怎麼寫？",
+            "blocks": [
+              [
+                "p",
+                "第一份聲明的目的不是解釋清楚一切，而是讓大家知道你已經發現、正在處理，而且會負責。可以依照以下五個部分撰寫。"
+              ],
+              [
+                "table",
+                [
+                  "部分",
+                  "內容",
+                  "示範句子"
+                ],
+                [
+                  [
+                    "發生什麼",
+                    "只寫確認的事實",
+                    "今天上午，部分客戶無法登入系統"
+                  ],
+                  [
+                    "影響誰",
+                    "範圍與程度",
+                    "目前確認影響使用某項服務的客戶"
+                  ],
+                  [
+                    "表達關心",
+                    "回應對方的處境",
+                    "我們知道這會打斷您的工作，對此致歉"
+                  ],
+                  [
+                    "正在做什麼",
+                    "具體行動",
+                    "工程團隊正在復原，並調查原因"
+                  ],
+                  [
+                    "下一步",
+                    "更新時間與聯絡方式",
+                    "我們會在下午三點前再次說明"
+                  ]
+                ]
+              ],
+              [
+                "ul",
+                [
+                  "不要說「如果造成不便」，因為不便已經發生",
+                  "不要說「絕無此事」或「資料完全安全」，除非已經有證據",
+                  "不要把責任推給員工、供應商或客戶",
+                  "不要使用只有內部才懂的術語"
+                ]
+              ],
+              [
+                "note",
+                "致歉與法律責任",
+                "許多公司擔心道歉會被解讀為承認責任，因此遲遲不發言。你可以先對影響表達關心，並說明原因仍在調查；用字請由法務快速確認，但不要因此沉默一整天。"
+              ]
+            ]
+          },
+          {
+            "h": "要先告訴誰？順序很重要",
+            "blocks": [
+              [
+                "p",
+                "最傷信任的情況，是客戶從新聞或社群才知道自己受到影響。請依照受影響的程度安排順序，並盡量縮短每一步之間的時間差。"
+              ],
+              [
+                "ol",
+                [
+                  [
+                    "受到直接影響的人",
+                    "說明對他們的影響，以及需要採取的行動。"
+                  ],
+                  [
+                    "員工",
+                    "在公開之前讓同仁知道，並告訴他們遇到詢問時怎麼回應。"
+                  ],
+                  [
+                    "主要客戶與合作夥伴",
+                    "由熟悉的窗口親自聯絡，不要只寄送群發信件。"
+                  ],
+                  [
+                    "主管機關",
+                    "依法規或合約需要通報時，由法務確認期限與內容。"
+                  ],
+                  [
+                    "公眾與媒體",
+                    "在官網放一頁持續更新的說明，其他管道都連結到這一頁。"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "只使用一個頁面作為正式資訊來源，並標示每次更新的時間。這樣各個管道的說法才不會互相矛盾，也讓搜尋引擎與 AI 工具更容易找到正確的版本。"
+              ]
+            ]
+          },
+          {
+            "h": "社群上的負評怎麼回？",
+            "blocks": [
+              [
+                "table",
+                [
+                  "留言類型",
+                  "建議做法"
+                ],
+                [
+                  [
+                    "真實的問題",
+                    "公開簡短回覆，再轉到私下處理細節"
+                  ],
+                  [
+                    "誤解",
+                    "附上事實與來源，語氣平和，不要嘲諷"
+                  ],
+                  [
+                    "情緒發洩",
+                    "表達理解並提供協助管道，不必爭論"
+                  ],
+                  [
+                    "不實指控",
+                    "保存證據，說明事實一次，必要時諮詢法務"
+                  ],
+                  [
+                    "惡意洗版或人身攻擊",
+                    "依公開的留言規則處理，並留下紀錄"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "不要刪除合理的批評，截圖流傳的速度會比原本的留言更快。也不要請員工或朋友假扮客戶留下好評，一旦被發現，會變成第二場危機。"
+              ],
+              [
+                "p",
+                "回覆時保持一致的語氣，尤其是在壞消息的場合。平時訂好的[品牌語氣指南](/blog/brand-voice-guidelines/)，這時特別有用。"
+              ]
+            ]
+          },
+          {
+            "h": "平時要準備什麼？",
+            "blocks": [
+              [
+                "p",
+                "壓力下很難寫出好的文字，也很難找到正確的電話。以下項目可以在一個下午完成初版。"
+              ],
+              [
+                "ul",
+                [
+                  "列出公司最可能遇到的五種情況，並寫出各自的負責人",
+                  "發言人與代理人名單，並說明其他同仁遇到媒體時如何轉介",
+                  "三份聲明範本：服務中斷、產品問題、資料外洩",
+                  "一份不依賴公司信箱的緊急聯絡清單",
+                  "官網、社群與廣告帳號的權限清單，以及如何快速暫停",
+                  "每年一次演練，用一個情境走完前三個小時"
+                ]
+              ],
+              [
+                "p",
+                "演練時可以刻意加入意外狀況，例如發言人正在搭飛機，或第一份資訊後來被證實是錯的。這些才是真實情況中最常卡住的地方。"
+              ]
+            ]
+          },
+          {
+            "h": "危機過後要做什麼？",
+            "blocks": [
+              [
+                "p",
+                "問題停止擴大之後，信任不會自動恢復。說過要改善的事情，必須讓人看得到結果。"
+              ],
+              [
+                "ul",
+                [
+                  "公布原因與改善措施，並說明完成的時間",
+                  "主動聯絡受影響最深的客戶，確認問題已經解決",
+                  "兩週內召開檢討會，記錄哪些判斷做對、哪些太慢",
+                  "更新範本、聯絡清單與流程",
+                  "持續觀察數個月的品牌搜尋、客戶續約與常見疑問"
+                ]
+              ],
+              [
+                "p",
+                "追蹤的方法可以參考[品牌資產怎麼衡量](/blog/brand-equity-measurement/)。處理得當的公司，有時反而因為誠實與負責而贏得更深的信任，但前提是真的把問題改好。需要協助建立溝通計畫時，歡迎[和我們聯絡](/contact/)。"
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "危機發生後多久要對外說明？",
+            "沒有適用所有情況的時間，但應在確認基本事實後儘快發出簡短說明。還不清楚的部分，直接說明仍在調查，並給出下次更新時間。"
+          ],
+          [
+            "要不要回應每一則負評？",
+            "不需要逐一爭論。真實的問題應該回覆，重複的疑問可以連到同一份說明，惡意攻擊則依規則處理並保存紀錄。"
+          ],
+          [
+            "小公司沒有公關人員怎麼辦？",
+            "由負責人或熟悉客戶的主管擔任發言人，事先準備範本與聯絡清單。重大事件時，再尋求法務與外部專業協助。"
+          ],
+          [
+            "可以刪除已經發布的錯誤聲明嗎？",
+            "不要悄悄刪除。應該公開更正，說明哪裡有誤與正確的資訊，並保留更新時間。"
+          ]
+        ]
+      },
+      "en": {
+        "title": "Brand Crisis Plan: First Statement and Next Steps",
+        "short": "Brand crisis communication",
+        "desc": "What to say first when a product fails, criticism spreads or data leaks: crisis levels, the first 24 hours, a statement outline and preparation list.",
+        "keywords": "brand crisis,crisis communication plan,crisis statement,negative reviews,crisis management,B2B branding",
+        "tags": [
+          "Brand crisis",
+          "Crisis communication",
+          "Statements",
+          "Negative reviews",
+          "Brand management"
+        ],
+        "tldr": "Confirm facts and impact, then quickly issue a short statement on what you know, what you are doing and when you will update. Tell affected people first. Do not guess, shift blame or delete fair criticism. Owners, templates and contacts prepared in advance make good judgement possible under pressure.",
+        "read": 7,
+        "sections": [
+          {
+            "h": "What counts as a brand crisis?",
+            "blocks": [
+              [
+                "p",
+                "One bad review is not a crisis, while a real one may begin with a single phone call. Treat everything as a crisis and the team burns out. React too slowly and you miss the chance to explain. Sort events by level first."
+              ],
+              [
+                "table",
+                [
+                  "Level",
+                  "Examples",
+                  "Response"
+                ],
+                [
+                  [
+                    "1 Ordinary complaint",
+                    "One unhappy customer, a single review",
+                    "Support follows its process and replies within one working day"
+                  ],
+                  [
+                    "2 Needs attention",
+                    "Several customers report the same issue, or a post starts to spread",
+                    "A manager steps in, agrees on wording and reviews daily"
+                  ],
+                  [
+                    "3 Crisis",
+                    "Safety, data breach, legal dispute, press coverage",
+                    "Call the crisis team and pause marketing"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "Ask three questions. Has anyone been harmed or lost something? Is it spreading? Does it shake the main reason customers trust you? If any answer is yes, move up a level."
+              ]
+            ]
+          },
+          {
+            "h": "The first 24 hours in order",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "Gather a small team",
+                    "A decision maker, a spokesperson, someone who knows the facts and legal. Fewer people decide faster."
+                  ],
+                  [
+                    "Separate known from unknown",
+                    "Write two columns with sources, and never record a guess as fact."
+                  ],
+                  [
+                    "Deal with harm first",
+                    "Stop shipments, switch off the feature or help those affected. Action matters more than wording."
+                  ],
+                  [
+                    "Pause scheduled content",
+                    "Stop ads, posts and newsletters so that no promotion goes out in the middle of it."
+                  ],
+                  [
+                    "Issue the first statement",
+                    "Keep it short and honest, and say when the next update will come."
+                  ],
+                  [
+                    "Update on time",
+                    "Speak at the promised hour even if nothing has changed."
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "If the cause is a security incident, technical work runs in parallel. See our [first 24 hours guide](/blog/incident-response-first-24-hours/), and check with investigators which details can be published safely."
+              ]
+            ]
+          },
+          {
+            "h": "How do you write the first statement?",
+            "blocks": [
+              [
+                "p",
+                "It does not have to explain everything. It should show that you know, are working on it and will take responsibility. Use five parts."
+              ],
+              [
+                "table",
+                [
+                  "Part",
+                  "Content",
+                  "Example"
+                ],
+                [
+                  [
+                    "What happened",
+                    "Confirmed facts only",
+                    "This morning some customers could not sign in"
+                  ],
+                  [
+                    "Who is affected",
+                    "Scope and degree",
+                    "So far this affects users of one service"
+                  ],
+                  [
+                    "Concern",
+                    "Respond to their situation",
+                    "We know this interrupts your work, and we are sorry"
+                  ],
+                  [
+                    "Action",
+                    "What you are doing",
+                    "Engineers are restoring service and investigating the cause"
+                  ],
+                  [
+                    "Next",
+                    "Update time and contact",
+                    "We will report again by 3 p.m."
+                  ]
+                ]
+              ],
+              [
+                "ul",
+                [
+                  "Avoid \"any inconvenience this may have caused\"; it has already been caused",
+                  "Do not say data is completely safe without evidence",
+                  "Do not blame staff, suppliers or customers",
+                  "Avoid internal jargon"
+                ]
+              ],
+              [
+                "note",
+                "Apology and legal liability",
+                "Some companies stay silent for fear that an apology admits fault. You can express concern about the impact and say that the cause is under investigation. Have legal check the wording quickly, but do not lose a whole day."
+              ]
+            ]
+          },
+          {
+            "h": "Whom do you tell first?",
+            "blocks": [
+              [
+                "p",
+                "Nothing damages trust like customers learning from the news that they are affected. Work from most to least affected and keep the gaps short."
+              ],
+              [
+                "ol",
+                [
+                  [
+                    "People directly affected",
+                    "Explain the effect on them and what they need to do."
+                  ],
+                  [
+                    "Employees",
+                    "Tell them before it is public and say how to handle questions."
+                  ],
+                  [
+                    "Key customers and partners",
+                    "Have their usual contact call, rather than sending a mass email."
+                  ],
+                  [
+                    "Authorities",
+                    "Where law or contract requires notice, let legal confirm deadline and content."
+                  ],
+                  [
+                    "Public and press",
+                    "Keep one updated page on your site and link everything to it."
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "Use that page as the only official source and mark the time of each update. Your channels will not contradict one another, and search engines and AI tools can find the correct version more easily."
+              ]
+            ]
+          },
+          {
+            "h": "How do you answer criticism on social media?",
+            "blocks": [
+              [
+                "table",
+                [
+                  "Type of comment",
+                  "Response"
+                ],
+                [
+                  [
+                    "A real problem",
+                    "Reply briefly in public, then handle details privately"
+                  ],
+                  [
+                    "Misunderstanding",
+                    "Give facts and a source calmly, without sarcasm"
+                  ],
+                  [
+                    "Venting",
+                    "Show understanding and offer help; do not argue"
+                  ],
+                  [
+                    "False accusation",
+                    "Save evidence, state the facts once and consult legal if needed"
+                  ],
+                  [
+                    "Spam or personal attack",
+                    "Apply your published rules and keep a record"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "Never delete fair criticism, because screenshots travel faster than the original. Never ask staff or friends to pose as happy customers. If discovered, that becomes a second crisis."
+              ],
+              [
+                "p",
+                "Keep a steady tone, above all with bad news. A [brand voice guide](/blog/brand-voice-guidelines/) written in calmer times helps now."
+              ]
+            ]
+          },
+          {
+            "h": "What should you prepare in advance?",
+            "blocks": [
+              [
+                "p",
+                "Good writing and the right phone number are both hard to find under pressure. You can finish a first version of this list in an afternoon."
+              ],
+              [
+                "ul",
+                [
+                  "Your five most likely situations, each with an owner",
+                  "A spokesperson and deputy, and how others should pass on press calls",
+                  "Three templates: service outage, product fault and data breach",
+                  "An emergency contact list that does not rely on company email",
+                  "Who controls the website, social and ad accounts, and how to pause them",
+                  "A yearly exercise covering the first three hours"
+                ]
+              ],
+              [
+                "p",
+                "Add surprises to the exercise, such as a spokesperson on a flight or early information that proves wrong. These are where real responses usually get stuck."
+              ]
+            ]
+          },
+          {
+            "h": "What comes afterwards?",
+            "blocks": [
+              [
+                "p",
+                "Trust does not return simply because the problem has stopped growing. People need to see that promised improvements happened."
+              ],
+              [
+                "ul",
+                [
+                  "Publish the cause, the changes and when they were completed",
+                  "Contact the most affected customers and confirm that it is solved",
+                  "Review within two weeks what went well and what was slow",
+                  "Update templates, contacts and process",
+                  "Follow brand searches, renewals and common questions for several months"
+                ]
+              ],
+              [
+                "p",
+                "Our guide to [measuring brand equity](/blog/brand-equity-measurement/) explains what to track. Honest and responsible handling can even deepen trust, provided the problem is truly fixed. For help building a plan, [contact us](/contact/)."
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "How soon should we speak publicly?",
+            "No single time fits every case, but issue a short statement as soon as the basic facts are confirmed. Say what is still under investigation and when you will update."
+          ],
+          [
+            "Should we answer every negative comment?",
+            "No. Reply to real problems, point repeated questions to one page and handle abuse under your rules with a record."
+          ],
+          [
+            "What if we have no PR staff?",
+            "Let the owner or a manager who knows customers speak, with templates and contacts ready. Bring in legal and outside help for serious events."
+          ],
+          [
+            "Can we delete a wrong statement?",
+            "Do not remove it quietly. Correct it openly, say what was wrong and show the time of the update."
+          ]
+        ]
+      },
+      "ja": {
+        "title": "ブランドの危機対応：最初の声明、伝える順序と事前準備",
+        "short": "ブランドの危機対応計画",
+        "desc": "製品の不具合、批判の拡散、情報漏えい。最初に何を伝えるべきか、危機の段階、最初の24時間、声明の構成、連絡の順序、事前準備を解説します。",
+        "keywords": "ブランド危機,危機管理広報,お詫び文 書き方,炎上対応,クライシスコミュニケーション,BtoBブランド",
+        "tags": [
+          "ブランド危機",
+          "危機管理広報",
+          "声明文",
+          "批判への対応",
+          "ブランド管理"
+        ],
+        "tldr": "まず事実と影響を確かめ、分かっていること、対応、次の更新時刻を短い声明で速やかに伝えます。影響を受けた人には最初に連絡しましょう。推測、責任転嫁、正当な批判の削除は避けます。担当者、ひな形、連絡先を平時に用意しておくことが正しい判断を支えます。",
+        "read": 8,
+        "sections": [
+          {
+            "h": "どこからが危機か",
+            "blocks": [
+              [
+                "p",
+                "一件の悪い口コミは危機ではありませんが、本当の危機も一本の電話から始まることがあります。すべてを危機扱いすればチームが疲弊し、反応が遅ければ説明の機会を逃します。まず段階を分けましょう。"
+              ],
+              [
+                "table",
+                [
+                  "段階",
+                  "例",
+                  "対応"
+                ],
+                [
+                  [
+                    "1 通常の苦情",
+                    "1社の不満、個別の口コミ",
+                    "窓口が手順に沿って1営業日以内に返答"
+                  ],
+                  [
+                    "2 要注意",
+                    "複数の顧客から同じ指摘、投稿が広がり始める",
+                    "管理職が入り、説明を統一し毎日確認"
+                  ],
+                  [
+                    "3 危機",
+                    "人の安全、情報漏えい、法的争い、報道",
+                    "対策チームを招集し、宣伝を止める"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "被害や損失を受けた人はいるか、広がっているか、顧客が信頼する根本の理由を揺るがすか。一つでも当てはまれば、段階を一つ上げて対応します。"
+              ]
+            ]
+          },
+          {
+            "h": "最初の24時間の進め方",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "少人数で集まる",
+                    "決定者、広報担当、事実を知る人、法務。人数が少ないほど早く決まります。"
+                  ],
+                  [
+                    "分かっていることと不明なことを分ける",
+                    "2列に書き、情報源を添えます。推測を事実として書きません。"
+                  ],
+                  [
+                    "被害への対応を優先する",
+                    "出荷や機能を止め、影響を受けた人を助けます。言葉より行動が大切です。"
+                  ],
+                  [
+                    "予定した配信を止める",
+                    "広告、SNS、メールマガジンを停止し、問題の最中に宣伝が流れるのを防ぎます。"
+                  ],
+                  [
+                    "最初の声明を出す",
+                    "短く正直に書き、次の更新時刻を示します。"
+                  ],
+                  [
+                    "約束の時刻に更新する",
+                    "進展がなくても現状を伝えます。"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "原因がセキュリティ事故なら、技術対応も同時に進めます。[最初の24時間の対応](/blog/incident-response-first-24-hours/)を参照し、公開しても危険が増えない情報かを調査担当に確認しましょう。"
+              ]
+            ]
+          },
+          {
+            "h": "最初の声明の書き方",
+            "blocks": [
+              [
+                "p",
+                "すべてを説明する必要はありません。把握していること、対応していること、責任を持つことを伝えるのが目的です。次の5つで構成します。"
+              ],
+              [
+                "table",
+                [
+                  "部分",
+                  "内容",
+                  "例"
+                ],
+                [
+                  [
+                    "何が起きたか",
+                    "確認済みの事実だけ",
+                    "本日午前、一部のお客様がログインできない状態になりました"
+                  ],
+                  [
+                    "誰に影響するか",
+                    "範囲と程度",
+                    "現在、特定のサービスをご利用のお客様への影響を確認しています"
+                  ],
+                  [
+                    "気遣い",
+                    "相手の状況に応える",
+                    "業務に支障をおかけしており、お詫び申し上げます"
+                  ],
+                  [
+                    "対応",
+                    "具体的な行動",
+                    "復旧作業と原因の調査を進めています"
+                  ],
+                  [
+                    "次の予定",
+                    "更新時刻と連絡先",
+                    "午後3時までに改めてご報告します"
+                  ]
+                ]
+              ],
+              [
+                "ul",
+                [
+                  "「ご不便をおかけしたのであれば」と書かない（すでに影響が出ているため）",
+                  "根拠なく「情報は完全に安全です」と言わない",
+                  "社員、取引先、顧客に責任を押し付けない",
+                  "社内用語を使わない"
+                ]
+              ],
+              [
+                "note",
+                "お詫びと法的責任",
+                "謝罪が責任の承認と受け取られることを恐れ、発表が遅れる会社があります。影響への気遣いを示し、原因は調査中と伝えることは可能です。表現は法務に素早く確認し、丸一日沈黙することは避けましょう。"
+              ]
+            ]
+          },
+          {
+            "h": "誰に先に伝えるか",
+            "blocks": [
+              [
+                "p",
+                "最も信頼を損なうのは、顧客が報道で自分への影響を知ることです。影響の大きい順に伝え、時間差を短くします。"
+              ],
+              [
+                "ol",
+                [
+                  [
+                    "直接影響を受けた人",
+                    "影響の内容と、必要な行動を説明します。"
+                  ],
+                  [
+                    "社員",
+                    "公表前に知らせ、質問されたときの答え方を伝えます。"
+                  ],
+                  [
+                    "主要な顧客と提携先",
+                    "一斉メールだけでなく、普段の担当者が直接連絡します。"
+                  ],
+                  [
+                    "監督官庁",
+                    "法令や契約で報告が必要な場合、期限と内容を法務が確認します。"
+                  ],
+                  [
+                    "一般と報道機関",
+                    "サイトに随時更新するページを設け、他の媒体からリンクします。"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "そのページを唯一の正式な情報源とし、更新時刻を示します。媒体ごとの食い違いを防ぎ、検索エンジンやAIツールも正しい情報を見つけやすくなります。"
+              ]
+            ]
+          },
+          {
+            "h": "SNSの批判への対応",
+            "blocks": [
+              [
+                "table",
+                [
+                  "種類",
+                  "対応"
+                ],
+                [
+                  [
+                    "実際の問題",
+                    "公開の場で短く返答し、詳細は個別に対応する"
+                  ],
+                  [
+                    "誤解",
+                    "皮肉を避け、事実と出典を落ち着いて示す"
+                  ],
+                  [
+                    "感情の吐露",
+                    "理解を示し相談先を案内する。議論しない"
+                  ],
+                  [
+                    "事実でない非難",
+                    "証拠を保存し、事実を一度説明する。必要なら法務に相談"
+                  ],
+                  [
+                    "荒らしや人身攻撃",
+                    "公開している規則に沿って処理し、記録を残す"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "正当な批判は削除しないでください。画面の写しは元の投稿より早く広がります。社員や知人に顧客を装って好意的な投稿をさせるのも厳禁です。発覚すれば第二の危機になります。"
+              ],
+              [
+                "p",
+                "悪い知らせのときほど、言葉遣いをそろえることが大切です。平時に作った[ブランドボイスの指針](/blog/brand-voice-guidelines/)が役立ちます。"
+              ]
+            ]
+          },
+          {
+            "h": "平時に準備すること",
+            "blocks": [
+              [
+                "p",
+                "緊張の中では、よい文章も正しい電話番号も見つけにくいものです。次の項目は、午後の数時間で初版を作れます。"
+              ],
+              [
+                "ul",
+                [
+                  "起こりやすい5つの状況と、それぞれの責任者",
+                  "広報担当と代理、他の社員が取材を受けた場合の引き継ぎ方",
+                  "サービス停止、製品の不具合、情報漏えいの声明のひな形",
+                  "会社のメールに頼らない緊急連絡先",
+                  "サイト、SNS、広告の権限者一覧と停止方法",
+                  "最初の3時間を想定した年1回の訓練"
+                ]
+              ],
+              [
+                "p",
+                "訓練には、広報担当が飛行機に乗っている、最初の情報が誤りだったなど、想定外の出来事も入れましょう。実際に行き詰まるのは、そうした場面だからです。"
+              ]
+            ]
+          },
+          {
+            "h": "危機の後にすること",
+            "blocks": [
+              [
+                "p",
+                "拡大が止まっても、信頼は自然には戻りません。約束した改善の結果を見えるようにします。"
+              ],
+              [
+                "ul",
+                [
+                  "原因、改善策、完了時期を公表する",
+                  "最も影響を受けた顧客に連絡し、解決を確かめる",
+                  "2週間以内に振り返り、よかった判断と遅れた判断を記録する",
+                  "ひな形、連絡先、手順を更新する",
+                  "社名の検索、契約更新、よくある質問を数か月間見守る"
+                ]
+              ],
+              [
+                "p",
+                "追う指標は[ブランド資産の測り方](/blog/brand-equity-measurement/)を参考にしてください。誠実で責任ある対応が信頼を深めることもありますが、問題を実際に直すことが前提です。計画作りのご相談は[お問い合わせ](/contact/)から承ります。"
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "どのくらい早く公表すべきですか？",
+            "すべてに当てはまる時間はありませんが、基本的な事実を確認したら速やかに短く伝えます。不明な点は調査中とし、次の更新時刻を示しましょう。"
+          ],
+          [
+            "すべての批判に返答すべきですか？",
+            "その必要はありません。実際の問題には答え、同じ質問には共通の説明を示し、悪質なものは規則に沿って記録と処理を行います。"
+          ],
+          [
+            "広報担当がいない小さな会社は？",
+            "経営者か顧客をよく知る管理職が担当し、ひな形と連絡先を用意します。重大な場合は法務や外部の専門家に相談しましょう。"
+          ],
+          [
+            "誤った声明を削除してもよいですか？",
+            "黙って消さず、誤りと正しい内容を公開で訂正し、更新時刻を残してください。"
+          ]
+        ]
+      }
+    }
+  ]
+}

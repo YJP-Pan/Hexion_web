@@ -1,0 +1,2748 @@
+{
+  "date": "2027-01-03",
+  "articles": [
+    {
+      "slug": "ai-vendor-security-questions",
+      "cat": "security",
+      "topic": "security",
+      "related": [
+        "generative-ai-usage-policy",
+        "supply-chain-security",
+        "ai-chatbot-security-checklist"
+      ],
+      "cover": "<rect class=\"cv-card\" x=\"80\" y=\"36\" width=\"140\" height=\"128\" rx=\"6\"/><path class=\"cv-ln\" d=\"M98 64L106 72L120 56M98 98L106 106L120 90\"/><path class=\"cv-mu\" d=\"M134 64H202M134 98H202M134 132H202\"/><circle class=\"cv-acc\" cx=\"108\" cy=\"132\" r=\"9\"/><path class=\"cv-ln\" d=\"M250 150V80H340V150ZM250 80L295 50L340 80M282 150V120H308V150\"/>",
+      "zh": {
+        "title": "採購 AI 服務前要問什麼？供應商資安評估 15 題",
+        "short": "AI 供應商資安評估",
+        "desc": "AI 供應商的簡報都很漂亮，但資料去哪裡了？本文提供 15 個採購前必問的資安問題、合格答案的樣子、合約要點與分級評估方法。",
+        "keywords": "AI 供應商評估,AI 採購,供應商資安問卷,SaaS 資安評估,ISO 27001,資料處理合約,AI 資安",
+        "tags": [
+          "AI 資安",
+          "供應商管理",
+          "採購",
+          "風險評估",
+          "合約"
+        ],
+        "tldr": "先依資料敏感度決定要評估多深，再問清楚資料用途、存放位置、存取控制、事件通報與終止後的刪除方式。要求書面回答與佐證，並把重要承諾寫進合約。供應商答不出來或含糊帶過，本身就是一個重要訊號。",
+        "read": 8,
+        "sections": [
+          {
+            "h": "為什麼 AI 服務需要多問幾題？",
+            "blocks": [
+              [
+                "p",
+                "一般雲端軟體的評估重點，是資料有沒有被妥善保管。AI 服務多了幾個問題：你的資料會不會被用來改善模型？背後使用的是哪一家的模型？回答錯誤時由誰負責？供應商悄悄更換模型之後，結果是否還可靠？"
+              ],
+              [
+                "p",
+                "許多 AI 新創的產品，是在大型模型業者的服務上再包一層介面。你簽約的對象是一家公司，資料實際上可能經過三、四家。這屬於供應鏈風險，觀念可以參考[供應鏈資安攻擊](/blog/supply-chain-security/)。"
+              ]
+            ]
+          },
+          {
+            "h": "先分級：不是每個工具都要問 15 題",
+            "blocks": [
+              [
+                "p",
+                "如果每個小工具都要填厚厚的問卷，同事就會繞過採購流程。先看它會碰到什麼資料、能做什麼事，再決定評估深度。"
+              ],
+              [
+                "table",
+                [
+                  "等級",
+                  "情況",
+                  "評估方式"
+                ],
+                [
+                  [
+                    "低",
+                    "只處理公開資料，不連接公司系統",
+                    "確認條款與帳號管理，主管核准"
+                  ],
+                  [
+                    "中",
+                    "處理內部文件，但不含個資或機密",
+                    "完成 15 題，並取得書面回答"
+                  ],
+                  [
+                    "高",
+                    "處理個資、客戶機密，或能操作系統",
+                    "15 題加上佐證文件、合約審閱與測試環境驗證"
+                  ]
+                ]
+              ],
+              [
+                "note",
+                "工具的等級會改變",
+                "原本只用來潤飾文案的工具，某次更新後可能可以連接雲端硬碟。功能或用途改變時，請重新分級。"
+              ]
+            ]
+          },
+          {
+            "h": "資料與模型：第 1 到 6 題",
+            "blocks": [
+              [
+                "table",
+                [
+                  "問題",
+                  "好的回答與要注意的地方"
+                ],
+                [
+                  [
+                    "1. 我們的資料會用於訓練或改善模型嗎？",
+                    "理想的答案是預設不使用，並寫在合約裡。如果需要手動關閉，請確認由誰操作、是否適用於所有帳號。"
+                  ],
+                  [
+                    "2. 使用哪些模型與再委託廠商？",
+                    "應該能提供名單，並說明異動時如何通知。"
+                  ],
+                  [
+                    "3. 資料存放在哪些國家或地區？",
+                    "包括備份與技術支援人員可以存取的地點。"
+                  ],
+                  [
+                    "4. 輸入與輸出內容保存多久？",
+                    "要能說明期限、保存目的，以及能否縮短。"
+                  ],
+                  [
+                    "5. 不同客戶的資料如何隔離？",
+                    "需要能解釋做法，而不只是回答「很安全」。"
+                  ],
+                  [
+                    "6. 更換模型版本時會通知嗎？",
+                    "重要流程需要時間重新測試，最好能提前通知或固定版本。"
+                  ]
+                ]
+              ]
+            ]
+          },
+          {
+            "h": "存取、保護與事件處理：第 7 到 11 題",
+            "blocks": [
+              [
+                "table",
+                [
+                  "問題",
+                  "好的回答與要注意的地方"
+                ],
+                [
+                  [
+                    "7. 支援哪些登入與權限管理？",
+                    "至少要有多因素驗證與角色權限，中大型公司還需要單一登入。"
+                  ],
+                  [
+                    "8. 供應商的哪些人可以看到我們的資料？",
+                    "應有核准流程與存取紀錄，而不是所有工程師都能看。"
+                  ],
+                  [
+                    "9. 資料在傳輸與儲存時是否加密？",
+                    "並說明金鑰由誰管理。"
+                  ],
+                  [
+                    "10. 發生資安事件時多久通知我們？",
+                    "要有明確時限、聯絡窗口與通知內容。"
+                  ],
+                  [
+                    "11. 是否有第三方驗證？",
+                    "例如 ISO/IEC 27001 證書或 SOC 2 報告。請確認範圍涵蓋你要買的服務，而且仍在有效期間。"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "證書證明供應商有一套管理制度，不代表產品沒有漏洞。請把它當成起點，搭配前面的問題一起判斷。"
+              ]
+            ]
+          },
+          {
+            "h": "品質、責任與退場：第 12 到 15 題",
+            "blocks": [
+              [
+                "table",
+                [
+                  "問題",
+                  "好的回答與要注意的地方"
+                ],
+                [
+                  [
+                    "12. 如何測試輸出的正確性與偏誤？",
+                    "了解測試方法與已知限制，並用自己的資料試做。"
+                  ],
+                  [
+                    "13. 如何防範提示詞注入與濫用？",
+                    "如果產品會讀取外部內容或執行動作，這一題必問。"
+                  ],
+                  [
+                    "14. 輸出內容的權利與責任如何劃分？",
+                    "包括智慧財產權、錯誤造成的損失，以及賠償上限。"
+                  ],
+                  [
+                    "15. 終止後怎麼取回與刪除資料？",
+                    "確認匯出格式、期限、備份清除時間，以及能否提供刪除證明。"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "第十三題的背景，可以參考[提示詞注入是什麼](/blog/prompt-injection-business-guide/)。"
+              ]
+            ]
+          },
+          {
+            "h": "怎麼進行評估，才不會拖慢採購？",
+            "blocks": [
+              [
+                "p",
+                "評估流程最常見的抱怨是太慢。與其減少問題，不如把順序排好，讓明顯不適合的選項早點出局。"
+              ],
+              [
+                "ul",
+                [
+                  "**提出需求時**：由使用單位用三句話寫下用途、會輸入的資料與預計使用人數",
+                  "**初步篩選**：先問第 1、3、10、15 題。這四題的答案若無法接受，就不必繼續",
+                  "**完整問卷**：只寄給最後兩到三家，並給對方明確的回覆期限",
+                  "**實際試用**：使用虛構資料，由真正的使用者操作，同時確認權限設定是否如供應商所說",
+                  "**做出決定**：記錄選擇理由、剩餘風險，以及由誰同意接受"
+                ]
+              ],
+              [
+                "p",
+                "把每次的問卷與回答存放在同一個地方。下次有其他部門想採購同一家的服務時，就不必從頭問起，也能看出供應商的說法是否前後一致。"
+              ],
+              [
+                "p",
+                "比較不同供應商時，不要只加總分數。某些項目應該設為必要條件，例如處理個資的服務必須承諾不把資料用於訓練。只要不符合必要條件，其他項目的分數再高也不應採用。"
+              ]
+            ]
+          },
+          {
+            "h": "怎麼判讀回答？哪些是警訊？",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "只提供行銷簡報，不願意以書面回答",
+                  "用「我們使用知名大廠的模型，所以很安全」回答所有問題",
+                  "條款允許單方面變更資料用途，且不另行通知",
+                  "說不出再委託的廠商，或表示屬於商業機密",
+                  "沒有指定的資安聯絡窗口",
+                  "要求你先上傳真實資料才能試用"
+                ]
+              ],
+              [
+                "p",
+                "小型供應商不一定有證書，這不代表不能合作。你可以縮小使用範圍、只提供去識別的資料，或約定改善期限。重點是知道風險在哪裡，並且由有權決定的人接受它。"
+              ]
+            ]
+          },
+          {
+            "h": "簽約與上線之後要做什麼？",
+            "blocks": [
+              [
+                "p",
+                "口頭承諾在業務離職之後就很難追查。以下重點請寫進合約或附件，並由法務確認。"
+              ],
+              [
+                "ul",
+                [
+                  "資料用途限制，包含不得用於訓練",
+                  "再委託廠商名單與變更通知",
+                  "事件通報的時限與配合調查的義務",
+                  "終止時的資料匯出與刪除",
+                  "重大變更時可以提前終止的權利"
+                ]
+              ],
+              [
+                "p",
+                "上線後指定一位內部負責人，每年重新檢視一次問卷、證書效期與實際使用者名單，並停用不再需要的帳號。如果想要建立自己的評估流程，歡迎[和我們聯絡](/contact/)。"
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "供應商有 ISO/IEC 27001 就可以直接採購嗎？",
+            "不建議。請先確認證書範圍是否涵蓋該項服務，並另外詢問資料是否用於訓練、模型來源與刪除方式。"
+          ],
+          [
+            "免費試用也需要評估嗎？",
+            "需要。試用階段請只使用虛構或公開資料，並確認試用帳號的條款是否和正式方案不同。"
+          ],
+          [
+            "供應商拒絕回答某些問題怎麼辦？",
+            "請對方說明原因，或在簽署保密協議後提供。仍然無法回答時，就縮小使用範圍或考慮其他選項。"
+          ],
+          [
+            "誰應該負責評估 AI 供應商？",
+            "由提出需求的部門說明用途，資訊或資安人員評估技術風險，法務審閱合約，最後由主管決定是否接受剩餘風險。"
+          ]
+        ]
+      },
+      "en": {
+        "title": "AI Vendor Security: 15 Questions Before You Buy",
+        "short": "AI vendor security questions",
+        "desc": "Fifteen security questions to ask an AI vendor, what good answers sound like, warning signs, contract points and how deep to go for each risk level.",
+        "keywords": "AI vendor assessment,AI procurement,vendor security questionnaire,SaaS security review,ISO 27001,data processing agreement",
+        "tags": [
+          "AI security",
+          "Vendor management",
+          "Procurement",
+          "Risk assessment",
+          "Contracts"
+        ],
+        "tldr": "Let data sensitivity decide how deep the review goes. Then ask about data use, location, access, incident notice and deletion at the end. Get written answers with evidence and put key promises in the contract. A vague answer is itself an important signal.",
+        "read": 7,
+        "sections": [
+          {
+            "h": "Why do AI services need extra questions?",
+            "blocks": [
+              [
+                "p",
+                "A normal cloud review asks whether data is well kept. AI adds more. Will your data improve the vendor's model? Whose model is behind the product? Who is responsible for a wrong answer? Are results still reliable after the model is quietly changed?"
+              ],
+              [
+                "p",
+                "Many AI start-ups put an interface on top of a large provider's service. You sign with one company while your data may pass through three or four. That is supply chain risk, covered in our guide to [supply chain attacks](/blog/supply-chain-security/)."
+              ]
+            ]
+          },
+          {
+            "h": "Sort by risk first",
+            "blocks": [
+              [
+                "p",
+                "If every small tool needs a long questionnaire, colleagues will avoid the process. Look at the data it touches and what it can do, then set the depth."
+              ],
+              [
+                "table",
+                [
+                  "Level",
+                  "Situation",
+                  "Review"
+                ],
+                [
+                  [
+                    "Low",
+                    "Public data only, no company systems",
+                    "Check terms and accounts; manager approves"
+                  ],
+                  [
+                    "Medium",
+                    "Internal files without personal or confidential data",
+                    "All 15 questions, answered in writing"
+                  ],
+                  [
+                    "High",
+                    "Personal or client data, or able to operate systems",
+                    "The 15 questions plus evidence, contract review and a trial in a test environment"
+                  ]
+                ]
+              ],
+              [
+                "note",
+                "A tool's level can change",
+                "A copy-editing tool may gain access to cloud storage in an update. Review the level again when features or uses change."
+              ]
+            ]
+          },
+          {
+            "h": "Data and models: questions 1 to 6",
+            "blocks": [
+              [
+                "table",
+                [
+                  "Question",
+                  "What to look for"
+                ],
+                [
+                  [
+                    "1. Is our data used to train or improve models?",
+                    "Ideally not by default, and stated in the contract. If it must be switched off, ask who does so and whether it covers all accounts."
+                  ],
+                  [
+                    "2. Which models and subcontractors do you use?",
+                    "They should have a list and a way to announce changes."
+                  ],
+                  [
+                    "3. In which countries is data stored?",
+                    "Include backups and places from which support staff have access."
+                  ],
+                  [
+                    "4. How long are inputs and outputs kept?",
+                    "Expect a period, a purpose and whether it can be shortened."
+                  ],
+                  [
+                    "5. How is our data separated from other customers' data?",
+                    "They should explain the method, not just say it is secure."
+                  ],
+                  [
+                    "6. Will you tell us before changing model versions?",
+                    "Important processes need time for retesting, so ask for notice or a fixed version."
+                  ]
+                ]
+              ]
+            ]
+          },
+          {
+            "h": "Access, protection and incidents: questions 7 to 11",
+            "blocks": [
+              [
+                "table",
+                [
+                  "Question",
+                  "What to look for"
+                ],
+                [
+                  [
+                    "7. What sign-in and permission controls exist?",
+                    "Expect multi-factor authentication and roles at least; larger firms also need single sign-on."
+                  ],
+                  [
+                    "8. Which of your staff can see our data?",
+                    "Look for approval and access logs, not access for every engineer."
+                  ],
+                  [
+                    "9. Is data encrypted in transit and at rest?",
+                    "Ask who manages the keys."
+                  ],
+                  [
+                    "10. How soon will you notify us of an incident?",
+                    "Get a time limit, a contact and what the notice will contain."
+                  ],
+                  [
+                    "11. Do you have independent assurance?",
+                    "Examples are ISO/IEC 27001 certification or a SOC 2 report. Check that it is current and covers the service you are buying."
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "A certificate shows that a management system exists. It does not prove the product has no flaws. Treat it as a starting point."
+              ]
+            ]
+          },
+          {
+            "h": "Quality, liability and exit: questions 12 to 15",
+            "blocks": [
+              [
+                "table",
+                [
+                  "Question",
+                  "What to look for"
+                ],
+                [
+                  [
+                    "12. How do you test accuracy and bias?",
+                    "Learn the method and known limits, then try it with your own cases."
+                  ],
+                  [
+                    "13. How do you guard against prompt injection and abuse?",
+                    "Essential if the product reads outside content or takes action."
+                  ],
+                  [
+                    "14. Who holds rights and responsibility for output?",
+                    "Cover intellectual property, losses from errors and liability caps."
+                  ],
+                  [
+                    "15. How do we retrieve and delete data at the end?",
+                    "Confirm format, deadline, backup removal and whether deletion can be certified."
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "For background on question 13, see [what prompt injection is](/blog/prompt-injection-business-guide/)."
+              ]
+            ]
+          },
+          {
+            "h": "How do you review without slowing purchasing?",
+            "blocks": [
+              [
+                "p",
+                "The usual complaint is that reviews take too long. Rather than dropping questions, order them so that unsuitable options leave early."
+              ],
+              [
+                "ul",
+                [
+                  "**Request:** the team states the purpose, data and number of users in three sentences",
+                  "**First screen:** ask questions 1, 3, 10 and 15; if those answers are unacceptable, stop",
+                  "**Full questionnaire:** send it only to the final two or three, with a deadline",
+                  "**Trial:** have real users work with fictional data and confirm that permissions behave as described",
+                  "**Decision:** record the reason, the remaining risk and who accepted it"
+                ]
+              ],
+              [
+                "p",
+                "Keep all answers in one place, so the next department need not start over and you can see whether the vendor stays consistent. When comparing, do not simply add up scores. Make some items mandatory, such as no training on data for any service handling personal information. A vendor that misses one should not be chosen, however well it scores elsewhere."
+              ]
+            ]
+          },
+          {
+            "h": "How do you read the answers? Warning signs",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "Only a sales deck, and no willingness to answer in writing",
+                  "\"We use a famous company's model, so it is safe\" as the answer to everything",
+                  "Terms that let the vendor change data use without notice",
+                  "Unable to name subcontractors, or calling them a trade secret",
+                  "No named security contact",
+                  "Real data required before you can try it"
+                ]
+              ],
+              [
+                "p",
+                "A small vendor may have no certificate, and that need not rule it out. You can limit the scope, share only anonymised data or agree on dates for improvements. What matters is that the risk is known and accepted by someone with the authority to do so."
+              ]
+            ]
+          },
+          {
+            "h": "What happens after signing?",
+            "blocks": [
+              [
+                "p",
+                "Spoken promises are hard to trace once a salesperson leaves. Put these in the contract or an annex and have counsel check them."
+              ],
+              [
+                "ul",
+                [
+                  "Limits on data use, including no training",
+                  "The subcontractor list and notice of changes",
+                  "Time limits for incident notice and a duty to help investigate",
+                  "Export and deletion on termination",
+                  "A right to end early after a major change"
+                ]
+              ],
+              [
+                "p",
+                "Name an internal owner. Each year, review the answers, certificate dates and actual users, and close accounts nobody needs. If you want to build your own review process, [contact us](/contact/)."
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "Is ISO/IEC 27001 enough to approve a vendor?",
+            "No. Check that the scope covers the service, and ask separately about training, model sources and deletion."
+          ],
+          [
+            "Do free trials need a review?",
+            "Yes. Use only fictional or public data, and check whether trial terms differ from the paid plan."
+          ],
+          [
+            "What if a vendor refuses to answer?",
+            "Ask why, or offer a confidentiality agreement. If answers still do not come, narrow the use or consider another option."
+          ],
+          [
+            "Who should assess AI vendors?",
+            "The requesting team explains the use, IT or security reviews technical risk, legal reviews the contract and a manager decides whether to accept what remains."
+          ]
+        ]
+      },
+      "ja": {
+        "title": "AIサービス導入前に聞くべき質問15項目：ベンダーのセキュリティ評価",
+        "short": "AIベンダーのセキュリティ評価",
+        "desc": "AIベンダーに確認すべき15の質問を、望ましい回答、危険な兆候、契約の要点、リスク別の評価の深さとともに解説します。購買・情報システム担当者向けです。",
+        "keywords": "AIベンダー評価,AI 調達,セキュリティチェックシート,SaaS セキュリティ評価,ISO 27001,委託契約",
+        "tags": [
+          "AIセキュリティ",
+          "ベンダー管理",
+          "調達",
+          "リスク評価",
+          "契約"
+        ],
+        "tldr": "扱うデータの機密度で評価の深さを決め、利用目的、保存場所、アクセス管理、事故の通知、終了後の削除方法を確認します。回答は書面と根拠資料で受け取り、重要な約束は契約に入れましょう。曖昧な回答そのものが重要な兆候です。",
+        "read": 8,
+        "sections": [
+          {
+            "h": "AIサービスで質問が増える理由",
+            "blocks": [
+              [
+                "p",
+                "通常のクラウド評価ではデータの保管が中心です。AIではさらに、データがモデルの改善に使われるか、どの会社のモデルか、誤った回答の責任は誰が負うか、モデルが変わっても結果を信頼できるかを確認する必要があります。"
+              ],
+              [
+                "p",
+                "新興のAI製品には、大手のモデルに画面を付けたものも多くあります。契約先は1社でも、データは3〜4社を通るかもしれません。これはサプライチェーンのリスクです。詳しくは[サプライチェーン攻撃の解説](/blog/supply-chain-security/)をご覧ください。"
+              ]
+            ]
+          },
+          {
+            "h": "まずリスクで分類する",
+            "blocks": [
+              [
+                "p",
+                "小さなツールにも長い質問票を求めると、手続きが避けられてしまいます。扱うデータと実行できる操作を見て、評価の深さを決めましょう。"
+              ],
+              [
+                "table",
+                [
+                  "区分",
+                  "状況",
+                  "評価"
+                ],
+                [
+                  [
+                    "低",
+                    "公開データのみ、社内システムに接続しない",
+                    "規約とアカウント管理を確認し、上長が承認"
+                  ],
+                  [
+                    "中",
+                    "社内文書を扱うが個人情報や機密は含まない",
+                    "15項目に書面で回答してもらう"
+                  ],
+                  [
+                    "高",
+                    "個人情報や顧客の機密を扱う、またはシステムを操作する",
+                    "15項目に加え、根拠資料、契約確認、テスト環境での検証"
+                  ]
+                ]
+              ],
+              [
+                "note",
+                "区分は変わることがある",
+                "文章を整えるだけだったツールが、更新でクラウドストレージに接続できるようになる場合があります。機能や用途が変わったら見直しましょう。"
+              ]
+            ]
+          },
+          {
+            "h": "データとモデル：質問1〜6",
+            "blocks": [
+              [
+                "table",
+                [
+                  "質問",
+                  "望ましい回答と確認点"
+                ],
+                [
+                  [
+                    "1. データは学習や改善に使われますか？",
+                    "初期設定で使わず、契約に明記されているのが理想です。停止操作が必要なら、誰が行い、全アカウントに適用されるかを確認します。"
+                  ],
+                  [
+                    "2. どのモデルと再委託先を使っていますか？",
+                    "一覧と変更時の通知方法を示せるはずです。"
+                  ],
+                  [
+                    "3. データはどの国に保存されますか？",
+                    "バックアップと、サポート担当者がアクセスする場所も含めます。"
+                  ],
+                  [
+                    "4. 入力と出力の保存期間は？",
+                    "期間、目的、短縮できるかを聞きます。"
+                  ],
+                  [
+                    "5. 他の顧客のデータとどう分けていますか？",
+                    "「安全です」だけでなく、方法を説明できることが必要です。"
+                  ],
+                  [
+                    "6. モデルの変更前に通知がありますか？",
+                    "重要な業務では再試験の時間が必要なため、事前通知か版の固定を求めます。"
+                  ]
+                ]
+              ]
+            ]
+          },
+          {
+            "h": "アクセス、保護、事故対応：質問7〜11",
+            "blocks": [
+              [
+                "table",
+                [
+                  "質問",
+                  "望ましい回答と確認点"
+                ],
+                [
+                  [
+                    "7. ログインと権限の管理方法は？",
+                    "最低でも多要素認証と役割別の権限、中規模以上ならシングルサインオンも必要です。"
+                  ],
+                  [
+                    "8. 貴社の誰が当社のデータを見られますか？",
+                    "承認の手順とアクセス記録があるか確認します。"
+                  ],
+                  [
+                    "9. 通信中と保存中のデータは暗号化されていますか？",
+                    "鍵を誰が管理するかも聞きます。"
+                  ],
+                  [
+                    "10. 事故の際、いつ通知されますか？",
+                    "期限、窓口、通知内容を明確にします。"
+                  ],
+                  [
+                    "11. 第三者による評価はありますか？",
+                    "ISO/IEC 27001の認証やSOC 2報告書などです。有効期間と、購入するサービスが対象範囲に入っているかを見ます。"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "認証は管理の仕組みがあることを示しますが、製品に欠陥がない証明ではありません。出発点として、他の質問と合わせて判断します。"
+              ]
+            ]
+          },
+          {
+            "h": "品質、責任、終了時：質問12〜15",
+            "blocks": [
+              [
+                "table",
+                [
+                  "質問",
+                  "望ましい回答と確認点"
+                ],
+                [
+                  [
+                    "12. 正確さや偏りをどう試験していますか？",
+                    "方法と既知の限界を聞き、自社の例でも試します。"
+                  ],
+                  [
+                    "13. プロンプトインジェクションや悪用への対策は？",
+                    "外部の内容を読む製品や操作を行う製品では必ず聞きます。"
+                  ],
+                  [
+                    "14. 出力の権利と責任は誰にありますか？",
+                    "知的財産、誤りによる損失、賠償の上限を確認します。"
+                  ],
+                  [
+                    "15. 終了時にデータをどう取り出し、削除しますか？",
+                    "形式、期限、バックアップの消去時期、証明の有無を確認します。"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "質問13の背景は[プロンプトインジェクションとは](/blog/prompt-injection-business-guide/)で説明しています。"
+              ]
+            ]
+          },
+          {
+            "h": "購買を遅らせずに評価する方法",
+            "blocks": [
+              [
+                "p",
+                "評価への不満で多いのは「時間がかかる」ことです。質問を減らすより順序を工夫し、合わない候補を早めに外しましょう。"
+              ],
+              [
+                "ul",
+                [
+                  "**依頼時**：利用部門が用途、入力するデータ、人数を3文で書く",
+                  "**一次選考**：質問1、3、10、15を先に聞き、受け入れられなければ終了する",
+                  "**全項目の質問**：最終候補の2〜3社だけに期限を付けて送る",
+                  "**試用**：架空のデータで実際の利用者が操作し、権限が説明どおりか確かめる",
+                  "**決定**：理由、残るリスク、承認者を記録する"
+                ]
+              ],
+              [
+                "p",
+                "回答は一か所に保管します。別の部門が同じ会社を検討するときにやり直さずに済み、説明の一貫性も確認できます。比較では点数を合計するだけでなく、個人情報を扱うなら学習に使わないことなど、必須条件を決めておきましょう。必須条件を満たさない会社は、他の点数が高くても選ぶべきではありません。"
+              ]
+            ]
+          },
+          {
+            "h": "回答の読み方と危険な兆候",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "営業資料だけで、書面の回答を避ける",
+                  "何を聞いても「有名企業のモデルだから安全」と答える",
+                  "通知なしにデータの用途を変更できる規約になっている",
+                  "再委託先を示せない、または企業秘密だと言う",
+                  "セキュリティの窓口が決まっていない",
+                  "試用の前に本物のデータを求める"
+                ]
+              ],
+              [
+                "p",
+                "小さな会社に認証がなくても、取引できないとは限りません。範囲を絞る、匿名化したデータだけを渡す、改善の期限を決めるなどの方法があります。リスクを把握し、権限のある人が受け入れることが大切です。"
+              ]
+            ]
+          },
+          {
+            "h": "契約と導入後にすること",
+            "blocks": [
+              [
+                "p",
+                "口頭の約束は、担当者が変わると確認が難しくなります。次の点を契約や別紙に入れ、法務に確認してもらいます。"
+              ],
+              [
+                "ul",
+                [
+                  "学習への利用禁止を含むデータの用途制限",
+                  "再委託先の一覧と変更時の通知",
+                  "事故の通知期限と調査への協力",
+                  "終了時の書き出しと削除",
+                  "重大な変更があった場合の途中解約"
+                ]
+              ],
+              [
+                "p",
+                "導入後は社内の責任者を決め、毎年、回答、認証の期限、利用者を見直し、不要なアカウントを止めます。自社の評価手順を作りたい場合は[お問い合わせ](/contact/)ください。"
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "ISO/IEC 27001があれば導入してよいですか？",
+            "それだけでは不十分です。対象範囲を確認し、学習への利用、モデルの提供元、削除方法も別に聞きましょう。"
+          ],
+          [
+            "無料の試用にも評価は必要ですか？",
+            "必要です。架空または公開データだけを使い、試用版の規約が有料版と違わないか確認します。"
+          ],
+          [
+            "回答を断られたら？",
+            "理由を聞くか、秘密保持契約を結んだうえで提供を求めます。それでも得られなければ、用途を絞るか別の候補を検討します。"
+          ],
+          [
+            "誰が評価を担当すべきですか？",
+            "依頼部門が用途を説明し、情報システム部門が技術面、法務が契約を確認し、残るリスクは責任者が判断します。"
+          ]
+        ]
+      }
+    },
+    {
+      "slug": "b2b-webinar-marketing-guide",
+      "cat": "brand",
+      "topic": "marketing",
+      "related": [
+        "b2b-trade-show-marketing",
+        "b2b-email-marketing",
+        "b2b-lead-scoring-guide"
+      ],
+      "cover": "<rect class=\"cv-card\" x=\"80\" y=\"36\" width=\"180\" height=\"110\" rx=\"8\"/><path class=\"cv-ln\" d=\"M150 164H190M170 146V164\"/><path class=\"cv-acc\" d=\"M154 72L194 92L154 112Z\"/><circle class=\"cv-soft\" cx=\"300\" cy=\"66\" r=\"14\"/><circle class=\"cv-soft\" cx=\"300\" cy=\"106\" r=\"14\"/><circle class=\"cv-soft\" cx=\"300\" cy=\"146\" r=\"14\"/><path class=\"cv-mu\" d=\"M322 66H346M322 106H346M322 146H346\"/>",
+      "zh": {
+        "title": "B2B 線上研討會怎麼辦？從選題、邀約到會後跟進",
+        "short": "B2B 線上研討會",
+        "desc": "線上研討會報名很多，出席卻很少？本文依時程說明選題、報名頁、提醒信、當天流程與會後跟進，並附籌備時間表與衡量指標。",
+        "keywords": "線上研討會,Webinar 行銷,B2B 研討會,線上活動,報名頁,會後跟進,名單開發",
+        "tags": [
+          "線上研討會",
+          "B2B 行銷",
+          "活動行銷",
+          "名單開發",
+          "會後跟進"
+        ],
+        "tldr": "好的線上研討會只解決一個具體問題。提前四週開始準備，用清楚的報名頁說明參加後能帶走什麼，連續寄送提醒，當天保留足夠的問答時間，並在一個工作天內依參與程度分開跟進。成效看後續洽談，不要只看報名人數。",
+        "read": 8,
+        "sections": [
+          {
+            "h": "線上研討會適合你的公司嗎？",
+            "blocks": [
+              [
+                "p",
+                "和展會相比，線上研討會不受地點限制，成本也較低；和文章相比，它能讓潛在客戶直接發問。它特別適合需要說明才能理解的產品，或客戶在採購前有許多共同疑問的情況。"
+              ],
+              [
+                "table",
+                [
+                  "目標",
+                  "適合程度",
+                  "說明"
+                ],
+                [
+                  [
+                    "讓既有名單更了解你",
+                    "高",
+                    "已經認識你，比較願意花時間"
+                  ],
+                  [
+                    "說明複雜產品或法規",
+                    "高",
+                    "可以示範並當場回答"
+                  ],
+                  [
+                    "快速增加大量新名單",
+                    "中",
+                    "需要合作夥伴或廣告協助"
+                  ],
+                  [
+                    "直接成交高單價專案",
+                    "低",
+                    "通常只是洽談過程的一步"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "如果目前名單很少，可以先找一個客群相同、但沒有競爭關係的夥伴合辦，分攤準備工作，也讓雙方接觸到新的對象。"
+              ]
+            ]
+          },
+          {
+            "h": "怎麼選一個有人想聽的主題？",
+            "blocks": [
+              [
+                "p",
+                "「某某產品介紹」很難吸引人，因為觀眾關心的是自己的問題。從業務最常被問到的問題找題目，再把範圍縮小到一小時內講得完。"
+              ],
+              [
+                "table",
+                [
+                  "太廣或太像推銷",
+                  "改成具體問題"
+                ],
+                [
+                  [
+                    "最新資安解決方案介紹",
+                    "工廠沒有資安人員，如何在三個月內完成基本防護"
+                  ],
+                  [
+                    "數位行銷趨勢",
+                    "官網有流量卻沒有詢價，先檢查哪五個地方"
+                  ],
+                  [
+                    "產品新功能發表",
+                    "月底對帳太久？示範如何減少重複輸入"
+                  ]
+                ]
+              ],
+              [
+                "ul",
+                [
+                  "標題說得出對象是誰",
+                  "參加者結束後能帶走清單、範本或一個決定",
+                  "講者真正做過這件事",
+                  "能在四十分鐘內講完重點"
+                ]
+              ]
+            ]
+          },
+          {
+            "h": "四週籌備時間表",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "第 4 週前：定案",
+                    "確認主題、對象、講者與目標，並指定主持人、技術支援與跟進負責人。"
+                  ],
+                  [
+                    "第 3 週前：開放報名",
+                    "完成報名頁與確認信，測試報名資料是否正確進入名單。"
+                  ],
+                  [
+                    "第 2 週前：開始邀約",
+                    "寄信給相關名單，請業務親自邀請重點客戶，並在社群發布。"
+                  ],
+                  [
+                    "第 1 週前：完整彩排",
+                    "使用正式設備與網路，從頭到尾走一次，包括切換畫面與問答。"
+                  ],
+                  [
+                    "前一天與當天：提醒",
+                    "寄出含有連結的提醒信，準備備用網路與投影片檔案。"
+                  ],
+                  [
+                    "結束後 1 個工作天：跟進",
+                    "寄出錄影與資料，並把高意願的名單交給業務。"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "平日上班時間通常比較適合 B2B 觀眾，但最好的時段依產業而不同。每次記錄日期、時間與出席情況，幾次之後就會有自己的答案。"
+              ]
+            ]
+          },
+          {
+            "h": "報名頁與提醒信要怎麼寫？",
+            "blocks": [
+              [
+                "p",
+                "報名頁要在幾秒內回答：這和我有關嗎？我能得到什麼？需要多少時間？"
+              ],
+              [
+                "ul",
+                [
+                  "標題寫出問題與對象",
+                  "列出三項會學到的內容，不要貼上完整講稿",
+                  "講者的實際經驗，而不只是頭銜",
+                  "日期、時間、時區與預計長度",
+                  "是否提供錄影與資料",
+                  "表單只問必要欄位，並說明資料用途"
+                ]
+              ],
+              [
+                "p",
+                "報名之後沒有出席很常見，忘記是主要原因之一。建議至少寄送三次提醒：報名後立即確認並附上行事曆連結、前一天、開始前一小時。每封信都把參加連結放在最前面。信件的寫法可以參考[B2B 電子報行銷](/blog/b2b-email-marketing/)。"
+              ]
+            ]
+          },
+          {
+            "h": "當天流程怎麼安排？",
+            "blocks": [
+              [
+                "table",
+                [
+                  "時間",
+                  "內容",
+                  "重點"
+                ],
+                [
+                  [
+                    "前 5 分鐘",
+                    "歡迎與說明",
+                    "說明流程、錄影與提問方式，準時開始"
+                  ],
+                  [
+                    "5 到 15 分鐘",
+                    "問題與情境",
+                    "讓觀眾確認這就是他們遇到的狀況"
+                  ],
+                  [
+                    "15 到 40 分鐘",
+                    "步驟、示範或案例",
+                    "每十分鐘安排一次提問或投票"
+                  ],
+                  [
+                    "40 到 45 分鐘",
+                    "整理重點與下一步",
+                    "只提出一個行動，例如下載清單"
+                  ],
+                  [
+                    "45 到 60 分鐘",
+                    "問答",
+                    "事先準備三個題目，避免冷場"
+                  ]
+                ]
+              ],
+              [
+                "ul",
+                [
+                  "主持人與講者分開，讓講者專心",
+                  "另外安排一個人看聊天室與處理技術問題",
+                  "關閉通知，確認分享畫面時沒有客戶資料",
+                  "主講人網路中斷時，由主持人接手問答"
+                ]
+              ],
+              [
+                "note",
+                "錄影前先告知",
+                "如果會錄下參加者的聲音、影像或提問，請事先說明用途，並提供不露臉或匿名提問的方式。"
+              ]
+            ]
+          },
+          {
+            "h": "會後怎麼跟進？",
+            "blocks": [
+              [
+                "p",
+                "活動結束後的一兩天，參加者的印象最深。不要寄同一封信給所有人，請依照參與程度分開處理。"
+              ],
+              [
+                "ul",
+                [
+                  "**提出具體問題或要求聯絡**：業務在一個工作天內聯絡，並引用他問的問題",
+                  "**全程參加**：寄送錄影、資料與一篇相關文章",
+                  "**中途離開**：寄送重點整理，附上錄影的時間標記",
+                  "**報名但沒有出席**：寄送錄影，不要用責備的語氣",
+                  "**明顯不是目標客群**：保留在一般名單"
+                ]
+              ],
+              [
+                "p",
+                "可以把提問、停留時間與下載資料納入[名單評分](/blog/b2b-lead-scoring-guide/)。錄影也能剪成短片、整理成文章，或放進業務的跟進信，讓一次準備發揮更久。"
+              ]
+            ]
+          },
+          {
+            "h": "常見的失誤與補救方法",
+            "blocks": [
+              [
+                "p",
+                "線上活動的問題多半可以預先想到。把下面的情況印出來，放在主持人手邊，當天就不會手忙腳亂。"
+              ],
+              [
+                "table",
+                [
+                  "狀況",
+                  "當天怎麼處理",
+                  "下次怎麼避免"
+                ],
+                [
+                  [
+                    "講者聲音斷續",
+                    "改用手機連線，主持人先帶問答",
+                    "彩排時測試備用設備"
+                  ],
+                  [
+                    "聊天室沒有人發言",
+                    "先回答預備好的題目，再發起簡單投票",
+                    "報名時就先蒐集問題"
+                  ],
+                  [
+                    "內容講不完",
+                    "跳到重點整理，其餘用書面補充",
+                    "彩排計時，並刪掉次要內容"
+                  ],
+                  [
+                    "有人不斷推銷或洗版",
+                    "由助手私訊提醒，必要時移出",
+                    "開場說明發言規則"
+                  ],
+                  [
+                    "參加連結失效",
+                    "立刻寄出新連結，並在報名頁更新",
+                    "前一天用外部帳號測試"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "第一次舉辦時，可以先邀請十位熟悉的客戶試辦小型場次。他們的意見通常很直接，也能讓團隊在正式對外之前，熟悉整個流程。"
+              ]
+            ]
+          },
+          {
+            "h": "怎麼衡量成效？",
+            "blocks": [
+              [
+                "p",
+                "報名人數容易好看，但不能說明價值。請把數字分成三層觀察。"
+              ],
+              [
+                "ul",
+                [
+                  "**吸引力**：報名人數、來源、報名頁轉換情況",
+                  "**內容品質**：出席比例、停留時間、提問數與會後回饋",
+                  "**業務影響**：會後約訪數、進入洽談的公司數與後續成交"
+                ]
+              ],
+              [
+                "p",
+                "B2B 的採購需要時間，建議在活動後三個月再回頭看一次業務影響。結束後一週內開一次簡短的檢討，記下該保留與該改變的各三件事，下一場就會更順利。"
+              ],
+              [
+                "p",
+                "如果需要協助規劃主題與跟進流程，歡迎[和我們聯絡](/contact/)。實體活動的做法則可以參考[B2B 展會行銷](/blog/b2b-trade-show-marketing/)。"
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "線上研討會要辦多久？",
+            "多數 B2B 主題以四十五到六十分鐘為宜，其中保留十五分鐘問答。內容較多時，可以拆成系列場次。"
+          ],
+          [
+            "一定要直播嗎？預錄可以嗎？",
+            "可以預錄主要內容，再安排真人直播問答，能減少出錯。請不要把預錄內容說成直播，以免影響信任。"
+          ],
+          [
+            "出席人數很少還要照常舉行嗎？",
+            "要。人數少時可以改成討論形式，讓參加者多提問，往往能得到更深入的客戶需求。"
+          ],
+          [
+            "線上研討會應該收費嗎？",
+            "以開發客戶為目的時通常免費。若提供完整的實作訓練或認證，才適合收費，並應清楚說明內容與退費方式。"
+          ]
+        ]
+      },
+      "en": {
+        "title": "B2B Webinar Marketing: Topic to Follow-Up",
+        "short": "B2B webinar marketing",
+        "desc": "Plan a B2B webinar in four weeks: pick a topic people want, write the sign-up page, send reminders, run the day, follow up by interest and measure it.",
+        "keywords": "webinar marketing,B2B webinar,online event,webinar registration page,webinar follow-up,lead generation",
+        "tags": [
+          "Webinars",
+          "B2B marketing",
+          "Event marketing",
+          "Lead generation",
+          "Follow-up"
+        ],
+        "tldr": "A good webinar solves one specific problem. Start four weeks ahead, say clearly on the sign-up page what people will take away, send several reminders, protect time for questions and follow up within one working day by level of interest. Judge it by later sales conversations, not registrations.",
+        "read": 7,
+        "sections": [
+          {
+            "h": "Does a webinar suit your company?",
+            "blocks": [
+              [
+                "p",
+                "Compared with a trade show, a webinar has no location limit and costs less. Compared with an article, it lets prospects ask questions. It works best for products that need explaining, or when buyers share the same doubts before purchase."
+              ],
+              [
+                "table",
+                [
+                  "Goal",
+                  "Fit",
+                  "Why"
+                ],
+                [
+                  [
+                    "Deepen interest among existing contacts",
+                    "High",
+                    "They know you and will give you time"
+                  ],
+                  [
+                    "Explain a complex product or rule",
+                    "High",
+                    "You can demonstrate and answer live"
+                  ],
+                  [
+                    "Add many new contacts fast",
+                    "Medium",
+                    "Needs partners or advertising"
+                  ],
+                  [
+                    "Close a high-value project directly",
+                    "Low",
+                    "Usually one step in a longer process"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "If your list is small, run it with a partner who serves the same customers without competing. You share the work and both meet new people."
+              ]
+            ]
+          },
+          {
+            "h": "How do you pick a topic people want?",
+            "blocks": [
+              [
+                "p",
+                "A product introduction attracts few people, because audiences care about their own problems. Start from the questions sales hears most and narrow one until it fits within an hour."
+              ],
+              [
+                "table",
+                [
+                  "Too broad or too promotional",
+                  "A specific problem"
+                ],
+                [
+                  [
+                    "Introducing the latest security solutions",
+                    "Basic protection in three months for a factory without security staff"
+                  ],
+                  [
+                    "Digital marketing trends",
+                    "Traffic but no enquiries? Five places to check first"
+                  ],
+                  [
+                    "New product features",
+                    "Month-end takes too long? Cutting repeated data entry"
+                  ]
+                ]
+              ],
+              [
+                "ul",
+                [
+                  "The title shows whom it is for",
+                  "People leave with a checklist, template or decision",
+                  "The speaker has really done the work",
+                  "The core fits in forty minutes"
+                ]
+              ]
+            ]
+          },
+          {
+            "h": "A four-week timetable",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "Four weeks before: decide",
+                    "Fix topic, audience, speaker and goal. Name a host, technical support and a follow-up owner."
+                  ],
+                  [
+                    "Three weeks: open registration",
+                    "Finish the page and confirmation email, and check that details reach your list."
+                  ],
+                  [
+                    "Two weeks: invite",
+                    "Email relevant contacts, have sales invite key customers personally and post on social media."
+                  ],
+                  [
+                    "One week: rehearse fully",
+                    "Use the real equipment and connection from start to finish, including screen changes and questions."
+                  ],
+                  [
+                    "Day before and same day: remind",
+                    "Send the link again and prepare a backup connection and slide file."
+                  ],
+                  [
+                    "Within one working day: follow up",
+                    "Send the recording and pass interested contacts to sales."
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "Working hours generally suit B2B audiences, but the best slot varies by industry. Record date, time and attendance, and you will soon know your own answer."
+              ]
+            ]
+          },
+          {
+            "h": "How should the sign-up page and reminders read?",
+            "blocks": [
+              [
+                "p",
+                "The page has seconds to answer three questions: is this for me, what do I get and how long does it take?"
+              ],
+              [
+                "ul",
+                [
+                  "A title naming the problem and audience",
+                  "Three things people will learn, not the whole script",
+                  "The speaker's real experience, not only a job title",
+                  "Date, time, time zone and length",
+                  "Whether a recording and materials follow",
+                  "Only necessary fields, with a note on how data is used"
+                ]
+              ],
+              [
+                "p",
+                "It is common for people to register and not attend, often because they forget. Send at least three messages: an immediate confirmation with a calendar link, one the day before and one an hour before. Put the link at the top every time. Our [B2B email guide](/blog/b2b-email-marketing/) covers the writing."
+              ]
+            ]
+          },
+          {
+            "h": "How should the day run?",
+            "blocks": [
+              [
+                "table",
+                [
+                  "Time",
+                  "Content",
+                  "Note"
+                ],
+                [
+                  [
+                    "First 5 minutes",
+                    "Welcome",
+                    "Explain format, recording and questions; start on time"
+                  ],
+                  [
+                    "5 to 15",
+                    "The problem",
+                    "Let people recognise their own situation"
+                  ],
+                  [
+                    "15 to 40",
+                    "Steps, demonstration or case",
+                    "A question or poll every ten minutes"
+                  ],
+                  [
+                    "40 to 45",
+                    "Summary and next step",
+                    "One action only, such as a checklist"
+                  ],
+                  [
+                    "45 to 60",
+                    "Questions",
+                    "Prepare three in advance to break the silence"
+                  ]
+                ]
+              ],
+              [
+                "ul",
+                [
+                  "Have separate people host and speak",
+                  "Ask someone else to watch chat and handle technical problems",
+                  "Turn off notifications and keep customer data off the shared screen",
+                  "If the speaker drops out, the host takes questions"
+                ]
+              ],
+              [
+                "note",
+                "Give notice before recording",
+                "If you will record voices, images or questions, explain how they will be used and offer a way to stay off camera or ask anonymously."
+              ]
+            ]
+          },
+          {
+            "h": "How do you follow up?",
+            "blocks": [
+              [
+                "p",
+                "Memory is freshest in the first day or two. Do not send everyone the same message. Sort by engagement."
+              ],
+              [
+                "ul",
+                [
+                  "**Asked a specific question or for contact:** sales responds within one working day and refers to it",
+                  "**Stayed to the end:** recording, materials and a related article",
+                  "**Left early:** key points with time markers",
+                  "**Registered but absent:** the recording, without reproach",
+                  "**Clearly outside your market:** keep on the general list"
+                ]
+              ],
+              [
+                "p",
+                "Questions, time attended and downloads can feed your [lead scoring](/blog/b2b-lead-scoring-guide/). The recording can also become short clips, an article or a link in sales emails."
+              ]
+            ]
+          },
+          {
+            "h": "Common mistakes and quick fixes",
+            "blocks": [
+              [
+                "p",
+                "Most problems can be foreseen. Print this table and keep it beside the host."
+              ],
+              [
+                "table",
+                [
+                  "Problem",
+                  "On the day",
+                  "Next time"
+                ],
+                [
+                  [
+                    "Speaker's audio breaks up",
+                    "Join by phone while the host takes questions",
+                    "Test backup equipment at rehearsal"
+                  ],
+                  [
+                    "Nobody uses the chat",
+                    "Answer a prepared question, then run a simple poll",
+                    "Collect questions at sign-up"
+                  ],
+                  [
+                    "Running out of time",
+                    "Jump to the summary and send the rest in writing",
+                    "Time the rehearsal and cut minor points"
+                  ],
+                  [
+                    "Someone promotes or spams",
+                    "The assistant sends a private reminder, then removes them if needed",
+                    "State the rules at the start"
+                  ],
+                  [
+                    "The link fails",
+                    "Email a new one at once and update the page",
+                    "Test with an outside account the day before"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "For your first event, try a small session with ten customers you know well. Their feedback is usually frank, and the team learns the routine before going public."
+              ]
+            ]
+          },
+          {
+            "h": "How do you measure success?",
+            "blocks": [
+              [
+                "p",
+                "Registrations look good but say little about value. Look at three layers."
+              ],
+              [
+                "ul",
+                [
+                  "**Appeal:** registrations, sources and page conversion",
+                  "**Content:** attendance rate, time attended, questions and feedback",
+                  "**Sales effect:** meetings booked, companies in discussion and later deals"
+                ]
+              ],
+              [
+                "p",
+                "B2B purchases take time, so check the sales effect again after three months. Hold a short review within a week, and note three things to keep and three to change."
+              ],
+              [
+                "p",
+                "For help with topics and follow-up, [contact us](/contact/). For events in person, see our [trade show guide](/blog/b2b-trade-show-marketing/)."
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "How long should a webinar be?",
+            "Forty-five to sixty minutes suits most B2B topics, including fifteen for questions. Split longer content into a series."
+          ],
+          [
+            "Does it have to be live?",
+            "You can record the main part and hold live questions, which reduces mistakes. Do not present a recording as live, as that damages trust."
+          ],
+          [
+            "Should we go ahead with few attendees?",
+            "Yes. Turn it into a discussion and invite questions. Small groups often reveal needs in more depth."
+          ],
+          [
+            "Should we charge?",
+            "Usually not when the goal is winning customers. Charging fits full training or certification, with clear content and refund terms."
+          ]
+        ]
+      },
+      "ja": {
+        "title": "BtoBウェビナーの進め方：テーマ選び、集客から開催後のフォローまで",
+        "short": "BtoBウェビナーの進め方",
+        "desc": "申し込みは多いのに参加者が少ない。そんな悩みに、テーマ選び、申込ページ、リマインド、当日の進行、フォロー、効果測定を4週間の日程で解説します。",
+        "keywords": "ウェビナー,BtoB ウェビナー,オンラインセミナー,ウェビナー 集客,申込ページ,フォローアップ,見込み客獲得",
+        "tags": [
+          "ウェビナー",
+          "BtoBマーケティング",
+          "イベント",
+          "見込み客獲得",
+          "フォロー"
+        ],
+        "tldr": "よいウェビナーは一つの具体的な課題を解決します。4週間前から準備し、申込ページで得られるものを示し、複数回リマインドを送り、質疑の時間を確保します。終了後は1営業日以内に関心度別に連絡し、成果は申込数ではなく商談で判断しましょう。",
+        "read": 8,
+        "sections": [
+          {
+            "h": "自社に向いているか",
+            "blocks": [
+              [
+                "p",
+                "展示会と比べて場所の制約がなく費用も抑えられ、記事と違って見込み客がその場で質問できます。説明が必要な製品や、購入前の疑問が共通している場合に特に向いています。"
+              ],
+              [
+                "table",
+                [
+                  "目的",
+                  "適性",
+                  "理由"
+                ],
+                [
+                  [
+                    "既存の名簿の理解を深める",
+                    "高",
+                    "すでに知っているため時間を割いてもらいやすい"
+                  ],
+                  [
+                    "複雑な製品や規制を説明する",
+                    "高",
+                    "実演と質疑ができる"
+                  ],
+                  [
+                    "新しい名簿を短期間で増やす",
+                    "中",
+                    "提携先や広告の協力が必要"
+                  ],
+                  [
+                    "高額案件をその場で受注する",
+                    "低",
+                    "商談過程の一段階にすぎない"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "名簿が少なければ、顧客層が同じで競合しない会社と共催する方法があります。準備を分担でき、双方が新しい相手に出会えます。"
+              ]
+            ]
+          },
+          {
+            "h": "参加したくなるテーマの選び方",
+            "blocks": [
+              [
+                "p",
+                "参加者の関心は自分の課題にあるため、「製品紹介」では人が集まりません。営業がよく受ける質問から選び、1時間で話せる範囲に絞ります。"
+              ],
+              [
+                "table",
+                [
+                  "広すぎる、宣伝的",
+                  "具体的な課題"
+                ],
+                [
+                  [
+                    "最新セキュリティ製品のご紹介",
+                    "専任者のいない工場が3か月で基本対策を整える方法"
+                  ],
+                  [
+                    "デジタルマーケティングの動向",
+                    "アクセスはあるのに問い合わせがない：最初に見る5か所"
+                  ],
+                  [
+                    "新機能の発表",
+                    "月末の照合に時間がかかる？二重入力を減らす実演"
+                  ]
+                ]
+              ],
+              [
+                "ul",
+                [
+                  "題名から対象者が分かる",
+                  "チェックリスト、ひな形、判断材料など持ち帰るものがある",
+                  "講師に実務経験がある",
+                  "要点を40分で話せる"
+                ]
+              ]
+            ]
+          },
+          {
+            "h": "4週間の準備日程",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "4週間前：決定",
+                    "テーマ、対象、講師、目標を決め、司会、技術担当、フォロー担当を割り当てます。"
+                  ],
+                  [
+                    "3週間前：受付開始",
+                    "申込ページと確認メールを作り、情報が正しく登録されるか試します。"
+                  ],
+                  [
+                    "2週間前：集客",
+                    "関連する名簿に案内し、重要顧客には営業が直接声をかけ、SNSでも告知します。"
+                  ],
+                  [
+                    "1週間前：通しの練習",
+                    "本番の機材と回線で、画面の切り替えや質疑まで確認します。"
+                  ],
+                  [
+                    "前日と当日：リマインド",
+                    "参加リンクを送り、予備の回線と資料を用意します。"
+                  ],
+                  [
+                    "終了後1営業日以内：フォロー",
+                    "録画と資料を送り、関心の高い相手を営業に引き継ぎます。"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "BtoBでは平日の業務時間が一般的に向いていますが、最適な時間は業種で異なります。日時と参加状況を記録すれば、数回で自社の傾向が見えてきます。"
+              ]
+            ]
+          },
+          {
+            "h": "申込ページとリマインドメールの書き方",
+            "blocks": [
+              [
+                "p",
+                "ページを見た人が数秒で「自分に関係があるか、何が得られるか、何分かかるか」を判断できるようにします。"
+              ],
+              [
+                "ul",
+                [
+                  "課題と対象者が分かる題名",
+                  "学べること3点（原稿をすべて載せない）",
+                  "肩書だけでなく講師の実務経験",
+                  "日付、時刻、時差、所要時間",
+                  "録画と資料の有無",
+                  "必要最小限の入力項目と、情報の利用目的"
+                ]
+              ],
+              [
+                "p",
+                "申し込んでも参加しない人は珍しくなく、忘れることが大きな理由の一つです。申込直後（カレンダー登録用のリンク付き）、前日、1時間前の少なくとも3回送り、参加リンクは常に冒頭に置きます。書き方は[BtoBメールマーケティング](/blog/b2b-email-marketing/)を参考にしてください。"
+              ]
+            ]
+          },
+          {
+            "h": "当日の進行",
+            "blocks": [
+              [
+                "table",
+                [
+                  "時間",
+                  "内容",
+                  "要点"
+                ],
+                [
+                  [
+                    "最初の5分",
+                    "挨拶と案内",
+                    "進め方、録画、質問方法を伝え、定刻に始める"
+                  ],
+                  [
+                    "5〜15分",
+                    "課題の共有",
+                    "自分のことだと感じてもらう"
+                  ],
+                  [
+                    "15〜40分",
+                    "手順、実演、事例",
+                    "10分ごとに質問や投票を入れる"
+                  ],
+                  [
+                    "40〜45分",
+                    "まとめと次の一歩",
+                    "案内する行動は一つに絞る"
+                  ],
+                  [
+                    "45〜60分",
+                    "質疑応答",
+                    "質問を3つ用意し沈黙を防ぐ"
+                  ]
+                ]
+              ],
+              [
+                "ul",
+                [
+                  "司会と講師を分け、講師が話に集中できるようにする",
+                  "チャットと技術対応は別の人が担当する",
+                  "通知を切り、共有画面に顧客情報がないか確かめる",
+                  "講師の回線が切れたら司会が質疑をつなぐ"
+                ]
+              ],
+              [
+                "note",
+                "録画は事前に知らせる",
+                "参加者の声、映像、質問を記録する場合は用途を説明し、顔を出さない方法や匿名での質問も用意しましょう。"
+              ]
+            ]
+          },
+          {
+            "h": "終了後のフォロー",
+            "blocks": [
+              [
+                "p",
+                "記憶が新しいのは終了後1〜2日です。全員に同じメールを送らず、参加の度合いで分けます。"
+              ],
+              [
+                "ul",
+                [
+                  "**具体的な質問や連絡希望があった**：営業が1営業日以内に、その質問に触れて連絡",
+                  "**最後まで参加した**：録画、資料、関連記事を送る",
+                  "**途中で退出した**：要点と録画の時間目印を送る",
+                  "**欠席した**：責めるような表現を避けて録画を送る",
+                  "**明らかに対象外**：一般の名簿に残す"
+                ]
+              ],
+              [
+                "p",
+                "質問、参加時間、資料のダウンロードは[リードスコアリング](/blog/b2b-lead-scoring-guide/)にも使えます。録画は短い動画や記事、営業メールにも活用しましょう。"
+              ]
+            ]
+          },
+          {
+            "h": "よくある失敗と対処法",
+            "blocks": [
+              [
+                "p",
+                "多くの問題は事前に予想できます。次の表を印刷し、司会の手元に置いておきましょう。"
+              ],
+              [
+                "table",
+                [
+                  "状況",
+                  "当日の対応",
+                  "次回の予防"
+                ],
+                [
+                  [
+                    "講師の音声が途切れる",
+                    "電話で接続し、その間は司会が質疑を進める",
+                    "練習で予備機材を試す"
+                  ],
+                  [
+                    "チャットに発言がない",
+                    "用意した質問に答え、簡単な投票を行う",
+                    "申込時に質問を集める"
+                  ],
+                  [
+                    "時間が足りない",
+                    "まとめに進み、残りは書面で補う",
+                    "練習で時間を計り、枝葉を削る"
+                  ],
+                  [
+                    "宣伝や連投をする人がいる",
+                    "担当者が個別に注意し、必要なら退出させる",
+                    "冒頭で発言のルールを伝える"
+                  ],
+                  [
+                    "参加リンクが開かない",
+                    "新しいリンクをすぐ送り、ページも更新する",
+                    "前日に社外のアカウントで試す"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "初めてなら、親しい顧客10名ほどで小規模に試すのも有効です。率直な意見が得られ、公開前にチームが流れに慣れることができます。"
+              ]
+            ]
+          },
+          {
+            "h": "効果の測り方",
+            "blocks": [
+              [
+                "p",
+                "申込数は見栄えがよくても価値を表しません。3つの層で見ます。"
+              ],
+              [
+                "ul",
+                [
+                  "**集客力**：申込数、経路、ページの申込率",
+                  "**内容の質**：参加率、参加時間、質問数、感想",
+                  "**営業への影響**：面談数、商談に進んだ会社、その後の受注"
+                ]
+              ],
+              [
+                "p",
+                "BtoBの購買には時間がかかるため、3か月後にもう一度確認します。1週間以内に短い振り返りを行い、続けることと変えることを3つずつ記録しましょう。"
+              ],
+              [
+                "p",
+                "テーマやフォローの設計は[お問い合わせ](/contact/)からご相談ください。会場型の催しは[BtoB展示会マーケティング](/blog/b2b-trade-show-marketing/)をご覧ください。"
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "適切な長さは？",
+            "多くのBtoBテーマでは、質疑15分を含む45〜60分が目安です。内容が多ければ連続開催に分けます。"
+          ],
+          [
+            "録画配信でもよいですか？",
+            "本編を録画し、質疑だけ生で行えば失敗を減らせます。ただし録画を生中継と偽ると信頼を損ないます。"
+          ],
+          [
+            "参加者が少なくても開催すべきですか？",
+            "開催しましょう。対話形式に変えて質問を促すと、顧客のニーズを深く聞けることがよくあります。"
+          ],
+          [
+            "有料にすべきですか？",
+            "顧客開拓が目的なら通常は無料です。本格的な研修や認定なら有料も適切で、内容と返金条件を明示します。"
+          ]
+        ]
+      }
+    },
+    {
+      "slug": "brand-architecture-guide",
+      "cat": "brand",
+      "topic": "marketing",
+      "related": [
+        "b2b-brand-naming-guide",
+        "rebranding-decision-guide",
+        "brand-positioning-strategy"
+      ],
+      "cover": "<rect class=\"cv-acc\" x=\"165\" y=\"34\" width=\"70\" height=\"36\" rx=\"5\"/><path class=\"cv-ln\" d=\"M200 70V92M100 114V92H300V114M200 92V114\"/><rect class=\"cv-card\" x=\"65\" y=\"114\" width=\"70\" height=\"44\" rx=\"5\"/><rect class=\"cv-card\" x=\"165\" y=\"114\" width=\"70\" height=\"44\" rx=\"5\"/><rect class=\"cv-card\" x=\"265\" y=\"114\" width=\"70\" height=\"44\" rx=\"5\"/>",
+      "zh": {
+        "title": "品牌架構怎麼規劃？公司、子品牌與產品名稱的整理方法",
+        "short": "品牌架構規劃",
+        "desc": "產品越來越多，客戶分不清誰是誰？本文說明四種品牌架構、選擇標準、盤點步驟與新增名稱的規則，協助 B2B 公司整理品牌關係。",
+        "keywords": "品牌架構,Brand Architecture,子品牌,母品牌,產品命名規則,品牌管理,多品牌策略",
+        "tags": [
+          "品牌架構",
+          "子品牌",
+          "品牌管理",
+          "產品命名",
+          "B2B 品牌"
+        ],
+        "tldr": "品牌架構決定公司、產品線與產品之間的關係。資源有限的 B2B 公司，多半適合以公司品牌為主，再用清楚的描述命名產品；只有客群、定位或風險明顯不同時，才值得建立獨立品牌。每多一個品牌，就多一份長期經營的成本。",
+        "read": 8,
+        "sections": [
+          {
+            "h": "什麼是品牌架構？什麼時候會出問題？",
+            "blocks": [
+              [
+                "p",
+                "品牌架構是公司名稱、產品線、服務與子品牌之間的關係圖。多數公司從來沒有刻意規劃，而是每推出一項產品就取一個新名字，幾年後累積出十幾個名稱，連業務都說不清楚。"
+              ],
+              [
+                "ul",
+                [
+                  "客戶問「這是你們公司的產品嗎？」",
+                  "官網選單依照內部部門排列，客戶找不到需要的東西",
+                  "兩個產品名稱很像，報價或出貨時弄錯",
+                  "每個產品都有自己的 Logo，行銷預算被分散",
+                  "收購或合併之後，新舊名稱同時存在"
+                ]
+              ],
+              [
+                "p",
+                "出現兩項以上，就該整理了。目標不是畫出漂亮的圖，而是讓客戶更容易理解與選擇。"
+              ]
+            ]
+          },
+          {
+            "h": "常見的四種品牌架構",
+            "blocks": [
+              [
+                "table",
+                [
+                  "類型",
+                  "做法",
+                  "優點",
+                  "缺點"
+                ],
+                [
+                  [
+                    "單一品牌",
+                    "所有產品都用公司名稱，加上描述",
+                    "集中資源，信任可以共用",
+                    "一項出問題會影響全部"
+                  ],
+                  [
+                    "主品牌加子品牌",
+                    "公司名稱搭配有個性的產品名稱",
+                    "兼顧信任與區別",
+                    "名稱容易越來越多"
+                  ],
+                  [
+                    "背書品牌",
+                    "產品品牌獨立，標示由某公司提供",
+                    "可以有不同定位，仍有母公司支持",
+                    "需要經營兩個層級"
+                  ],
+                  [
+                    "多品牌",
+                    "每個品牌各自獨立，不強調母公司",
+                    "可以服務差異很大的客群，並隔離風險",
+                    "成本最高"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "現實中的公司常混合使用。重要的是有意識地選擇，並能說明為什麼某個產品例外。"
+              ]
+            ]
+          },
+          {
+            "h": "B2B 公司該怎麼選？",
+            "blocks": [
+              [
+                "p",
+                "可以從五個問題開始。回答「是」越多，越有理由使用獨立或半獨立的品牌；反之，就讓公司品牌承擔更多。"
+              ],
+              [
+                "ul",
+                [
+                  "新產品的客群和現有客群是否幾乎沒有重疊？",
+                  "定位是否互相衝突，例如一個強調低價，另一個強調頂級？",
+                  "它的風險是否可能傷害主品牌？",
+                  "未來是否可能單獨出售或引進投資？",
+                  "是否有足夠的人力與預算，連續經營好幾年？"
+                ]
+              ],
+              [
+                "p",
+                "最後一題最關鍵。如果答案是否定的，前面四題再多的「是」也難以支撐一個新品牌。對多數中小型 B2B 公司來說，客戶買的是對公司的信任，單一品牌加上清楚的產品描述，通常是最有效率的起點。"
+              ],
+              [
+                "note",
+                "內部組織不等於品牌架構",
+                "兩個事業部各自負責不同產品，不代表客戶需要認識兩個品牌。請從客戶的角度決定，而不是從組織圖決定。"
+              ]
+            ]
+          },
+          {
+            "h": "整理現有品牌的 6 個步驟",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "列出所有名稱",
+                    "包含公司、產品、服務、方案、活動、縮寫與停售品項，並附上使用的地方。"
+                  ],
+                  [
+                    "補上基本資料",
+                    "營收占比、客群、知名度、商標狀態與負責人。"
+                  ],
+                  [
+                    "詢問客戶與業務",
+                    "他們實際上怎麼稱呼？哪些名稱從來沒有人用？"
+                  ],
+                  [
+                    "逐一決定",
+                    "保留、合併、改為描述性名稱，或停用。"
+                  ],
+                  [
+                    "畫出新的關係圖",
+                    "控制在三層以內，例如公司、產品線、產品。"
+                  ],
+                  [
+                    "安排轉換",
+                    "優先處理最容易混淆的項目，並準備新舊名稱對照。"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "決定時最容易遇到的阻力，是某個名稱由主管親自取的。這時請回到資料：有多少客戶記得它？每年花多少成本維護？"
+              ]
+            ]
+          },
+          {
+            "h": "用一個虛構例子走一遍",
+            "blocks": [
+              [
+                "p",
+                "以下是為了說明而虛構的情境。一家做工廠網路設備的公司，十年來累積了十二個名稱：五個硬體系列、三個軟體、兩個服務方案，以及兩個早已停售的品牌。業務在簡報裡要花十分鐘解釋它們的差別。"
+              ],
+              [
+                "table",
+                [
+                  "原本",
+                  "問題",
+                  "調整後"
+                ],
+                [
+                  [
+                    "五個硬體系列各有英文名字",
+                    "客戶記不住，只會說「那台灰色的」",
+                    "合併成一條產品線，用數字區分容量"
+                  ],
+                  [
+                    "三個軟體各有 Logo",
+                    "看起來像三家公司",
+                    "統一放在公司品牌之下，用功能命名"
+                  ],
+                  [
+                    "兩個服務方案名稱相近",
+                    "報價時常弄混",
+                    "改為「基本維護」與「進階維護」"
+                  ],
+                  [
+                    "停售品牌仍在官網上",
+                    "有人持續詢問",
+                    "改成說明頁，引導到替代產品"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "整理之後，需要被記住的品牌只剩公司名稱一個，其他都能從字面看懂。這樣做沒有增加任何廣告預算，業務卻能把時間用來了解客戶的問題，而不是解釋自己的產品名稱。"
+              ]
+            ]
+          },
+          {
+            "h": "產品命名規則怎麼訂？",
+            "blocks": [
+              [
+                "p",
+                "架構整理完成之後，如果沒有規則，兩年後又會亂成一團。把命名方式寫下來，新產品就能依循。"
+              ],
+              [
+                "table",
+                [
+                  "層級",
+                  "命名方式",
+                  "示範"
+                ],
+                [
+                  [
+                    "公司",
+                    "固定的品牌名稱",
+                    "品牌名稱"
+                  ],
+                  [
+                    "產品線",
+                    "描述用途",
+                    "品牌名稱 網路防護"
+                  ],
+                  [
+                    "產品",
+                    "產品線加上規格或等級",
+                    "品牌名稱 網路防護 200"
+                  ],
+                  [
+                    "服務",
+                    "直接描述內容",
+                    "資安健檢服務"
+                  ],
+                  [
+                    "功能",
+                    "使用一般詞彙，不另外取名",
+                    "自動更新"
+                  ]
+                ]
+              ],
+              [
+                "ul",
+                [
+                  "數字代表什麼要有一致的邏輯，例如越大代表容量越高",
+                  "等級名稱固定使用同一套，例如基本、進階、企業",
+                  "功能不要取專有名稱，除非客戶會用它來比較供應商",
+                  "新增任何名稱之前，必須由指定的人核准"
+                ]
+              ],
+              [
+                "p",
+                "真的需要全新的名稱時，再依照[品牌命名的 7 個步驟](/blog/b2b-brand-naming-guide/)進行。"
+              ]
+            ]
+          },
+          {
+            "h": "經銷代理的公司要注意什麼？",
+            "blocks": [
+              [
+                "p",
+                "代理多個原廠品牌的公司，常遇到另一種混淆：客戶記得原廠，卻不記得是向誰購買。這時要把自己的品牌角色說清楚。"
+              ],
+              [
+                "ul",
+                [
+                  "清楚標示關係，例如「授權經銷商」，並確認與合約相符",
+                  "依照原廠規範使用商標，不要改變顏色或拼湊新的標誌",
+                  "自己的品牌聚焦在選型、導入、維護與在地支援",
+                  "依客戶的需求或情境整理產品，而不只是依品牌排列",
+                  "不要把原廠的成績寫成自己的成績"
+                ]
+              ],
+              [
+                "p",
+                "這樣即使原廠或產品改變，客戶仍然知道為什麼要找你。如何找出這個理由，可以參考[品牌定位策略](/blog/brand-positioning-strategy/)。"
+              ]
+            ]
+          },
+          {
+            "h": "轉換時怎麼避免客戶混淆？",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "準備新舊名稱與型號對照表，提供業務、客服與經銷商",
+                  "在一段過渡期間並列「新名稱（原名）」",
+                  "報價單、合約、料號與發票同步更新，避免採購對不上",
+                  "官網舊頁面轉址到新頁面，並保留舊名稱的說明",
+                  "停用的名稱仍要確認商標與網域是否需要續留"
+                ]
+              ],
+              [
+                "p",
+                "每年檢視一次名稱清單，刪除沒有人使用的項目。如果整理之後發現問題在於整體定位已經改變，請參考[品牌重塑的判斷標準](/blog/rebranding-decision-guide/)；需要協助盤點時，歡迎[和我們聯絡](/contact/)。"
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "小公司需要品牌架構嗎？",
+            "需要，但可以很簡單。決定公司名稱、產品線與產品如何命名，並限制新增名稱，就能避免日後混亂。"
+          ],
+          [
+            "新產品應該建立新品牌嗎？",
+            "先假設不需要。只有當客群或定位明顯不同，而且有資源長期經營時，才考慮獨立品牌。"
+          ],
+          [
+            "每個產品都要有自己的 Logo 嗎？",
+            "通常不需要。使用公司標誌搭配統一的產品文字樣式，較容易辨識，也能降低設計與製作成本。"
+          ],
+          [
+            "收購一家公司後，要立刻換成我們的品牌嗎？",
+            "不一定。先了解對方品牌在客戶心中的價值，再決定保留、並列過渡或整併，並提前向客戶與員工說明。"
+          ]
+        ]
+      },
+      "en": {
+        "title": "Brand Architecture for B2B: A Practical Guide",
+        "short": "Brand architecture",
+        "desc": "Too many product names? Compare four brand structures, choose one for a B2B company, tidy up existing names in six steps and set rules for new ones.",
+        "keywords": "brand architecture,sub-brands,master brand,endorsed brand,product naming rules,brand portfolio,B2B branding",
+        "tags": [
+          "Brand architecture",
+          "Sub-brands",
+          "Brand management",
+          "Product naming",
+          "B2B branding"
+        ],
+        "tldr": "Brand architecture defines how the company, product lines and products relate. With limited resources, most B2B companies do best with one main brand and descriptive product names. Create a separate brand only when customers, positioning or risk clearly differ, because each one is a long-term cost.",
+        "read": 7,
+        "sections": [
+          {
+            "h": "What is brand architecture, and when does it go wrong?",
+            "blocks": [
+              [
+                "p",
+                "It is the map of how your company name, product lines, services and sub-brands fit together. Most companies never plan it. Each launch gets a name, and within a few years there are a dozen that even sales cannot explain."
+              ],
+              [
+                "ul",
+                [
+                  "Customers ask whether a product is really yours",
+                  "The site menu follows internal departments, so people cannot find things",
+                  "Two similar names cause errors in quotes or shipping",
+                  "Every product has its own logo and the marketing budget is spread thin",
+                  "Old and new names live side by side after a merger"
+                ]
+              ],
+              [
+                "p",
+                "If two or more apply, it is time to tidy up. The aim is not a neat diagram but easier understanding and choice for customers."
+              ]
+            ]
+          },
+          {
+            "h": "Four common structures",
+            "blocks": [
+              [
+                "table",
+                [
+                  "Type",
+                  "How it works",
+                  "Strength",
+                  "Weakness"
+                ],
+                [
+                  [
+                    "Single brand",
+                    "Company name plus a description",
+                    "Focused resources, shared trust",
+                    "One problem affects everything"
+                  ],
+                  [
+                    "Main brand with sub-brands",
+                    "Company name plus distinctive product names",
+                    "Trust and difference together",
+                    "Names multiply easily"
+                  ],
+                  [
+                    "Endorsed brands",
+                    "Independent brand, shown as provided by the parent",
+                    "Separate positioning with support",
+                    "Two levels to maintain"
+                  ],
+                  [
+                    "Separate brands",
+                    "Each stands alone",
+                    "Serves very different markets and isolates risk",
+                    "Highest cost"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "Real companies often mix these. What matters is choosing on purpose and being able to explain exceptions."
+              ]
+            ]
+          },
+          {
+            "h": "Which one should a B2B company choose?",
+            "blocks": [
+              [
+                "p",
+                "Ask five questions. The more often you answer yes, the stronger the case for a separate or partly separate brand."
+              ],
+              [
+                "ul",
+                [
+                  "Do the new product's customers barely overlap with existing ones?",
+                  "Do positions conflict, such as low price against premium?",
+                  "Could its risks harm the main brand?",
+                  "Might it be sold or take investment separately?",
+                  "Do you have people and budget to support it for years?"
+                ]
+              ],
+              [
+                "p",
+                "The last question decides it. If the answer is no, the others cannot sustain a new brand. Buyers of most smaller B2B firms are buying trust in the company, so one brand with clear descriptions is usually the efficient starting point."
+              ],
+              [
+                "note",
+                "Your organisation chart is not your brand architecture",
+                "Two divisions with different products do not mean customers need to learn two brands. Decide from the customer's side."
+              ]
+            ]
+          },
+          {
+            "h": "Six steps to tidy up existing brands",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "List every name",
+                    "Company, products, services, plans, events, abbreviations and discontinued items, with where each is used."
+                  ],
+                  [
+                    "Add basic facts",
+                    "Share of revenue, customers, awareness, trademark status and owner."
+                  ],
+                  [
+                    "Ask customers and sales",
+                    "What do they really call things? Which names does nobody use?"
+                  ],
+                  [
+                    "Decide one by one",
+                    "Keep, merge, change to a description or retire."
+                  ],
+                  [
+                    "Draw the new structure",
+                    "Use no more than three levels, such as company, line and product."
+                  ],
+                  [
+                    "Plan the change",
+                    "Start with the most confusing items and prepare a table of old and new names."
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "The usual resistance is that a senior person chose the name. Return to the facts: how many customers remember it, and what does it cost each year?"
+              ]
+            ]
+          },
+          {
+            "h": "A worked example",
+            "blocks": [
+              [
+                "p",
+                "This scenario is fictional and for illustration. A maker of factory network equipment has gathered twelve names in ten years: five hardware series, three software products, two service plans and two brands long discontinued. Sales spends ten minutes of every presentation explaining them."
+              ],
+              [
+                "table",
+                [
+                  "Before",
+                  "Problem",
+                  "After"
+                ],
+                [
+                  [
+                    "Five hardware series with their own English names",
+                    "Customers just say \"the grey one\"",
+                    "One product line, with numbers for capacity"
+                  ],
+                  [
+                    "Three software products with logos",
+                    "They look like three companies",
+                    "Named by function under the company brand"
+                  ],
+                  [
+                    "Two service plans with similar names",
+                    "Mixed up in quotes",
+                    "Basic Maintenance and Advanced Maintenance"
+                  ],
+                  [
+                    "Discontinued brands still on the site",
+                    "People keep asking",
+                    "An explanation page that leads to replacements"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "Afterwards only the company name has to be remembered, and everything else explains itself. No extra advertising is needed, and sales can spend the time learning about the customer's problem."
+              ]
+            ]
+          },
+          {
+            "h": "What naming rules do you need?",
+            "blocks": [
+              [
+                "p",
+                "Without rules, the confusion returns within two years. Write them down so that new products follow."
+              ],
+              [
+                "table",
+                [
+                  "Level",
+                  "Naming method",
+                  "Example"
+                ],
+                [
+                  [
+                    "Company",
+                    "Fixed brand name",
+                    "Brand"
+                  ],
+                  [
+                    "Product line",
+                    "Describes the use",
+                    "Brand Network Protection"
+                  ],
+                  [
+                    "Product",
+                    "Line plus specification or tier",
+                    "Brand Network Protection 200"
+                  ],
+                  [
+                    "Service",
+                    "Plain description",
+                    "Security health check"
+                  ],
+                  [
+                    "Feature",
+                    "Everyday words, no special name",
+                    "Automatic updates"
+                  ]
+                ]
+              ],
+              [
+                "ul",
+                [
+                  "Give numbers a consistent meaning, such as larger for more capacity",
+                  "Use one set of tiers, such as Basic, Advanced and Enterprise",
+                  "Do not brand a feature unless customers use it to compare suppliers",
+                  "Require approval from a named person for any new name"
+                ]
+              ],
+              [
+                "p",
+                "When you truly need a new name, follow our [seven naming steps](/blog/b2b-brand-naming-guide/)."
+              ]
+            ]
+          },
+          {
+            "h": "What if you resell other companies' brands?",
+            "blocks": [
+              [
+                "p",
+                "Resellers meet another kind of confusion: customers remember the manufacturer but not who sold it to them. Make your own role clear."
+              ],
+              [
+                "ul",
+                [
+                  "State the relationship, such as authorised reseller, in line with your contract",
+                  "Follow the manufacturer's trademark rules and never recolour or combine logos",
+                  "Focus your own brand on selection, deployment, maintenance and local support",
+                  "Group products by need or situation as well as by manufacturer",
+                  "Do not present the manufacturer's achievements as your own"
+                ]
+              ],
+              [
+                "p",
+                "Customers will then know why they come to you even if products change. Our [positioning guide](/blog/brand-positioning-strategy/) helps you find that reason."
+              ]
+            ]
+          },
+          {
+            "h": "How do you avoid confusion during the change?",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "Give sales, support and resellers a table of old and new names and models",
+                  "Show \"new name (formerly old name)\" for a transition period",
+                  "Update quotes, contracts, part numbers and invoices together so purchasing records match",
+                  "Redirect old pages and keep an explanation of the former name",
+                  "Check whether trademarks and domains of retired names should be kept"
+                ]
+              ],
+              [
+                "p",
+                "Review the list yearly and remove what nobody uses. If you find that the overall positioning has changed, read our [rebranding guide](/blog/rebranding-decision-guide/), or [contact us](/contact/) for help with the inventory."
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "Does a small company need brand architecture?",
+            "Yes, in simple form. Decide how the company, lines and products are named and limit new names."
+          ],
+          [
+            "Should a new product get its own brand?",
+            "Assume not. Consider it only when customers or positioning clearly differ and you can support it for years."
+          ],
+          [
+            "Does each product need a logo?",
+            "Usually not. The company logo with a consistent text style is easier to recognise and cheaper to maintain."
+          ],
+          [
+            "Should we rebrand a company we acquire at once?",
+            "Not necessarily. Learn what its brand means to customers, then keep, combine for a while or merge it, telling customers and staff early."
+          ]
+        ]
+      },
+      "ja": {
+        "title": "ブランド体系の整理方法：会社名・サブブランド・製品名の関係を見直す",
+        "short": "ブランド体系の整理",
+        "desc": "製品が増えて顧客が違いを理解できない。そんな企業に、4つのブランド体系、選び方、6つの整理手順、新しい名称を増やすときのルールを解説します。",
+        "keywords": "ブランド体系,ブランドアーキテクチャ,サブブランド,マスターブランド,製品名 ルール,ブランド管理",
+        "tags": [
+          "ブランド体系",
+          "サブブランド",
+          "ブランド管理",
+          "製品名",
+          "BtoBブランド"
+        ],
+        "tldr": "ブランド体系とは、会社、製品群、製品の関係を決めるものです。資源が限られるBtoB企業の多くは、会社ブランドを中心に、製品は分かりやすい説明で名付けるのが適しています。独立ブランドは、顧客、位置づけ、リスクが明らかに異なる場合だけにしましょう。",
+        "read": 8,
+        "sections": [
+          {
+            "h": "ブランド体系とは何か、いつ問題になるか",
+            "blocks": [
+              [
+                "p",
+                "会社名、製品群、サービス、サブブランドの関係を示す地図です。多くの会社は計画しないまま新製品のたびに名前を付け、数年後には営業も説明できないほど増えています。"
+              ],
+              [
+                "ul",
+                [
+                  "「これは御社の製品ですか」と聞かれる",
+                  "サイトのメニューが社内の部門順で、顧客が探せない",
+                  "似た名前のため見積や出荷を間違える",
+                  "製品ごとにロゴがあり、宣伝費が分散している",
+                  "買収や合併の後、新旧の名称が混在している"
+                ]
+              ],
+              [
+                "p",
+                "2つ以上当てはまれば整理の時期です。目的はきれいな図ではなく、顧客が理解し、選びやすくすることです。"
+              ]
+            ]
+          },
+          {
+            "h": "代表的な4つの型",
+            "blocks": [
+              [
+                "table",
+                [
+                  "型",
+                  "方法",
+                  "長所",
+                  "短所"
+                ],
+                [
+                  [
+                    "単一ブランド",
+                    "全製品に会社名と説明を使う",
+                    "資源を集中でき、信頼を共有できる",
+                    "一つの問題が全体に及ぶ"
+                  ],
+                  [
+                    "主ブランドとサブブランド",
+                    "会社名に個性のある製品名を組み合わせる",
+                    "信頼と違いを両立",
+                    "名称が増えやすい"
+                  ],
+                  [
+                    "保証型",
+                    "製品ブランドは独立し、提供会社を示す",
+                    "位置づけを変えつつ親会社の支えがある",
+                    "2つの層の運営が必要"
+                  ],
+                  [
+                    "複数ブランド",
+                    "それぞれ独立し、親会社を強調しない",
+                    "異なる市場に対応し、リスクを分けられる",
+                    "費用が最も高い"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "実際には混合型もよくあります。意図して選び、例外の理由を説明できることが重要です。"
+              ]
+            ]
+          },
+          {
+            "h": "BtoB企業の選び方",
+            "blocks": [
+              [
+                "p",
+                "次の5つの問いに「はい」が多いほど、独立または半独立のブランドを作る理由があります。"
+              ],
+              [
+                "ul",
+                [
+                  "新製品の顧客は既存顧客とほとんど重ならないか",
+                  "低価格と高級など、位置づけが矛盾するか",
+                  "その製品のリスクが主ブランドを傷つけるおそれがあるか",
+                  "将来、単独で売却や資金調達をする可能性があるか",
+                  "数年間運営を続ける人員と予算があるか"
+                ]
+              ],
+              [
+                "p",
+                "最も重要なのは最後の問いです。答えが「いいえ」なら、新しいブランドは支えられません。中小のBtoB企業では、顧客は会社への信頼を買っていることが多く、単一ブランドと明確な製品説明が効率のよい出発点です。"
+              ],
+              [
+                "note",
+                "組織図とブランド体系は別のもの",
+                "事業部が2つあっても、顧客が2つのブランドを覚える必要はありません。顧客の視点で決めましょう。"
+              ]
+            ]
+          },
+          {
+            "h": "既存ブランドを整理する6つの手順",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "名称をすべて書き出す",
+                    "会社、製品、サービス、プラン、催し、略称、終売品と、使用場所を記録します。"
+                  ],
+                  [
+                    "基本情報を加える",
+                    "売上比率、顧客、認知度、商標の状況、担当者を書きます。"
+                  ],
+                  [
+                    "顧客と営業に聞く",
+                    "実際の呼び方と、誰も使っていない名称を確認します。"
+                  ],
+                  [
+                    "一つずつ決める",
+                    "残す、統合する、説明的な名称に変える、廃止する、から選びます。"
+                  ],
+                  [
+                    "新しい関係図を描く",
+                    "会社、製品群、製品など3層以内に収めます。"
+                  ],
+                  [
+                    "切り替えを計画する",
+                    "混乱の大きいものから始め、新旧の対照表を用意します。"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "よくある抵抗は、役員が付けた名称だという理由です。何人の顧客が覚えているか、毎年いくらかかるかという事実に戻って判断しましょう。"
+              ]
+            ]
+          },
+          {
+            "h": "架空の例で考える",
+            "blocks": [
+              [
+                "p",
+                "説明のための架空の例です。工場向けネットワーク機器の会社に、10年間で12の名称が増えました。ハードウェア5系列、ソフトウェア3種、サービスプラン2種、そして終売済みの2ブランドです。営業は毎回10分かけて違いを説明しています。"
+              ],
+              [
+                "table",
+                [
+                  "以前",
+                  "問題",
+                  "整理後"
+                ],
+                [
+                  [
+                    "5系列にそれぞれ英語名がある",
+                    "顧客は「あの灰色の機種」としか呼ばない",
+                    "一つの製品群にまとめ、数字で容量を示す"
+                  ],
+                  [
+                    "3つのソフトにロゴがある",
+                    "別々の会社に見える",
+                    "会社ブランドの下で機能名にする"
+                  ],
+                  [
+                    "2つのプラン名が似ている",
+                    "見積で混同する",
+                    "「基本保守」と「上級保守」に変える"
+                  ],
+                  [
+                    "終売ブランドがサイトに残る",
+                    "問い合わせが続く",
+                    "説明ページにして代替品へ案内する"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "整理後に覚えてもらうブランドは会社名だけになり、他は字面で理解できます。広告費を増やさなくても、営業は製品名の説明ではなく、顧客の課題を聞くことに時間を使えます。"
+              ]
+            ]
+          },
+          {
+            "h": "製品名のルール",
+            "blocks": [
+              [
+                "p",
+                "ルールがなければ、2年後にはまた混乱します。名付け方を文書にして新製品にも適用します。"
+              ],
+              [
+                "table",
+                [
+                  "層",
+                  "名付け方",
+                  "例"
+                ],
+                [
+                  [
+                    "会社",
+                    "決まったブランド名",
+                    "ブランド名"
+                  ],
+                  [
+                    "製品群",
+                    "用途を説明する",
+                    "ブランド名 ネットワーク保護"
+                  ],
+                  [
+                    "製品",
+                    "製品群に仕様や等級を加える",
+                    "ブランド名 ネットワーク保護 200"
+                  ],
+                  [
+                    "サービス",
+                    "内容をそのまま表す",
+                    "セキュリティ診断"
+                  ],
+                  [
+                    "機能",
+                    "一般的な言葉を使う",
+                    "自動更新"
+                  ]
+                ]
+              ],
+              [
+                "ul",
+                [
+                  "数字の意味をそろえる（大きいほど容量が多いなど）",
+                  "等級は「基本・上級・企業向け」など一組に統一する",
+                  "顧客が比較に使う場合を除き、機能に固有名を付けない",
+                  "新しい名称は必ず責任者の承認を得る"
+                ]
+              ],
+              [
+                "p",
+                "新しい名前が本当に必要なら、[ネーミングの7ステップ](/blog/b2b-brand-naming-guide/)に沿って進めてください。"
+              ]
+            ]
+          },
+          {
+            "h": "他社製品を扱う販売代理店の注意点",
+            "blocks": [
+              [
+                "p",
+                "複数メーカーを扱う会社では、メーカー名は覚えられても、どこから買ったかを忘れられがちです。自社の役割を明確に示しましょう。"
+              ],
+              [
+                "ul",
+                [
+                  "「正規販売代理店」などの関係を契約に沿って表示する",
+                  "メーカーの規定に従って商標を使い、色の変更や合成をしない",
+                  "自社ブランドは選定、導入、保守、地域での支援を中心にする",
+                  "メーカー別だけでなく、顧客の課題や場面別に製品をまとめる",
+                  "メーカーの実績を自社の実績のように書かない"
+                ]
+              ],
+              [
+                "p",
+                "そうすれば製品が変わっても、自社を選ぶ理由が残ります。理由の見つけ方は[ポジショニング戦略](/blog/brand-positioning-strategy/)が参考になります。"
+              ]
+            ]
+          },
+          {
+            "h": "切り替え時に混乱を防ぐには",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "新旧の名称と型番の対照表を営業、サポート、販売店に渡す",
+                  "移行期間は「新名称（旧名称）」と併記する",
+                  "見積書、契約書、品番、請求書を同時に更新する",
+                  "旧ページを転送し、旧名称の説明を残す",
+                  "廃止した名称の商標やドメインを維持すべきか確認する"
+                ]
+              ],
+              [
+                "p",
+                "一覧は毎年見直し、使われていないものを外します。全体の位置づけが変わっていると分かった場合は[リブランディングの判断基準](/blog/rebranding-decision-guide/)をご覧ください。整理のご相談は[お問い合わせ](/contact/)から承ります。"
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "小さな会社にも必要ですか？",
+            "簡単な形で必要です。会社、製品群、製品の名付け方を決め、新しい名称を増やしすぎないようにします。"
+          ],
+          [
+            "新製品には新ブランドが必要ですか？",
+            "まずは不要と考えます。顧客や位置づけが明らかに違い、長く運営する資源がある場合だけ検討しましょう。"
+          ],
+          [
+            "製品ごとにロゴが必要ですか？",
+            "通常は不要です。会社のロゴと統一した文字の形を使う方が分かりやすく、費用も抑えられます。"
+          ],
+          [
+            "買収した会社はすぐ自社ブランドに変えるべきですか？",
+            "必ずしもそうではありません。顧客にとっての価値を調べ、維持、併記、統合から選び、顧客と社員に早めに説明します。"
+          ]
+        ]
+      }
+    }
+  ]
+}

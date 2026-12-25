@@ -1,0 +1,1617 @@
+{
+  "date": "2027-01-12",
+  "articles": [
+    {
+      "slug": "ai-generated-code-security-review",
+      "cat": "security",
+      "topic": "security",
+      "related": [
+        "generative-ai-usage-policy",
+        "ai-agent-permission-control",
+        "supply-chain-security"
+      ],
+      "cover": "<rect class=\"cv-card\" x=\"70\" y=\"40\" width=\"200\" height=\"120\" rx=\"8\"/><path class=\"cv-ln\" d=\"M70 62H270\"/><path class=\"cv-ln\" d=\"M106 84L90 100L106 116M134 84L150 100L134 116\"/><path class=\"cv-mu\" d=\"M170 86H250M170 104H230M170 122H244\"/><circle class=\"cv-accs\" cx=\"286\" cy=\"112\" r=\"34\"/><circle class=\"cv-accl\" cx=\"286\" cy=\"112\" r=\"34\"/><path class=\"cv-ln cv-thick\" d=\"M310 136L336 162\"/>",
+      "zh": {
+        "title": "AI 寫的程式碼安全嗎？上線前的審查流程與檢查清單",
+        "short": "AI 程式碼安全審查",
+        "desc": "AI 寫程式很快，但漏洞、過時套件與外洩金鑰也可能一起上線。本文整理常見風險、審查步驟、工具搭配，以及非工程人員的注意事項。",
+        "keywords": "AI 程式碼,AI 寫程式,程式碼審查,Vibe Coding,軟體安全,套件安全,AI 資安",
+        "tags": [
+          "AI 資安",
+          "程式碼審查",
+          "軟體開發",
+          "套件安全",
+          "檢查清單"
+        ],
+        "tldr": "可以使用 AI 寫程式，但要當成一位不了解公司環境的外部人員所寫的初稿。每一段都要有人看懂並負責，並用自動化工具檢查漏洞、套件與金鑰。登入、付款、權限與個資相關的功能，一定要由有經驗的人審查後才能上線。",
+        "read": 8,
+        "sections": [
+          {
+            "h": "AI 寫的程式碼有什麼風險？",
+            "blocks": [
+              [
+                "p",
+                "AI 很擅長寫出「看起來能動」的程式碼。問題是，能動和安全是兩回事。它依照常見的範例產生內容，而網路上的範例為了簡單，經常省略錯誤處理與安全檢查。"
+              ],
+              [
+                "table",
+                [
+                  "風險",
+                  "實際情況",
+                  "可能的後果"
+                ],
+                [
+                  [
+                    "缺少權限檢查",
+                    "知道網址就能看到別人的訂單",
+                    "資料外洩"
+                  ],
+                  [
+                    "未處理惡意輸入",
+                    "直接把使用者輸入放進資料庫查詢",
+                    "資料庫被讀取或竄改"
+                  ],
+                  [
+                    "金鑰寫在程式裡",
+                    "為了測試方便，直接貼上密碼",
+                    "帳號被盜用"
+                  ],
+                  [
+                    "套件不存在或過時",
+                    "AI 建議了一個並不存在的套件名稱",
+                    "可能裝到他人搶先註冊的惡意套件"
+                  ],
+                  [
+                    "設定過於寬鬆",
+                    "為了排除錯誤而開放所有來源",
+                    "增加攻擊面"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "這些問題人類工程師同樣會犯。差別在於速度：AI 讓程式碼增加得更快，如果審查的能力沒有跟上，問題也會累積得更快。"
+              ]
+            ]
+          },
+          {
+            "h": "誰該對程式碼負責？",
+            "blocks": [
+              [
+                "p",
+                "答案很簡單：提交的人。「這是 AI 寫的」不能成為理由。團隊可以訂出三條基本原則。"
+              ],
+              [
+                "ul",
+                [
+                  "**看不懂就不提交**：提交者必須能說明每一段在做什麼，以及為什麼需要",
+                  "**標示來源**：大量使用 AI 產生時，在說明中註明，讓審查者知道要特別留意",
+                  "**審查標準相同**：不因為是 AI 寫的就放寬，也不因此拒絕"
+                ]
+              ],
+              [
+                "p",
+                "另外要確認輸入的內容。貼給 AI 的程式碼可能包含商業機密或客戶資訊，可以輸入哪些內容，應該依照公司的[生成式 AI 使用規範](/blog/generative-ai-usage-policy/)。"
+              ]
+            ]
+          },
+          {
+            "h": "依照風險決定審查深度",
+            "blocks": [
+              [
+                "p",
+                "一次性的報表腳本和付款功能，不需要用相同的標準。先分級，才能把時間用在重要的地方。"
+              ],
+              [
+                "table",
+                [
+                  "等級",
+                  "例子",
+                  "審查方式"
+                ],
+                [
+                  [
+                    "低",
+                    "個人使用的整理工具、不含敏感資料的腳本",
+                    "自我檢查，並用工具掃描"
+                  ],
+                  [
+                    "中",
+                    "內部系統、連接公司資料的功能",
+                    "一位同事審查，加上自動檢查"
+                  ],
+                  [
+                    "高",
+                    "登入、付款、權限、個資、對外服務",
+                    "由有資安經驗的人審查，並安排測試"
+                  ]
+                ]
+              ],
+              [
+                "note",
+                "小工具會長大",
+                "原本只有自己使用的腳本，常在幾個月後變成整個部門每天依賴的系統。使用範圍改變時，請重新分級並補做審查。"
+              ]
+            ]
+          },
+          {
+            "h": "審查流程：7 個步驟",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "先縮小範圍",
+                    "一次只提交一個功能。一口氣產生數千行程式碼，沒有人能認真看完。"
+                  ],
+                  [
+                    "確認需求",
+                    "它是否真的解決問題？有沒有加入沒有要求的功能？"
+                  ],
+                  [
+                    "檢查輸入與輸出",
+                    "所有外部輸入是否驗證？錯誤訊息是否透露內部資訊？"
+                  ],
+                  [
+                    "檢查身分與權限",
+                    "每個動作是否都在伺服器端確認使用者有權限，而不只是在畫面上隱藏按鈕？"
+                  ],
+                  [
+                    "檢查套件",
+                    "是否真的存在、由誰維護、最近是否更新、授權條款能否使用？"
+                  ],
+                  [
+                    "執行自動檢查",
+                    "掃描已知漏洞、金鑰與常見的不安全寫法。"
+                  ],
+                  [
+                    "測試異常情況",
+                    "輸入空白、超長內容、別人的編號與重複送出，看看會發生什麼。"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "第五步和[供應鏈攻擊](/blog/supply-chain-security/)直接相關。請從官方來源搜尋套件，確認名稱拼寫正確，並鎖定版本，不要直接複製 AI 給的安裝指令。"
+              ]
+            ]
+          },
+          {
+            "h": "哪些工具可以幫忙？",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "**金鑰掃描**：在提交前攔截密碼與金鑰",
+                  "**套件漏洞檢查**：比對使用中的套件是否有已知弱點",
+                  "**靜態分析**：找出常見的不安全寫法",
+                  "**自動化測試**：確認修改沒有破壞原本的功能",
+                  "**版本控制與保護分支**：未經審查不能合併到正式版本"
+                ]
+              ],
+              [
+                "p",
+                "也可以請另一個 AI 協助審查，它常能指出遺漏的檢查。但它同樣會看錯，因此只能當成額外的意見，不能取代人的判斷。把工具放進提交流程自動執行，比提醒大家記得檢查更可靠。"
+              ],
+              [
+                "p",
+                "如果 AI 工具可以直接修改檔案或執行指令，請在隔離的開發環境中使用，並不要提供正式環境的帳號。權限的設定原則，請參考[AI 代理程式權限管理](/blog/ai-agent-permission-control/)。"
+              ]
+            ]
+          },
+          {
+            "h": "沒有工程背景的人用 AI 做工具，要注意什麼？",
+            "blocks": [
+              [
+                "p",
+                "業務或行政同仁現在也能用 AI 做出小工具，這是好事，但需要一些界線。以下情況請先找資訊人員討論。"
+              ],
+              [
+                "ul",
+                [
+                  "會存放客戶資料、個資或財務資料",
+                  "公司以外的人可以連線使用",
+                  "需要登入功能或管理不同的權限",
+                  "會寄送郵件、付款或修改其他系統的資料",
+                  "同事的日常工作將依賴它"
+                ]
+              ],
+              [
+                "p",
+                "不屬於以上情況的個人小工具，通常可以自行使用，但仍要記得備份原始資料，先用複本測試，並比對幾筆結果是否正確。同時登記在一張共用清單上，寫明用途與負責人，避免離職後沒有人知道它如何運作。"
+              ]
+            ]
+          },
+          {
+            "h": "上線前檢查清單",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "有一位人員看懂全部內容，並願意負責",
+                  "程式碼與版本紀錄中沒有密碼、金鑰或真實客戶資料",
+                  "所有外部輸入都有驗證",
+                  "權限在伺服器端檢查，並用不同帳號實際測試過",
+                  "套件來源正確，沒有已知的重大漏洞",
+                  "錯誤會被記錄，但不會對使用者顯示內部細節",
+                  "有備份，也有恢復到前一版的方法",
+                  "上線後有人負責更新套件與處理問題"
+                ]
+              ],
+              [
+                "p",
+                "如果金鑰曾經出現在版本紀錄裡，只刪除檔案是不夠的，必須立刻更換。不確定目前的系統是否安全時，可以先從對外開放、而且存放客戶資料的部分開始檢查，或[和我們聯絡](/contact/)。"
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "可以直接使用 AI 寫的程式碼嗎？",
+            "低風險的個人工具可以在測試後使用。正式系統則應經過人員審查與自動檢查，尤其是登入、付款與個資相關功能。"
+          ],
+          [
+            "請 AI 檢查自己寫的程式碼有用嗎？",
+            "有幫助，但不足夠。它可能重複同樣的盲點，因此要搭配其他工具、實際測試與人的審查。"
+          ],
+          [
+            "AI 產生的程式碼有版權問題嗎？",
+            "可能涉及授權與著作權，規則依工具條款與各國法律而不同。商業產品使用前，應確認工具條款，必要時諮詢法務。"
+          ],
+          [
+            "已經有很多 AI 寫的程式碼上線了，該怎麼辦？",
+            "先盤點對外開放與處理敏感資料的部分，掃描金鑰與套件漏洞，再依風險安排人工審查，不必一次全部重寫。"
+          ]
+        ]
+      },
+      "en": {
+        "title": "Is AI-Generated Code Safe? A Review Checklist",
+        "short": "AI-generated code review",
+        "desc": "AI writes code fast, and flaws, bad packages and leaked keys can ship with it. Use this risk table, seven-step review, tool list and launch checklist.",
+        "keywords": "AI generated code security,AI coding,code review,vibe coding,software security,package security",
+        "tags": [
+          "AI security",
+          "Code review",
+          "Software development",
+          "Package security",
+          "Checklist"
+        ],
+        "tldr": "You can use AI to write code, but treat it as a draft from an outsider who does not know your environment. Someone must understand and own every part, with automated checks for flaws, packages and keys. Sign-in, payment, permission and personal data features need review by an experienced person before launch.",
+        "read": 7,
+        "sections": [
+          {
+            "h": "What are the risks?",
+            "blocks": [
+              [
+                "p",
+                "AI is good at code that appears to work. Working and safe are different things. It follows common examples, and those often leave out error handling and security checks to stay simple."
+              ],
+              [
+                "table",
+                [
+                  "Risk",
+                  "What it looks like",
+                  "Possible result"
+                ],
+                [
+                  [
+                    "Missing permission checks",
+                    "Anyone with the link can see another person's order",
+                    "Data leak"
+                  ],
+                  [
+                    "Unsafe input",
+                    "User text goes straight into a database query",
+                    "Data read or altered"
+                  ],
+                  [
+                    "Keys in the code",
+                    "A password pasted in for testing",
+                    "Stolen account"
+                  ],
+                  [
+                    "Invented or outdated packages",
+                    "AI suggests a package name that does not exist",
+                    "You may install a malicious one registered under that name"
+                  ],
+                  [
+                    "Loose settings",
+                    "All origins allowed to clear an error",
+                    "Larger attack surface"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "Human engineers make these mistakes too. The difference is speed. AI adds code faster, and if review does not keep up, problems pile up faster as well."
+              ]
+            ]
+          },
+          {
+            "h": "Who is responsible for the code?",
+            "blocks": [
+              [
+                "p",
+                "The person who submits it. \"The AI wrote it\" is not an excuse. Three rules are enough to begin."
+              ],
+              [
+                "ul",
+                [
+                  "**Do not submit what you do not understand:** explain what each part does and why it is needed",
+                  "**Say where it came from:** note heavy AI use so that reviewers know to look closely",
+                  "**Apply the same standard:** neither relaxed nor rejected because AI wrote it"
+                ]
+              ],
+              [
+                "p",
+                "Watch what goes in as well. Code pasted into an AI tool may hold trade secrets or customer information, so follow your [generative AI policy](/blog/generative-ai-usage-policy/)."
+              ]
+            ]
+          },
+          {
+            "h": "Match review depth to risk",
+            "blocks": [
+              [
+                "p",
+                "A one-off report script and a payment feature do not need equal treatment. Sort them first and spend time where it counts."
+              ],
+              [
+                "table",
+                [
+                  "Level",
+                  "Examples",
+                  "Review"
+                ],
+                [
+                  [
+                    "Low",
+                    "Personal helper tools, scripts without sensitive data",
+                    "Self-check plus a scan"
+                  ],
+                  [
+                    "Medium",
+                    "Internal systems, features using company data",
+                    "One colleague plus automated checks"
+                  ],
+                  [
+                    "High",
+                    "Sign-in, payment, permissions, personal data, public services",
+                    "Someone with security experience, plus testing"
+                  ]
+                ]
+              ],
+              [
+                "note",
+                "Small tools grow",
+                "A script made for one person often becomes something a department relies on daily. When its use changes, set the level again and do the missing review."
+              ]
+            ]
+          },
+          {
+            "h": "A seven-step review",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "Keep it small",
+                    "Submit one feature at a time. Nobody can read thousands of generated lines with care."
+                  ],
+                  [
+                    "Check the need",
+                    "Does it solve the problem? Did it add anything nobody requested?"
+                  ],
+                  [
+                    "Check input and output",
+                    "Is outside input validated? Do errors reveal internal details?"
+                  ],
+                  [
+                    "Check identity and permission",
+                    "Does the server confirm every action, or is a button merely hidden on screen?"
+                  ],
+                  [
+                    "Check packages",
+                    "Do they exist, who maintains them, are they current and is the licence acceptable?"
+                  ],
+                  [
+                    "Run automated checks",
+                    "Scan for known flaws, keys and common unsafe patterns."
+                  ],
+                  [
+                    "Test odd cases",
+                    "Try blanks, very long text, another person's number and double submission."
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "Step five relates directly to [supply chain attacks](/blog/supply-chain-security/). Search for packages at the official source, check spelling and pin versions instead of copying an install command from AI."
+              ]
+            ]
+          },
+          {
+            "h": "Which tools help?",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "**Secret scanning** stops passwords and keys before they are committed",
+                  "**Dependency checks** compare your packages with known weaknesses",
+                  "**Static analysis** finds common unsafe patterns",
+                  "**Automated tests** confirm that existing features still work",
+                  "**Protected branches** block merging without review"
+                ]
+              ],
+              [
+                "p",
+                "You can also ask another AI to review the code. It often spots missing checks, but it makes mistakes too, so treat it as an extra opinion. Tools that run automatically on every submission are more dependable than reminders."
+              ],
+              [
+                "p",
+                "If an AI tool can edit files or run commands, use it in an isolated development environment without production accounts. See [AI agent permissions](/blog/ai-agent-permission-control/) for the principles."
+              ]
+            ]
+          },
+          {
+            "h": "What if a non-engineer builds a tool with AI?",
+            "blocks": [
+              [
+                "p",
+                "Sales and administrative staff can now make small tools, which is welcome but needs limits. Talk to IT first if any of these apply."
+              ],
+              [
+                "ul",
+                [
+                  "It stores customer, personal or financial data",
+                  "People outside the company can reach it",
+                  "It needs sign-in or different permission levels",
+                  "It sends mail, makes payments or changes data in other systems",
+                  "Colleagues will depend on it for daily work"
+                ]
+              ],
+              [
+                "p",
+                "Other personal tools are usually fine. Back up the original data, test on a copy and compare a few results by hand. Record the tool, its purpose and its owner in a shared list, so that someone knows how it works after the maker leaves."
+              ]
+            ]
+          },
+          {
+            "h": "Checklist before launch",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "One person understands all of it and accepts responsibility",
+                  "No passwords, keys or real customer data are in the code or its history",
+                  "All outside input is validated",
+                  "Permissions are checked on the server and tested with different accounts",
+                  "Packages come from the right source with no known serious flaws",
+                  "Errors are logged without showing internal details to users",
+                  "There is a backup and a way to return to the previous version",
+                  "Someone will update packages and handle problems after launch"
+                ]
+              ],
+              [
+                "p",
+                "If a key ever appeared in version history, deleting the file is not enough. Replace the key at once. If you are unsure about existing systems, begin with those that are public and hold customer data, or [contact us](/contact/)."
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "Can I use AI-written code directly?",
+            "For low-risk personal tools, yes, after testing. Production systems need human review and automated checks, above all for sign-in, payment and personal data."
+          ],
+          [
+            "Does it help to ask AI to check its own code?",
+            "Yes, but not enough. It may repeat the same blind spots, so add other tools, real tests and human review."
+          ],
+          [
+            "Are there copyright issues?",
+            "There may be licensing and copyright questions, depending on tool terms and national law. Check the terms before commercial use and consult counsel if needed."
+          ],
+          [
+            "What if a lot of AI code is already live?",
+            "List the parts that are public or handle sensitive data, scan for keys and vulnerable packages, then review by risk. You do not have to rewrite everything."
+          ]
+        ]
+      },
+      "ja": {
+        "title": "AIが書いたコードは安全？公開前のレビュー手順とチェックリスト",
+        "short": "AI生成コードの安全レビュー",
+        "desc": "AIはコードを速く書けますが、脆弱性、古いパッケージ、鍵の漏えいも一緒に公開されかねません。リスク、7つのレビュー手順、ツール、公開前の確認を解説します。",
+        "keywords": "AI コード生成 セキュリティ,AI プログラミング,コードレビュー,バイブコーディング,ソフトウェア セキュリティ,パッケージ 安全性",
+        "tags": [
+          "AIセキュリティ",
+          "コードレビュー",
+          "ソフトウェア開発",
+          "パッケージ",
+          "チェックリスト"
+        ],
+        "tldr": "AIにコードを書かせても構いませんが、社内環境を知らない外部の人が書いた下書きと考えましょう。すべてを理解し責任を持つ人を置き、脆弱性、パッケージ、鍵を自動検査します。ログイン、決済、権限、個人情報に関わる機能は、経験者のレビューを経て公開してください。",
+        "read": 8,
+        "sections": [
+          {
+            "h": "AIが書いたコードのリスク",
+            "blocks": [
+              [
+                "p",
+                "AIは「動いているように見える」コードを書くのが得意です。しかし、動くことと安全であることは別です。よくある例をもとに生成するため、簡潔さを優先した例と同じように、エラー処理や安全確認が抜けることがあります。"
+              ],
+              [
+                "table",
+                [
+                  "リスク",
+                  "状況",
+                  "起こり得る結果"
+                ],
+                [
+                  [
+                    "権限確認の不足",
+                    "URLが分かれば他人の注文が見える",
+                    "情報漏えい"
+                  ],
+                  [
+                    "悪意ある入力への未対応",
+                    "利用者の入力をそのままデータベース検索に使う",
+                    "データの閲覧や改ざん"
+                  ],
+                  [
+                    "コード内の鍵",
+                    "試験のためパスワードを貼り付けた",
+                    "アカウントの悪用"
+                  ],
+                  [
+                    "存在しない、または古いパッケージ",
+                    "AIが実在しない名前を提案する",
+                    "同じ名前で登録された悪意あるものを入れるおそれ"
+                  ],
+                  [
+                    "緩すぎる設定",
+                    "エラーを消すためすべての接続元を許可する",
+                    "攻撃対象が広がる"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "人間の技術者も同じ誤りをします。違うのは速度です。AIでコードが速く増える分、レビューが追いつかなければ問題もたまりやすくなります。"
+              ]
+            ]
+          },
+          {
+            "h": "責任を持つのは誰か",
+            "blocks": [
+              [
+                "p",
+                "提出した人です。「AIが書いた」は理由になりません。まず3つの原則を決めましょう。"
+              ],
+              [
+                "ul",
+                [
+                  "**理解できないものは提出しない**：各部分の動作と必要な理由を説明できるようにする",
+                  "**出どころを示す**：AIを多く使った場合は明記し、レビュー担当が注意できるようにする",
+                  "**同じ基準で見る**：AI製だからと緩めたり、拒んだりしない"
+                ]
+              ],
+              [
+                "p",
+                "入力する内容にも注意が必要です。コードには企業秘密や顧客情報が含まれることがあります。社内の[生成AI利用ルール](/blog/generative-ai-usage-policy/)に従ってください。"
+              ]
+            ]
+          },
+          {
+            "h": "リスクに応じてレビューの深さを変える",
+            "blocks": [
+              [
+                "p",
+                "一度だけ使う集計スクリプトと決済機能に、同じ基準は必要ありません。先に分類し、重要な部分に時間を使います。"
+              ],
+              [
+                "table",
+                [
+                  "区分",
+                  "例",
+                  "方法"
+                ],
+                [
+                  [
+                    "低",
+                    "個人用の整理ツール、機密データのないスクリプト",
+                    "自己確認とツールによる検査"
+                  ],
+                  [
+                    "中",
+                    "社内システム、会社のデータに接続する機能",
+                    "同僚1名のレビューと自動検査"
+                  ],
+                  [
+                    "高",
+                    "ログイン、決済、権限、個人情報、社外向けサービス",
+                    "セキュリティ経験者のレビューと試験"
+                  ]
+                ]
+              ],
+              [
+                "note",
+                "小さなツールは育つ",
+                "自分用だったスクリプトが、数か月後には部門全体が毎日頼るシステムになっていることがあります。使い方が変わったら区分を見直し、不足しているレビューを行いましょう。"
+              ]
+            ]
+          },
+          {
+            "h": "レビューの7つの手順",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "範囲を小さくする",
+                    "一度に一機能だけ提出します。数千行をまとめて丁寧に読める人はいません。"
+                  ],
+                  [
+                    "要件を確かめる",
+                    "問題を解決しているか、頼んでいない機能が入っていないかを見ます。"
+                  ],
+                  [
+                    "入出力を確かめる",
+                    "外部からの入力を検証し、エラーに内部情報が出ないようにします。"
+                  ],
+                  [
+                    "本人確認と権限を確かめる",
+                    "ボタンを隠すだけでなく、サーバー側で毎回権限を確認します。"
+                  ],
+                  [
+                    "パッケージを確かめる",
+                    "実在するか、管理者は誰か、更新されているか、ライセンスに問題がないかを見ます。"
+                  ],
+                  [
+                    "自動検査を行う",
+                    "既知の脆弱性、鍵、危険な書き方を調べます。"
+                  ],
+                  [
+                    "異常な操作を試す",
+                    "空欄、極端に長い文字、他人の番号、二重送信を試します。"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "5番目は[サプライチェーン攻撃](/blog/supply-chain-security/)に直結します。AIが示したコマンドをそのまま使わず、公式の提供元で名前のつづりを確かめ、バージョンを固定しましょう。"
+              ]
+            ]
+          },
+          {
+            "h": "役立つツール",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "**鍵の検査**：パスワードや鍵を登録前に止める",
+                  "**依存関係の検査**：使用中のパッケージを既知の弱点と照合する",
+                  "**静的解析**：危険な書き方を見つける",
+                  "**自動テスト**：既存の機能が壊れていないか確かめる",
+                  "**ブランチの保護**：レビューなしで本番に統合できないようにする"
+                ]
+              ],
+              [
+                "p",
+                "別のAIにレビューを頼むこともできます。抜けた確認を見つけてくれる一方、誤ることもあるため、追加の意見として扱いましょう。注意を呼びかけるより、提出のたびに自動で検査する方が確実です。"
+              ],
+              [
+                "p",
+                "ファイルの変更やコマンドの実行ができるAIツールは、隔離した開発環境で使い、本番のアカウントを渡さないでください。考え方は[AIエージェントの権限管理](/blog/ai-agent-permission-control/)で説明しています。"
+              ]
+            ]
+          },
+          {
+            "h": "技術者でない人がAIでツールを作るとき",
+            "blocks": [
+              [
+                "p",
+                "営業や事務の担当者も小さなツールを作れるようになりました。よいことですが、一定の線引きが必要です。次のいずれかに当てはまれば、先に情報システム担当へ相談しましょう。"
+              ],
+              [
+                "ul",
+                [
+                  "顧客、個人、財務のデータを保存する",
+                  "社外の人が接続できる",
+                  "ログインや権限の区別が必要",
+                  "メール送信、支払い、他システムのデータ変更を行う",
+                  "同僚の日常業務が頼ることになる"
+                ]
+              ],
+              [
+                "p",
+                "それ以外の個人用ツールなら、多くの場合は自分で使って構いません。元のデータを保存し、複製で試し、いくつかの結果を手作業で照合します。用途と責任者を共有の一覧に登録し、退職後に誰も分からなくなる事態を防ぎましょう。"
+              ]
+            ]
+          },
+          {
+            "h": "公開前のチェックリスト",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "全体を理解し、責任を持つ人がいる",
+                  "コードと変更履歴にパスワード、鍵、実際の顧客情報がない",
+                  "外部からの入力をすべて検証している",
+                  "権限をサーバー側で確認し、異なるアカウントで試した",
+                  "パッケージの提供元が正しく、重大な既知の脆弱性がない",
+                  "エラーを記録しつつ、利用者に内部情報を見せない",
+                  "バックアップと、前の版に戻す方法がある",
+                  "公開後の更新と問題対応の担当者がいる"
+                ]
+              ],
+              [
+                "p",
+                "鍵が変更履歴に一度でも入ったら、ファイルを消すだけでは不十分で、直ちに交換が必要です。既存のシステムに不安があれば、社外に公開され顧客情報を持つ部分から確認するか、[お問い合わせ](/contact/)ください。"
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "AIが書いたコードをそのまま使えますか？",
+            "リスクの低い個人用ツールなら、試験後に使えます。本番システムでは人のレビューと自動検査が必要で、ログイン、決済、個人情報は特に重要です。"
+          ],
+          [
+            "AI自身に確認させるのは有効ですか？",
+            "役立ちますが十分ではありません。同じ見落としを繰り返すことがあるため、他のツール、実際の試験、人のレビューと組み合わせます。"
+          ],
+          [
+            "著作権の問題はありますか？",
+            "ライセンスや著作権が関わる可能性があり、ツールの規約や国の法律で異なります。商用利用の前に規約を確認し、必要なら法務に相談してください。"
+          ],
+          [
+            "すでに多くのAI製コードが公開されている場合は？",
+            "社外向けと機密データを扱う部分を洗い出し、鍵とパッケージを検査してから、リスク順にレビューします。一度にすべてを書き直す必要はありません。"
+          ]
+        ]
+      }
+    },
+    {
+      "slug": "b2b-customer-retention-marketing",
+      "cat": "brand",
+      "topic": "marketing",
+      "related": [
+        "b2b-email-marketing",
+        "b2b-customer-case-study-writing",
+        "account-based-marketing-b2b"
+      ],
+      "cover": "<path class=\"cv-ln cv-thick\" d=\"M130 60A70 60 0 1 1 118 132\"/><path class=\"cv-ln\" d=\"M130 60L152 48M130 60L148 78\"/><circle class=\"cv-card\" cx=\"196\" cy=\"100\" r=\"34\"/><path class=\"cv-acc\" d=\"M196 120C176 106 178 86 190 86C194 86 196 90 196 92C196 90 198 86 202 86C214 86 216 106 196 120Z\"/>",
+      "zh": {
+        "title": "舊客戶怎麼經營？B2B 客戶續約與回購的行銷做法",
+        "short": "B2B 舊客戶經營",
+        "desc": "一直找新客戶，舊客戶卻悄悄離開？本文說明客戶分級、成交後 90 天、定期檢視會議、流失警訊與續約時程，附可直接使用的清單。",
+        "keywords": "客戶留存,舊客戶經營,B2B 續約,客戶流失,客戶關係管理,客戶成功,回購",
+        "tags": [
+          "客戶留存",
+          "續約",
+          "客戶關係",
+          "B2B 行銷",
+          "客戶成功"
+        ],
+        "tldr": "舊客戶經營的重點，是讓客戶持續看到價值，而不是到期前才出現。依照價值與風險替客戶分級，安排好成交後前 90 天，定期檢視成果，留意使用減少與窗口異動等警訊，並在到期前數個月就開始討論續約。",
+        "read": 8,
+        "sections": [
+          {
+            "h": "為什麼行銷也要關心舊客戶？",
+            "blocks": [
+              [
+                "p",
+                "多數公司的行銷預算幾乎都用在取得新客戶，成交之後就交給業務或客服。可是舊客戶已經信任你，也清楚你的做事方式，後續的採購通常不需要從頭說明。他們同時是客戶案例、轉介紹與產品改善建議的來源。"
+              ],
+              [
+                "p",
+                "B2B 客戶很少大聲抱怨之後才離開。更常見的情況是窗口換人、使用次數減少、下一次採購時多找了兩家報價，等你發現時，決定已經做完了。"
+              ],
+              [
+                "ul",
+                [
+                  "業務只在續約前才聯絡客戶",
+                  "客戶不知道你們還有其他適合的服務",
+                  "沒有人說得出客戶當初想達成什麼目標",
+                  "客戶的聯絡人只有一位",
+                  "沒有紀錄為什麼有些客戶不再購買"
+                ]
+              ],
+              [
+                "p",
+                "符合兩項以上，就代表舊客戶的經營需要一套固定做法，而不是靠個別業務的習慣。"
+              ]
+            ]
+          },
+          {
+            "h": "先分級：不是每位客戶都需要相同的時間",
+            "blocks": [
+              [
+                "table",
+                [
+                  "",
+                  "往來穩定",
+                  "出現風險訊號"
+                ],
+                [
+                  [
+                    "重要性高",
+                    "定期檢視成果，一起規劃明年",
+                    "一週內由主管聯絡，找出原因"
+                  ],
+                  [
+                    "重要性一般",
+                    "以電子報與線上活動保持聯繫",
+                    "由客服或業務主動詢問一次"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "重要性不只看目前的金額，也要考慮成長空間、策略價值與轉介紹的影響。先從前二十位客戶開始，用試算表列出以下資料就足夠。"
+              ],
+              [
+                "ul",
+                [
+                  "目前購買的項目與到期日",
+                  "最初想解決的問題，以及目前的進展",
+                  "主要窗口、決策者與實際使用者",
+                  "最近一次非業務性質的聯絡日期",
+                  "風險等級與下一步行動"
+                ]
+              ]
+            ]
+          },
+          {
+            "h": "成交後的前 90 天要做什麼？",
+            "blocks": [
+              [
+                "p",
+                "客戶在簽約之後，常會懷疑自己是否做了正確的決定。前三個月的體驗，會決定他之後用什麼心態看待你。"
+              ],
+              [
+                "ol",
+                [
+                  [
+                    "第 1 週：交接",
+                    "業務把客戶的目標、承諾與限制完整交給執行團隊，不要讓客戶重新說明一次。"
+                  ],
+                  [
+                    "第 2 到 4 週：第一個成果",
+                    "先完成一件看得見的小事，並主動說明完成了什麼。"
+                  ],
+                  [
+                    "第 30 天：確認使用情況",
+                    "詢問實際使用者，而不只是窗口：哪裡不順？還需要什麼協助？"
+                  ],
+                  [
+                    "第 60 天：補強",
+                    "提供符合他們情況的教學或文件，處理累積的問題。"
+                  ],
+                  [
+                    "第 90 天：回顧",
+                    "對照最初的目標，說明進展，並約定之後的聯絡頻率。"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "行銷可以協助準備歡迎信、操作指南與常見問題，讓每位客戶都得到一致的體驗，而不是取決於遇到哪位業務。"
+              ]
+            ]
+          },
+          {
+            "h": "平常要聯絡什麼，才不會像推銷？",
+            "blocks": [
+              [
+                "p",
+                "如果每次聯絡都是為了賣東西，客戶很快就不再回覆。可以用簡單的比例檢查：多數聯絡應該對客戶有用，少數才是提出新方案。"
+              ],
+              [
+                "table",
+                [
+                  "內容",
+                  "例子",
+                  "頻率"
+                ],
+                [
+                  [
+                    "使用建議",
+                    "少有人注意到、但能節省時間的功能",
+                    "每月或每兩個月"
+                  ],
+                  [
+                    "重要提醒",
+                    "版本更新、支援終止、法規變動",
+                    "有需要時立即通知"
+                  ],
+                  [
+                    "同業做法",
+                    "去識別後的常見做法或客戶案例",
+                    "每季"
+                  ],
+                  [
+                    "意見蒐集",
+                    "三題以內的簡短問卷或電話",
+                    "每半年"
+                  ],
+                  [
+                    "成果檢視",
+                    "和窗口與主管一起開會",
+                    "重要客戶每季或每半年"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "電子報請把舊客戶和潛在客戶分開寄送。對已經使用產品的人再介紹一次「為什麼需要它」，只會讓人覺得你不認識他。分眾方式可以參考[B2B 電子報行銷](/blog/b2b-email-marketing/)。"
+              ]
+            ]
+          },
+          {
+            "h": "成果檢視會議怎麼開？",
+            "blocks": [
+              [
+                "p",
+                "對重要客戶來說，這是最有效的一種聯絡方式。時間控制在四十五分鐘內，重點放在對方，而不是你的產品更新。"
+              ],
+              [
+                "ul",
+                [
+                  "**他們的目標有改變嗎？** 組織、預算或優先順序是否不同",
+                  "**這段期間完成了什麼？** 用客戶在意的指標說明",
+                  "**哪裡沒有做好？** 主動提出，並說明改善方式",
+                  "**接下來半年要做什麼？** 雙方各列出兩到三項",
+                  "**還有誰應該參與？** 認識更多部門與決策者"
+                ]
+              ],
+              [
+                "note",
+                "不要隱藏壞消息",
+                "由你先提出問題，客戶會認為你在負責；由客戶發現問題，你就只剩下解釋的機會。"
+              ],
+              [
+                "p",
+                "會議後一天內寄出摘要與下一步。這份紀錄也能幫助新接手的窗口，快速了解雙方的合作情況。"
+              ]
+            ]
+          },
+          {
+            "h": "哪些警訊代表客戶可能離開？",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "主要窗口離職或調職，而且沒有正式交接",
+                  "使用次數、訂單量或登入人數明顯下降",
+                  "問題回報突然增加，或反過來完全沒有聲音",
+                  "會議一再延期，回覆時間越來越長",
+                  "開始詢問資料匯出、合約終止條款或競爭產品",
+                  "付款變慢，或要求重新檢視價格"
+                ]
+              ],
+              [
+                "p",
+                "發現警訊時，先詢問，不要急著給折扣。離開的原因可能是需求改變、使用困難、內部重組或服務不佳，每一種的處理方式都不同。過早降價，只會讓真正的問題繼續存在。"
+              ],
+              [
+                "p",
+                "如果客戶仍決定離開，也要好好結束：協助交接、詢問原因，並留下日後聯絡的方式。許多客戶在比較過其他選擇之後，會記得最後一次合作的感受。"
+              ]
+            ]
+          },
+          {
+            "h": "續約與擴大合作的時程",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "到期前 6 個月",
+                    "檢視使用狀況與成果，確認是否有風險。"
+                  ],
+                  [
+                    "到期前 4 個月",
+                    "舉行成果檢視會議，了解明年的需求與預算時程。"
+                  ],
+                  [
+                    "到期前 3 個月",
+                    "提出續約建議，說明保留、刪減與新增的理由。"
+                  ],
+                  [
+                    "到期前 1 到 2 個月",
+                    "處理報價、合約與內部簽核。"
+                  ],
+                  [
+                    "續約之後",
+                    "感謝對方，並確認下一個週期的目標。"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "時間長短請依客戶的採購流程調整，大型企業往往需要更早開始。建議擴大合作時，要從客戶尚未解決的問題出發，而不是從你還沒賣出的產品出發。"
+              ],
+              [
+                "p",
+                "每季觀察續約比例、流失原因、舊客戶帶來的營收與轉介紹數，再決定要改善哪一個環節。滿意的客戶也很適合邀請成為[客戶案例](/blog/b2b-customer-case-study-writing/)。需要協助設計客戶經營流程時，歡迎[和我們聯絡](/contact/)。"
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "舊客戶經營應該由誰負責？",
+            "業務或客戶窗口負責關係，客服負責日常問題，行銷提供內容與活動。每位重要客戶都應該有一位明確的主要負責人。"
+          ],
+          [
+            "一次性採購的產品，也需要經營舊客戶嗎？",
+            "需要。後續可能有維護、更換、擴充與轉介紹。可以依照產品壽命安排提醒，在客戶需要更換之前先提供協助。"
+          ],
+          [
+            "客戶滿意度調查多久做一次？",
+            "一般每半年一次就足夠，題目保持簡短。更重要的是回覆調查結果，讓客戶知道你做了哪些改變。"
+          ],
+          [
+            "應該提供折扣來留住客戶嗎？",
+            "先了解原因。如果問題是使用困難或服務品質，折扣無法解決。若確實是預算限制，可以調整範圍，或以較長的合約期間作為交換。"
+          ]
+        ]
+      },
+      "en": {
+        "title": "B2B Customer Retention: Renewals and Repeat Sales",
+        "short": "B2B customer retention",
+        "desc": "Keep B2B customers with simple tiers, a 90-day start, useful contact, review meetings, warning signs and a renewal timeline that begins early.",
+        "keywords": "B2B customer retention,customer renewal,customer churn,customer success,repeat business,account management",
+        "tags": [
+          "Customer retention",
+          "Renewals",
+          "Customer relationships",
+          "B2B marketing",
+          "Customer success"
+        ],
+        "tldr": "Retention means customers keep seeing value, not hearing from you only when a contract ends. Sort customers by importance and risk, plan the first 90 days, review results regularly, watch for signs such as falling use or a new contact, and start renewal talks several months early.",
+        "read": 7,
+        "sections": [
+          {
+            "h": "Why should marketing care about existing customers?",
+            "blocks": [
+              [
+                "p",
+                "Most marketing budgets go to winning customers, who are then handed to sales or support. Yet existing customers already trust you and know how you work, so later purchases rarely need the full explanation. They are also your source of case studies, referrals and ideas."
+              ],
+              [
+                "p",
+                "B2B customers seldom complain loudly before leaving. More often a contact changes, use declines and two extra quotes are requested next time. By the time you notice, the decision is made."
+              ],
+              [
+                "ul",
+                [
+                  "Sales contacts customers only before renewal",
+                  "Customers do not know about other services that would suit them",
+                  "Nobody can say what the customer originally wanted to achieve",
+                  "You know only one person there",
+                  "There is no record of why some stopped buying"
+                ]
+              ],
+              [
+                "p",
+                "If two or more apply, you need a steady method rather than the habits of individual salespeople."
+              ]
+            ]
+          },
+          {
+            "h": "Sort customers first",
+            "blocks": [
+              [
+                "table",
+                [
+                  "",
+                  "Stable",
+                  "Showing risk"
+                ],
+                [
+                  [
+                    "High importance",
+                    "Review results regularly and plan next year together",
+                    "A manager calls within a week to find the cause"
+                  ],
+                  [
+                    "Normal importance",
+                    "Stay in touch by newsletter and online events",
+                    "Support or sales checks in once"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "Importance is more than current spend. Consider growth, strategic value and referrals. Begin with your top twenty and record these in a spreadsheet."
+              ],
+              [
+                "ul",
+                [
+                  "What they buy and when it expires",
+                  "The problem they wanted to solve and progress so far",
+                  "Main contact, decision maker and actual users",
+                  "Date of the last contact that was not about selling",
+                  "Risk level and next action"
+                ]
+              ]
+            ]
+          },
+          {
+            "h": "What should happen in the first 90 days?",
+            "blocks": [
+              [
+                "p",
+                "After signing, buyers often wonder whether they chose well. The first three months shape how they see you from then on."
+              ],
+              [
+                "ol",
+                [
+                  [
+                    "Week 1: hand over",
+                    "Sales passes goals, promises and limits to the delivery team so the customer need not explain again."
+                  ],
+                  [
+                    "Weeks 2 to 4: first result",
+                    "Finish something small and visible, and tell them what was done."
+                  ],
+                  [
+                    "Day 30: check use",
+                    "Ask actual users, not only the contact, what is awkward and what help they need."
+                  ],
+                  [
+                    "Day 60: fill gaps",
+                    "Offer training or documents that fit their case and clear open issues."
+                  ],
+                  [
+                    "Day 90: review",
+                    "Compare progress with the original goal and agree how often to talk."
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "Marketing can prepare welcome emails, guides and FAQs so that every customer gets the same start, whichever salesperson they have."
+              ]
+            ]
+          },
+          {
+            "h": "How do you stay in touch without selling?",
+            "blocks": [
+              [
+                "p",
+                "If every message sells something, people stop answering. Most contact should be useful to the customer, and only a small part should propose something new."
+              ],
+              [
+                "table",
+                [
+                  "Content",
+                  "Example",
+                  "Frequency"
+                ],
+                [
+                  [
+                    "Usage tips",
+                    "A little-known feature that saves time",
+                    "Every month or two"
+                  ],
+                  [
+                    "Important notices",
+                    "Updates, end of support, rule changes",
+                    "As soon as needed"
+                  ],
+                  [
+                    "Peer practice",
+                    "Anonymised approaches or case studies",
+                    "Quarterly"
+                  ],
+                  [
+                    "Feedback",
+                    "A call or survey of up to three questions",
+                    "Every six months"
+                  ],
+                  [
+                    "Results review",
+                    "Meeting with the contact and manager",
+                    "Quarterly or half-yearly for key accounts"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "Send separate newsletters to customers and prospects. Explaining why someone needs a product they already use shows that you do not know them. Our [B2B email guide](/blog/b2b-email-marketing/) covers segments."
+              ]
+            ]
+          },
+          {
+            "h": "How do you run a review meeting?",
+            "blocks": [
+              [
+                "p",
+                "For key customers this is the most effective contact you can have. Keep it under forty-five minutes and focus on them, not your product news."
+              ],
+              [
+                "ul",
+                [
+                  "**Have your goals changed?** Look at organisation, budget and priorities",
+                  "**What has been achieved?** Use the measures they care about",
+                  "**What did we do badly?** Raise it yourself and explain the fix",
+                  "**What comes in the next six months?** Two or three items for each side",
+                  "**Who else should join?** Get to know more teams and decision makers"
+                ]
+              ],
+              [
+                "note",
+                "Do not hide bad news",
+                "If you raise a problem first, the customer sees responsibility. If they find it, all you can do is explain."
+              ],
+              [
+                "p",
+                "Send a summary and next steps within a day. It also helps a new contact understand the relationship quickly."
+              ]
+            ]
+          },
+          {
+            "h": "Which signs suggest a customer may leave?",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "The main contact leaves or moves without a proper handover",
+                  "Use, orders or logins fall clearly",
+                  "Problem reports jump, or stop altogether",
+                  "Meetings keep moving and replies slow down",
+                  "They ask about data export, termination terms or competitors",
+                  "Payments slow, or they want to revisit price"
+                ]
+              ],
+              [
+                "p",
+                "Ask before offering a discount. The cause may be a changed need, difficult use, reorganisation or poor service, and each needs a different answer. Cutting price too soon leaves the real problem in place."
+              ],
+              [
+                "p",
+                "If they still leave, end well. Help with the handover, ask why and keep a way to stay in touch. After trying alternatives, many customers remember how the last project ended."
+              ]
+            ]
+          },
+          {
+            "h": "A timeline for renewal and growth",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "6 months before",
+                    "Review use and results and check for risk."
+                  ],
+                  [
+                    "4 months before",
+                    "Hold a results meeting and learn next year's needs and budget dates."
+                  ],
+                  [
+                    "3 months before",
+                    "Propose the renewal and explain what to keep, cut or add."
+                  ],
+                  [
+                    "1 to 2 months before",
+                    "Handle quotes, contracts and approvals."
+                  ],
+                  [
+                    "After renewal",
+                    "Thank them and agree goals for the next period."
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "Adjust to the customer's buying process, as large firms often need more time. When you suggest more, start from a problem they still have, not from a product you have yet to sell."
+              ],
+              [
+                "p",
+                "Each quarter, look at renewal rate, reasons for loss, revenue from existing customers and referrals, then choose one area to improve. Happy customers are also good candidates for a [case study](/blog/b2b-customer-case-study-writing/). For help designing the process, [contact us](/contact/)."
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "Who should own retention?",
+            "Sales or an account contact owns the relationship, support handles daily issues and marketing supplies content and events. Every key customer needs one clear owner."
+          ],
+          [
+            "Does it matter for one-time purchases?",
+            "Yes. Maintenance, replacement, expansion and referrals may follow. Set reminders by product life and offer help before replacement is due."
+          ],
+          [
+            "How often should we survey satisfaction?",
+            "Every six months is usually enough, with few questions. More important is telling customers what you changed as a result."
+          ],
+          [
+            "Should we use discounts to keep customers?",
+            "Learn the reason first. A discount cannot fix difficult use or poor service. If budget is truly the limit, adjust the scope or trade a lower price for a longer term."
+          ]
+        ]
+      },
+      "ja": {
+        "title": "既存顧客のフォロー方法：BtoBの契約更新とリピートを増やす進め方",
+        "short": "BtoB既存顧客のフォロー",
+        "desc": "新規開拓に追われ、既存顧客が静かに離れていませんか。顧客の分類、契約後90日、定期的な振り返り、離脱の兆候、更新の日程を一覧とともに解説します。",
+        "keywords": "既存顧客 フォロー,顧客維持,BtoB 契約更新,解約防止,カスタマーサクセス,リピート受注,顧客関係",
+        "tags": [
+          "顧客維持",
+          "契約更新",
+          "顧客関係",
+          "BtoBマーケティング",
+          "カスタマーサクセス"
+        ],
+        "tldr": "大切なのは、期限の直前だけ連絡するのではなく、顧客が価値を感じ続けられるようにすることです。重要度とリスクで分類し、契約後90日の計画を立て、定期的に成果を振り返ります。利用の減少や担当者の交代に注意し、更新の話は数か月前から始めましょう。",
+        "read": 8,
+        "sections": [
+          {
+            "h": "マーケティングも既存顧客を重視すべき理由",
+            "blocks": [
+              [
+                "p",
+                "多くの会社では予算の大半を新規獲得に使い、受注後は営業やサポートに任せます。しかし既存顧客はすでに信頼があり、仕事の進め方も知っているため、次の購買で一から説明する必要はほとんどありません。導入事例、紹介、改善の意見を提供してくれる存在でもあります。"
+              ],
+              [
+                "p",
+                "BtoBの顧客が強く苦情を言ってから離れることは多くありません。担当者が代わり、利用が減り、次の購買で他に2社から見積を取る。気づいたときには結論が出ています。"
+              ],
+              [
+                "ul",
+                [
+                  "営業が更新の直前にしか連絡しない",
+                  "他に合うサービスがあることを顧客が知らない",
+                  "顧客が当初目指していたことを誰も説明できない",
+                  "連絡先が一人しかいない",
+                  "購入をやめた理由の記録がない"
+                ]
+              ],
+              [
+                "p",
+                "2つ以上当てはまれば、営業個人の習慣に頼らない、決まった進め方が必要です。"
+              ]
+            ]
+          },
+          {
+            "h": "まず分類する",
+            "blocks": [
+              [
+                "table",
+                [
+                  "",
+                  "安定している",
+                  "リスクの兆候がある"
+                ],
+                [
+                  [
+                    "重要度が高い",
+                    "定期的に成果を確認し、翌年を一緒に計画する",
+                    "1週間以内に管理職が連絡し、原因を探る"
+                  ],
+                  [
+                    "通常",
+                    "メールマガジンやオンラインの催しで関係を保つ",
+                    "サポートか営業が一度声をかける"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "重要度は現在の金額だけでなく、成長の余地、戦略上の価値、紹介への影響も考えます。まず上位20社について、次の情報を表にまとめましょう。"
+              ],
+              [
+                "ul",
+                [
+                  "購入中の内容と期限",
+                  "最初に解決したかった課題と現在の進み具合",
+                  "主な担当者、決定者、実際の利用者",
+                  "売り込み以外で最後に連絡した日",
+                  "リスクの程度と次の行動"
+                ]
+              ]
+            ]
+          },
+          {
+            "h": "契約後の最初の90日",
+            "blocks": [
+              [
+                "p",
+                "契約した後、顧客は正しい選択だったか不安になることがあります。最初の3か月の体験が、その後の見方を左右します。"
+              ],
+              [
+                "ol",
+                [
+                  [
+                    "第1週：引き継ぎ",
+                    "営業が目標、約束、制約を実行チームに伝え、顧客に同じ説明をさせません。"
+                  ],
+                  [
+                    "第2〜4週：最初の成果",
+                    "目に見える小さなことを一つ完了し、内容を伝えます。"
+                  ],
+                  [
+                    "30日目：利用状況の確認",
+                    "担当者だけでなく実際の利用者に、使いにくい点と必要な支援を聞きます。"
+                  ],
+                  [
+                    "60日目：補う",
+                    "状況に合った教育や資料を提供し、残った問題を片付けます。"
+                  ],
+                  [
+                    "90日目：振り返り",
+                    "当初の目標と比べて進み具合を示し、今後の連絡頻度を決めます。"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "マーケティングは案内メール、操作ガイド、よくある質問を用意し、担当営業によらず同じ体験を届ける役割を担えます。"
+              ]
+            ]
+          },
+          {
+            "h": "売り込みにならない連絡の仕方",
+            "blocks": [
+              [
+                "p",
+                "毎回何かを売ろうとすれば、返信はすぐに来なくなります。連絡の大半は顧客に役立つ内容とし、新しい提案は一部にとどめましょう。"
+              ],
+              [
+                "table",
+                [
+                  "内容",
+                  "例",
+                  "頻度"
+                ],
+                [
+                  [
+                    "活用のヒント",
+                    "あまり知られていない、時間を節約できる機能",
+                    "1〜2か月ごと"
+                  ],
+                  [
+                    "重要なお知らせ",
+                    "更新、サポート終了、規制の変更",
+                    "必要なときすぐに"
+                  ],
+                  [
+                    "同業の進め方",
+                    "匿名化した方法や導入事例",
+                    "四半期ごと"
+                  ],
+                  [
+                    "意見の収集",
+                    "3問以内のアンケートや電話",
+                    "半年ごと"
+                  ],
+                  [
+                    "成果の振り返り",
+                    "担当者と上司を交えた会議",
+                    "重要顧客は四半期か半年ごと"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "メールマガジンは見込み客と分けて送ります。使用中の製品について「なぜ必要か」を説明されれば、自分のことを知らないと感じるからです。分け方は[BtoBメールマーケティング](/blog/b2b-email-marketing/)をご覧ください。"
+              ]
+            ]
+          },
+          {
+            "h": "成果を振り返る会議の進め方",
+            "blocks": [
+              [
+                "p",
+                "重要顧客に最も効果的な連絡方法です。45分以内に収め、自社製品の話ではなく相手を中心にします。"
+              ],
+              [
+                "ul",
+                [
+                  "**目標は変わりましたか**：組織、予算、優先順位の変化を聞く",
+                  "**この期間に何を達成しましたか**：顧客が重視する指標で示す",
+                  "**至らなかった点は何ですか**：自ら挙げ、改善方法を説明する",
+                  "**次の半年に何をしますか**：双方が2〜3項目を挙げる",
+                  "**他に誰が参加すべきですか**：他の部門や決定者とも知り合う"
+                ]
+              ],
+              [
+                "note",
+                "悪い知らせを隠さない",
+                "自分から問題を伝えれば責任感が伝わりますが、顧客が先に見つければ、弁明しかできなくなります。"
+              ],
+              [
+                "p",
+                "翌日までに要約と次の行動を送りましょう。担当者が代わったときにも、これまでの経緯を短時間で理解してもらえます。"
+              ]
+            ]
+          },
+          {
+            "h": "離れる可能性を示す兆候",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "主な担当者が退職や異動をし、正式な引き継ぎがない",
+                  "利用回数、注文、ログイン人数が明らかに減った",
+                  "問い合わせが急増した、または全くなくなった",
+                  "会議の延期が続き、返信が遅くなった",
+                  "データの書き出し、解約条件、競合製品について聞かれた",
+                  "支払いが遅れた、価格の見直しを求められた"
+                ]
+              ],
+              [
+                "p",
+                "兆候に気づいたら、値引きの前に話を聞きます。需要の変化、使いにくさ、組織変更、サービスの不満など、原因によって対応は異なります。早すぎる値引きでは、本当の問題が残るだけです。"
+              ],
+              [
+                "p",
+                "それでも離れる場合は、引き継ぎを手伝い、理由を聞き、今後の連絡方法を残して丁寧に終えましょう。他社を試した後、最後の対応を思い出してくれる顧客も少なくありません。"
+              ]
+            ]
+          },
+          {
+            "h": "更新と取引拡大の日程",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "6か月前",
+                    "利用状況と成果を見直し、リスクを確認します。"
+                  ],
+                  [
+                    "4か月前",
+                    "振り返りの会議を開き、翌年の要望と予算の時期を聞きます。"
+                  ],
+                  [
+                    "3か月前",
+                    "更新案を示し、続けるもの、減らすもの、加えるものの理由を説明します。"
+                  ],
+                  [
+                    "1〜2か月前",
+                    "見積、契約、社内承認を進めます。"
+                  ],
+                  [
+                    "更新後",
+                    "感謝を伝え、次の期間の目標を確認します。"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "期間は顧客の購買手続きに合わせます。大企業ではさらに早く始める必要があることも多いでしょう。取引の拡大は、まだ売っていない製品からではなく、顧客に残っている課題から提案します。"
+              ],
+              [
+                "p",
+                "四半期ごとに更新率、離れた理由、既存顧客の売上、紹介の件数を見て、改善する点を決めます。満足している顧客には[導入事例](/blog/b2b-customer-case-study-writing/)への協力もお願いしてみましょう。仕組み作りのご相談は[お問い合わせ](/contact/)から承ります。"
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "誰が担当すべきですか？",
+            "営業や顧客担当が関係を、サポートが日常の問題を、マーケティングが情報や催しを担います。重要顧客ごとに主な責任者を一人決めましょう。"
+          ],
+          [
+            "一度きりの購入でも必要ですか？",
+            "必要です。保守、交換、増設、紹介につながる可能性があります。製品の寿命に合わせ、交換が必要になる前に案内しましょう。"
+          ],
+          [
+            "満足度調査の頻度は？",
+            "通常は半年に1回、短い質問で十分です。結果を受けて何を変えたかを顧客に伝えることの方が重要です。"
+          ],
+          [
+            "値引きで引き留めるべきですか？",
+            "まず理由を聞きます。使いにくさやサービスの質は値引きでは解決しません。予算が本当の理由なら、範囲の調整や長期契約との交換を検討します。"
+          ]
+        ]
+      }
+    }
+  ]
+}

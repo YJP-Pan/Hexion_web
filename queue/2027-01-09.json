@@ -1,0 +1,2700 @@
+{
+  "date": "2027-01-09",
+  "articles": [
+    {
+      "slug": "deepfake-payment-fraud-prevention",
+      "cat": "security",
+      "topic": "security",
+      "related": [
+        "social-engineering-attacks",
+        "incident-response-first-24-hours",
+        "mfa-identity-security"
+      ],
+      "cover": "<circle class=\"cv-card\" cx=\"120\" cy=\"86\" r=\"34\"/><path class=\"cv-card\" d=\"M66 160C66 124 174 124 174 160Z\"/><circle class=\"cv-ln cv-dash\" cx=\"190\" cy=\"86\" r=\"34\"/><path class=\"cv-ln cv-dash\" d=\"M150 160C156 124 244 124 244 160\"/><path class=\"cv-ln\" d=\"M264 100H296\"/><rect class=\"cv-card\" x=\"296\" y=\"72\" width=\"56\" height=\"56\" rx=\"6\"/><path class=\"cv-accl cv-thick\" d=\"M310 86L338 114M338 86L310 114\"/>",
+      "zh": {
+        "title": "老闆來電要求匯款是真的嗎？防範 AI 深偽詐騙的付款流程",
+        "short": "防範 AI 深偽付款詐騙",
+        "desc": "聲音和影像都能偽造，不能再靠「聽起來像本人」。本文整理深偽付款詐騙的常見手法、付款驗證流程、變更帳號規則與受騙後的處理。",
+        "keywords": "深偽詐騙,Deepfake,AI 語音詐騙,付款驗證,商業郵件詐騙,BEC,財務資安",
+        "tags": [
+          "AI 資安",
+          "深偽詐騙",
+          "付款安全",
+          "BEC",
+          "內部控制"
+        ],
+        "tldr": "不要靠辨認聲音或臉孔判斷真假，而要靠流程。凡是臨時付款、變更匯款帳號或要求保密的指示，一律用公司既有的聯絡方式回撥確認，並由第二個人核准。主管也必須遵守，員工暫停付款時不應受到責備。",
+        "read": 8,
+        "sections": [
+          {
+            "h": "深偽付款詐騙是怎麼發生的？",
+            "blocks": [
+              [
+                "p",
+                "過去的詐騙多半靠一封假冒主管的郵件。現在攻擊者可以用公開的演講、影片或語音訊息，製作聽起來相似的聲音，甚至在視訊中出現熟悉的臉。對財務人員來說，「我親耳聽到老闆說的」不再是可靠的依據。"
+              ],
+              [
+                "p",
+                "技術雖然新，劇本卻很老：冒充有權力的人，製造時間壓力，要求保密，並引導到一個新的帳戶。只要流程能擋住這四件事，偽造得再像也很難成功。"
+              ],
+              [
+                "ul",
+                [
+                  "**假主管**：以語音或視訊要求立刻付款，並說正在開會不方便多談",
+                  "**假供應商**：來信說明更換銀行帳號，再打電話「確認」",
+                  "**假同事**：用通訊軟體傳語音訊息，請你購買禮物卡或先墊款",
+                  "**假專業人士**：冒充律師或會計師，說明有一筆機密交易"
+                ]
+              ],
+              [
+                "p",
+                "其他針對人的手法，可以參考[社交工程攻擊完全解析](/blog/social-engineering-attacks/)。"
+              ]
+            ]
+          },
+          {
+            "h": "能靠肉眼或耳朵辨認嗎？",
+            "blocks": [
+              [
+                "p",
+                "網路上有許多辨認深偽的技巧，例如觀察眨眼、嘴型或背景。這些線索有時有用，但製作技術持續進步，視訊畫質不佳時也很難判斷。把它們當成提醒可以，當成防線則不行。"
+              ],
+              [
+                "table",
+                [
+                  "線索",
+                  "為什麼不能只靠它"
+                ],
+                [
+                  [
+                    "聲音很像本人",
+                    "聲音可以仿製"
+                  ],
+                  [
+                    "來電顯示是主管的號碼",
+                    "顯示號碼可能被偽造"
+                  ],
+                  [
+                    "視訊中看到本人",
+                    "影像可能被偽造或預先錄製"
+                  ],
+                  [
+                    "知道公司內部資訊",
+                    "可能來自網站、社群或先前外洩的資料"
+                  ],
+                  [
+                    "郵件來自正確的信箱",
+                    "帳號可能已經被盜"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "真正可靠的是對方無法控制的管道：由你主動撥打公司通訊錄裡原本就有的號碼。"
+              ]
+            ]
+          },
+          {
+            "h": "付款驗證流程：五個步驟",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "暫停",
+                    "任何臨時、緊急或要求保密的付款，都先停下來。真正的緊急事件也容得下五分鐘的確認。"
+                  ],
+                  [
+                    "換管道確認",
+                    "掛斷後，用既有通訊錄的號碼回撥。不要使用來電、郵件或訊息中提供的聯絡方式。"
+                  ],
+                  [
+                    "核對文件",
+                    "對照合約、採購單與發票，確認金額、收款人與付款條件一致。"
+                  ],
+                  [
+                    "第二人核准",
+                    "由另一位有權限的人獨立確認，而不是只看前一個人已經蓋章。"
+                  ],
+                  [
+                    "記錄",
+                    "寫下確認的時間、對象、使用的號碼與結果，和付款資料一起保存。"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "第四步要真正獨立。如果第二位核准者只是問一句「你確認過了嗎」，等於只有一道關卡。"
+              ]
+            ]
+          },
+          {
+            "h": "變更匯款帳號要特別嚴格",
+            "blocks": [
+              [
+                "p",
+                "變更供應商帳號是最值得防守的一個點，因為一次成功，之後的每筆款項都可能匯錯地方。建議訂出不可跳過的規則。"
+              ],
+              [
+                "ul",
+                [
+                  "不接受只用郵件或通訊軟體提出的帳號變更",
+                  "撥打舊資料中的電話，找平常往來的窗口確認",
+                  "要求提供正式文件，並核對戶名與公司名稱",
+                  "變更後先暫緩大額付款，或先支付小額並由對方確認收到",
+                  "由不負責付款的人修改供應商主檔",
+                  "主動告訴供應商你們的規則，請對方也比照辦理"
+                ]
+              ],
+              [
+                "note",
+                "反過來也要保護自己的客戶",
+                "在報價單與發票上註明：「我們不會只以郵件通知變更帳號，如有疑問請撥打您原有的聯絡電話。」這能減少有人冒充你去騙客戶的機會。"
+              ]
+            ]
+          },
+          {
+            "h": "主管要做什麼？文化比工具更重要",
+            "blocks": [
+              [
+                "p",
+                "許多受騙的案例裡，員工其實有起疑，只是不敢質疑主管。如果平時主管就習慣用一通電話要求破例付款，攻擊者只要照著做就好。"
+              ],
+              [
+                "ul",
+                [
+                  "公開承諾：任何人，包括負責人，都不能要求跳過驗證",
+                  "員工因為確認而延誤付款時，公開表示支持",
+                  "主管需要緊急付款時，自己先走完流程作為示範",
+                  "和財務人員約定一組不寫在郵件或訊息中的確認問題",
+                  "減少在公開場合透露出差行程與付款流程"
+                ]
+              ],
+              [
+                "p",
+                "可以把原則濃縮成一句話，貼在財務部門：「暫停付款永遠不會被責備，跳過確認才會。」"
+              ]
+            ]
+          },
+          {
+            "h": "可以搭配哪些技術措施？",
+            "blocks": [
+              [
+                "table",
+                [
+                  "措施",
+                  "能防什麼",
+                  "注意事項"
+                ],
+                [
+                  [
+                    "多因素驗證",
+                    "信箱被盜後用來發送假指示",
+                    "財務與主管帳號優先啟用"
+                  ],
+                  [
+                    "郵件網域驗證（SPF、DKIM、DMARC）",
+                    "他人直接冒用你的網域寄信",
+                    "無法阻擋名稱相似的網域"
+                  ],
+                  [
+                    "外部郵件標示",
+                    "假冒內部人員的外部信件",
+                    "需要搭配教育訓練"
+                  ],
+                  [
+                    "網銀雙人放行與額度限制",
+                    "單一帳號或個人造成大額損失",
+                    "定期檢查權限名單"
+                  ],
+                  [
+                    "轉寄規則監控",
+                    "攻擊者在信箱裡潛伏並監看付款",
+                    "發現不明規則時立即處理"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "其中多因素驗證是投入最少、效果明顯的一項，做法可以參考[多因素驗證全解析](/blog/mfa-identity-security/)。"
+              ]
+            ]
+          },
+          {
+            "h": "已經匯出去了怎麼辦？",
+            "blocks": [
+              [
+                "p",
+                "時間非常重要。不要先花時間釐清是誰的責任。"
+              ],
+              [
+                "ol",
+                [
+                  [
+                    "立刻聯絡銀行",
+                    "說明疑似詐騙，請求攔阻或追回款項，並記下承辦人員與時間。"
+                  ],
+                  [
+                    "報警",
+                    "在台灣可以撥打 165 反詐騙諮詢專線或 110，並保留所有證據。"
+                  ],
+                  [
+                    "保存紀錄",
+                    "保留郵件、語音、通話紀錄、匯款資料與畫面，不要刪除。"
+                  ],
+                  [
+                    "檢查帳號",
+                    "確認信箱與系統是否被入侵，重設密碼並檢查轉寄規則。"
+                  ],
+                  [
+                    "通知相關對象",
+                    "告知主管、供應商、法務與保險公司，並暫停其他待付款項。"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "完整的應變步驟，可以參考[資安事件發生後 24 小時內該做什麼](/blog/incident-response-first-24-hours/)。建議每年做一次演練：請一位同事扮演假主管，看看流程是否真的擋得住。需要協助檢視付款流程與帳號安全時，歡迎[和我們聯絡](/contact/)。"
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "有軟體可以自動偵測深偽嗎？",
+            "有一些工具可以協助，但無法保證正確，也可能誤判。付款決策仍應以回撥確認與雙人核准為主。"
+          ],
+          [
+            "金額很小也要走完整流程嗎？",
+            "可以依金額設定不同的要求，但變更收款帳號、要求保密與要求跳過流程的情況，不論金額都應確認。"
+          ],
+          [
+            "視訊會議裡有好幾位同事，也可能是假的嗎？",
+            "有可能。多人出現不代表可信。只要涉及付款，仍應在會議之外用既有聯絡方式確認。"
+          ],
+          [
+            "和主管約定通關密語有用嗎？",
+            "可以作為輔助，前提是不寫在郵件或訊息中，並定期更換。它不能取代回撥確認與第二人核准。"
+          ]
+        ]
+      },
+      "en": {
+        "title": "Deepfake Payment Fraud: A Process That Stops It",
+        "short": "Deepfake payment fraud",
+        "desc": "Voices and faces can be faked, so \"it sounded like the boss\" is no proof. Build a payment check with call-backs, two approvers and account change rules.",
+        "keywords": "deepfake fraud,AI voice scam,payment verification,business email compromise,CEO fraud,finance security",
+        "tags": [
+          "AI security",
+          "Deepfakes",
+          "Payment security",
+          "BEC",
+          "Internal controls"
+        ],
+        "tldr": "Rely on process, not on recognising a voice or face. For any sudden payment, bank account change or request for secrecy, call back on a number you already hold and have a second person approve. Managers must follow the same rules, and nobody should be blamed for pausing a payment.",
+        "read": 7,
+        "sections": [
+          {
+            "h": "How does deepfake payment fraud work?",
+            "blocks": [
+              [
+                "p",
+                "Older scams relied on an email posing as an executive. Attackers can now use public talks, videos or voice messages to imitate a voice, or even show a familiar face on a call. For finance staff, \"I heard the boss say it\" is no longer dependable proof."
+              ],
+              [
+                "p",
+                "The technology is new but the script is old: pose as someone with authority, create urgency, demand secrecy and point to a new account. If your process blocks those four, even a convincing fake struggles."
+              ],
+              [
+                "ul",
+                [
+                  "**Fake executive:** demands immediate payment by voice or video and says there is no time to talk",
+                  "**Fake supplier:** emails a new bank account, then calls to confirm it",
+                  "**Fake colleague:** sends a voice message asking you to buy or pay for something",
+                  "**Fake professional:** poses as a lawyer or accountant handling a confidential deal"
+                ]
+              ],
+              [
+                "p",
+                "For other attacks on people, see our guide to [social engineering](/blog/social-engineering-attacks/)."
+              ]
+            ]
+          },
+          {
+            "h": "Can you spot a fake by eye or ear?",
+            "blocks": [
+              [
+                "p",
+                "There are many tips about blinking, lip movement and backgrounds. They sometimes help, but the technology keeps improving and poor video quality hides flaws. Use them as reminders, not as your defence."
+              ],
+              [
+                "table",
+                [
+                  "Clue",
+                  "Why it is not enough"
+                ],
+                [
+                  [
+                    "It sounds like them",
+                    "Voices can be imitated"
+                  ],
+                  [
+                    "The caller ID is right",
+                    "Displayed numbers can be forged"
+                  ],
+                  [
+                    "You can see them on video",
+                    "Images can be faked or recorded in advance"
+                  ],
+                  [
+                    "They know internal details",
+                    "These may come from websites, social media or an earlier leak"
+                  ],
+                  [
+                    "The email address is correct",
+                    "The account may have been taken over"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "What you can depend on is a channel the other side does not control: you call a number already in your company directory."
+              ]
+            ]
+          },
+          {
+            "h": "A five-step payment check",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "Pause",
+                    "Stop at any sudden, urgent or secret payment. A real emergency can survive five minutes of checking."
+                  ],
+                  [
+                    "Confirm through another channel",
+                    "Hang up and call the number in your directory, never one given in the call, email or message."
+                  ],
+                  [
+                    "Match the documents",
+                    "Compare contract, purchase order and invoice for amount, payee and terms."
+                  ],
+                  [
+                    "Get a second approval",
+                    "Another authorised person checks independently instead of trusting the first signature."
+                  ],
+                  [
+                    "Record it",
+                    "Keep the time, person, number used and result with the payment file."
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "Step four must be truly independent. If the second approver only asks \"did you check?\", you still have a single barrier."
+              ]
+            ]
+          },
+          {
+            "h": "Be stricter about bank account changes",
+            "blocks": [
+              [
+                "p",
+                "This is the point most worth defending, because one success can redirect every later payment. Set rules nobody may skip."
+              ],
+              [
+                "ul",
+                [
+                  "Do not accept changes requested only by email or chat",
+                  "Call your usual contact on the number in your existing records",
+                  "Ask for formal documents and match the account name to the company",
+                  "After a change, delay large payments or send a small one and confirm receipt",
+                  "Have someone who does not make payments edit supplier records",
+                  "Tell suppliers about your rules and invite them to do the same"
+                ]
+              ],
+              [
+                "note",
+                "Protect your own customers too",
+                "Add a line to quotes and invoices: \"We never announce a new bank account by email alone. If in doubt, call the number you already have.\" It makes impersonating you harder."
+              ]
+            ]
+          },
+          {
+            "h": "What must managers do?",
+            "blocks": [
+              [
+                "p",
+                "In many scams staff were suspicious but did not dare question an executive. If managers normally ask for exceptions by phone, an attacker only has to copy them."
+              ],
+              [
+                "ul",
+                [
+                  "State publicly that nobody, including the owner, may skip verification",
+                  "Back employees who delay a payment in order to check",
+                  "Follow the process yourself when you need something paid urgently",
+                  "Agree with finance on a check question that is never written in mail or chat",
+                  "Share less in public about travel and payment procedures"
+                ]
+              ],
+              [
+                "p",
+                "Put one sentence on the finance team's wall: \"You will never be blamed for pausing a payment, only for skipping the check.\""
+              ]
+            ]
+          },
+          {
+            "h": "Which technical measures help?",
+            "blocks": [
+              [
+                "table",
+                [
+                  "Measure",
+                  "Helps against",
+                  "Note"
+                ],
+                [
+                  [
+                    "Multi-factor authentication",
+                    "Hijacked mailboxes sending fake orders",
+                    "Start with finance and executives"
+                  ],
+                  [
+                    "Email domain checks (SPF, DKIM, DMARC)",
+                    "Others sending mail as your exact domain",
+                    "Does not stop lookalike domains"
+                  ],
+                  [
+                    "External mail labels",
+                    "Outside mail posing as colleagues",
+                    "Combine with training"
+                  ],
+                  [
+                    "Dual release and limits in online banking",
+                    "Large loss through one account or person",
+                    "Review the access list regularly"
+                  ],
+                  [
+                    "Monitoring forwarding rules",
+                    "Attackers quietly watching payment mail",
+                    "Act at once on unknown rules"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "Multi-factor authentication gives the clearest benefit for the least effort. See our [MFA guide](/blog/mfa-identity-security/)."
+              ]
+            ]
+          },
+          {
+            "h": "What if the money has already gone?",
+            "blocks": [
+              [
+                "p",
+                "Minutes matter. Do not begin by working out who is to blame."
+              ],
+              [
+                "ol",
+                [
+                  [
+                    "Call the bank",
+                    "Report suspected fraud, ask for a stop or recall, and note the time and person."
+                  ],
+                  [
+                    "Report to the police",
+                    "In Taiwan, call the 165 anti-fraud line or 110, and keep all evidence."
+                  ],
+                  [
+                    "Preserve records",
+                    "Save emails, audio, call logs, transfer details and screenshots."
+                  ],
+                  [
+                    "Check accounts",
+                    "Look for mailbox or system intrusion, reset passwords and review forwarding rules."
+                  ],
+                  [
+                    "Notify others",
+                    "Tell management, the supplier, legal and your insurer, and hold other pending payments."
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "Our guide to the [first 24 hours after an incident](/blog/incident-response-first-24-hours/) has the full sequence. Run a yearly exercise in which a colleague plays the fake executive to see whether the process holds. For help reviewing payment steps and account security, [contact us](/contact/)."
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "Can software detect deepfakes automatically?",
+            "Some tools help, but they cannot guarantee accuracy and may misjudge. Base payment decisions on a call-back and two approvals."
+          ],
+          [
+            "Do small amounts need the full process?",
+            "You can set requirements by amount. Always verify new accounts, secrecy and requests to skip the process, whatever the sum."
+          ],
+          [
+            "Could a video call with several colleagues be fake?",
+            "Yes. Several faces do not make it trustworthy. Confirm any payment outside the meeting using existing contact details."
+          ],
+          [
+            "Does a secret phrase help?",
+            "It can support the process if it is never written in mail or chat and is changed regularly. It does not replace a call-back and second approval."
+          ]
+        ]
+      },
+      "ja": {
+        "title": "社長からの送金指示は本物？AIディープフェイク詐欺を防ぐ支払い手順",
+        "short": "ディープフェイク送金詐欺対策",
+        "desc": "声も映像も偽造できる今、「本人の声だった」は根拠になりません。よくある手口、支払い確認の5手順、口座変更のルール、被害時の対応を解説します。",
+        "keywords": "ディープフェイク 詐欺,AI音声詐欺,ビジネスメール詐欺,BEC,送金 確認手順,なりすまし,経理 セキュリティ",
+        "tags": [
+          "AIセキュリティ",
+          "ディープフェイク",
+          "支払いの安全",
+          "BEC",
+          "内部統制"
+        ],
+        "tldr": "声や顔で見分けるのではなく、手順で防ぎます。急な支払い、振込先の変更、口止めを伴う指示は、社内に登録済みの番号へかけ直して確認し、2人目が承認します。経営者も例外にせず、支払いを止めた社員を責めないことが大切です。",
+        "read": 8,
+        "sections": [
+          {
+            "h": "ディープフェイク送金詐欺の仕組み",
+            "blocks": [
+              [
+                "p",
+                "以前は経営者を装うメールが中心でした。今は公開された講演、動画、音声から似た声を作り、ビデオ通話に見慣れた顔を映すことさえできます。経理担当者にとって「社長の声を聞いた」は確かな根拠ではなくなりました。"
+              ],
+              [
+                "p",
+                "技術は新しくても筋書きは昔と同じです。権限のある人を装い、急がせ、口止めし、新しい口座へ誘導します。この4つを手順で止められれば、どれほど精巧でも成功しにくくなります。"
+              ],
+              [
+                "ul",
+                [
+                  "**偽の経営者**：音声や映像で即時の送金を求め、会議中で話せないと言う",
+                  "**偽の取引先**：振込先の変更をメールで知らせ、電話で「確認」してくる",
+                  "**偽の同僚**：音声メッセージで購入や立て替えを頼む",
+                  "**偽の専門家**：弁護士や会計士を装い、極秘の取引だと説明する"
+                ]
+              ],
+              [
+                "p",
+                "人を狙う他の手口は[ソーシャルエンジニアリングの解説](/blog/social-engineering-attacks/)をご覧ください。"
+              ]
+            ]
+          },
+          {
+            "h": "目や耳で見分けられるか",
+            "blocks": [
+              [
+                "p",
+                "まばたき、口の動き、背景を見るといった方法が紹介されています。役立つ場合もありますが、技術は進歩し、画質が悪いと判断も困難です。注意を促す手がかりにはなっても、防御の柱にはできません。"
+              ],
+              [
+                "table",
+                [
+                  "手がかり",
+                  "それだけでは不十分な理由"
+                ],
+                [
+                  [
+                    "声が本人に似ている",
+                    "声はまねできる"
+                  ],
+                  [
+                    "着信表示が本人の番号",
+                    "表示番号は偽装され得る"
+                  ],
+                  [
+                    "映像に本人が映っている",
+                    "偽造や事前録画の可能性がある"
+                  ],
+                  [
+                    "社内の事情を知っている",
+                    "サイト、SNS、過去の漏えいから得られる"
+                  ],
+                  [
+                    "正しいメールアドレスから届いた",
+                    "アカウントが乗っ取られている場合がある"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "頼れるのは、相手が操作できない連絡手段です。社内の連絡先に以前から登録されている番号へ、自分からかけ直しましょう。"
+              ]
+            ]
+          },
+          {
+            "h": "支払い確認の5つの手順",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "止まる",
+                    "急な支払い、緊急、口止めがあれば必ず止まります。本当の緊急事態でも5分の確認はできます。"
+                  ],
+                  [
+                    "別の手段で確認する",
+                    "通話を切り、登録済みの番号にかけます。電話、メール、メッセージで示された連絡先は使いません。"
+                  ],
+                  [
+                    "書類と照合する",
+                    "契約書、発注書、請求書で金額、受取人、条件を確かめます。"
+                  ],
+                  [
+                    "2人目が承認する",
+                    "別の権限者が、前の人の承認に頼らず独立して確認します。"
+                  ],
+                  [
+                    "記録する",
+                    "時刻、相手、使った番号、結果を支払い書類と一緒に残します。"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "4番目は本当に独立していなければなりません。「確認しましたか」と聞くだけなら、関門は一つしかないのと同じです。"
+              ]
+            ]
+          },
+          {
+            "h": "振込先の変更は特に厳しく",
+            "blocks": [
+              [
+                "p",
+                "一度成功されると、その後の支払いがすべて別の口座に向かうおそれがあるため、最も守るべき場面です。省略できないルールを定めましょう。"
+              ],
+              [
+                "ul",
+                [
+                  "メールやチャットだけの変更依頼は受け付けない",
+                  "以前の記録にある番号で、いつもの担当者に確認する",
+                  "正式な書類を求め、口座名義と会社名を照合する",
+                  "変更後は高額の支払いを待つか、少額を送り受領を確かめる",
+                  "支払いを担当しない人が取引先情報を変更する",
+                  "自社のルールを取引先にも伝え、同様の対応を依頼する"
+                ]
+              ],
+              [
+                "note",
+                "自社の顧客も守る",
+                "見積書や請求書に「振込先の変更をメールだけでお知らせすることはありません。不明な点は、以前からご存じの電話番号にご連絡ください」と記載すれば、自社になりすました詐欺を減らせます。"
+              ]
+            ]
+          },
+          {
+            "h": "経営者がすべきこと",
+            "blocks": [
+              [
+                "p",
+                "被害の中には、社員が不審に思いながらも上司に確認できなかった例が多くあります。普段から電話一本で例外を求めていると、攻撃者はそれをまねるだけで済みます。"
+              ],
+              [
+                "ul",
+                [
+                  "経営者を含め、誰も確認を省けないと明言する",
+                  "確認のために支払いが遅れた社員を支持する",
+                  "急ぎの支払いが必要なとき、自ら手順を守って手本を示す",
+                  "メールやチャットに書かない確認用の質問を経理と決める",
+                  "出張予定や支払い手順を公の場で話しすぎない"
+                ]
+              ],
+              [
+                "p",
+                "経理部門に次の一文を掲げましょう。「支払いを止めても責められない。確認を省くことだけが問題になる。」"
+              ]
+            ]
+          },
+          {
+            "h": "組み合わせたい技術的な対策",
+            "blocks": [
+              [
+                "table",
+                [
+                  "対策",
+                  "防げること",
+                  "注意点"
+                ],
+                [
+                  [
+                    "多要素認証",
+                    "乗っ取ったメールからの偽の指示",
+                    "経理と経営層から始める"
+                  ],
+                  [
+                    "送信ドメイン認証（SPF、DKIM、DMARC）",
+                    "自社ドメインを直接かたるメール",
+                    "よく似たドメインは防げない"
+                  ],
+                  [
+                    "社外メールの表示",
+                    "社員を装う外部からのメール",
+                    "教育と組み合わせる"
+                  ],
+                  [
+                    "ネット銀行の二重承認と限度額",
+                    "一人や一つのアカウントによる高額の損失",
+                    "権限者を定期的に見直す"
+                  ],
+                  [
+                    "転送設定の監視",
+                    "攻撃者による支払いメールののぞき見",
+                    "不明な設定はすぐ対処する"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "少ない手間で効果が大きいのは多要素認証です。[多要素認証の解説](/blog/mfa-identity-security/)を参考にしてください。"
+              ]
+            ]
+          },
+          {
+            "h": "送金してしまったら",
+            "blocks": [
+              [
+                "p",
+                "一刻を争います。責任の所在を調べることから始めてはいけません。"
+              ],
+              [
+                "ol",
+                [
+                  [
+                    "すぐ銀行に連絡する",
+                    "詐欺の疑いを伝え、停止や組み戻しを依頼し、担当者と時刻を記録します。"
+                  ],
+                  [
+                    "警察に届け出る",
+                    "台湾では165詐欺相談ダイヤルまたは110に連絡し、証拠を残します。"
+                  ],
+                  [
+                    "記録を保存する",
+                    "メール、音声、通話履歴、送金情報、画面を消さずに残します。"
+                  ],
+                  [
+                    "アカウントを調べる",
+                    "メールやシステムへの侵入を確認し、パスワードと転送設定を見直します。"
+                  ],
+                  [
+                    "関係者に知らせる",
+                    "経営層、取引先、法務、保険会社に伝え、他の支払いも止めます。"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "詳しい流れは[事故発生後24時間の対応手順](/blog/incident-response-first-24-hours/)で説明しています。年に一度、同僚が偽の経営者を演じる訓練を行い、手順が機能するか試しましょう。支払い手順の点検は[お問い合わせ](/contact/)からご相談ください。"
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "ディープフェイクを自動で検出できますか？",
+            "支援するツールはありますが、正確さは保証できず誤判定もあります。支払いの判断は、かけ直しと2人の承認を基本にしてください。"
+          ],
+          [
+            "少額でも全手順が必要ですか？",
+            "金額に応じて変えても構いません。ただし振込先の変更、口止め、手順の省略を求められた場合は、金額にかかわらず確認します。"
+          ],
+          [
+            "複数の同僚がいるビデオ会議も偽物の可能性がありますか？",
+            "あります。人数が多くても信頼の根拠にはなりません。支払いに関わる場合は会議の外で、登録済みの連絡先に確認しましょう。"
+          ],
+          [
+            "合言葉は役立ちますか？",
+            "メールやチャットに書かず定期的に変えるなら補助になります。かけ直しと2人目の承認の代わりにはなりません。"
+          ]
+        ]
+      }
+    },
+    {
+      "slug": "b2b-annual-marketing-plan",
+      "cat": "brand",
+      "topic": "marketing",
+      "related": [
+        "b2b-marketing-budget",
+        "utm-campaign-tracking-guide",
+        "b2b-content-marketing-strategy"
+      ],
+      "cover": "<rect class=\"cv-card\" x=\"70\" y=\"44\" width=\"260\" height=\"116\" rx=\"8\"/><path class=\"cv-ln\" d=\"M70 72H330M135 72V160M200 72V160M265 72V160\"/><path class=\"cv-ln\" d=\"M110 34V52M290 34V52\"/><rect class=\"cv-soft\" x=\"82\" y=\"88\" width=\"80\" height=\"14\" rx=\"4\"/><rect class=\"cv-acc\" x=\"146\" y=\"112\" width=\"90\" height=\"14\" rx=\"4\"/><rect class=\"cv-soft\" x=\"222\" y=\"136\" width=\"90\" height=\"14\" rx=\"4\"/>",
+      "zh": {
+        "title": "B2B 年度行銷計畫怎麼寫？一頁架構與每季檢討方法",
+        "short": "B2B 年度行銷計畫",
+        "desc": "年度計畫寫了三十頁，二月就沒人看？本文教你從營收目標反推，用一頁寫出目標、客群、重點專案、行事曆與預算，並安排每季檢討。",
+        "keywords": "年度行銷計畫,行銷企劃書,B2B 行銷計畫,行銷目標,行銷行事曆,季度檢討,行銷規劃",
+        "tags": [
+          "行銷計畫",
+          "B2B 行銷",
+          "目標設定",
+          "行銷行事曆",
+          "季度檢討"
+        ],
+        "tldr": "從公司的營收目標反推需要多少有效詢問，再選出最多三個重點專案，寫明負責人、時程、預算與衡量方式。整份計畫控制在一頁，先排定第一季的細節，其餘保留彈性，每季依據成果決定繼續、調整或停止。",
+        "read": 8,
+        "sections": [
+          {
+            "h": "為什麼年度計畫常常沒有用？",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "目標寫成「提升品牌知名度」，年底無法判斷有沒有做到",
+                  "列出二十項工作，但沒有說明哪些不做",
+                  "行銷自己寫完，業務在年中才發現重點不同",
+                  "一月就排定十二月的貼文主題，遇到變化無法調整",
+                  "只有活動清單，沒有負責人與預算"
+                ]
+              ],
+              [
+                "p",
+                "好的計畫不是預測未來，而是幫助團隊做選擇。當有人提出新的想法時，大家能拿出計畫，判斷它是否比現在的重點更重要。"
+              ]
+            ]
+          },
+          {
+            "h": "第一步：從營收目標反推",
+            "blocks": [
+              [
+                "p",
+                "先問公司明年想達成什麼，再計算行銷需要貢獻多少。以下數字只是示範，請換成自己的資料。"
+              ],
+              [
+                "table",
+                [
+                  "項目",
+                  "示範數字",
+                  "怎麼得到"
+                ],
+                [
+                  [
+                    "新客戶營收目標",
+                    "600 萬元",
+                    "由經營層決定"
+                  ],
+                  [
+                    "平均成交金額",
+                    "30 萬元",
+                    "過去一年的平均"
+                  ],
+                  [
+                    "需要的新成交數",
+                    "20 筆",
+                    "600 萬除以 30 萬"
+                  ],
+                  [
+                    "業務成交比例",
+                    "每 5 個商機成交 1 個",
+                    "業務紀錄"
+                  ],
+                  [
+                    "需要的商機數",
+                    "100 個",
+                    "20 乘以 5"
+                  ],
+                  [
+                    "來自行銷的部分",
+                    "一半，也就是 50 個",
+                    "與業務共同約定"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "這樣計算之後，目標就從「多做一點行銷」變成「每個月帶來大約四到五個有效商機」。如果和過去的表現差距太大，代表目標、預算或時程至少要調整其中一項，應該在年初就提出來討論。"
+              ],
+              [
+                "note",
+                "沒有歷史資料怎麼辦？",
+                "先用合理的估計，標示為假設，並在第一季結束後用實際數字替換。有假設可以修正，比沒有數字更好。"
+              ]
+            ]
+          },
+          {
+            "h": "第二步：檢討今年，決定停止什麼",
+            "blocks": [
+              [
+                "p",
+                "新增之前先刪減。把今年做過的事情列出來，依照投入與成果分成四類。"
+              ],
+              [
+                "table",
+                [
+                  "",
+                  "成果好",
+                  "成果不明或不好"
+                ],
+                [
+                  [
+                    "投入少",
+                    "擴大",
+                    "停止，或改用更簡單的方式"
+                  ],
+                  [
+                    "投入多",
+                    "維持並提高效率",
+                    "認真討論是否結束"
+                  ]
+                ]
+              ],
+              [
+                "ul",
+                [
+                  "請業務列出今年最好的十個客戶，並回想他們最初從哪裡來",
+                  "找出帶來最多詢問的三個網頁",
+                  "確認哪些工作只是因為「每年都這樣做」",
+                  "記下因為人力不足而半途而廢的項目"
+                ]
+              ],
+              [
+                "p",
+                "成果不明通常是因為沒有追蹤。明年開始前，請先完成[UTM 追蹤設定](/blog/utm-campaign-tracking-guide/)，才不會明年又面對同樣的疑問。"
+              ]
+            ]
+          },
+          {
+            "h": "第三步：寫成一頁計畫",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "一個主要目標",
+                    "例如每月帶來五個來自目標產業的有效商機。"
+                  ],
+                  [
+                    "一到兩個客群",
+                    "寫出產業、規模、負責決策的人與他們最大的困擾。"
+                  ],
+                  [
+                    "一句核心訊息",
+                    "客戶為什麼應該選你，而不是其他選項。"
+                  ],
+                  [
+                    "最多三個重點專案",
+                    "每一個都有負責人、完成日、預算與衡量方式。"
+                  ],
+                  [
+                    "維持項目",
+                    "例如每月電子報與網站更新，寫明最低限度。"
+                  ],
+                  [
+                    "今年不做的事",
+                    "明確列出，並取得主管同意。"
+                  ],
+                  [
+                    "風險與假設",
+                    "例如需要在三月前補足一位人力。"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "第六項最容易被省略，卻往往最有價值。小團隊失敗的原因很少是想法不夠，而是同時做太多事情，每一件都只完成一半。"
+              ]
+            ]
+          },
+          {
+            "h": "一頁計畫的示範：虛構的設備公司",
+            "blocks": [
+              [
+                "p",
+                "以下是為了說明而虛構的例子，一家三十人的工業設備公司，行銷只有一位專員與一位兼任的主管。"
+              ],
+              [
+                "table",
+                [
+                  "項目",
+                  "內容"
+                ],
+                [
+                  [
+                    "主要目標",
+                    "每月五個來自食品加工業的有效商機"
+                  ],
+                  [
+                    "客群",
+                    "五十到兩百人的食品加工廠，由廠務主管評估、總經理決定"
+                  ],
+                  [
+                    "核心訊息",
+                    "在不停線的情況下，分階段更新老舊設備"
+                  ],
+                  [
+                    "重點專案一",
+                    "三月底前完成兩篇食品廠客戶案例，由行銷專員負責"
+                  ],
+                  [
+                    "重點專案二",
+                    "六月舉辦一場線上研討會，主題為停機時間規劃"
+                  ],
+                  [
+                    "重點專案三",
+                    "九月參加食品機械展，並在兩週內完成跟進"
+                  ],
+                  [
+                    "維持項目",
+                    "每月一封電子報，每季更新產品頁"
+                  ],
+                  [
+                    "今年不做",
+                    "不開新的社群平台，不拍形象影片，不贊助非目標產業的活動"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "請留意三個專案之間的關係：客戶案例是研討會的內容，研討會的名單會收到展會邀請，展會上又能使用案例。專案彼此支援時，小團隊的力氣才會累積，而不是分散在三個不相關的方向。"
+              ],
+              [
+                "p",
+                "最後一列也很重要。主管在年中想拍影片時，專員可以回到計畫上討論：如果要做，三個重點專案裡要延後哪一個？這樣的對話，比單純說「沒有時間」更有建設性。"
+              ]
+            ]
+          },
+          {
+            "h": "第四步：安排行事曆",
+            "blocks": [
+              [
+                "p",
+                "先放入不能移動的日期，再安排其他工作。B2B 公司可以從以下項目開始。"
+              ],
+              [
+                "ul",
+                [
+                  "客戶的預算編列期與採購旺季",
+                  "主要展會、法規生效日與產業活動",
+                  "長假前後與公司內部的忙碌時段",
+                  "產品上市或改版時間"
+                ]
+              ],
+              [
+                "table",
+                [
+                  "時間",
+                  "重點",
+                  "示範內容"
+                ],
+                [
+                  [
+                    "第一季",
+                    "打好基礎",
+                    "完成追蹤設定、更新主要頁面、訪談客戶"
+                  ],
+                  [
+                    "第二季",
+                    "累積內容與名單",
+                    "推出兩篇客戶案例、舉辦一場線上研討會"
+                  ],
+                  [
+                    "第三季",
+                    "集中推動",
+                    "參加主要展會，並完成會後跟進"
+                  ],
+                  [
+                    "第四季",
+                    "協助成交與規劃",
+                    "配合客戶預算編列，檢討並撰寫下一年計畫"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "只有第一季需要排到每週的細節，後面幾季寫到主題即可。一場展會真正的工作，往往在開展前三個月就開始，記得把準備時間也放進行事曆。"
+              ]
+            ]
+          },
+          {
+            "h": "第五步：分配預算與人力",
+            "blocks": [
+              [
+                "p",
+                "預算不只是廣告費。內容製作、設計、工具、活動與同仁的時間都要計算，否則計畫在紙上可行，實際上卻沒有人做。"
+              ],
+              [
+                "ul",
+                [
+                  "先保留維持項目所需的費用",
+                  "再分配給三個重點專案",
+                  "留下一小部分測試新的做法",
+                  "寫明什麼情況下可以追加，什麼情況下要停止",
+                  "估算每位成員每週的可用時間，並確認總量合理"
+                ]
+              ],
+              [
+                "p",
+                "詳細的分配方式可以參考[B2B 行銷預算怎麼規劃](/blog/b2b-marketing-budget/)。如果時間不夠，請減少專案，而不是假設大家會自己找出時間。"
+              ]
+            ]
+          },
+          {
+            "h": "第六步：每季檢討一次",
+            "blocks": [
+              [
+                "p",
+                "計畫的價值在於檢討。每季安排九十分鐘，邀請業務一起參加，依照固定的問題討論。"
+              ],
+              [
+                "ol",
+                [
+                  [
+                    "看目標",
+                    "有效商機與預期相差多少？"
+                  ],
+                  [
+                    "看原因",
+                    "哪一個環節出了問題，是流量、轉換還是跟進？"
+                  ],
+                  [
+                    "看專案",
+                    "繼續、調整或停止？"
+                  ],
+                  [
+                    "看假設",
+                    "哪些原本的估計需要更新？"
+                  ],
+                  [
+                    "決定下一季",
+                    "選出最重要的三件事與負責人。"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "會議結束後，用半頁記錄決定與理由。到了年底，這四份紀錄就是撰寫下一年計畫時最好的材料。"
+              ],
+              [
+                "p",
+                "如果公司還沒有年度計畫，不需要等到一月。從現在寫出下一季的一頁版本就可以開始。需要協助整理目標與優先順序時，歡迎[和我們聯絡](/contact/)。"
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "年度行銷計畫應該什麼時候開始寫？",
+            "建議在新年度開始前兩到三個月著手，先取得公司目標與業務資料。若已經錯過，就先寫下一季的版本。"
+          ],
+          [
+            "計畫要寫多長？",
+            "核心內容一頁即可，細節放在附件。重點是團隊能記住並用來做決定。"
+          ],
+          [
+            "只有一位行銷人員，也需要年度計畫嗎？",
+            "更需要。人力有限時，明確寫出優先順序與不做的事，可以避免被臨時需求占滿。"
+          ],
+          [
+            "年中目標改變時要重寫嗎？",
+            "不必全部重寫。更新目標與假設，重新確認三個重點專案，並記錄改變的原因即可。"
+          ]
+        ]
+      },
+      "en": {
+        "title": "B2B Annual Marketing Plan: A One-Page Method",
+        "short": "B2B annual marketing plan",
+        "desc": "Work back from revenue to a one-page marketing plan with goals, target customers, three projects, a calendar and budget, plus a quarterly review.",
+        "keywords": "annual marketing plan,B2B marketing plan,marketing plan template,marketing goals,marketing calendar,quarterly review",
+        "tags": [
+          "Marketing plan",
+          "B2B marketing",
+          "Goal setting",
+          "Marketing calendar",
+          "Quarterly review"
+        ],
+        "tldr": "Work back from the revenue target to the number of qualified opportunities you need. Choose no more than three main projects, each with an owner, date, budget and measure. Keep it to one page, plan only the first quarter in detail and decide each quarter what to continue, change or stop.",
+        "read": 7,
+        "sections": [
+          {
+            "h": "Why do annual plans go unused?",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "A goal such as \"raise brand awareness\" cannot be judged at year end",
+                  "Twenty tasks are listed, but nothing says what will not be done",
+                  "Marketing writes it alone and sales discovers a different focus in mid-year",
+                  "December's posts are fixed in January, so nothing can adapt",
+                  "There is a list of activities without owners or budget"
+                ]
+              ],
+              [
+                "p",
+                "A good plan does not predict the future. It helps the team choose. When a new idea arrives, you can check whether it matters more than what you are already doing."
+              ]
+            ]
+          },
+          {
+            "h": "Step 1: work back from revenue",
+            "blocks": [
+              [
+                "p",
+                "Ask what the company wants next year, then work out marketing's share. The figures below are only an illustration."
+              ],
+              [
+                "table",
+                [
+                  "Item",
+                  "Example",
+                  "Source"
+                ],
+                [
+                  [
+                    "New customer revenue target",
+                    "6,000,000",
+                    "Set by leadership"
+                  ],
+                  [
+                    "Average deal",
+                    "300,000",
+                    "Last year's average"
+                  ],
+                  [
+                    "New deals needed",
+                    "20",
+                    "6,000,000 divided by 300,000"
+                  ],
+                  [
+                    "Win rate",
+                    "1 in 5 opportunities",
+                    "Sales records"
+                  ],
+                  [
+                    "Opportunities needed",
+                    "100",
+                    "20 times 5"
+                  ],
+                  [
+                    "From marketing",
+                    "Half, or 50",
+                    "Agreed with sales"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "\"Do more marketing\" now becomes about four or five qualified opportunities a month. If that is far from past results, at least one of target, budget or timing must change, and January is the moment to say so."
+              ],
+              [
+                "note",
+                "No history to work from?",
+                "Use a sensible estimate, label it an assumption and replace it with real numbers after the first quarter. An assumption you can correct is better than no number."
+              ]
+            ]
+          },
+          {
+            "h": "Step 2: review this year and decide what to stop",
+            "blocks": [
+              [
+                "p",
+                "Cut before you add. List this year's work and sort it by effort and result."
+              ],
+              [
+                "table",
+                [
+                  "",
+                  "Good result",
+                  "Unclear or poor result"
+                ],
+                [
+                  [
+                    "Low effort",
+                    "Expand",
+                    "Stop or simplify"
+                  ],
+                  [
+                    "High effort",
+                    "Keep and make more efficient",
+                    "Discuss seriously whether to end it"
+                  ]
+                ]
+              ],
+              [
+                "ul",
+                [
+                  "Ask sales for the ten best customers this year and where each first came from",
+                  "Find the three pages that brought the most enquiries",
+                  "Identify work done only because it always has been",
+                  "Note projects abandoned for lack of people"
+                ]
+              ],
+              [
+                "p",
+                "Unclear results usually mean nothing was tracked. Set up [UTM tracking](/blog/utm-campaign-tracking-guide/) before the year begins so that you are not asking the same question again."
+              ]
+            ]
+          },
+          {
+            "h": "Step 3: write one page",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "One main goal",
+                    "For example, five qualified opportunities a month from target industries."
+                  ],
+                  [
+                    "One or two customer groups",
+                    "Industry, size, decision maker and biggest problem."
+                  ],
+                  [
+                    "One core message",
+                    "Why a customer should choose you over the alternatives."
+                  ],
+                  [
+                    "Up to three main projects",
+                    "Each with an owner, finish date, budget and measure."
+                  ],
+                  [
+                    "Ongoing work",
+                    "Such as the newsletter and website, with a minimum level."
+                  ],
+                  [
+                    "What you will not do",
+                    "Written clearly and agreed by management."
+                  ],
+                  [
+                    "Risks and assumptions",
+                    "Such as filling a role by March."
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "The sixth item is skipped most and is often the most useful. Small teams rarely fail for lack of ideas. They try too much and finish half of it."
+              ]
+            ]
+          },
+          {
+            "h": "An example page: a fictional equipment maker",
+            "blocks": [
+              [
+                "p",
+                "This example is invented for illustration: an industrial equipment company of thirty people with one marketer and a part-time manager."
+              ],
+              [
+                "table",
+                [
+                  "Item",
+                  "Content"
+                ],
+                [
+                  [
+                    "Main goal",
+                    "Five qualified opportunities a month from food processing"
+                  ],
+                  [
+                    "Customers",
+                    "Food plants with 50 to 200 staff; facilities evaluates, the general manager decides"
+                  ],
+                  [
+                    "Core message",
+                    "Replace ageing equipment in stages without stopping the line"
+                  ],
+                  [
+                    "Project 1",
+                    "Two food industry case studies by the end of March, owned by the marketer"
+                  ],
+                  [
+                    "Project 2",
+                    "A June webinar on planning downtime"
+                  ],
+                  [
+                    "Project 3",
+                    "The food machinery show in September, with follow-up finished in two weeks"
+                  ],
+                  [
+                    "Ongoing",
+                    "One newsletter a month, product pages updated quarterly"
+                  ],
+                  [
+                    "Not this year",
+                    "No new social platform, corporate film or sponsorship outside target industries"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "Notice how the projects connect. The case studies feed the webinar, its audience is invited to the show, and the stories are used there again. That lets a small team's effort add up. The last row matters too. When the manager asks for a film in mid-year, the marketer can ask which project should be postponed, which is more constructive than saying there is no time."
+              ]
+            ]
+          },
+          {
+            "h": "Step 4: build the calendar",
+            "blocks": [
+              [
+                "p",
+                "Enter the dates you cannot move first, then fit the rest around them."
+              ],
+              [
+                "ul",
+                [
+                  "Customers' budgeting and buying seasons",
+                  "Main trade shows, regulatory dates and industry events",
+                  "Long holidays and busy periods inside the company",
+                  "Product launches or updates"
+                ]
+              ],
+              [
+                "table",
+                [
+                  "Period",
+                  "Focus",
+                  "Example"
+                ],
+                [
+                  [
+                    "Q1",
+                    "Foundations",
+                    "Set up tracking, update key pages, interview customers"
+                  ],
+                  [
+                    "Q2",
+                    "Content and contacts",
+                    "Publish two case studies, run a webinar"
+                  ],
+                  [
+                    "Q3",
+                    "Concentrated push",
+                    "Attend the main trade show and follow up"
+                  ],
+                  [
+                    "Q4",
+                    "Support sales and plan",
+                    "Match customers' budgeting, review and write next year's plan"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "Only the first quarter needs weekly detail. For later quarters, themes are enough. Work on a trade show often starts three months ahead, so include preparation time."
+              ]
+            ]
+          },
+          {
+            "h": "Step 5: assign budget and people",
+            "blocks": [
+              [
+                "p",
+                "Budget is more than ad spend. Count content, design, tools, events and staff time, or the plan works on paper with nobody to carry it out."
+              ],
+              [
+                "ul",
+                [
+                  "Reserve money for ongoing work first",
+                  "Divide the next part among the three projects",
+                  "Keep a small share for tests",
+                  "Say when you would add money and when you would stop",
+                  "Estimate each person's available hours and check the total"
+                ]
+              ],
+              [
+                "p",
+                "Our [marketing budget guide](/blog/b2b-marketing-budget/) covers the split. If time is short, cut projects rather than assuming that people will find the hours."
+              ]
+            ]
+          },
+          {
+            "h": "Step 6: review every quarter",
+            "blocks": [
+              [
+                "p",
+                "The review is where a plan earns its value. Set aside ninety minutes with sales and use the same questions each time."
+              ],
+              [
+                "ol",
+                [
+                  [
+                    "Goal",
+                    "How far are qualified opportunities from plan?"
+                  ],
+                  [
+                    "Cause",
+                    "Is the weak point traffic, conversion or follow-up?"
+                  ],
+                  [
+                    "Projects",
+                    "Continue, change or stop?"
+                  ],
+                  [
+                    "Assumptions",
+                    "Which estimates need updating?"
+                  ],
+                  [
+                    "Next quarter",
+                    "What are the three most important things, and who owns them?"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "Record decisions and reasons in half a page. At year end, those four notes are the best material for the next plan."
+              ],
+              [
+                "p",
+                "If you have no plan yet, there is no need to wait for January. Write one page for the next quarter and begin. For help with goals and priorities, [contact us](/contact/)."
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "When should we start the annual plan?",
+            "Two to three months before the new year, once you have company goals and sales data. If that has passed, write one for the next quarter."
+          ],
+          [
+            "How long should it be?",
+            "One page for the core, with details in an appendix. The team should be able to remember it and use it for decisions."
+          ],
+          [
+            "Does a one-person marketing team need a plan?",
+            "Even more so. Written priorities and a list of what you will not do protect limited time from urgent requests."
+          ],
+          [
+            "Should we rewrite it if goals change mid-year?",
+            "Not completely. Update goals and assumptions, reconfirm the three projects and record why things changed."
+          ]
+        ]
+      },
+      "ja": {
+        "title": "BtoB年間マーケティング計画の作り方：1ページの構成と四半期の見直し",
+        "short": "BtoB年間マーケティング計画",
+        "desc": "作った計画が2月には見られなくなる会社へ。売上目標からの逆算、1ページの構成、重点施策、年間予定、予算、四半期ごとの見直し方法を解説します。",
+        "keywords": "年間マーケティング計画,マーケティング計画書,BtoB マーケティング計画,目標設定,年間スケジュール,四半期レビュー",
+        "tags": [
+          "マーケティング計画",
+          "BtoBマーケティング",
+          "目標設定",
+          "年間予定",
+          "四半期レビュー"
+        ],
+        "tldr": "売上目標から必要な有効商談数を逆算し、重点施策を3つまでに絞って担当者、日程、予算、測定方法を決めます。計画は1ページに収め、詳細は第1四半期だけにし、残りは柔軟にします。四半期ごとに、続ける・直す・やめるを成果で判断しましょう。",
+        "read": 8,
+        "sections": [
+          {
+            "h": "年間計画が使われなくなる理由",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "「認知度を高める」など、年末に達成を判断できない目標になっている",
+                  "20個の作業を並べ、やらないことを書いていない",
+                  "マーケティング部門だけで作り、年央に営業と重点の違いに気づく",
+                  "1月に12月の投稿まで決め、変化に対応できない",
+                  "施策の一覧だけで、担当者と予算がない"
+                ]
+              ],
+              [
+                "p",
+                "よい計画は未来の予測ではなく、選択を助ける道具です。新しい案が出たとき、今の重点より大切かどうかを計画に照らして判断できます。"
+              ]
+            ]
+          },
+          {
+            "h": "手順1：売上目標から逆算する",
+            "blocks": [
+              [
+                "p",
+                "会社が来年達成したいことを確認し、マーケティングが担う分を計算します。次の数字は説明用の例です。"
+              ],
+              [
+                "table",
+                [
+                  "項目",
+                  "例",
+                  "求め方"
+                ],
+                [
+                  [
+                    "新規顧客の売上目標",
+                    "600万元",
+                    "経営層が決定"
+                  ],
+                  [
+                    "平均受注額",
+                    "30万元",
+                    "過去1年の平均"
+                  ],
+                  [
+                    "必要な新規受注数",
+                    "20件",
+                    "600万÷30万"
+                  ],
+                  [
+                    "受注率",
+                    "商談5件に1件",
+                    "営業の記録"
+                  ],
+                  [
+                    "必要な商談数",
+                    "100件",
+                    "20×5"
+                  ],
+                  [
+                    "マーケティング経由",
+                    "半分の50件",
+                    "営業と合意"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "これで「もっと宣伝する」が「毎月4〜5件の有効な商談を生む」に変わります。過去の実績とかけ離れているなら、目標、予算、時期の少なくとも一つを見直す必要があり、年初に話し合うべきです。"
+              ],
+              [
+                "note",
+                "過去のデータがない場合",
+                "妥当な見積もりを「仮定」と明記して使い、第1四半期の後に実際の数字へ置き換えます。直せる仮定がある方が、数字がないより役立ちます。"
+              ]
+            ]
+          },
+          {
+            "h": "手順2：今年を振り返り、やめることを決める",
+            "blocks": [
+              [
+                "p",
+                "増やす前に減らします。今年の施策を手間と成果で4つに分けましょう。"
+              ],
+              [
+                "table",
+                [
+                  "",
+                  "成果がよい",
+                  "成果が不明・低い"
+                ],
+                [
+                  [
+                    "手間が少ない",
+                    "広げる",
+                    "やめるか簡単にする"
+                  ],
+                  [
+                    "手間が多い",
+                    "続けて効率を上げる",
+                    "終了を真剣に検討する"
+                  ]
+                ]
+              ],
+              [
+                "ul",
+                [
+                  "営業に今年の優良顧客10社と、最初の接点を挙げてもらう",
+                  "問い合わせが多かったページを3つ見つける",
+                  "「毎年やっているから」だけで続けている作業を探す",
+                  "人手不足で中断した施策を記録する"
+                ]
+              ],
+              [
+                "p",
+                "成果が不明なのは、多くの場合、計測していないためです。来年も同じ疑問を持たないよう、始まる前に[UTMパラメータの設定](/blog/utm-campaign-tracking-guide/)を済ませておきます。"
+              ]
+            ]
+          },
+          {
+            "h": "手順3：1ページにまとめる",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "主な目標を一つ",
+                    "例：対象業種から毎月5件の有効な商談を得る。"
+                  ],
+                  [
+                    "顧客層を1〜2つ",
+                    "業種、規模、決定者、最大の悩みを書きます。"
+                  ],
+                  [
+                    "中心となるメッセージを一文",
+                    "他の選択肢ではなく自社を選ぶ理由です。"
+                  ],
+                  [
+                    "重点施策は3つまで",
+                    "それぞれに担当者、期日、予算、測定方法を付けます。"
+                  ],
+                  [
+                    "継続する作業",
+                    "メールマガジンやサイト更新などの最低限の水準を決めます。"
+                  ],
+                  [
+                    "今年やらないこと",
+                    "明記し、上司の合意を得ます。"
+                  ],
+                  [
+                    "リスクと仮定",
+                    "例：3月までに1名を採用する必要がある。"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "省略されがちな6番目が、最も役立つことも多いものです。小さなチームが失敗するのは、案が足りないからではなく、同時に多くを始めてどれも半分で終わるためです。"
+              ]
+            ]
+          },
+          {
+            "h": "1ページ計画の例：架空の設備メーカー",
+            "blocks": [
+              [
+                "p",
+                "説明用の架空の例です。従業員30名の産業設備会社で、マーケティングは専任1名と兼任の管理職1名です。"
+              ],
+              [
+                "table",
+                [
+                  "項目",
+                  "内容"
+                ],
+                [
+                  [
+                    "主な目標",
+                    "食品加工業から毎月5件の有効な商談"
+                  ],
+                  [
+                    "顧客層",
+                    "従業員50〜200名の食品工場。設備責任者が評価し、社長が決定"
+                  ],
+                  [
+                    "中心メッセージ",
+                    "生産を止めずに、老朽設備を段階的に更新する"
+                  ],
+                  [
+                    "重点施策1",
+                    "3月末までに食品工場の導入事例2本（専任者が担当）"
+                  ],
+                  [
+                    "重点施策2",
+                    "6月に停止時間の計画をテーマにウェビナーを開催"
+                  ],
+                  [
+                    "重点施策3",
+                    "9月の食品機械展に出展し、2週間以内にフォローを完了"
+                  ],
+                  [
+                    "継続する作業",
+                    "月1回のメールマガジン、四半期ごとの製品ページ更新"
+                  ],
+                  [
+                    "今年やらないこと",
+                    "新しいSNS、会社紹介動画、対象外の業界への協賛"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "3つの施策のつながりに注目してください。事例がウェビナーの内容になり、参加者を展示会に招き、会場でも事例を使います。互いに支え合えば、小さなチームの力も積み上がります。最後の行も重要です。年央に動画の案が出たとき、「どの施策を延期しますか」と話し合えるため、「時間がない」と断るより建設的です。"
+              ]
+            ]
+          },
+          {
+            "h": "手順4：年間予定を組む",
+            "blocks": [
+              [
+                "p",
+                "動かせない日を先に入れ、その周りに他の作業を置きます。"
+              ],
+              [
+                "ul",
+                [
+                  "顧客の予算編成と購買の時期",
+                  "主な展示会、法規制の施行日、業界の催し",
+                  "長期休暇と社内の繁忙期",
+                  "製品の発売や更新の時期"
+                ]
+              ],
+              [
+                "table",
+                [
+                  "時期",
+                  "重点",
+                  "例"
+                ],
+                [
+                  [
+                    "第1四半期",
+                    "土台作り",
+                    "計測の設定、主要ページの更新、顧客への聞き取り"
+                  ],
+                  [
+                    "第2四半期",
+                    "内容と名簿の蓄積",
+                    "導入事例2本、ウェビナー1回"
+                  ],
+                  [
+                    "第3四半期",
+                    "集中的な展開",
+                    "主要な展示会への出展とフォロー"
+                  ],
+                  [
+                    "第4四半期",
+                    "受注支援と計画",
+                    "顧客の予算編成に合わせた提案、振り返り、翌年の計画"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "週単位の詳細が必要なのは第1四半期だけで、以降はテーマで十分です。展示会の作業は3か月前に始まることも多いため、準備期間も予定に入れましょう。"
+              ]
+            ]
+          },
+          {
+            "h": "手順5：予算と人を割り当てる",
+            "blocks": [
+              [
+                "p",
+                "予算は広告費だけではありません。制作、デザイン、ツール、催し、社員の時間も含めなければ、紙の上では可能でも実行する人がいない計画になります。"
+              ],
+              [
+                "ul",
+                [
+                  "継続する作業の費用を先に確保する",
+                  "次に3つの重点施策へ配分する",
+                  "新しい方法を試す分を少し残す",
+                  "追加する条件と、やめる条件を書く",
+                  "各自が使える時間を見積もり、合計に無理がないか確かめる"
+                ]
+              ],
+              [
+                "p",
+                "配分の詳細は[BtoBマーケティング予算](/blog/b2b-marketing-budget/)で説明しています。時間が足りなければ、誰かが時間を作ると期待せず、施策を減らしましょう。"
+              ]
+            ]
+          },
+          {
+            "h": "手順6：四半期ごとに見直す",
+            "blocks": [
+              [
+                "p",
+                "計画の価値は見直しで決まります。営業も交えて90分を取り、毎回同じ問いで話し合います。"
+              ],
+              [
+                "ol",
+                [
+                  [
+                    "目標",
+                    "有効な商談は予定とどれだけ違うか。"
+                  ],
+                  [
+                    "原因",
+                    "弱いのは集客、転換、フォローのどれか。"
+                  ],
+                  [
+                    "施策",
+                    "続ける、直す、やめるのどれか。"
+                  ],
+                  [
+                    "仮定",
+                    "更新すべき見積もりはどれか。"
+                  ],
+                  [
+                    "次の四半期",
+                    "最も重要な3つと担当者は何か。"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "決定と理由を半ページに残します。年末には、この4回分の記録が翌年の計画に最も役立つ資料になります。"
+              ],
+              [
+                "p",
+                "まだ計画がなくても1月を待つ必要はありません。次の四半期の1ページから始めましょう。目標と優先順位の整理は[お問い合わせ](/contact/)からご相談ください。"
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "いつから作り始めるべきですか？",
+            "新年度の2〜3か月前に、会社の目標と営業データを集めて始めます。過ぎている場合は次の四半期の版から作りましょう。"
+          ],
+          [
+            "長さはどのくらいですか？",
+            "中心部分は1ページ、詳細は別紙で十分です。チームが覚えて判断に使えることが大切です。"
+          ],
+          [
+            "担当者が一人でも必要ですか？",
+            "一人だからこそ必要です。優先順位とやらないことを書いておけば、急な依頼に時間を奪われにくくなります。"
+          ],
+          [
+            "年の途中で目標が変わったら作り直しますか？",
+            "全面的に作り直す必要はありません。目標と仮定を更新し、3つの施策を確認し直して、変更の理由を記録します。"
+          ]
+        ]
+      }
+    },
+    {
+      "slug": "employer-branding-for-sme",
+      "cat": "brand",
+      "topic": "marketing",
+      "related": [
+        "brand-positioning-strategy",
+        "brand-voice-guidelines",
+        "b2b-linkedin-brand-building"
+      ],
+      "cover": "<path class=\"cv-card\" d=\"M120 160V60H240V160Z\"/><path class=\"cv-ln\" d=\"M140 82H156M172 82H188M204 82H220M140 108H156M204 108H220\"/><path class=\"cv-acc\" d=\"M168 160V112H194V160Z\"/><circle class=\"cv-card\" cx=\"292\" cy=\"106\" r=\"14\"/><path class=\"cv-card\" d=\"M268 160C268 128 316 128 316 160Z\"/><path class=\"cv-mu\" d=\"M60 160H350\"/>",
+      "zh": {
+        "title": "中小企業怎麼做雇主品牌？不拚薪水也能吸引對的人",
+        "short": "中小企業雇主品牌",
+        "desc": "薪水比不過大公司，還能怎麼吸引人才？本文說明雇主價值主張、徵才頁內容、面試體驗與員工分享的做法，適合沒有專職人資的公司。",
+        "keywords": "雇主品牌,Employer Branding,徵才,雇主價值主張,EVP,中小企業徵才,面試體驗",
+        "tags": [
+          "雇主品牌",
+          "徵才",
+          "員工體驗",
+          "品牌策略",
+          "中小企業"
+        ],
+        "tldr": "雇主品牌是求職者與員工對公司的真實印象，不是徵才廣告。先訪談員工，找出他們留下來的理由，誠實寫出適合與不適合的人，再改善徵才頁、回覆速度與面試流程。說出來的內容必須和到職後的體驗一致，否則只會加快離職。",
+        "read": 8,
+        "sections": [
+          {
+            "h": "雇主品牌是什麼？小公司也需要嗎？",
+            "blocks": [
+              [
+                "p",
+                "當求職者收到你的面試邀請時，會做什麼？多半是搜尋公司名稱、看官網、找評價，再問認識的人。他在這幾分鐘裡得到的印象，就是你的雇主品牌。不論你有沒有經營，它都已經存在。"
+              ],
+              [
+                "p",
+                "對小公司來說，這件事反而更重要。大公司的名字本身就是保證，小公司則需要說明自己是誰。好消息是，小公司也有大公司難以提供的條件：能接觸完整的工作、直接和決策者討論、看得到自己的影響。"
+              ],
+              [
+                "p",
+                "它和客戶看到的品牌也互相影響。應徵者可能是未來的客戶，員工離職後的評語，也會傳到合作夥伴耳中。"
+              ]
+            ]
+          },
+          {
+            "h": "先找出員工真正留下來的理由",
+            "blocks": [
+              [
+                "p",
+                "不要從「我們希望別人怎麼看」開始，而要從「現在的人為什麼還在」開始。這個答案稱為雇主價值主張，也就是員工付出時間與能力之後，能從公司得到什麼。"
+              ],
+              [
+                "ol",
+                [
+                  [
+                    "訪談五到八位同仁",
+                    "包含資深與新進人員，問他們為什麼加入、為什麼留下、曾經想離開的原因。"
+                  ],
+                  [
+                    "詢問離職者",
+                    "如果關係良好，請教他們最懷念與最不懷念的事。"
+                  ],
+                  [
+                    "查看公開評價",
+                    "記錄重複出現的優點與批評，不要急著反駁。"
+                  ],
+                  [
+                    "比較競爭對手的徵才頁",
+                    "找出大家都在寫的話，並避免重複。"
+                  ],
+                  [
+                    "整理成三個理由",
+                    "每一個都要有具體例子可以證明。"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "如果訪談結果大多是負面的，請先改善管理，再談對外宣傳。替有問題的環境包裝，只會讓新人更快失望。"
+              ]
+            ]
+          },
+          {
+            "h": "怎麼寫，才不會像每一家公司？",
+            "blocks": [
+              [
+                "p",
+                "「環境活潑、福利優渥、共同成長」幾乎出現在每一則徵才廣告裡，求職者早已自動略過。把形容詞換成可以想像的事實。"
+              ],
+              [
+                "table",
+                [
+                  "常見寫法",
+                  "改成具體內容"
+                ],
+                [
+                  [
+                    "扁平化管理",
+                    "團隊九個人，專案討論會直接和負責人開"
+                  ],
+                  [
+                    "重視學習",
+                    "每季有一天可以學習與工作相關的主題，費用由公司負擔"
+                  ],
+                  [
+                    "工作有彈性",
+                    "每週可以有兩天在家工作，上午十點到下午四點需要能聯絡"
+                  ],
+                  [
+                    "團隊氣氛好",
+                    "新人第一個月會有固定的夥伴，每週一起檢視進度"
+                  ]
+                ]
+              ],
+              [
+                "note",
+                "表格中的內容只是示範",
+                "請只寫公司真的做得到，而且所有應徵相同職位的人都適用的條件。勞動條件也要符合法規，並和契約內容一致。"
+              ],
+              [
+                "p",
+                "同時寫出不適合的人，例如「如果你希望每件事都有完整的標準流程，這裡可能會讓你不舒服」。這樣做會減少應徵人數，卻能提高面試品質。"
+              ]
+            ]
+          },
+          {
+            "h": "徵才頁要有哪些內容？",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "這個職位要解決什麼問題，以及前三個月的主要任務",
+                  "一週的工作時間大致如何分配",
+                  "會和誰合作、向誰報告",
+                  "必要條件與加分條件分開寫，避免把所有希望都寫成必要條件",
+                  "薪資範圍、工作地點與時間",
+                  "面試有幾關、每一關的目的，以及大約多久會有結果",
+                  "真實的辦公環境與同事照片，並先取得本人同意"
+                ]
+              ],
+              [
+                "p",
+                "薪資寫清楚可以節省雙方時間。在台灣，就業服務法對經常性薪資未達一定金額的職缺，也有公開揭示薪資範圍的要求，刊登前請確認最新規定。"
+              ],
+              [
+                "p",
+                "文字風格應該和其他對外內容一致。如果官網很親切，徵才頁卻像公文，會讓人覺得是兩家公司，可以參考[品牌語氣指南](/blog/brand-voice-guidelines/)。"
+              ]
+            ]
+          },
+          {
+            "h": "面試過程就是最直接的品牌體驗",
+            "blocks": [
+              [
+                "p",
+                "多數應徵者最後不會成為同事，但都會記得你怎麼對待他們。以下幾件事幾乎不需要花錢。"
+              ],
+              [
+                "table",
+                [
+                  "階段",
+                  "應該做到",
+                  "常見的失誤"
+                ],
+                [
+                  [
+                    "應徵後",
+                    "三個工作天內回覆是否進入下一步",
+                    "完全沒有消息"
+                  ],
+                  [
+                    "面試前",
+                    "說明時間、地點、對象與需要準備的事",
+                    "當天才通知更換時間"
+                  ],
+                  [
+                    "面試中",
+                    "面試官看過履歷，並保留提問時間",
+                    "重複問相同的問題，或詢問與工作無關的隱私"
+                  ],
+                  [
+                    "面試後",
+                    "在約定的日期通知結果",
+                    "以「有消息會通知」結束"
+                  ],
+                  [
+                    "未錄取",
+                    "簡短、尊重地回覆",
+                    "完全不通知"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "事先決定每位面試官要評估的項目，並使用相同的評分標準，既能減少偏見，也能讓應徵者感覺公司做事有條理。"
+              ]
+            ]
+          },
+          {
+            "h": "可以在哪些地方讓人看見？",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "**官網**：放一頁真實介紹團隊與工作方式，這通常是求職者第一個查看的地方",
+                  "**LinkedIn**：適合分享專業觀點、專案經驗與職缺",
+                  "**同仁分享**：請願意的人用自己的話介紹工作，不要提供統一稿件，也不要強迫",
+                  "**學校與社群**：用一場實用的分享，取代純粹的徵才說明",
+                  "**內部推薦**：說明清楚需要什麼樣的人，並對每位被推薦的人給予回覆"
+                ]
+              ],
+              [
+                "p",
+                "選兩個管道持續經營就夠了。[LinkedIn 與 Facebook 的分工](/blog/b2b-linkedin-brand-building/)同樣適用於徵才。面對公開的負評時，感謝對方指出問題，說明事實與改善，不要追查留言者是誰。"
+              ]
+            ]
+          },
+          {
+            "h": "怎麼知道有沒有效果？",
+            "blocks": [
+              [
+                "p",
+                "應徵人數增加不一定是好事。如果來的人都不適合，只是增加篩選的工作量。可以每半年觀察以下項目。"
+              ],
+              [
+                "ul",
+                [
+                  "符合條件的應徵者比例",
+                  "錄取後接受的比例，以及拒絕的主要原因",
+                  "從開始徵才到報到的時間",
+                  "到職三個月與一年後的留任情況",
+                  "新人認為實際工作和面試時說的是否一致"
+                ]
+              ],
+              [
+                "p",
+                "最後一項最能說明雇主品牌是否真實。請在新人到職滿三個月時詢問：「有哪些事情和你原本想的不一樣？」並把答案用來修正徵才內容或實際的管理方式。"
+              ],
+              [
+                "p",
+                "可以從本週開始做兩件事：訪談兩位同仁，以及改寫一則職缺。如果公司對外的定位還不清楚，請先參考[品牌定位策略](/blog/brand-positioning-strategy/)，或[和我們聯絡](/contact/)。"
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "雇主品牌和企業品牌有什麼不同？",
+            "企業品牌主要面對客戶，雇主品牌面對求職者與員工。兩者的對象不同，但核心價值與語氣應該一致。"
+          ],
+          [
+            "沒有預算，也可以做雇主品牌嗎？",
+            "可以。縮短回覆時間、改寫職缺、改善面試與新人報到流程，花費都很少，影響卻很直接。"
+          ],
+          [
+            "網路上有負面評價怎麼辦？",
+            "先判斷內容是否屬實。可以公開而有禮貌地回覆並說明改善，但不要要求員工留下不實好評，也不要追查留言者。"
+          ],
+          [
+            "多久會看到成果？",
+            "回覆速度與面試體驗很快就能改善，外界印象的改變則常需要數個月以上，並且要靠一致的實際行動累積。"
+          ]
+        ]
+      },
+      "en": {
+        "title": "Employer Branding for Small and Mid-Sized Firms",
+        "short": "Employer branding for SMEs",
+        "desc": "Cannot match big-company pay? Find out why your people stay, write honest job posts, improve interviews and measure results without an HR department.",
+        "keywords": "employer branding,EVP,employee value proposition,SME recruitment,job posts,candidate experience",
+        "tags": [
+          "Employer branding",
+          "Recruitment",
+          "Employee experience",
+          "Brand strategy",
+          "SME"
+        ],
+        "tldr": "Employer brand is what candidates and staff really think of you, not a recruitment ad. Ask employees why they stay, say honestly who will and will not fit, then improve your job page, reply speed and interviews. What you promise must match daily work, or people will only leave sooner.",
+        "read": 7,
+        "sections": [
+          {
+            "h": "What is employer branding, and do small firms need it?",
+            "blocks": [
+              [
+                "p",
+                "What does a candidate do after your interview invitation? Usually they search your name, look at the website, read reviews and ask people they know. The impression from those few minutes is your employer brand. It exists whether or not you manage it."
+              ],
+              [
+                "p",
+                "It matters more for a small company. A famous name reassures by itself, while you have to explain who you are. You also have things large firms find hard to offer: whole pieces of work, direct access to decision makers and visible impact."
+              ],
+              [
+                "p",
+                "It affects your customer brand as well. Candidates may become customers, and what former staff say reaches partners."
+              ]
+            ]
+          },
+          {
+            "h": "Find out why people really stay",
+            "blocks": [
+              [
+                "p",
+                "Do not begin with how you would like to be seen. Begin with why people are still here. The answer is your employee value proposition: what people get in return for their time and ability."
+              ],
+              [
+                "ol",
+                [
+                  [
+                    "Talk to five to eight employees",
+                    "Include long-serving and new staff. Ask why they joined, why they stay and what once made them think of leaving."
+                  ],
+                  [
+                    "Ask former staff",
+                    "If you are on good terms, ask what they miss most and least."
+                  ],
+                  [
+                    "Read public reviews",
+                    "Note repeated praise and criticism before defending yourself."
+                  ],
+                  [
+                    "Compare competitors' job pages",
+                    "Find what everyone says and avoid repeating it."
+                  ],
+                  [
+                    "Choose three reasons",
+                    "Each needs a concrete example as proof."
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "If most answers are negative, improve management before promotion. Packaging a troubled workplace only disappoints new people faster."
+              ]
+            ]
+          },
+          {
+            "h": "How do you avoid sounding like everyone else?",
+            "blocks": [
+              [
+                "p",
+                "A lively environment, generous benefits and growing together appear in almost every ad, and candidates skip them. Replace adjectives with facts people can picture."
+              ],
+              [
+                "table",
+                [
+                  "Common wording",
+                  "Concrete version"
+                ],
+                [
+                  [
+                    "Flat organisation",
+                    "The team has nine people, and you discuss projects directly with the owner"
+                  ],
+                  [
+                    "We value learning",
+                    "One paid learning day each quarter on a work-related topic"
+                  ],
+                  [
+                    "Flexible work",
+                    "Two days a week from home, reachable from 10 a.m. to 4 p.m."
+                  ],
+                  [
+                    "Great atmosphere",
+                    "A regular partner for your first month and a weekly progress talk"
+                  ]
+                ]
+              ],
+              [
+                "note",
+                "These are examples only",
+                "State only what you truly offer to everyone in the same position. Conditions must follow the law and match the contract."
+              ],
+              [
+                "p",
+                "Say who will not fit too, such as \"if you want a full procedure for everything, you may be uncomfortable here\". You will get fewer applications and better interviews."
+              ]
+            ]
+          },
+          {
+            "h": "What belongs on a job page?",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "The problem this role solves and main tasks for the first three months",
+                  "Roughly how a week is divided",
+                  "Whom you work with and report to",
+                  "Required and preferred skills listed separately, without turning every wish into a requirement",
+                  "Pay range, location and hours",
+                  "Number of interviews, the purpose of each and when a decision comes",
+                  "Real photos of the office and colleagues, with their consent"
+                ]
+              ],
+              [
+                "p",
+                "Stating pay saves time for both sides. In Taiwan, the Employment Service Act also requires a disclosed range for jobs whose regular pay is below a set level, so check current rules before posting."
+              ],
+              [
+                "p",
+                "Keep the style in line with your other content. A friendly website with a bureaucratic job page looks like two companies. Our [brand voice guide](/blog/brand-voice-guidelines/) can help."
+              ]
+            ]
+          },
+          {
+            "h": "The interview is your brand in action",
+            "blocks": [
+              [
+                "p",
+                "Most applicants will never become colleagues, but all of them remember how you treated them. These cost almost nothing."
+              ],
+              [
+                "table",
+                [
+                  "Stage",
+                  "Do",
+                  "Common mistake"
+                ],
+                [
+                  [
+                    "After applying",
+                    "Say within three working days whether they go further",
+                    "Silence"
+                  ],
+                  [
+                    "Before",
+                    "Explain time, place, people and preparation",
+                    "Moving the time on the day"
+                  ],
+                  [
+                    "During",
+                    "Read the CV and leave time for questions",
+                    "Repeating questions or asking about private matters unrelated to work"
+                  ],
+                  [
+                    "After",
+                    "Give the result on the promised date",
+                    "\"We will be in touch\""
+                  ],
+                  [
+                    "Rejection",
+                    "Send a short, respectful reply",
+                    "No answer at all"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "Decide in advance what each interviewer assesses, and use the same scoring. It reduces bias and shows that the company is organised."
+              ]
+            ]
+          },
+          {
+            "h": "Where can people see you?",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "**Website:** a truthful page about the team and how you work, often the first place candidates look",
+                  "**LinkedIn:** professional views, project experience and openings",
+                  "**Staff voices:** willing people in their own words, without a script or pressure",
+                  "**Schools and communities:** a useful talk rather than a pure recruitment session",
+                  "**Referrals:** explain whom you need and reply to every person recommended"
+                ]
+              ],
+              [
+                "p",
+                "Two channels kept up steadily are enough. Our guide to [LinkedIn and Facebook](/blog/b2b-linkedin-brand-building/) applies to hiring as well. Answer public criticism with thanks, facts and improvements, and do not hunt for the author."
+              ]
+            ]
+          },
+          {
+            "h": "How do you know it works?",
+            "blocks": [
+              [
+                "p",
+                "More applications are not always better. If few are suitable, you only have more to screen. Review these every six months."
+              ],
+              [
+                "ul",
+                [
+                  "Share of applicants who meet the requirements",
+                  "Offers accepted, and main reasons for refusal",
+                  "Time from opening the role to the first day",
+                  "Retention after three months and one year",
+                  "Whether new staff find the work as described"
+                ]
+              ],
+              [
+                "p",
+                "The last one shows best whether your employer brand is real. After three months, ask new people what differed from their expectations. Use the answers to correct the job post or the way you manage."
+              ],
+              [
+                "p",
+                "Two things to do this week: talk to two employees and rewrite one job post. If your positioning is still unclear, read our [brand positioning guide](/blog/brand-positioning-strategy/) or [contact us](/contact/)."
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "How does it differ from the corporate brand?",
+            "The corporate brand mainly addresses customers, and the employer brand addresses candidates and staff. Values and voice should match."
+          ],
+          [
+            "Can we do this without a budget?",
+            "Yes. Faster replies, better job posts and improved interviews and onboarding cost little and have a direct effect."
+          ],
+          [
+            "What about negative reviews?",
+            "Check whether they are true. You can reply politely and explain improvements. Do not ask staff to write false praise or try to identify the reviewer."
+          ],
+          [
+            "How long until we see results?",
+            "Reply speed and interviews can improve quickly. Outside impressions often take several months or more and depend on consistent action."
+          ]
+        ]
+      },
+      "ja": {
+        "title": "中小企業の採用ブランディング：給与だけに頼らず合う人材を集める方法",
+        "short": "中小企業の採用ブランディング",
+        "desc": "大手ほどの給与を出せなくても、合う人材に選ばれる方法があります。社員が残る理由の見つけ方、求人ページ、面接、発信、効果測定を解説します。",
+        "keywords": "採用ブランディング,エンプロイヤーブランディング,EVP,中小企業 採用,求人票 書き方,面接 候補者体験",
+        "tags": [
+          "採用ブランディング",
+          "採用",
+          "社員体験",
+          "ブランド戦略",
+          "中小企業"
+        ],
+        "tldr": "採用ブランドとは、求職者や社員が会社に抱く実際の印象であり、求人広告ではありません。社員が残る理由を聞き、合う人と合わない人を正直に書き、求人ページ、返信の速さ、面接を改善します。発信と入社後の実態が一致しなければ、離職を早めるだけです。",
+        "read": 8,
+        "sections": [
+          {
+            "h": "採用ブランドとは：小さな会社にも必要か",
+            "blocks": [
+              [
+                "p",
+                "面接の案内を受けた求職者は、多くの場合、社名を検索し、サイトと口コミを見て、知人に聞きます。その数分間で受けた印象が採用ブランドです。手を加えていなくても、すでに存在しています。"
+              ],
+              [
+                "p",
+                "小さな会社ほど重要です。有名企業は名前だけで安心感がありますが、小さな会社は自分たちが何者かを説明しなければなりません。一方で、仕事の全体に関われる、決定者と直接話せる、自分の影響が見えるなど、大企業では得にくい魅力もあります。"
+              ],
+              [
+                "p",
+                "顧客から見たブランドとも影響し合います。応募者が将来の顧客になることも、元社員の評判が取引先に伝わることもあります。"
+              ]
+            ]
+          },
+          {
+            "h": "社員が残っている本当の理由を探す",
+            "blocks": [
+              [
+                "p",
+                "「どう見られたいか」ではなく「今の社員がなぜいるのか」から始めます。その答えが従業員価値提案（EVP）、つまり時間と能力の対価として会社から得られるものです。"
+              ],
+              [
+                "ol",
+                [
+                  [
+                    "社員5〜8名に聞く",
+                    "長く働く人と新しい人の両方に、入社の理由、残る理由、辞めたいと思った理由を聞きます。"
+                  ],
+                  [
+                    "退職者に聞く",
+                    "関係が良好なら、最も懐かしいことと、そうでないことを尋ねます。"
+                  ],
+                  [
+                    "公開されている口コミを読む",
+                    "反論する前に、繰り返し出る長所と批判を書き出します。"
+                  ],
+                  [
+                    "競合の求人ページと比べる",
+                    "誰もが書いている言葉を見つけ、同じ表現を避けます。"
+                  ],
+                  [
+                    "理由を3つにまとめる",
+                    "それぞれに裏付けとなる具体例を付けます。"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "否定的な答えが多ければ、発信より先に職場の運営を改善してください。問題のある環境を飾っても、新しい人を早く失望させるだけです。"
+              ]
+            ]
+          },
+          {
+            "h": "他社と同じに見えない書き方",
+            "blocks": [
+              [
+                "p",
+                "「活気ある職場」「充実の福利厚生」「共に成長」はほとんどの求人にあり、読み飛ばされます。形容詞を、想像できる事実に変えましょう。"
+              ],
+              [
+                "table",
+                [
+                  "よくある表現",
+                  "具体的な表現"
+                ],
+                [
+                  [
+                    "風通しのよい組織",
+                    "チームは9名で、案件は責任者と直接話し合います"
+                  ],
+                  [
+                    "学びを重視",
+                    "四半期に1日、仕事に関わる学習に使え、費用は会社が負担します"
+                  ],
+                  [
+                    "柔軟な働き方",
+                    "週2日は在宅可、10時から16時は連絡が取れる状態にします"
+                  ],
+                  [
+                    "雰囲気がよい",
+                    "最初の1か月は決まった相談相手が付き、毎週進み具合を確認します"
+                  ]
+                ]
+              ],
+              [
+                "note",
+                "表の内容は例です",
+                "同じ職種の全員に実際に適用できることだけを書きましょう。労働条件は法令を守り、契約内容と一致させる必要があります。"
+              ],
+              [
+                "p",
+                "「すべてに整った手順を求める方には合わないかもしれません」のように、合わない人も書きます。応募は減りますが、面接の質が上がります。"
+              ]
+            ]
+          },
+          {
+            "h": "求人ページに必要な内容",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "この職種が解決する課題と、最初の3か月の主な仕事",
+                  "1週間のおおよその時間配分",
+                  "一緒に働く人と報告先",
+                  "必須条件と歓迎条件を分け、希望をすべて必須にしない",
+                  "給与の範囲、勤務地、勤務時間",
+                  "面接の回数、それぞれの目的、結果が出る時期",
+                  "本人の同意を得た、実際の職場と社員の写真"
+                ]
+              ],
+              [
+                "p",
+                "給与を明示すれば双方の時間を節約できます。台湾の就業サービス法には、経常的な給与が一定額に満たない求人について範囲の開示を求める規定もあります。掲載前に最新の内容を確認してください。"
+              ],
+              [
+                "p",
+                "文体は他の発信とそろえます。サイトは親しみやすいのに求人が役所の文書のようでは、別の会社に見えます。[ブランドボイスの指針](/blog/brand-voice-guidelines/)も参考になります。"
+              ]
+            ]
+          },
+          {
+            "h": "面接は最も直接的なブランド体験",
+            "blocks": [
+              [
+                "p",
+                "応募者の多くは同僚になりませんが、どう扱われたかは全員が覚えています。次のことにはほとんど費用がかかりません。"
+              ],
+              [
+                "table",
+                [
+                  "段階",
+                  "すべきこと",
+                  "よくある失敗"
+                ],
+                [
+                  [
+                    "応募後",
+                    "3営業日以内に次へ進むか返答する",
+                    "連絡がない"
+                  ],
+                  [
+                    "面接前",
+                    "時間、場所、相手、準備を伝える",
+                    "当日に時間を変更する"
+                  ],
+                  [
+                    "面接中",
+                    "履歴書を読み、質問の時間を残す",
+                    "同じ質問の繰り返し、仕事と無関係な私生活の質問"
+                  ],
+                  [
+                    "面接後",
+                    "約束した日に結果を伝える",
+                    "「追って連絡します」で終わる"
+                  ],
+                  [
+                    "不採用",
+                    "短く敬意のある返信をする",
+                    "何も知らせない"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "面接官ごとの評価項目を先に決め、同じ基準で採点しましょう。偏りを減らせるうえ、整った会社だという印象も与えられます。"
+              ]
+            ]
+          },
+          {
+            "h": "どこで知ってもらうか",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "**自社サイト**：チームと働き方を正直に紹介するページ。求職者が最初に見ることの多い場所です",
+                  "**LinkedIn**：専門的な意見、案件の経験、求人を伝えます",
+                  "**社員の声**：希望者が自分の言葉で話します。統一原稿や強制は避けます",
+                  "**学校やコミュニティ**：採用説明だけでなく、役立つ話を提供します",
+                  "**社員紹介**：求める人物像を伝え、紹介された全員に返答します"
+                ]
+              ],
+              [
+                "p",
+                "続けられる2つの経路で十分です。[LinkedInとFacebookの使い分け](/blog/b2b-linkedin-brand-building/)は採用にも応用できます。公開の批判には感謝を伝え、事実と改善を説明し、投稿者を探さないでください。"
+              ]
+            ]
+          },
+          {
+            "h": "効果の確かめ方",
+            "blocks": [
+              [
+                "p",
+                "応募数の増加が必ずよいとは限りません。合わない応募ばかりなら、選考の手間が増えるだけです。半年ごとに次の項目を見ます。"
+              ],
+              [
+                "ul",
+                [
+                  "条件に合う応募者の割合",
+                  "内定の承諾率と辞退の主な理由",
+                  "募集開始から入社までの期間",
+                  "入社3か月後と1年後の定着状況",
+                  "実際の仕事が面接の説明と一致していたか"
+                ]
+              ],
+              [
+                "p",
+                "採用ブランドが本物かを最もよく示すのは最後の項目です。入社3か月の時点で「想像と違ったことは何ですか」と聞き、求人の内容や職場の運営に反映しましょう。"
+              ],
+              [
+                "p",
+                "今週は、社員2名への聞き取りと求人1件の書き直しから始められます。会社の位置づけが明確でない場合は[ポジショニング戦略](/blog/brand-positioning-strategy/)を読むか、[お問い合わせ](/contact/)ください。"
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "企業ブランドとの違いは？",
+            "企業ブランドは主に顧客、採用ブランドは求職者と社員に向けたものです。対象は違っても、価値観と言葉遣いはそろえましょう。"
+          ],
+          [
+            "予算がなくてもできますか？",
+            "できます。返信を早める、求人を書き直す、面接と受け入れを改善することは費用が少なく、効果が直接表れます。"
+          ],
+          [
+            "悪い口コミがある場合は？",
+            "まず事実か確かめます。丁寧に返信して改善を説明することはできますが、虚偽の好評価を社員に頼んだり、投稿者を探したりしてはいけません。"
+          ],
+          [
+            "成果が出るまでの期間は？",
+            "返信や面接はすぐ改善できます。外部の印象が変わるには数か月以上かかることが多く、一貫した行動の積み重ねが必要です。"
+          ]
+        ]
+      }
+    }
+  ]
+}

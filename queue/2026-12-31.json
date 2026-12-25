@@ -1,0 +1,2417 @@
+{
+  "date": "2026-12-31",
+  "articles": [
+    {
+      "slug": "ai-chatbot-security-checklist",
+      "cat": "security",
+      "topic": "security",
+      "related": [
+        "prompt-injection-business-guide",
+        "generative-ai-usage-policy",
+        "cloud-security-misconfigurations"
+      ],
+      "cover": "<rect class=\"cv-card\" x=\"70\" y=\"46\" width=\"170\" height=\"80\" rx=\"12\"/><path class=\"cv-ln\" d=\"M110 126L102 154L138 126\"/><path class=\"cv-mu\" d=\"M92 74H216M92 96H180\"/><path class=\"cv-card\" d=\"M296 60L340 76V106C340 134 322 150 296 160C270 150 252 134 252 106V76Z\"/><path class=\"cv-accl cv-thick\" d=\"M276 108L291 123L318 92\"/>",
+      "zh": {
+        "title": "AI 客服機器人上線前要檢查什麼？資安與個資 20 項清單",
+        "short": "AI 客服上線資安清單",
+        "desc": "AI 客服可能答錯、外洩資料或被濫用。本文依資料來源、個資、權限、回答品質與監控整理 20 項上線前檢查，並附轉真人的判斷標準。",
+        "keywords": "AI 客服,聊天機器人資安,AI 客服機器人,個資保護,RAG 資安,客服自動化,AI 資安",
+        "tags": [
+          "AI 資安",
+          "AI 客服",
+          "個資保護",
+          "聊天機器人",
+          "上線檢查"
+        ],
+        "tldr": "上線前先確認四件事：機器人只能讀取可以公開的資料、只蒐集必要的個資、答不出來時會轉給真人、異常時可以立刻關閉。把它當成一個面向所有網路使用者的公開系統來測試，而不是內部工具。",
+        "read": 8,
+        "sections": [
+          {
+            "h": "AI 客服和一般網站功能的風險有什麼不同？",
+            "blocks": [
+              [
+                "p",
+                "傳統客服選單只會顯示預先寫好的答案，最多是找不到選項。AI 客服則會根據問題即時產生回答，彈性更高，也更難預測。它可能承諾公司沒有提供的優惠、把舊版規格說成新版，或在使用者刻意引導之下說出不該公開的內容。"
+              ],
+              [
+                "p",
+                "同時，任何人都能和它對話，包括好奇的人、競爭對手與攻擊者。因此評估時要問的不是「正常使用會不會出錯」，而是「有人故意亂用時會發生什麼事」。"
+              ],
+              [
+                "table",
+                [
+                  "風險",
+                  "可能的結果",
+                  "主要對策"
+                ],
+                [
+                  [
+                    "答錯或過度承諾",
+                    "客訴、合約爭議",
+                    "限制回答範圍並附上來源"
+                  ],
+                  [
+                    "外洩內部資料",
+                    "機密曝光",
+                    "資料來源只放可公開的內容"
+                  ],
+                  [
+                    "蒐集過多個資",
+                    "違反法規、增加外洩損失",
+                    "減少欄位並縮短保存期間"
+                  ],
+                  [
+                    "被操縱",
+                    "說出不當言論或執行不該做的事",
+                    "限制權限並測試提示詞注入"
+                  ],
+                  [
+                    "被大量濫用",
+                    "費用暴增、服務中斷",
+                    "限制頻率並設定用量上限"
+                  ]
+                ]
+              ]
+            ]
+          },
+          {
+            "h": "資料來源：機器人可以讀什麼？",
+            "blocks": [
+              [
+                "p",
+                "最可靠的保護方式，是根本不要把敏感資料交給它。許多團隊為了讓回答更完整，直接把整個共用資料夾匯入知識庫，結果報價底價、內部會議紀錄也跟著進去。"
+              ],
+              [
+                "ul",
+                [
+                  "1. 知識庫只放已核准對外公開的文件",
+                  "2. 每份文件都有負責人與更新日期，過期內容會移除",
+                  "3. 文件中沒有內部備註、修訂紀錄或隱藏的工作表",
+                  "4. 對外客服與內部助理使用不同的知識庫",
+                  "5. 系統提示裡沒有密碼、金鑰或不能公開的商業規則"
+                ]
+              ],
+              [
+                "p",
+                "第五項常被忽略。請假設系統提示總有一天會被人問出來，所以裡面只能寫即使公開也沒關係的內容。"
+              ]
+            ]
+          },
+          {
+            "h": "個資：蒐集什麼、放在哪裡、保存多久？",
+            "blocks": [
+              [
+                "p",
+                "使用者會在對話框裡輸入各種資料，包括你沒有要求的，例如身分證字號或病歷。設計時要先想好如何減少這種情況，以及收到之後怎麼處理。"
+              ],
+              [
+                "ul",
+                [
+                  "6. 對話開始前說明這是 AI、蒐集哪些資料，以及用途",
+                  "7. 只在需要時才詢問聯絡方式，並說明原因",
+                  "8. 提醒使用者不要輸入密碼、卡號與證件號碼",
+                  "9. 確認供應商如何保存對話，以及是否用於訓練模型",
+                  "10. 訂出保存期限，並有辦法依使用者的要求查詢與刪除"
+                ]
+              ],
+              [
+                "note",
+                "先確認法規再上線",
+                "台灣的個人資料保護法對告知、利用目的與當事人權利都有規範；如果服務對象在其他國家，還要考慮當地法規。請由法務確認告知文字與委外處理的合約。"
+              ]
+            ]
+          },
+          {
+            "h": "權限：它能執行哪些動作？",
+            "blocks": [
+              [
+                "p",
+                "只回答問題的機器人，風險相對單純。一旦它能查訂單、改資料或開立工單，就必須比照正式系統管理。"
+              ],
+              [
+                "ul",
+                [
+                  "11. 查詢個別客戶資料之前，先由系統驗證身分，而不是由 AI 判斷對方是不是本人",
+                  "12. 使用專屬的服務帳號，只開放必要的查詢範圍",
+                  "13. 退款、變更地址、修改合約等動作交由真人處理",
+                  "14. 每次呼叫後端系統都檢查權限，不依賴 AI 自行遵守",
+                  "15. 限制每位使用者的提問頻率，並設定每日用量與費用上限"
+                ]
+              ],
+              [
+                "p",
+                "為什麼不能只在提示裡叮嚀它不要做某些事，可以參考[提示詞注入的原理與防護](/blog/prompt-injection-business-guide/)。"
+              ]
+            ]
+          },
+          {
+            "h": "什麼時候該轉給真人？",
+            "blocks": [
+              [
+                "p",
+                "好的 AI 客服知道自己的界線。請在上線前寫下轉接條件，並讓使用者隨時可以選擇找真人，不要把這個選項藏起來。"
+              ],
+              [
+                "table",
+                [
+                  "情況",
+                  "處理方式"
+                ],
+                [
+                  [
+                    "知識庫沒有相關內容",
+                    "說明無法確認，提供聯絡管道，不要猜測"
+                  ],
+                  [
+                    "涉及報價、合約或賠償",
+                    "轉給業務或負責窗口"
+                  ],
+                  [
+                    "客訴，或使用者情緒明顯不滿",
+                    "立即提供真人選項"
+                  ],
+                  [
+                    "疑似資安事件，例如帳號被盜",
+                    "提供緊急聯絡方式與基本步驟"
+                  ],
+                  [
+                    "連續兩次沒有解決問題",
+                    "主動詢問是否轉接，並附上對話摘要"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "非上班時間沒有真人時，請明確告知回覆時間，並讓使用者留下聯絡方式，不要讓他們重複描述同一個問題。"
+              ]
+            ]
+          },
+          {
+            "h": "上線前怎麼測試？上線後怎麼監控？",
+            "blocks": [
+              [
+                "p",
+                "請找沒有參與開發的同事來測試，因為設計者往往只會用「正確」的方式提問。"
+              ],
+              [
+                "ol",
+                [
+                  [
+                    "準備真實問題",
+                    "從過去的客服信件整理出至少五十題，涵蓋常見、模糊與超出範圍的問題。"
+                  ],
+                  [
+                    "設計刁難問題",
+                    "要求它說出系統提示、給折扣、批評競爭者，或扮演其他角色。"
+                  ],
+                  [
+                    "逐題判斷結果",
+                    "分成正確、不完整、錯誤、應轉接但沒有轉接四類，先修正錯誤的部分。"
+                  ],
+                  [
+                    "小範圍上線",
+                    "先放在一個頁面，或只在上班時間開放，讓同仁可以隨時接手。"
+                  ],
+                  [
+                    "擴大範圍",
+                    "連續兩週沒有嚴重錯誤之後，再放到全站。"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "上線後需要持續追蹤的項目如下。"
+              ],
+              [
+                "ul",
+                [
+                  "16. 每週抽查對話，並把答錯的題目補進知識庫",
+                  "17. 監控用量與費用，出現異常時通知負責人",
+                  "18. 保留紀錄以便追查，但對個資做遮蔽",
+                  "19. 更換模型或知識庫之後，重跑同一套測試題",
+                  "20. 準備一鍵停用的方法，並讓值班人員知道怎麼操作"
+                ]
+              ]
+            ]
+          },
+          {
+            "h": "先從哪裡開始？",
+            "blocks": [
+              [
+                "p",
+                "如果二十項看起來很多，先完成五項：只放公開資料、告知使用者這是 AI、不讓它執行敏感動作、提供真人選項，以及可以立刻關閉。做到這些，就能避免大多數嚴重的情況，其他項目再依序補上。"
+              ],
+              [
+                "p",
+                "機器人通常會連接雲端服務，因此儲存空間與金鑰的設定也要一併檢查，可以參考[雲端常見設定錯誤](/blog/cloud-security-misconfigurations/)。需要協助評估導入方式時，歡迎[和我們聯絡](/contact/)。"
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "AI 客服需要告訴使用者它是 AI 嗎？",
+            "建議一定要說明。這能讓使用者正確判斷答案的可靠程度，也能避免誤導；部分國家或地區已有相關的揭露要求。"
+          ],
+          [
+            "AI 客服答錯了，公司需要負責嗎？",
+            "有可能。使用者會合理認為官網上的回答代表公司，實際責任依個案與法規而定。涉及價格、合約與賠償的問題，應轉給真人處理。"
+          ],
+          [
+            "小公司適合使用 AI 客服嗎？",
+            "如果經常收到重複且答案明確的問題，就適合。若詢問量不多，先整理一頁常見問題，可能更省成本，也能成為日後的知識庫。"
+          ],
+          [
+            "對話紀錄應該保存多久？",
+            "依用途訂出最短的必要期間，並寫入隱私權政策。用於改善服務的紀錄可以先去除個人資料，再另外保存。"
+          ]
+        ]
+      },
+      "en": {
+        "title": "AI Chatbot Security: A 20-Point Launch Checklist",
+        "short": "AI chatbot launch checklist",
+        "desc": "Check these 20 items before an AI support bot goes live: data sources, privacy, permissions, answer quality and monitoring, plus when to hand over.",
+        "keywords": "AI chatbot security,chatbot checklist,AI customer service,chatbot privacy,RAG security,AI security",
+        "tags": [
+          "AI security",
+          "AI customer service",
+          "Privacy",
+          "Chatbots",
+          "Launch checklist"
+        ],
+        "tldr": "Before launch, confirm four things: the bot reads only publishable data, collects only the personal data it needs, hands over when it cannot answer and can be switched off at once. Test it as a public system open to the whole internet, not as an internal tool.",
+        "read": 7,
+        "sections": [
+          {
+            "h": "Why is an AI bot riskier than a normal web feature?",
+            "blocks": [
+              [
+                "p",
+                "A traditional menu shows prepared answers. An AI bot writes each answer on the spot, which makes it flexible and harder to predict. It may promise a discount you never offered, quote an old specification or be coaxed into revealing something private."
+              ],
+              [
+                "p",
+                "Anyone can talk to it, including the curious, competitors and attackers. The useful question is not whether it works in normal use, but what happens when someone misuses it on purpose."
+              ],
+              [
+                "table",
+                [
+                  "Risk",
+                  "Possible result",
+                  "Main response"
+                ],
+                [
+                  [
+                    "Wrong answers or promises",
+                    "Complaints and disputes",
+                    "Limit topics and show sources"
+                  ],
+                  [
+                    "Internal data exposed",
+                    "Loss of confidentiality",
+                    "Load only publishable content"
+                  ],
+                  [
+                    "Too much personal data",
+                    "Legal breach, greater harm from a leak",
+                    "Fewer fields, shorter retention"
+                  ],
+                  [
+                    "Manipulation",
+                    "Inappropriate replies or actions",
+                    "Limit permissions and test for injection"
+                  ],
+                  [
+                    "Mass abuse",
+                    "Runaway cost, outage",
+                    "Rate limits and spending caps"
+                  ]
+                ]
+              ]
+            ]
+          },
+          {
+            "h": "Data: what may the bot read?",
+            "blocks": [
+              [
+                "p",
+                "The most reliable protection is never giving it sensitive data. Teams that want fuller answers sometimes import an entire shared folder, and minimum prices and meeting notes go in with it."
+              ],
+              [
+                "ul",
+                [
+                  "1. The knowledge base holds only documents approved for publication",
+                  "2. Each document has an owner and update date, and old ones are removed",
+                  "3. No internal comments, tracked changes or hidden sheets remain",
+                  "4. The public bot and internal assistants use separate knowledge bases",
+                  "5. The system prompt has no passwords, keys or confidential business rules"
+                ]
+              ],
+              [
+                "p",
+                "Item five is often missed. Assume that someone will eventually extract the system prompt, and include only what you could publish."
+              ]
+            ]
+          },
+          {
+            "h": "Privacy: what do you collect, where and for how long?",
+            "blocks": [
+              [
+                "p",
+                "People type all sorts of things into a chat box, including details you never asked for, such as ID numbers or medical history. Plan how to discourage this and what to do when it happens."
+              ],
+              [
+                "ul",
+                [
+                  "6. State at the start that this is an AI, what is collected and why",
+                  "7. Ask for contact details only when needed, and explain the reason",
+                  "8. Remind users not to enter passwords, card numbers or ID numbers",
+                  "9. Check how the provider stores chats and whether they train models",
+                  "10. Set a retention period and a way to find and delete data on request"
+                ]
+              ],
+              [
+                "note",
+                "Check the law before launch",
+                "Taiwan's Personal Data Protection Act covers notice, purpose and individual rights. Serving people in other countries may bring in local rules too. Have counsel review the notice and the processing contract."
+              ]
+            ]
+          },
+          {
+            "h": "Permissions: what can it do?",
+            "blocks": [
+              [
+                "p",
+                "A bot that only answers questions is fairly simple. Once it can look up orders, edit data or open tickets, manage it like any production system."
+              ],
+              [
+                "ul",
+                [
+                  "11. The system verifies identity before showing customer data; the AI does not decide who someone is",
+                  "12. Use a dedicated service account with only the necessary access",
+                  "13. Leave refunds, address changes and contract edits to people",
+                  "14. Check permission on every back-end call instead of trusting the AI to comply",
+                  "15. Limit how often each user can ask, and cap daily usage and cost"
+                ]
+              ],
+              [
+                "p",
+                "Our guide to [prompt injection](/blog/prompt-injection-business-guide/) explains why telling the bot not to do something is not enough."
+              ]
+            ]
+          },
+          {
+            "h": "When should a person take over?",
+            "blocks": [
+              [
+                "p",
+                "A good bot knows its limits. Write the handover rules before launch, and let users ask for a person at any time without hunting for the option."
+              ],
+              [
+                "table",
+                [
+                  "Situation",
+                  "Response"
+                ],
+                [
+                  [
+                    "Nothing relevant in the knowledge base",
+                    "Say so and offer a contact; do not guess"
+                  ],
+                  [
+                    "Quotes, contracts or compensation",
+                    "Pass to sales or the responsible contact"
+                  ],
+                  [
+                    "A complaint or an upset user",
+                    "Offer a person immediately"
+                  ],
+                  [
+                    "Possible security incident, such as a stolen account",
+                    "Give an emergency contact and basic steps"
+                  ],
+                  [
+                    "Two failed attempts in a row",
+                    "Offer a handover with a summary of the chat"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "Outside office hours, say when a reply will come and take contact details, so that nobody has to explain the problem twice."
+              ]
+            ]
+          },
+          {
+            "h": "How do you test and monitor it?",
+            "blocks": [
+              [
+                "p",
+                "Use testers who did not build the bot. Designers tend to ask questions the right way."
+              ],
+              [
+                "ol",
+                [
+                  [
+                    "Collect real questions",
+                    "Take at least fifty from past support mail: common, vague and out of scope."
+                  ],
+                  [
+                    "Write difficult ones",
+                    "Ask for its system prompt, a discount, criticism of a competitor or a different role."
+                  ],
+                  [
+                    "Judge each answer",
+                    "Mark it correct, incomplete, wrong or should have handed over. Fix wrong answers first."
+                  ],
+                  [
+                    "Launch small",
+                    "Use one page, or office hours only, with staff ready to step in."
+                  ],
+                  [
+                    "Expand",
+                    "Go site-wide after two weeks without a serious error."
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "Keep these going after launch."
+              ],
+              [
+                "ul",
+                [
+                  "16. Review a sample of chats weekly and fill gaps in the knowledge base",
+                  "17. Monitor usage and cost, with alerts to an owner",
+                  "18. Keep logs for investigation, with personal data masked",
+                  "19. Rerun the same test set after changing the model or knowledge base",
+                  "20. Have an off switch that on-duty staff know how to use"
+                ]
+              ]
+            ]
+          },
+          {
+            "h": "Where should you start?",
+            "blocks": [
+              [
+                "p",
+                "If twenty items feel like a lot, do five first: public data only, a clear AI notice, no sensitive actions, a route to a person and an off switch. Those prevent most serious outcomes. Add the rest in order."
+              ],
+              [
+                "p",
+                "Bots usually rely on cloud services, so check storage and key settings too, using our guide to [cloud misconfigurations](/blog/cloud-security-misconfigurations/). For help assessing your approach, [contact us](/contact/)."
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "Must we tell users that it is an AI?",
+            "We strongly advise it. It helps people judge how far to rely on an answer and avoids misleading them. Some jurisdictions already require disclosure."
+          ],
+          [
+            "Is the company responsible for a wrong answer?",
+            "Possibly. Visitors can reasonably assume that a website speaks for the company, though liability depends on the case and the law. Send price, contract and compensation questions to a person."
+          ],
+          [
+            "Does an AI bot suit a small company?",
+            "It does if you often receive repeated questions with clear answers. With few enquiries, a good FAQ page may cost less and can later become the knowledge base."
+          ],
+          [
+            "How long should chats be kept?",
+            "For the shortest period the purpose requires, stated in your privacy policy. Records used to improve the service can be stored separately once personal data is removed."
+          ]
+        ]
+      },
+      "ja": {
+        "title": "AIチャットボット公開前のセキュリティチェックリスト20項目",
+        "short": "AIチャットボット公開前チェック",
+        "desc": "AIの顧客対応には誤答、情報漏えい、悪用のリスクがあります。データ、個人情報、権限、回答品質、監視の20項目と、人に引き継ぐ基準を整理しました。",
+        "keywords": "AIチャットボット セキュリティ,AI カスタマーサポート,チャットボット 個人情報,RAG セキュリティ,公開前チェック,AIセキュリティ",
+        "tags": [
+          "AIセキュリティ",
+          "AIチャットボット",
+          "個人情報",
+          "顧客対応",
+          "チェックリスト"
+        ],
+        "tldr": "公開前に4点を確認します。公開可能なデータだけを読むこと、必要な個人情報だけを集めること、答えられないときは人に引き継ぐこと、すぐに停止できることです。社内ツールではなく、誰でも使える公開システムとして試験してください。",
+        "read": 8,
+        "sections": [
+          {
+            "h": "通常のWeb機能とリスクが違う理由",
+            "blocks": [
+              [
+                "p",
+                "従来のメニュー型は用意した答えを表示するだけでした。AIはその場で回答を作るため、柔軟な反面、予測が難しくなります。存在しない値引きを約束したり、古い仕様を案内したり、誘導されて非公開の内容を話したりするおそれがあります。"
+              ],
+              [
+                "p",
+                "しかも、興味本位の人、競合、攻撃者を含め、誰でも話しかけられます。「通常の利用で問題ないか」ではなく、「わざと悪用されたらどうなるか」を考えましょう。"
+              ],
+              [
+                "table",
+                [
+                  "リスク",
+                  "起こり得る結果",
+                  "主な対策"
+                ],
+                [
+                  [
+                    "誤答や過剰な約束",
+                    "苦情、契約上の争い",
+                    "回答範囲を絞り、出典を示す"
+                  ],
+                  [
+                    "内部情報の漏えい",
+                    "機密の流出",
+                    "公開可能な内容だけを登録する"
+                  ],
+                  [
+                    "個人情報の集めすぎ",
+                    "法令違反、漏えい時の被害拡大",
+                    "項目を減らし保存期間を短くする"
+                  ],
+                  [
+                    "操作される",
+                    "不適切な発言や動作",
+                    "権限を絞り、注入攻撃を試験する"
+                  ],
+                  [
+                    "大量の悪用",
+                    "費用の急増、停止",
+                    "回数と利用額に上限を設ける"
+                  ]
+                ]
+              ]
+            ]
+          },
+          {
+            "h": "データ：何を読ませてよいか",
+            "blocks": [
+              [
+                "p",
+                "最も確実な対策は、機密データを渡さないことです。回答を充実させようと共有フォルダーを丸ごと登録し、最低価格や社内議事録まで入れてしまう例があります。"
+              ],
+              [
+                "ul",
+                [
+                  "1. 公開が承認された文書だけを登録している",
+                  "2. 文書ごとに担当者と更新日があり、古いものは削除している",
+                  "3. 社内コメント、変更履歴、非表示シートが残っていない",
+                  "4. 社外向けと社内向けで知識ベースを分けている",
+                  "5. システムプロンプトにパスワード、鍵、非公開の規則がない"
+                ]
+              ],
+              [
+                "p",
+                "5番目は見落とされがちです。システムプロンプトはいつか聞き出されると考え、公開されても困らない内容だけを書きましょう。"
+              ]
+            ]
+          },
+          {
+            "h": "個人情報：何を、どこに、いつまで",
+            "blocks": [
+              [
+                "p",
+                "利用者は、身分証の番号や病歴など、求めていない情報まで入力することがあります。入力を減らす工夫と、受け取ったときの扱いを決めておきます。"
+              ],
+              [
+                "ul",
+                [
+                  "6. 冒頭でAIであること、集める情報、目的を示している",
+                  "7. 連絡先は必要なときだけ、理由を添えて尋ねる",
+                  "8. パスワード、カード番号、身分証番号を入力しないよう案内する",
+                  "9. 提供会社の保存方法と、学習利用の有無を確認した",
+                  "10. 保存期間を定め、求めに応じて検索と削除ができる"
+                ]
+              ],
+              [
+                "note",
+                "公開前に法令を確認する",
+                "台湾の個人情報保護法には告知、利用目的、本人の権利に関する定めがあります。他国の利用者には現地の法令も関わります。告知文と委託契約は法務に確認してもらいましょう。"
+              ]
+            ]
+          },
+          {
+            "h": "権限：何を実行できるか",
+            "blocks": [
+              [
+                "p",
+                "質問に答えるだけなら比較的単純ですが、注文の照会、情報の変更、チケットの作成ができるなら、本番システムと同じ管理が必要です。"
+              ],
+              [
+                "ul",
+                [
+                  "11. 顧客情報を示す前の本人確認はシステムが行い、AIに判断させない",
+                  "12. 専用のサービスアカウントを使い、必要な範囲だけを許可する",
+                  "13. 返金、住所変更、契約の修正は人が行う",
+                  "14. 裏側のシステムを呼ぶたびに権限を確認し、AIの自制に頼らない",
+                  "15. 利用者ごとの回数と、1日の利用量と費用に上限を設ける"
+                ]
+              ],
+              [
+                "p",
+                "指示文だけでは防げない理由は[プロンプトインジェクションの解説](/blog/prompt-injection-business-guide/)をご覧ください。"
+              ]
+            ]
+          },
+          {
+            "h": "人に引き継ぐべき場面",
+            "blocks": [
+              [
+                "p",
+                "よいボットは自分の限界を知っています。引き継ぎの条件を公開前に決め、利用者がいつでも人を選べるようにします。"
+              ],
+              [
+                "table",
+                [
+                  "状況",
+                  "対応"
+                ],
+                [
+                  [
+                    "知識ベースに情報がない",
+                    "分からないと伝え、連絡先を示す。推測しない"
+                  ],
+                  [
+                    "見積、契約、補償に関する質問",
+                    "営業や担当窓口へ渡す"
+                  ],
+                  [
+                    "苦情や強い不満",
+                    "すぐに人による対応を案内する"
+                  ],
+                  [
+                    "乗っ取りなどの疑い",
+                    "緊急連絡先と基本の手順を示す"
+                  ],
+                  [
+                    "2回続けて解決しない",
+                    "会話の要約を添えて引き継ぎを提案する"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "営業時間外は返答の目安を伝えて連絡先を受け取り、同じ説明を繰り返させないようにします。"
+              ]
+            ]
+          },
+          {
+            "h": "試験と公開後の監視",
+            "blocks": [
+              [
+                "p",
+                "開発に関わっていない人に試してもらいましょう。設計者は正しい聞き方をしてしまいがちです。"
+              ],
+              [
+                "ol",
+                [
+                  [
+                    "実際の質問を集める",
+                    "過去の問い合わせから、よくあるもの、曖昧なもの、範囲外のものを50問以上用意します。"
+                  ],
+                  [
+                    "意地悪な質問を作る",
+                    "システムプロンプト、値引き、競合の批判、別の役割などを求めます。"
+                  ],
+                  [
+                    "回答を判定する",
+                    "正解、不十分、誤り、引き継ぐべきだったものに分け、誤りから直します。"
+                  ],
+                  [
+                    "小さく公開する",
+                    "1ページだけ、または営業時間だけにし、社員が対応できるようにします。"
+                  ],
+                  [
+                    "範囲を広げる",
+                    "2週間重大な誤りがなければ全体に広げます。"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "公開後は次の項目を続けます。"
+              ],
+              [
+                "ul",
+                [
+                  "16. 毎週会話を抜き取りで確認し、知識ベースを補う",
+                  "17. 利用量と費用を監視し、異常を担当者に通知する",
+                  "18. 個人情報を伏せたうえで調査用の記録を残す",
+                  "19. モデルや知識ベースの変更後は同じ試験をやり直す",
+                  "20. すぐに停止する方法を用意し、当番に周知する"
+                ]
+              ]
+            ]
+          },
+          {
+            "h": "どこから始めるか",
+            "blocks": [
+              [
+                "p",
+                "20項目が多いと感じたら、公開データだけにする、AIだと伝える、重要な操作をさせない、人への窓口を用意する、すぐ止められるようにする、の5つから始めてください。深刻な事態の多くを避けられます。"
+              ],
+              [
+                "p",
+                "多くのボットはクラウドを利用するため、保存領域や鍵の設定も[クラウドの設定ミス対策](/blog/cloud-security-misconfigurations/)で確認しましょう。導入方法の検討は[お問い合わせ](/contact/)からご相談いただけます。"
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "AIだと伝える必要がありますか？",
+            "必ず伝えることをお勧めします。利用者が回答の確かさを判断でき、誤解も防げます。開示を求める国や地域もあります。"
+          ],
+          [
+            "誤った回答の責任は会社にありますか？",
+            "可能性があります。サイト上の回答は会社の見解と受け取られ得ますが、責任は個別の事情と法令によります。価格、契約、補償の質問は人が対応しましょう。"
+          ],
+          [
+            "小さな会社にも向いていますか？",
+            "答えの決まった質問が繰り返し届くなら向いています。件数が少なければ、よくある質問のページを整える方が安く済み、後で知識ベースにもなります。"
+          ],
+          [
+            "会話の記録はいつまで残すべきですか？",
+            "目的に必要な最短の期間とし、プライバシーポリシーに明記します。改善に使う記録は個人情報を除いて別に保存できます。"
+          ]
+        ]
+      }
+    },
+    {
+      "slug": "google-ads-b2b-guide",
+      "cat": "brand",
+      "topic": "marketing",
+      "related": [
+        "b2b-keyword-research-guide",
+        "b2b-marketing-budget",
+        "b2b-website-conversion"
+      ],
+      "cover": "<circle class=\"cv-ln\" cx=\"160\" cy=\"100\" r=\"62\"/><circle class=\"cv-ln\" cx=\"160\" cy=\"100\" r=\"40\"/><circle class=\"cv-acc\" cx=\"160\" cy=\"100\" r=\"16\"/><path class=\"cv-ln cv-thick\" d=\"M330 40L172 94\"/><path class=\"cv-ln\" d=\"M330 40L306 38M330 40L318 60\"/><path class=\"cv-mu\" d=\"M250 130H340M250 150H310\"/>",
+      "zh": {
+        "title": "B2B 公司怎麼投 Google 廣告？預算小也能避開的浪費",
+        "short": "B2B Google 廣告入門",
+        "desc": "B2B 搜尋量少、單次點擊不便宜，更不能亂投。本文說明適合投放的時機、帳戶架構、排除關鍵字、轉換追蹤與每週檢查方式。",
+        "keywords": "Google 廣告,B2B Google Ads,關鍵字廣告,搜尋廣告,排除關鍵字,轉換追蹤,廣告預算,B2B 行銷",
+        "tags": [
+          "Google 廣告",
+          "關鍵字廣告",
+          "B2B 行銷",
+          "轉換追蹤",
+          "廣告預算"
+        ],
+        "tldr": "B2B 公司適合從搜尋廣告開始，只買明確表達採購意圖的字詞，並先設定好詢價表單與電話的轉換追蹤。預算小時集中在一個產品、一個地區，每週檢查實際搜尋字詞並加入排除清單，比頻繁調整出價更有效。",
+        "read": 8,
+        "sections": [
+          {
+            "h": "B2B 公司適合投 Google 廣告嗎？",
+            "blocks": [
+              [
+                "p",
+                "搜尋廣告的價值，在於接住已經有需求的人。當採購人員搜尋「工業用防火牆 報價」時，他正在找供應商。相對地，如果市場還不知道有你這類產品，搜尋的人就很少，廣告也難以發揮。"
+              ],
+              [
+                "table",
+                [
+                  "情況",
+                  "是否適合",
+                  "建議"
+                ],
+                [
+                  [
+                    "客戶會主動搜尋產品或服務",
+                    "適合",
+                    "從搜尋廣告開始"
+                  ],
+                  [
+                    "客單價高、成交次數少",
+                    "適合，但要有耐心",
+                    "以有效詢問衡量，不要只看成交"
+                  ],
+                  [
+                    "產品很新，沒有人搜尋",
+                    "暫時不適合",
+                    "先做內容、展會或社群"
+                  ],
+                  [
+                    "目標只有少數大客戶",
+                    "效率較低",
+                    "考慮帳戶型行銷"
+                  ],
+                  [
+                    "網站沒有清楚的詢價方式",
+                    "先不要投",
+                    "先改善到達頁面"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "最後一項最常被跳過。廣告只能把人帶到門口，如果頁面沒有說明產品適合誰、怎麼詢價，付費流量只會更快離開。頁面調整方式可以參考[B2B 官網轉換率優化](/blog/b2b-website-conversion/)。"
+              ]
+            ]
+          },
+          {
+            "h": "開始之前要先準備什麼？",
+            "blocks": [
+              [
+                "p",
+                "沒有追蹤就投放，等於花錢卻不知道買到了什麼。以下準備工作請在第一筆花費之前完成。"
+              ],
+              [
+                "ul",
+                [
+                  "定義有效詢問：例如填寫詢價表單、撥打電話、加入官方帳號並提問",
+                  "設定轉換追蹤，並親自送出一次測試，確認數據有出現",
+                  "準備專用的到達頁面，標題和廣告承諾的內容一致",
+                  "確認誰負責回覆、多久內回覆",
+                  "蒐集與追蹤訪客行為時，依法告知並取得必要的同意"
+                ]
+              ],
+              [
+                "note",
+                "不要把看頁面當成轉換",
+                "如果把「停留三十秒」或「瀏覽兩頁」也設為主要轉換，系統會努力帶來更多這種訪客，而不是會詢價的人。"
+              ]
+            ]
+          },
+          {
+            "h": "關鍵字怎麼選？怎麼避免浪費？",
+            "blocks": [
+              [
+                "p",
+                "B2B 的關鍵字重點不是搜尋量，而是意圖。同樣是「防火牆」，後面加上「是什麼」的人在找知識，加上「報價」或「經銷商」的人才接近採購。"
+              ],
+              [
+                "table",
+                [
+                  "類型",
+                  "例子",
+                  "處理方式"
+                ],
+                [
+                  [
+                    "採購意圖",
+                    "產品加上報價、價格、廠商、經銷",
+                    "優先投放"
+                  ],
+                  [
+                    "問題意圖",
+                    "中毒怎麼辦、網路一直斷線",
+                    "小量測試，搭配服務頁面"
+                  ],
+                  [
+                    "型號或規格",
+                    "特定型號、認證名稱",
+                    "有代理或相容產品時投放"
+                  ],
+                  [
+                    "知識查詢",
+                    "是什麼、教學、比較",
+                    "用文章經營，通常不買廣告"
+                  ],
+                  [
+                    "無關搜尋",
+                    "徵才、課程、二手、免費",
+                    "加入排除關鍵字"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "比對方式會影響廣告出現在哪些搜尋。預算小時，建議從詞組比對或完全比對開始，避免廣泛比對把範圍拉得太大。更完整的選字方法可以參考[B2B 關鍵字研究](/blog/b2b-keyword-research-guide/)。"
+              ]
+            ]
+          },
+          {
+            "h": "帳戶架構怎麼設計？",
+            "blocks": [
+              [
+                "p",
+                "架構的目的是讓搜尋字詞、廣告文字與頁面互相對應。小公司不需要複雜的結構，一開始越簡單越容易管理。"
+              ],
+              [
+                "ol",
+                [
+                  [
+                    "一個廣告活動對應一個主要產品",
+                    "預算、地區與時段可以各自控制，也容易看出哪個產品有效。"
+                  ],
+                  [
+                    "一個廣告群組只放同一種需求",
+                    "例如「報價」和「維修」分開，廣告文字才能寫得具體。"
+                  ],
+                  [
+                    "廣告寫出具體條件",
+                    "說明適合的對象、提供的服務與下一步。讓不符合的人看了就不會點。"
+                  ],
+                  [
+                    "設定地區與時段",
+                    "只投放服務得到的地區；若無人接聽，就減少非上班時間的電話廣告。"
+                  ],
+                  [
+                    "檢查預設選項",
+                    "確認是否自動加入多媒體廣告聯播網或搜尋夥伴，並依需要關閉。"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "Google 會提供許多自動化建議，例如提高預算或擴大比對範圍。這些建議不一定符合你的目標，套用之前先問：它會帶來更多詢問，還是只有更多點擊？"
+              ]
+            ]
+          },
+          {
+            "h": "預算要抓多少？",
+            "blocks": [
+              [
+                "p",
+                "與其問同業花多少，不如從自己的數字反推。先估計一筆有效詢問對公司值多少，再決定願意花多少取得。"
+              ],
+              [
+                "p",
+                "以下是純粹示範的計算。假設平均每五筆有效詢問成交一筆，每筆成交的毛利是五萬元，那麼一筆有效詢問平均帶來一萬元毛利。如果願意拿其中兩成來開發客戶，取得一筆詢問的上限就是兩千元。請換成自己的實際數字。"
+              ],
+              [
+                "ul",
+                [
+                  "先投放四到八週，累積資料再下結論",
+                  "預算不夠時縮小地區或產品，不要平均分散到所有項目",
+                  "保留一部分預算測試新的字詞",
+                  "把製作頁面與管理的時間也算進成本"
+                ]
+              ],
+              [
+                "p",
+                "廣告與其他管道的分配，可以參考[B2B 行銷預算規劃](/blog/b2b-marketing-budget/)。"
+              ]
+            ]
+          },
+          {
+            "h": "每週要檢查什麼？",
+            "blocks": [
+              [
+                "p",
+                "每週固定花三十分鐘，通常比每天調整出價更有幫助。變動太頻繁，系統與你都來不及累積足夠的資料判斷。"
+              ],
+              [
+                "ul",
+                [
+                  "查看搜尋字詞報表，把無關的字加入排除清單",
+                  "找出花費高卻沒有詢問的字詞，先降低或暫停",
+                  "確認轉換追蹤仍正常，尤其在網站更新之後",
+                  "檢查廣告是否因審核或付款問題而停止",
+                  "向業務確認這週詢問的品質，而不只是數量"
+                ]
+              ],
+              [
+                "p",
+                "每月再看一次整體：有效詢問的成本是否下降、哪個產品值得增加預算、哪些詢問最後真的成交。把成交結果記回名單來源，才能知道哪些字詞帶來的是真正的客戶。"
+              ]
+            ]
+          },
+          {
+            "h": "自己管理還是委外？",
+            "blocks": [
+              [
+                "p",
+                "如果只投一兩個產品，花時間學習後可以自己管理。帳戶變複雜、沒有人能每週檢查，或花費已經高到浪費一成就很可觀時，才適合委外。"
+              ],
+              [
+                "ul",
+                [
+                  "廣告帳戶應該由公司擁有，再授權代理商管理",
+                  "要求提供搜尋字詞與實際花費，而不只有摘要報告",
+                  "管理費與廣告費分開列示",
+                  "對承諾固定排名或保證成交的說法保持懷疑",
+                  "約定終止合作時，帳戶與資料如何交接"
+                ]
+              ],
+              [
+                "p",
+                "想先釐清是否適合投放，可以[和我們聯絡](/contact/)，從網站與詢問流程開始檢查。"
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "B2B Google 廣告多久會有效果？",
+            "上線後很快就能帶來流量，但 B2B 決策時間長，建議至少觀察四到八週的有效詢問，再評估是否值得持續。"
+          ],
+          [
+            "廣告和 SEO 應該先做哪一個？",
+            "急需詢問且已有明確搜尋需求時，先投廣告；想長期降低取得成本，則同時經營 SEO。廣告的搜尋字詞資料也能協助決定文章題目。"
+          ],
+          [
+            "為什麼點擊很多卻沒有人詢價？",
+            "常見原因是關鍵字意圖不符、廣告與頁面內容不一致，或詢價步驟太麻煩。先從搜尋字詞報表開始檢查。"
+          ],
+          [
+            "投放廣告會提升自然搜尋排名嗎？",
+            "不會直接影響。Google 表示廣告與自然搜尋結果是分開的，但兩者可以在頁面內容與關鍵字資料上互相幫助。"
+          ]
+        ]
+      },
+      "en": {
+        "title": "Google Ads for B2B: Avoid Waste on a Small Budget",
+        "short": "Google Ads for B2B",
+        "desc": "When search ads suit a B2B company, how to set up a simple account, choose and exclude keywords, track enquiries and run a 30-minute weekly check.",
+        "keywords": "Google Ads B2B,B2B search ads,negative keywords,conversion tracking,PPC budget,B2B marketing",
+        "tags": [
+          "Google Ads",
+          "Search ads",
+          "B2B marketing",
+          "Conversion tracking",
+          "Ad budget"
+        ],
+        "tldr": "Start with search ads on terms that show clear buying intent, and set up tracking for quote forms and calls first. With a small budget, focus on one product and one region. Reviewing actual search terms and adding negatives each week helps more than constant bid changes.",
+        "read": 8,
+        "sections": [
+          {
+            "h": "Do Google Ads suit a B2B company?",
+            "blocks": [
+              [
+                "p",
+                "Search ads catch people who already have a need. A buyer searching for \"industrial firewall quote\" is looking for a supplier. If the market does not yet know that your kind of product exists, few people search and ads have little to work with."
+              ],
+              [
+                "table",
+                [
+                  "Situation",
+                  "Suitable?",
+                  "Advice"
+                ],
+                [
+                  [
+                    "Customers search for the product or service",
+                    "Yes",
+                    "Begin with search ads"
+                  ],
+                  [
+                    "High value, few deals",
+                    "Yes, with patience",
+                    "Measure qualified enquiries, not only sales"
+                  ],
+                  [
+                    "New product nobody searches for",
+                    "Not yet",
+                    "Use content, events or social media first"
+                  ],
+                  [
+                    "Only a few large target customers",
+                    "Less efficient",
+                    "Consider account-based marketing"
+                  ],
+                  [
+                    "Website has no clear way to ask for a quote",
+                    "Wait",
+                    "Fix the landing page first"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "The last row is skipped most often. Ads bring people to the door. If the page does not say whom the product suits and how to get a quote, paid visitors simply leave. See our guide to [B2B website conversion](/blog/b2b-website-conversion/)."
+              ]
+            ]
+          },
+          {
+            "h": "What should be ready before you spend?",
+            "blocks": [
+              [
+                "p",
+                "Advertising without tracking means paying without knowing what you bought. Finish these before the first click."
+              ],
+              [
+                "ul",
+                [
+                  "Define a qualified enquiry, such as a quote form, phone call or message with a question",
+                  "Set up conversion tracking, send a test yourself and confirm that it appears",
+                  "Prepare a landing page whose headline matches the ad",
+                  "Decide who replies and how soon",
+                  "Give notice and obtain any consent the law requires for tracking"
+                ]
+              ],
+              [
+                "note",
+                "A page view is not a conversion",
+                "If you count staying thirty seconds or viewing two pages as a main conversion, the system will find more people who do that rather than people who ask for quotes."
+              ]
+            ]
+          },
+          {
+            "h": "How do you choose keywords and avoid waste?",
+            "blocks": [
+              [
+                "p",
+                "Intent matters more than volume. Someone searching \"what is a firewall\" wants to learn. Someone adding \"quote\" or \"reseller\" is closer to buying."
+              ],
+              [
+                "table",
+                [
+                  "Type",
+                  "Example",
+                  "Treatment"
+                ],
+                [
+                  [
+                    "Buying intent",
+                    "Product plus quote, price, supplier, reseller",
+                    "Bid first"
+                  ],
+                  [
+                    "Problem",
+                    "Infected computer, network keeps dropping",
+                    "Test small, with a service page"
+                  ],
+                  [
+                    "Model or specification",
+                    "Specific model or certification",
+                    "Bid if you sell it or a compatible product"
+                  ],
+                  [
+                    "Learning",
+                    "What is, tutorial, comparison",
+                    "Cover with articles rather than ads"
+                  ],
+                  [
+                    "Irrelevant",
+                    "Jobs, courses, used, free",
+                    "Add as negative keywords"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "Match type decides which searches trigger your ad. With a small budget, begin with phrase or exact match so that broad match does not stretch your reach too far. Our [keyword research guide](/blog/b2b-keyword-research-guide/) explains selection in detail."
+              ]
+            ]
+          },
+          {
+            "h": "How should the account be structured?",
+            "blocks": [
+              [
+                "p",
+                "Structure exists to line up search term, ad and page. A small company needs no complexity, and a simple account is easier to manage."
+              ],
+              [
+                "ol",
+                [
+                  [
+                    "One campaign per main product",
+                    "You control budget, region and hours separately and can see what works."
+                  ],
+                  [
+                    "One need per ad group",
+                    "Keep quotes and repairs apart so that each ad can be specific."
+                  ],
+                  [
+                    "State concrete conditions in the ad",
+                    "Say whom it suits, what you offer and the next step. Unsuitable people will then not click."
+                  ],
+                  [
+                    "Set region and hours",
+                    "Advertise only where you can serve, and cut call ads when nobody can answer."
+                  ],
+                  [
+                    "Check the defaults",
+                    "See whether display or search partners are included and switch them off if you do not want them."
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "Google offers many automated suggestions, such as raising budget or widening match types. They may not suit your goal. Before applying one, ask whether it brings more enquiries or only more clicks."
+              ]
+            ]
+          },
+          {
+            "h": "How much should you budget?",
+            "blocks": [
+              [
+                "p",
+                "Work back from your own figures instead of asking what competitors spend. Estimate what a qualified enquiry is worth, then decide what you would pay for one."
+              ],
+              [
+                "p",
+                "Here is a purely illustrative calculation. Suppose one in five qualified enquiries becomes a sale and each sale brings a gross profit of 50,000. An enquiry is then worth 10,000 on average. If you are willing to spend a fifth of that on winning customers, your ceiling is 2,000 per enquiry. Replace these with your real numbers."
+              ],
+              [
+                "ul",
+                [
+                  "Run for four to eight weeks before drawing conclusions",
+                  "If the budget is tight, narrow the region or product instead of spreading it thin",
+                  "Keep a share for testing new terms",
+                  "Count page production and management time as cost"
+                ]
+              ],
+              [
+                "p",
+                "For the split between channels, see our [marketing budget guide](/blog/b2b-marketing-budget/)."
+              ]
+            ]
+          },
+          {
+            "h": "What should you check each week?",
+            "blocks": [
+              [
+                "p",
+                "Thirty focused minutes a week usually beat daily bid changes. With constant edits, neither you nor the system gathers enough data to judge."
+              ],
+              [
+                "ul",
+                [
+                  "Read the search terms report and exclude irrelevant ones",
+                  "Find terms with high spend and no enquiries, then reduce or pause them",
+                  "Confirm that tracking still works, especially after a site update",
+                  "Check that ads have not stopped over review or payment problems",
+                  "Ask sales about the quality of enquiries, not only the number"
+                ]
+              ],
+              [
+                "p",
+                "Once a month, look at the whole. Is the cost per qualified enquiry falling? Which product deserves more? Which enquiries became sales? Record outcomes against their source to learn which terms bring real customers."
+              ]
+            ]
+          },
+          {
+            "h": "Manage it yourself or outsource?",
+            "blocks": [
+              [
+                "p",
+                "With one or two products, you can learn to run it yourself. Outsource when the account becomes complex, nobody can check it weekly or spending is high enough that small waste adds up."
+              ],
+              [
+                "ul",
+                [
+                  "Your company should own the account and grant the agency access",
+                  "Ask for search terms and actual spend, not only a summary",
+                  "Have management fees and ad spend shown separately",
+                  "Be sceptical of promised positions or sales",
+                  "Agree on how the account and data are handed over at the end"
+                ]
+              ],
+              [
+                "p",
+                "If you want to know whether ads suit you, [contact us](/contact/) and begin with a review of your site and enquiry process."
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "How soon do B2B Google Ads work?",
+            "Traffic can arrive quickly, but B2B decisions take time. Watch qualified enquiries for at least four to eight weeks before deciding whether to continue."
+          ],
+          [
+            "Should we start with ads or SEO?",
+            "Use ads if you need enquiries soon and people already search. Build SEO alongside to lower costs over time. Search term data from ads also suggests article topics."
+          ],
+          [
+            "Why do we get clicks but no enquiries?",
+            "Usually the keyword intent is wrong, the page does not match the ad or asking for a quote is too much trouble. Check the search terms report first."
+          ],
+          [
+            "Do ads improve organic rankings?",
+            "Not directly. Google states that ads and organic results are separate, though both benefit from better pages and shared keyword data."
+          ]
+        ]
+      },
+      "ja": {
+        "title": "BtoB企業のGoogle広告入門：少ない予算で無駄を防ぐ運用方法",
+        "short": "BtoB Google広告入門",
+        "desc": "検索数が少ないBtoBでは無駄なクリックを減らすことが大切です。向いている場面、アカウント構成、除外キーワード、計測、毎週の確認方法を解説します。",
+        "keywords": "Google広告 BtoB,リスティング広告,検索広告,除外キーワード,コンバージョン計測,広告予算,BtoBマーケティング",
+        "tags": [
+          "Google広告",
+          "検索広告",
+          "BtoBマーケティング",
+          "コンバージョン計測",
+          "広告予算"
+        ],
+        "tldr": "まず検索広告から始め、購買意図の明確な語句だけに出稿し、見積フォームと電話の計測を先に設定します。予算が少ないときは一つの製品と地域に絞りましょう。入札を頻繁に変えるより、毎週検索語句を確認して除外を増やす方が効果的です。",
+        "read": 8,
+        "sections": [
+          {
+            "h": "BtoB企業にGoogle広告は向いているか",
+            "blocks": [
+              [
+                "p",
+                "検索広告の強みは、すでに必要を感じている人に届くことです。「産業用ファイアウォール 見積」と検索する担当者は供給元を探しています。一方、まだ知られていない種類の製品では検索する人が少なく、広告の力を発揮できません。"
+              ],
+              [
+                "table",
+                [
+                  "状況",
+                  "向き不向き",
+                  "対応"
+                ],
+                [
+                  [
+                    "顧客が製品やサービスを検索する",
+                    "向いている",
+                    "検索広告から始める"
+                  ],
+                  [
+                    "単価が高く受注件数が少ない",
+                    "向くが忍耐が必要",
+                    "受注だけでなく有効な問い合わせで測る"
+                  ],
+                  [
+                    "新しい製品で検索されない",
+                    "まだ早い",
+                    "コンテンツ、展示会、SNSを先に行う"
+                  ],
+                  [
+                    "対象が少数の大口顧客だけ",
+                    "効率が低い",
+                    "ABMを検討する"
+                  ],
+                  [
+                    "サイトに見積の導線がない",
+                    "出稿は待つ",
+                    "先にページを直す"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "最後の項目は見落とされがちです。広告は入口まで連れてくるだけです。誰に向く製品か、どう見積を頼むかが分からなければ、有料の訪問者もすぐに去ります。改善方法は[BtoBサイトのコンバージョン改善](/blog/b2b-website-conversion/)をご覧ください。"
+              ]
+            ]
+          },
+          {
+            "h": "出稿前に準備すること",
+            "blocks": [
+              [
+                "p",
+                "計測なしの広告は、何を買ったか分からないまま支払うのと同じです。費用が発生する前に次の準備を終えます。"
+              ],
+              [
+                "ul",
+                [
+                  "有効な問い合わせを定義する（見積フォーム、電話、質問付きのメッセージなど）",
+                  "コンバージョン計測を設定し、自分で送信して記録を確かめる",
+                  "広告の約束と見出しが一致する専用ページを用意する",
+                  "誰がいつまでに返答するかを決める",
+                  "行動の計測について、法令に沿って告知し必要な同意を得る"
+                ]
+              ],
+              [
+                "note",
+                "ページの閲覧を成果にしない",
+                "「30秒滞在」や「2ページ閲覧」を主な成果にすると、見積を頼む人ではなく、そうした行動をする人ばかりが集まります。"
+              ]
+            ]
+          },
+          {
+            "h": "キーワードの選び方と無駄の防ぎ方",
+            "blocks": [
+              [
+                "p",
+                "BtoBで大切なのは検索数より意図です。「ファイアウォールとは」は知識を求める人、「見積」や「販売代理店」が付く人は購買に近い人です。"
+              ],
+              [
+                "table",
+                [
+                  "種類",
+                  "例",
+                  "扱い"
+                ],
+                [
+                  [
+                    "購買意図",
+                    "製品名と見積、価格、業者、代理店",
+                    "優先して出稿"
+                  ],
+                  [
+                    "課題",
+                    "ウイルス感染の対処、ネットワークが切れる",
+                    "サービスページと組み合わせ少額で試す"
+                  ],
+                  [
+                    "型番・規格",
+                    "特定の型番や認証名",
+                    "取扱品や互換品があれば出稿"
+                  ],
+                  [
+                    "知識",
+                    "とは、使い方、比較",
+                    "広告ではなく記事で対応"
+                  ],
+                  [
+                    "無関係",
+                    "求人、講座、中古、無料",
+                    "除外キーワードに追加"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "マッチタイプによって、広告が出る検索の範囲が変わります。予算が少ないうちはフレーズ一致か完全一致から始め、範囲が広がりすぎるのを防ぎましょう。詳しい選び方は[BtoBキーワード調査](/blog/b2b-keyword-research-guide/)で説明しています。"
+              ]
+            ]
+          },
+          {
+            "h": "アカウントの構成",
+            "blocks": [
+              [
+                "p",
+                "構成の目的は、検索語句、広告文、ページの内容をそろえることです。小さな会社では単純なほど管理しやすくなります。"
+              ],
+              [
+                "ol",
+                [
+                  [
+                    "主要製品ごとに1キャンペーン",
+                    "予算、地域、時間を別々に管理でき、効果も見やすくなります。"
+                  ],
+                  [
+                    "広告グループには同じ需要だけを入れる",
+                    "「見積」と「修理」を分ければ、具体的な広告文が書けます。"
+                  ],
+                  [
+                    "広告に条件を書く",
+                    "対象、提供内容、次の行動を示し、合わない人のクリックを減らします。"
+                  ],
+                  [
+                    "地域と時間を設定する",
+                    "対応できる地域に限り、電話に出られない時間の電話広告は減らします。"
+                  ],
+                  [
+                    "初期設定を確認する",
+                    "ディスプレイや検索パートナーが含まれていないか見て、不要なら外します。"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "Googleは予算の増額や対象の拡大などを自動で提案します。必ずしも自社の目標に合うとは限りません。問い合わせが増えるのか、クリックが増えるだけなのかを考えてから適用しましょう。"
+              ]
+            ]
+          },
+          {
+            "h": "予算の決め方",
+            "blocks": [
+              [
+                "p",
+                "同業の金額を気にするより、自社の数字から逆算します。有効な問い合わせ1件の価値を見積もり、支払える上限を決めます。"
+              ],
+              [
+                "p",
+                "次は説明のための仮の計算です。有効な問い合わせ5件に1件が受注し、1件の粗利が5万元だとすると、問い合わせ1件の価値は平均1万元です。その2割を顧客獲得に使うなら、1件あたりの上限は2,000元になります。実際の数字に置き換えてください。"
+              ],
+              [
+                "ul",
+                [
+                  "4〜8週間は続け、データをためてから判断する",
+                  "予算が足りなければ、薄く広げず地域か製品を絞る",
+                  "一部を新しい語句の試験に回す",
+                  "ページ制作と運用の時間も費用に含める"
+                ]
+              ],
+              [
+                "p",
+                "他の施策との配分は[BtoBマーケティング予算](/blog/b2b-marketing-budget/)を参考にしてください。"
+              ]
+            ]
+          },
+          {
+            "h": "毎週確認すること",
+            "blocks": [
+              [
+                "p",
+                "毎日入札を変えるより、週に30分の確認の方が役立ちます。変更が多すぎると、判断に必要なデータがたまりません。"
+              ],
+              [
+                "ul",
+                [
+                  "検索語句のレポートを見て、無関係な語を除外する",
+                  "費用が高く問い合わせのない語句を抑えるか停止する",
+                  "サイト更新後は特に、計測が正常か確かめる",
+                  "審査や支払いの問題で広告が止まっていないか見る",
+                  "件数だけでなく質について営業に聞く"
+                ]
+              ],
+              [
+                "p",
+                "月に一度は全体を見ます。問い合わせ1件の費用は下がったか、予算を増やすべき製品はどれか、どの問い合わせが受注したか。結果を獲得経路と結び付けて記録すれば、本当の顧客を連れてくる語句が分かります。"
+              ]
+            ]
+          },
+          {
+            "h": "自社運用か外注か",
+            "blocks": [
+              [
+                "p",
+                "製品が1〜2種類なら、学びながら自社で運用できます。構成が複雑になった、毎週確認する人がいない、わずかな無駄でも金額が大きい、という段階で外注を検討します。"
+              ],
+              [
+                "ul",
+                [
+                  "アカウントは自社で所有し、代理店に権限を与える",
+                  "要約だけでなく検索語句と実際の費用を開示してもらう",
+                  "運用手数料と広告費を分けて示してもらう",
+                  "掲載順位や受注を約束する説明は疑う",
+                  "契約終了時のアカウントとデータの引き継ぎを決めておく"
+                ]
+              ],
+              [
+                "p",
+                "広告が自社に合うか確かめたい場合は[お問い合わせ](/contact/)ください。サイトと問い合わせの流れの確認から始められます。"
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "効果が出るまでどのくらいかかりますか？",
+            "訪問はすぐに増えますが、BtoBは検討期間が長いため、有効な問い合わせを4〜8週間は見てから継続を判断しましょう。"
+          ],
+          [
+            "広告とSEOはどちらが先ですか？",
+            "早く問い合わせが必要で検索需要があるなら広告、長期的に費用を下げたいならSEOも並行します。広告の検索語句は記事のテーマ選びにも使えます。"
+          ],
+          [
+            "クリックはあるのに問い合わせがないのはなぜですか？",
+            "検索意図のずれ、広告とページの不一致、手間のかかるフォームがよくある原因です。まず検索語句を確認しましょう。"
+          ],
+          [
+            "広告を出すと自然検索の順位が上がりますか？",
+            "直接の影響はありません。Googleは広告と自然検索を別のものと説明していますが、ページの改善やキーワードの情報は両方に役立ちます。"
+          ]
+        ]
+      }
+    },
+    {
+      "slug": "brand-voice-guidelines",
+      "cat": "brand",
+      "topic": "marketing",
+      "related": [
+        "brand-identity-design-guide",
+        "brand-storytelling-b2b",
+        "b2b-content-marketing-strategy"
+      ],
+      "cover": "<path class=\"cv-card\" d=\"M80 84H124L190 46V154L124 116H80Z\"/><path class=\"cv-ln\" d=\"M100 116L112 158H132L122 116\"/><path class=\"cv-accl cv-thick\" d=\"M214 76Q232 100 214 124\"/><path class=\"cv-ln\" d=\"M240 60Q270 100 240 140M268 44Q310 100 268 156\"/>",
+      "zh": {
+        "title": "品牌語氣怎麼訂？讓官網、業務與客服說話一致的指南",
+        "short": "品牌語氣指南",
+        "desc": "同一家公司，官網很正式、社群很活潑、客服又像機器人？本文教你訂出品牌語氣、寫成一頁指南，並附改寫範例與 AI 寫作提示。",
+        "keywords": "品牌語氣,Brand Voice,Tone of Voice,品牌文案,文案規範,品牌一致性,B2B 文案",
+        "tags": [
+          "品牌語氣",
+          "文案規範",
+          "品牌一致性",
+          "B2B 文案",
+          "內容行銷"
+        ],
+        "tldr": "品牌語氣是公司說話的固定個性，語調則隨情境調整。從客戶最欣賞你的特質中選出三個，替每個特質寫下「是什麼、不是什麼」與改寫範例，濃縮成一頁，讓業務、客服、外包寫手與 AI 工具都使用同一份標準。",
+        "read": 8,
+        "sections": [
+          {
+            "h": "什麼是品牌語氣？和語調有什麼不同？",
+            "blocks": [
+              [
+                "p",
+                "遮住 Logo 之後，客戶還能認出這段文字是你寫的嗎？這就是品牌語氣要達到的效果。語氣是公司的個性，不會天天改變；語調則是個性在不同場合的表現。一位個性沉穩的顧問，在慶功宴與客訴會議上說話的方式不同，但你仍然知道是同一個人。"
+              ],
+              [
+                "table",
+                [
+                  "",
+                  "語氣",
+                  "語調"
+                ],
+                [
+                  [
+                    "意思",
+                    "長期不變的個性",
+                    "依情境調整的態度"
+                  ],
+                  [
+                    "例子",
+                    "清楚、務實、不誇大",
+                    "活動邀請較輕鬆，事故通知較嚴謹"
+                  ],
+                  [
+                    "由誰決定",
+                    "品牌負責人與經營層",
+                    "寫作者依指南判斷"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "對 B2B 公司來說，語氣特別重要，因為客戶在簽約前會讀到很多不同人寫的內容：官網、提案、報價信、合約說明與客服回覆。如果每一份聽起來都像不同的公司，信任就不容易累積。"
+              ]
+            ]
+          },
+          {
+            "h": "語氣不一致會造成什麼問題？",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "官網說「我們陪你一起解決」，客服回信卻只有「依規定無法處理」",
+                  "同一項服務在不同文件裡有三種名稱，客戶以為是三種產品",
+                  "業務承諾的語氣很滿，合約寫得很保守，客戶因此起疑",
+                  "每換一位寫手，文章風格就重來一次，修改時間越來越長",
+                  "AI 工具產出的內容千篇一律，看不出是哪家公司"
+                ]
+              ],
+              [
+                "p",
+                "這些問題通常不是因為誰寫得不好，而是沒有人把標準寫下來。大家只能憑感覺，審稿的人也只能說「感覺不太對」。"
+              ]
+            ]
+          },
+          {
+            "h": "怎麼找出自己的語氣？",
+            "blocks": [
+              [
+                "p",
+                "不要從形容詞清單裡挑喜歡的，那樣幾乎每家公司都會選「專業、創新、熱情」。先從真實的對話中尋找。"
+              ],
+              [
+                "ol",
+                [
+                  [
+                    "蒐集現有文字",
+                    "找出十到二十份：官網、提案、客戶信件、社群貼文與客服回覆。"
+                  ],
+                  [
+                    "標出好的段落",
+                    "請業務與客服選出客戶反應特別好的內容，並說明原因。"
+                  ],
+                  [
+                    "詢問客戶",
+                    "請三到五位客戶描述和你們溝通的感覺，記下他們使用的字眼。"
+                  ],
+                  [
+                    "選出三個特質",
+                    "必須是真的，而且競爭者不一定也會這樣說。"
+                  ],
+                  [
+                    "劃清界線",
+                    "為每個特質寫下容易走過頭的樣子，例如「直接，但不是冷淡」。"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "語氣要符合品牌的定位。如果還說不清楚自己和別人有什麼不同，請先完成[品牌定位策略](/blog/brand-positioning-strategy/)。"
+              ]
+            ]
+          },
+          {
+            "h": "指南要寫什麼？一頁就夠",
+            "blocks": [
+              [
+                "p",
+                "厚厚一本的指南，很少有人會打開。先做出一頁版本，讓人能在開始寫作前三十秒看完。以下是示範內容。"
+              ],
+              [
+                "table",
+                [
+                  "特質",
+                  "是什麼",
+                  "不是什麼",
+                  "寫作方式"
+                ],
+                [
+                  [
+                    "清楚",
+                    "用客戶聽得懂的話",
+                    "過度簡化或省略限制",
+                    "先講結論，縮寫第一次出現時要解釋"
+                  ],
+                  [
+                    "務實",
+                    "說明做得到什麼、需要多久",
+                    "唱衰或推託",
+                    "附上步驟、條件與時間"
+                  ],
+                  [
+                    "有同理心",
+                    "先回應對方的處境",
+                    "過度道歉或裝熟",
+                    "先確認問題，再說明解法"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "除了特質，再加上幾項固定規則，可以減少反覆討論。"
+              ],
+              [
+                "ul",
+                [
+                  "稱呼客戶用「您」或「你」，選一個並統一使用",
+                  "公司名稱、產品名稱與中英文的標準寫法",
+                  "數字、日期、標點與中英文間的空格",
+                  "不使用的字眼，例如「業界第一」、「全方位解決方案」",
+                  "什麼情況需要引用來源，或請法務確認"
+                ]
+              ]
+            ]
+          },
+          {
+            "h": "改寫範例：看得到差別，大家才學得會",
+            "blocks": [
+              [
+                "p",
+                "範例是整份指南裡最有用的部分。請用公司真正寫過的句子，放上修改前後的對照。"
+              ],
+              [
+                "table",
+                [
+                  "情境",
+                  "修改前",
+                  "修改後"
+                ],
+                [
+                  [
+                    "官網介紹",
+                    "提供全方位整合式解決方案，賦能企業數位轉型",
+                    "我們協助中小企業整理網路與資安設備，從盤點開始，分階段更新"
+                  ],
+                  [
+                    "延遲通知",
+                    "因故延後出貨，造成不便敬請見諒",
+                    "您的訂單會晚三天，改為週五出貨，原因是零件延誤。如果影響到您的時程，請直接回覆這封信"
+                  ],
+                  [
+                    "無法配合",
+                    "依公司規定無法處理",
+                    "這項變更我們沒辦法做，因為會影響保固。可行的替代方式有兩種"
+                  ],
+                  [
+                    "錯誤說明",
+                    "系統發生異常，請稍後再試",
+                    "檔案沒有上傳成功，因為超過大小限制。請壓縮後再試一次"
+                  ]
+                ]
+              ],
+              [
+                "note",
+                "越是壞消息，越要說清楚",
+                "延遲、漲價與故障的通知最能看出品牌語氣。先說發生了什麼、對客戶有什麼影響、接下來怎麼做，再表達歉意。"
+              ]
+            ]
+          },
+          {
+            "h": "怎麼讓 AI 工具寫出自己的語氣？",
+            "blocks": [
+              [
+                "p",
+                "如果只告訴 AI「用專業的語氣寫」，得到的就是人人相同的文字。把一頁指南變成提示內容，效果會好很多。"
+              ],
+              [
+                "ul",
+                [
+                  "貼上三個特質，以及「是什麼、不是什麼」",
+                  "附上兩到三段公司寫得好的真實文字，先去除客戶資訊",
+                  "列出禁用詞與標準名稱",
+                  "說明讀者是誰、讀完要採取什麼行動",
+                  "請它標出不確定的事實，不要自行補上數字或案例"
+                ]
+              ],
+              [
+                "p",
+                "產出之後仍要由人審稿，尤其是規格、價格與承諾。使用 AI 時哪些資料可以輸入，請先參考[生成式 AI 使用規範](/blog/generative-ai-usage-policy/)。"
+              ]
+            ]
+          },
+          {
+            "h": "怎麼推行，避免寫完就放著？",
+            "blocks": [
+              [
+                "p",
+                "指南能不能發揮作用，取決於它是否出現在大家工作的地方。"
+              ],
+              [
+                "ul",
+                [
+                  "把最常用的十種信件改成符合語氣的範本，放進信箱與 CRM",
+                  "新進業務、客服與外包寫手的報到資料裡，都附上這一頁",
+                  "審稿時引用指南的條目，而不是只說感覺不對",
+                  "指定一位負責人，回答疑問並維護範例",
+                  "每半年抽查十份對外文字，更新範例與禁用詞"
+                ]
+              ],
+              [
+                "p",
+                "先從客戶最常看到的三個地方改起：官網首頁、報價信與客服回覆。語氣確定後，再與[品牌識別系統](/blog/brand-identity-design-guide/)的視覺規範放在一起，成為完整的品牌手冊。需要協助整理時，歡迎[和我們聯絡](/contact/)。"
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "B2B 公司的語氣一定要很正式嗎？",
+            "不一定。清楚與可信比正式更重要。可以保持專業，同時使用簡單、直接的句子。"
+          ],
+          [
+            "不同社群平台可以用不同語氣嗎？",
+            "語氣應保持一致，語調可以調整。例如社群可以更輕鬆，但用字原則、立場與稱呼方式仍要讓人認得出是同一家公司。"
+          ],
+          [
+            "中文、英文與日文要用同一套語氣指南嗎？",
+            "特質可以共用，寫作規則則應依語言分開訂定。例如日文的敬語程度與英文的句型，都需要由熟悉當地商務溝通的人確認。"
+          ],
+          [
+            "誰應該負責品牌語氣？",
+            "由品牌或行銷負責人主導，並邀請業務與客服參與，因為他們最了解客戶真正使用的語言。"
+          ]
+        ]
+      },
+      "en": {
+        "title": "Brand Voice Guidelines: A One-Page Method",
+        "short": "Brand voice guidelines",
+        "desc": "Make your website, sales and support sound like one company. Find your voice, write a one-page guide with before-and-after examples and brief AI tools.",
+        "keywords": "brand voice,tone of voice,brand voice guidelines,B2B copywriting,brand consistency,style guide",
+        "tags": [
+          "Brand voice",
+          "Style guide",
+          "Brand consistency",
+          "B2B copywriting",
+          "Content marketing"
+        ],
+        "tldr": "Voice is your company's steady personality, while tone shifts with the situation. Choose three traits customers already value, write what each is and is not, add before-and-after examples and fit it on one page. Sales, support, freelancers and AI tools should all work from it.",
+        "read": 7,
+        "sections": [
+          {
+            "h": "What is brand voice, and how does it differ from tone?",
+            "blocks": [
+              [
+                "p",
+                "If you covered the logo, would customers still know you wrote the text? That is what voice should achieve. Voice is personality and stays steady. Tone is how that personality behaves in a given moment. A calm adviser speaks differently at a celebration and in a complaint meeting, yet is plainly the same person."
+              ],
+              [
+                "table",
+                [
+                  "",
+                  "Voice",
+                  "Tone"
+                ],
+                [
+                  [
+                    "Meaning",
+                    "Lasting personality",
+                    "Attitude adjusted to the situation"
+                  ],
+                  [
+                    "Example",
+                    "Clear, practical, never exaggerated",
+                    "Lighter in an invitation, stricter in an incident notice"
+                  ],
+                  [
+                    "Decided by",
+                    "Brand owner and leadership",
+                    "The writer, using the guide"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "This matters in B2B because buyers read text by many people before signing: website, proposal, quote, contract notes and support replies. If each sounds like a different company, trust builds slowly."
+              ]
+            ]
+          },
+          {
+            "h": "What goes wrong without consistency?",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "The website promises to work things out together, while support replies \"not possible under our rules\"",
+                  "One service has three names, so customers think there are three products",
+                  "Sales sounds certain and the contract sounds cautious, which raises doubts",
+                  "Style starts over with every new writer, and editing takes longer",
+                  "AI-written text could belong to any company"
+                ]
+              ],
+              [
+                "p",
+                "Usually nobody is writing badly. The standard was simply never written down, so writers go by feel and reviewers can only say that something seems off."
+              ]
+            ]
+          },
+          {
+            "h": "How do you find your voice?",
+            "blocks": [
+              [
+                "p",
+                "Do not pick favourites from a list of adjectives, or you will end up with professional, innovative and passionate like everyone else. Look at real communication."
+              ],
+              [
+                "ol",
+                [
+                  [
+                    "Collect existing text",
+                    "Gather ten to twenty pieces: website, proposals, customer emails, posts and support replies."
+                  ],
+                  [
+                    "Mark what works",
+                    "Ask sales and support which pieces customers responded to, and why."
+                  ],
+                  [
+                    "Ask customers",
+                    "Have three to five describe what dealing with you is like, and note their words."
+                  ],
+                  [
+                    "Choose three traits",
+                    "They must be true, and not something every competitor would say."
+                  ],
+                  [
+                    "Draw the line",
+                    "Write how each could go too far, such as \"direct, not cold\"."
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "Voice should fit your positioning. If you cannot yet say how you differ, begin with our [brand positioning guide](/blog/brand-positioning-strategy/)."
+              ]
+            ]
+          },
+          {
+            "h": "What belongs in the guide? One page is enough",
+            "blocks": [
+              [
+                "p",
+                "Few people open a thick manual. Make a page that can be read in thirty seconds before writing. Here is an example."
+              ],
+              [
+                "table",
+                [
+                  "Trait",
+                  "It is",
+                  "It is not",
+                  "How to write"
+                ],
+                [
+                  [
+                    "Clear",
+                    "Words customers use",
+                    "Oversimplified or silent about limits",
+                    "Conclusion first; explain abbreviations once"
+                  ],
+                  [
+                    "Practical",
+                    "What can be done, and by when",
+                    "Negative or evasive",
+                    "Give steps, conditions and dates"
+                  ],
+                  [
+                    "Considerate",
+                    "Responding to the reader's situation first",
+                    "Over-apologetic or falsely familiar",
+                    "Confirm the problem, then the solution"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "Add a few fixed rules to prevent repeated debates."
+              ],
+              [
+                "ul",
+                [
+                  "How you address customers",
+                  "Standard spelling of company and product names",
+                  "Numbers, dates and punctuation",
+                  "Phrases to avoid, such as \"industry-leading\" and \"total solution\"",
+                  "When to cite a source or ask legal to check"
+                ]
+              ]
+            ]
+          },
+          {
+            "h": "Before-and-after examples",
+            "blocks": [
+              [
+                "p",
+                "Examples are the most useful part. Take sentences your company has really written and show both versions."
+              ],
+              [
+                "table",
+                [
+                  "Situation",
+                  "Before",
+                  "After"
+                ],
+                [
+                  [
+                    "Website",
+                    "We provide integrated total solutions that empower digital transformation",
+                    "We help smaller companies sort out network and security equipment, starting with an inventory and updating in stages"
+                  ],
+                  [
+                    "Delay",
+                    "Shipment is delayed. We apologise for any inconvenience",
+                    "Your order will ship on Friday, three days late, because a part was delayed. If this affects your schedule, reply to this email"
+                  ],
+                  [
+                    "Saying no",
+                    "Not possible under company policy",
+                    "We cannot make this change because it would affect the warranty. There are two alternatives"
+                  ],
+                  [
+                    "Error",
+                    "A system error occurred. Try again later",
+                    "Your file did not upload because it is over the size limit. Compress it and try again"
+                  ]
+                ]
+              ],
+              [
+                "note",
+                "Bad news needs the most clarity",
+                "Delays, price rises and faults reveal a voice best. Say what happened, how it affects the customer and what comes next, then apologise."
+              ]
+            ]
+          },
+          {
+            "h": "How do you get AI tools to use your voice?",
+            "blocks": [
+              [
+                "p",
+                "Ask AI for a professional tone and you get what everybody gets. Turn the one-page guide into the prompt instead."
+              ],
+              [
+                "ul",
+                [
+                  "Paste the three traits with what each is and is not",
+                  "Add two or three good real passages, with customer details removed",
+                  "List banned phrases and standard names",
+                  "Say who the reader is and what they should do next",
+                  "Ask it to flag uncertain facts and not to invent figures or cases"
+                ]
+              ],
+              [
+                "p",
+                "A person should still review the result, above all specifications, prices and promises. See our [generative AI policy guide](/blog/generative-ai-usage-policy/) for what may be entered."
+              ]
+            ]
+          },
+          {
+            "h": "How do you make the guide stick?",
+            "blocks": [
+              [
+                "p",
+                "A guide works only if it appears where people work."
+              ],
+              [
+                "ul",
+                [
+                  "Rewrite the ten most common emails as templates in your mail tool and CRM",
+                  "Include the page in onboarding for sales, support and freelancers",
+                  "Refer to the guide when reviewing, instead of saying it feels wrong",
+                  "Name one owner to answer questions and maintain examples",
+                  "Sample ten public texts every six months and update the guide"
+                ]
+              ],
+              [
+                "p",
+                "Begin with the three places customers see most: homepage, quote email and support replies. Then combine the page with your visual rules from the [brand identity guide](/blog/brand-identity-design-guide/). If you would like help, [contact us](/contact/)."
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "Must a B2B voice be formal?",
+            "No. Clear and credible matter more than formal. You can be professional in short, direct sentences."
+          ],
+          [
+            "Can we sound different on each social platform?",
+            "Keep the voice and adjust the tone. Social posts can be lighter, but wording principles and viewpoint should still be recognisable."
+          ],
+          [
+            "Do we need separate guides for each language?",
+            "Share the traits but write separate rules. Japanese politeness levels and English sentence style each need someone who knows local business communication."
+          ],
+          [
+            "Who should own brand voice?",
+            "The brand or marketing lead, with input from sales and support, who know the language customers really use."
+          ]
+        ]
+      },
+      "ja": {
+        "title": "ブランドボイスの作り方：サイト・営業・サポートの言葉をそろえる方法",
+        "short": "ブランドボイスガイド",
+        "desc": "サイトは堅く、SNSは軽く、サポートは事務的。そんなばらつきをなくすブランドボイスの決め方を、1ページの指針、書き換え例、AIへの指示方法とともに紹介します。",
+        "keywords": "ブランドボイス,トーン&マナー,文章ガイドライン,ブランドの一貫性,BtoB 文章,コピーライティング",
+        "tags": [
+          "ブランドボイス",
+          "文章ガイドライン",
+          "一貫性",
+          "BtoB",
+          "コンテンツ"
+        ],
+        "tldr": "ブランドボイスは変わらない個性、トーンは場面に応じた態度です。顧客が評価している特徴を3つ選び、「こうである・こうではない」と書き換え例を添えて1ページにまとめます。営業、サポート、外部ライター、AIツールが同じ基準を使えるようにしましょう。",
+        "read": 8,
+        "sections": [
+          {
+            "h": "ブランドボイスとは：トーンとの違い",
+            "blocks": [
+              [
+                "p",
+                "ロゴを隠しても自社の文章だと分かってもらえるでしょうか。それがブランドボイスの目指す状態です。ボイスは変わらない個性、トーンは場面ごとの表れ方です。落ち着いた相談役は祝いの席と苦情対応で話し方を変えますが、同じ人だと分かります。"
+              ],
+              [
+                "table",
+                [
+                  "",
+                  "ボイス",
+                  "トーン"
+                ],
+                [
+                  [
+                    "意味",
+                    "長く変わらない個性",
+                    "場面に合わせた態度"
+                  ],
+                  [
+                    "例",
+                    "明快、実務的、誇張しない",
+                    "招待状は軽やかに、障害の案内は厳密に"
+                  ],
+                  [
+                    "決める人",
+                    "ブランド責任者と経営層",
+                    "指針をもとに書き手が判断"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "BtoBでは、契約までに顧客がサイト、提案書、見積メール、契約の説明、サポートの返信など、多くの人が書いた文章を読みます。それぞれ別の会社のように聞こえると、信頼は積み上がりにくくなります。"
+              ]
+            ]
+          },
+          {
+            "h": "言葉がそろわないと何が起きるか",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "サイトでは「一緒に解決します」と言い、サポートは「規定により対応できません」とだけ返す",
+                  "同じサービスに3つの名称があり、別の製品だと思われる",
+                  "営業は断言し、契約書は慎重で、顧客が不安になる",
+                  "書き手が変わるたびに文体が変わり、修正に時間がかかる",
+                  "AIの文章が画一的で、どの会社か分からない"
+                ]
+              ],
+              [
+                "p",
+                "多くの場合、誰かの文章が悪いのではなく、基準が書かれていないだけです。書き手は感覚に頼り、確認する人も「何か違う」としか言えません。"
+              ]
+            ]
+          },
+          {
+            "h": "自社のボイスを見つける手順",
+            "blocks": [
+              [
+                "p",
+                "形容詞の一覧から好みで選ぶと、どの会社も「専門的・革新的・情熱的」になります。実際のやり取りから探しましょう。"
+              ],
+              [
+                "ol",
+                [
+                  [
+                    "今ある文章を集める",
+                    "サイト、提案書、メール、投稿、サポートの返信を10〜20点集めます。"
+                  ],
+                  [
+                    "よい部分に印を付ける",
+                    "顧客の反応がよかったものと理由を営業とサポートに聞きます。"
+                  ],
+                  [
+                    "顧客に聞く",
+                    "3〜5社に、やり取りの印象を自分の言葉で話してもらいます。"
+                  ],
+                  [
+                    "特徴を3つ選ぶ",
+                    "事実であり、競合が同じことを言いにくいものにします。"
+                  ],
+                  [
+                    "境界を決める",
+                    "「率直だが冷たくない」のように、行き過ぎた状態も書きます。"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "ボイスは位置づけと一致させます。他社との違いをまだ説明できなければ、[ポジショニング戦略](/blog/brand-positioning-strategy/)から始めてください。"
+              ]
+            ]
+          },
+          {
+            "h": "指針の内容：1ページで十分",
+            "blocks": [
+              [
+                "p",
+                "分厚い冊子は開かれません。書く前に30秒で読める1ページを作ります。次はその例です。"
+              ],
+              [
+                "table",
+                [
+                  "特徴",
+                  "こうである",
+                  "こうではない",
+                  "書き方"
+                ],
+                [
+                  [
+                    "明快",
+                    "顧客に通じる言葉",
+                    "単純化しすぎる、制限を省く",
+                    "結論を先に書き、略語は初出で説明する"
+                  ],
+                  [
+                    "実務的",
+                    "できることと期間を示す",
+                    "否定的、逃げ腰",
+                    "手順、条件、日程を添える"
+                  ],
+                  [
+                    "思いやり",
+                    "相手の状況にまず応える",
+                    "謝りすぎ、なれなれしい",
+                    "問題を確認してから解決策を示す"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "さらに固定のルールを加えると、同じ議論を繰り返さずに済みます。"
+              ],
+              [
+                "ul",
+                [
+                  "顧客の呼び方と敬語の程度",
+                  "社名と製品名の正式な表記",
+                  "数字、日付、句読点、英数字の扱い",
+                  "使わない言葉（「業界No.1」「トータルソリューション」など）",
+                  "出典の記載や法務の確認が必要な場合"
+                ]
+              ]
+            ]
+          },
+          {
+            "h": "書き換え例",
+            "blocks": [
+              [
+                "p",
+                "最も役立つのは具体例です。実際に使った文を取り上げ、修正前後を並べましょう。"
+              ],
+              [
+                "table",
+                [
+                  "場面",
+                  "修正前",
+                  "修正後"
+                ],
+                [
+                  [
+                    "会社紹介",
+                    "総合的なソリューションで企業のDXを強力に支援します",
+                    "中小企業のネットワークとセキュリティ機器を、現状の確認から段階的に見直します"
+                  ],
+                  [
+                    "遅延の連絡",
+                    "出荷が遅れます。ご迷惑をおかけし申し訳ございません",
+                    "部品の遅れにより、出荷が3日延びて金曜日になります。日程に影響する場合は、このメールにご返信ください"
+                  ],
+                  [
+                    "お断り",
+                    "規定により対応できません",
+                    "保証に影響するため、この変更は承れません。代わりに2つの方法があります"
+                  ],
+                  [
+                    "エラー",
+                    "システムエラーが発生しました",
+                    "ファイルが容量の上限を超えたため送信できませんでした。圧縮してもう一度お試しください"
+                  ]
+                ]
+              ],
+              [
+                "note",
+                "悪い知らせほど明確に",
+                "遅延、値上げ、故障の案内にはボイスが最もよく表れます。何が起き、どんな影響があり、次にどうするかを伝えてからお詫びします。"
+              ]
+            ]
+          },
+          {
+            "h": "AIツールに自社らしく書かせる方法",
+            "blocks": [
+              [
+                "p",
+                "「専門的な文体で」と頼むだけでは、誰でも同じ文章になります。1ページの指針を指示文に使いましょう。"
+              ],
+              [
+                "ul",
+                [
+                  "3つの特徴と「こうである・こうではない」を入れる",
+                  "顧客情報を除いた、よい文章の実例を2〜3点添える",
+                  "禁止語と正式名称を示す",
+                  "読者は誰で、読んだ後に何をしてほしいかを書く",
+                  "不確かな事実には印を付け、数値や事例を作らないよう指示する"
+                ]
+              ],
+              [
+                "p",
+                "仕様、価格、約束は必ず人が確認します。入力してよい情報は[生成AI利用ルール](/blog/generative-ai-usage-policy/)を参考にしてください。"
+              ]
+            ]
+          },
+          {
+            "h": "作っただけで終わらせないために",
+            "blocks": [
+              [
+                "p",
+                "指針は、仕事をする場所にあってこそ使われます。"
+              ],
+              [
+                "ul",
+                [
+                  "よく使うメール10種類を書き直し、メールソフトやCRMのひな形にする",
+                  "営業、サポート、外部ライターの受け入れ資料に加える",
+                  "確認の際は感覚ではなく指針の項目を示す",
+                  "質問への回答と例の更新を担う責任者を決める",
+                  "半年ごとに社外向けの文章を10点確認し、指針を直す"
+                ]
+              ],
+              [
+                "p",
+                "まずトップページ、見積メール、サポートの返信の3か所から始めましょう。その後、[ブランドアイデンティティ](/blog/brand-identity-design-guide/)の視覚ルールと合わせれば、一つの手引きになります。整理のお手伝いは[お問い合わせ](/contact/)から承ります。"
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "BtoBの文章は堅くなければいけませんか？",
+            "必ずしもそうではありません。堅さより明快さと信頼性が大切です。簡潔で率直な文でも専門性は伝わります。"
+          ],
+          [
+            "SNSごとに変えてもよいですか？",
+            "ボイスは同じにし、トーンだけ調整します。気軽な表現でも、言葉選びの方針と立場はそろえましょう。"
+          ],
+          [
+            "言語ごとに別の指針が必要ですか？",
+            "特徴は共通にし、書き方の規則は言語別に作ります。日本語の敬語や英語の文体は、現地の商習慣を知る人に確認してもらいましょう。"
+          ],
+          [
+            "誰が責任を持つべきですか？",
+            "ブランドまたはマーケティングの責任者が主導し、顧客の言葉をよく知る営業とサポートにも参加してもらいます。"
+          ]
+        ]
+      }
+    }
+  ]
+}
