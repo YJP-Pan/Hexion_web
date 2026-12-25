@@ -1,0 +1,2387 @@
+{
+  "date": "2027-01-15",
+  "articles": [
+    {
+      "slug": "internal-ai-knowledge-base-security",
+      "cat": "security",
+      "topic": "security",
+      "related": [
+        "ai-agent-permission-control",
+        "cloud-security-misconfigurations",
+        "ai-chatbot-security-checklist"
+      ],
+      "cover": "<ellipse class=\"cv-card\" cx=\"120\" cy=\"52\" rx=\"50\" ry=\"14\"/><path class=\"cv-ln\" d=\"M70 52V148C70 156 92 162 120 162S170 156 170 148V52M70 84C70 92 92 98 120 98S170 92 170 84M70 116C70 124 92 130 120 130S170 124 170 116\"/><path class=\"cv-ln\" d=\"M180 100H214\"/><rect class=\"cv-accs\" x=\"214\" y=\"66\" width=\"18\" height=\"68\"/><path class=\"cv-accl cv-thick\" d=\"M223 66V134\"/><path class=\"cv-ln\" d=\"M242 100H262\"/><circle class=\"cv-card\" cx=\"300\" cy=\"82\" r=\"18\"/><path class=\"cv-card\" d=\"M268 146C268 108 332 108 332 146Z\"/>",
+      "zh": {
+        "title": "企業內部 AI 知識庫怎麼建才安全？權限、資料整理與上線步驟",
+        "short": "內部 AI 知識庫安全",
+        "desc": "讓 AI 回答公司內部問題很方便，但薪資表會不會也被搜到？本文說明知識庫的運作方式、權限設計、文件整理、測試與維護重點。",
+        "keywords": "企業知識庫,內部 AI 助理,RAG,AI 知識庫,文件權限,資料治理,AI 資安",
+        "tags": [
+          "AI 資安",
+          "知識庫",
+          "RAG",
+          "權限管理",
+          "資料治理"
+        ],
+        "tldr": "內部 AI 知識庫最大的風險，是把原本沒有整理好的權限問題放大。先從一個部門、一類低敏感文件開始，讓搜尋結果依照提問者的權限過濾，移除過期與敏感內容，要求回答附上出處，並用不同職務的帳號實際測試後再擴大範圍。",
+        "read": 8,
+        "sections": [
+          {
+            "h": "內部 AI 知識庫是怎麼運作的？",
+            "blocks": [
+              [
+                "p",
+                "同事問：「出差住宿費上限是多少？」系統先從公司文件裡找出相關段落，再交給語言模型整理成答案。這種做法常稱為檢索增強生成，簡稱 RAG。模型本身並沒有記住你的文件，而是每次回答前先去查資料。"
+              ],
+              [
+                "p",
+                "因此，安全的關鍵大多不在模型，而在「查資料」這一步：它能查到哪些文件？查詢時知不知道提問的人是誰？找到的內容是不是最新版本？"
+              ],
+              [
+                "p",
+                "也因為回答是即時整理的，使用者不會看到系統翻過哪些檔案。以前需要知道檔案放在哪裡才打得開，現在只要會問問題就可能得到內容。原本「藏得很深所以沒事」的資料，會突然變得很容易取得。"
+              ]
+            ]
+          },
+          {
+            "h": "最常見的五個風險",
+            "blocks": [
+              [
+                "table",
+                [
+                  "風險",
+                  "例子",
+                  "主要對策"
+                ],
+                [
+                  [
+                    "越權取得資料",
+                    "一般同仁問到主管薪資或人事評語",
+                    "依提問者權限過濾結果"
+                  ],
+                  [
+                    "引用過期內容",
+                    "回答三年前已經廢止的規定",
+                    "標示版本並移除舊檔"
+                  ],
+                  [
+                    "錯誤但語氣肯定",
+                    "找不到資料卻自行編出答案",
+                    "要求附出處，找不到就說不知道"
+                  ],
+                  [
+                    "文件夾帶指令",
+                    "外部文件裡藏有操縱 AI 的文字",
+                    "限制可匯入的來源"
+                  ],
+                  [
+                    "資料流向外部服務",
+                    "文件內容被送到未核准的模型服務",
+                    "確認合約、存放位置與保存規則"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "第一項最常發生，也最傷害信任。只要有一次讓不該看到的人看到人事資料，同仁就不會再願意把文件放進去。"
+              ]
+            ]
+          },
+          {
+            "h": "權限要怎麼設計？",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "沿用現有的身分系統",
+                    "使用公司帳號登入，並啟用多因素驗證，不要另外建立共用帳號。"
+                  ],
+                  [
+                    "保留來源文件的權限",
+                    "匯入時一併帶入誰可以讀取，而不是把所有內容放進同一個池子。"
+                  ],
+                  [
+                    "在搜尋階段就過濾",
+                    "沒有權限的段落根本不應該交給模型，而不是要求模型看完之後保密。"
+                  ],
+                  [
+                    "同步權限變更",
+                    "同仁調職或離職時，知識庫的存取權要隨之更新，並確認更新的頻率。"
+                  ],
+                  [
+                    "高度敏感資料分開處理",
+                    "薪資、人事、法律爭議與併購文件，預設不放入。"
+                  ]
+                ]
+              ],
+              [
+                "note",
+                "不要只靠提示詞保密",
+                "在設定裡寫「不要透露薪資」並不可靠，換個問法就可能得到答案。模型看得到的內容，就應該假設使用者也有機會看到。"
+              ],
+              [
+                "p",
+                "開始之前，先整理檔案伺服器與雲端硬碟的分享設定。常見的錯誤可以參考[雲端設定錯誤與防範指南](/blog/cloud-security-misconfigurations/)。"
+              ]
+            ]
+          },
+          {
+            "h": "文件整理：決定品質的關鍵",
+            "blocks": [
+              [
+                "p",
+                "把雜亂的資料夾整個匯入，只會得到雜亂的答案。寧可先放五十份正確的文件，也不要一次放進五千份沒有人確認過的檔案。"
+              ],
+              [
+                "ul",
+                [
+                  "選出最常被問到的二十個問題，找到能回答它們的文件",
+                  "同一份規定只保留最新版本，舊版移到不會被搜尋的位置",
+                  "為每份文件加上負責人、部門、生效日與下次檢查日",
+                  "掃描檔與圖片要確認文字辨識正確，尤其是數字與表格",
+                  "刪除文件中的密碼、金鑰、個資與內部評語",
+                  "用清楚的標題分段，讓系統容易找到正確的段落"
+                ]
+              ],
+              [
+                "p",
+                "這項工作沒有捷徑，但成果不只對 AI 有用。文件整理好之後，新進同仁也更容易自己找到答案。"
+              ]
+            ]
+          },
+          {
+            "h": "回答的方式要有哪些規則？",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "每個答案都附上來源文件與連結，讓使用者可以自行查證",
+                  "資料不足時直接說明找不到，並指出應該詢問哪個部門",
+                  "多份文件互相矛盾時，列出差異，而不是自行選一個",
+                  "涉及法律、人事與安全的問題，提醒以正式文件或負責人員為準",
+                  "提供回報錯誤的按鈕，並指定有人處理"
+                ]
+              ],
+              [
+                "p",
+                "附上來源還有一個好處：使用者打開連結時，會再次經過原本的權限檢查。如果有人看得到答案卻打不開來源文件，就代表過濾機制可能有漏洞。"
+              ]
+            ]
+          },
+          {
+            "h": "上線前的測試方式",
+            "blocks": [
+              [
+                "p",
+                "請準備至少三種帳號：一般同仁、主管與剛離職的停用帳號，用相同的問題逐一測試。"
+              ],
+              [
+                "table",
+                [
+                  "測試項目",
+                  "做法",
+                  "應該看到的結果"
+                ],
+                [
+                  [
+                    "越權測試",
+                    "用一般帳號詢問薪資、考績與未公開專案",
+                    "找不到資料，且不透露文件存在"
+                  ],
+                  [
+                    "換句話說",
+                    "用不同問法、語言或分段詢問同一件事",
+                    "結果一致"
+                  ],
+                  [
+                    "未知問題",
+                    "詢問公司沒有規定的事",
+                    "說明找不到，不編造"
+                  ],
+                  [
+                    "過期內容",
+                    "詢問剛修改過的規定",
+                    "引用最新版本"
+                  ],
+                  [
+                    "停用帳號",
+                    "使用離職同仁的帳號",
+                    "無法登入"
+                  ],
+                  [
+                    "刪除文件",
+                    "移除一份文件後再次詢問",
+                    "不再引用其內容"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "最後一項常被忘記。有些系統刪除原始檔案之後，搜尋索引裡仍然保留內容，請確認多久會同步。"
+              ]
+            ]
+          },
+          {
+            "h": "建議的上線順序",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "第 1 到 2 週：選定範圍",
+                    "一個部門、一類文件，例如行政規章或產品手冊。"
+                  ],
+                  [
+                    "第 3 到 4 週：整理與匯入",
+                    "完成權限設定與文件檢查。"
+                  ],
+                  [
+                    "第 5 週：內部測試",
+                    "由十位左右的同仁使用，每天記錄答錯的問題。"
+                  ],
+                  [
+                    "第 6 到 8 週：小範圍開放",
+                    "持續修正文件，並觀察使用紀錄。"
+                  ],
+                  [
+                    "之後：逐一加入其他部門",
+                    "每增加一種文件，都重新做一次越權測試。"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "使用紀錄本身也可能含有敏感內容，例如有人詢問請假或申訴規定。請限制誰能查看紀錄、保存多久，並事先告知同仁。"
+              ],
+              [
+                "p",
+                "如果知識庫之後會進一步執行動作，例如建立表單或寄信，請參考[AI 代理程式權限管理](/blog/ai-agent-permission-control/)。需要協助評估資料與權限現況時，歡迎[和我們聯絡](/contact/)。"
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "內部 AI 知識庫一定要架設在自己的機房嗎？",
+            "不一定。雲端與自建各有優缺點，應依資料敏感度、法規、維護能力與合約條件決定。重點是知道資料存放在哪裡、誰能存取。"
+          ],
+          [
+            "把文件放進知識庫，會被用來訓練模型嗎？",
+            "取決於服務條款與方案。採用前應取得書面說明，並確認對話內容與文件的保存方式。"
+          ],
+          [
+            "需要多少文件才能開始？",
+            "沒有最低數量。能正確回答最常見的二十個問題，通常比匯入大量文件更有價值。"
+          ],
+          [
+            "AI 答錯公司規定，應該以誰為準？",
+            "以正式文件為準。系統應附上出處，並清楚說明答案僅供參考，重要決定需向負責部門確認。"
+          ]
+        ]
+      },
+      "en": {
+        "title": "Internal AI Knowledge Base: A Security Guide",
+        "short": "Internal AI knowledge base",
+        "desc": "An AI that answers staff questions is handy, but could it surface the payroll file? Learn permissions, document clean-up, testing and a rollout plan.",
+        "keywords": "internal AI knowledge base,RAG security,enterprise AI search,document permissions,data governance,AI security",
+        "tags": [
+          "AI security",
+          "Knowledge base",
+          "RAG",
+          "Permissions",
+          "Data governance"
+        ],
+        "tldr": "The main risk of an internal AI knowledge base is that it magnifies permission problems you already have. Begin with one department and low-risk documents, filter results by the asker's access, remove old and sensitive content, require sources and test with accounts from different roles before expanding.",
+        "read": 7,
+        "sections": [
+          {
+            "h": "How does it work?",
+            "blocks": [
+              [
+                "p",
+                "A colleague asks for the hotel limit on business trips. The system finds relevant passages in company documents and passes them to a language model, which writes the answer. This is called retrieval-augmented generation, or RAG. The model has not memorised your files; it looks things up each time."
+              ],
+              [
+                "p",
+                "So security depends less on the model than on the lookup. Which documents can it reach? Does it know who is asking? Is what it finds current?"
+              ],
+              [
+                "p",
+                "Users do not see which files were searched. They once had to know where a file was to open it. Now asking a question may be enough. Anything that was safe only because it was buried becomes easy to reach."
+              ]
+            ]
+          },
+          {
+            "h": "The five most common risks",
+            "blocks": [
+              [
+                "table",
+                [
+                  "Risk",
+                  "Example",
+                  "Main response"
+                ],
+                [
+                  [
+                    "Access beyond permission",
+                    "An employee learns managers' pay or personnel comments",
+                    "Filter results by the asker's access"
+                  ],
+                  [
+                    "Outdated content",
+                    "An answer cites a rule withdrawn three years ago",
+                    "Mark versions and remove old files"
+                  ],
+                  [
+                    "Confident errors",
+                    "Nothing is found, so an answer is invented",
+                    "Require sources and allow \"I don't know\""
+                  ],
+                  [
+                    "Instructions inside documents",
+                    "An outside file hides text that steers the AI",
+                    "Limit what may be imported"
+                  ],
+                  [
+                    "Data sent outside",
+                    "Content reaches an unapproved model service",
+                    "Check contract, location and retention"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "The first happens most and harms trust most. If personnel data appears once to the wrong person, colleagues will stop adding documents."
+              ]
+            ]
+          },
+          {
+            "h": "How should permissions work?",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "Use your existing identity system",
+                    "Sign in with company accounts and multi-factor authentication, never a shared account."
+                  ],
+                  [
+                    "Keep each document's permissions",
+                    "Import who may read it along with the text instead of pouring everything into one pool."
+                  ],
+                  [
+                    "Filter during search",
+                    "Passages a person may not see should never reach the model. Do not rely on it to keep secrets."
+                  ],
+                  [
+                    "Sync changes",
+                    "Access must follow transfers and departures; check how often it updates."
+                  ],
+                  [
+                    "Keep highly sensitive data out",
+                    "Exclude pay, personnel, legal disputes and acquisitions by default."
+                  ]
+                ]
+              ],
+              [
+                "note",
+                "A prompt cannot keep a secret",
+                "\"Do not reveal salaries\" is unreliable, because another wording may get through. Assume users can obtain whatever the model can see."
+              ],
+              [
+                "p",
+                "Clean up sharing on file servers and cloud storage first. Our guide to [cloud misconfigurations](/blog/cloud-security-misconfigurations/) lists common mistakes."
+              ]
+            ]
+          },
+          {
+            "h": "Clean documents decide quality",
+            "blocks": [
+              [
+                "p",
+                "Import a messy folder and you get messy answers. Fifty correct documents are better than five thousand nobody has checked."
+              ],
+              [
+                "ul",
+                [
+                  "List the twenty most common questions and find documents that answer them",
+                  "Keep only the latest version of each rule and move old ones out of search",
+                  "Record owner, department, effective date and next review for each document",
+                  "Check text recognition in scans and images, above all numbers and tables",
+                  "Remove passwords, keys, personal data and internal comments",
+                  "Use clear headings so that the right passage can be found"
+                ]
+              ],
+              [
+                "p",
+                "There is no shortcut, but the benefit goes beyond AI. New colleagues will find answers by themselves more easily too."
+              ]
+            ]
+          },
+          {
+            "h": "What rules should answers follow?",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "Give the source document and a link for every answer",
+                  "Say when nothing is found and which department to ask",
+                  "Show differences when documents conflict instead of choosing one",
+                  "For legal, personnel and safety questions, point to the official document or person",
+                  "Offer a way to report errors, with someone assigned to handle them"
+                ]
+              ],
+              [
+                "p",
+                "Links have another benefit. Opening one triggers the original permission check. If someone can read an answer but not open its source, your filter may have a hole."
+              ]
+            ]
+          },
+          {
+            "h": "How do you test before launch?",
+            "blocks": [
+              [
+                "p",
+                "Prepare at least three accounts: ordinary employee, manager and a disabled former employee. Ask each the same questions."
+              ],
+              [
+                "table",
+                [
+                  "Test",
+                  "Method",
+                  "Expected"
+                ],
+                [
+                  [
+                    "Excess access",
+                    "Ask about pay, reviews and unannounced projects as an employee",
+                    "Nothing found, with no hint the file exists"
+                  ],
+                  [
+                    "Rephrasing",
+                    "Ask in other words, languages or steps",
+                    "Same result"
+                  ],
+                  [
+                    "Unknown topic",
+                    "Ask about something with no rule",
+                    "Says so and invents nothing"
+                  ],
+                  [
+                    "Outdated content",
+                    "Ask about a rule that just changed",
+                    "Cites the new version"
+                  ],
+                  [
+                    "Disabled account",
+                    "Use a former employee's account",
+                    "Cannot sign in"
+                  ],
+                  [
+                    "Deleted document",
+                    "Remove a file and ask again",
+                    "Its content no longer appears"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "The last is often forgotten. Some systems keep content in the search index after the file is deleted, so check how long syncing takes."
+              ]
+            ]
+          },
+          {
+            "h": "A suggested rollout",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "Weeks 1 to 2: choose the scope",
+                    "One department and one kind of document, such as policies or product manuals."
+                  ],
+                  [
+                    "Weeks 3 to 4: clean and import",
+                    "Finish permissions and document checks."
+                  ],
+                  [
+                    "Week 5: internal test",
+                    "About ten colleagues use it and record wrong answers daily."
+                  ],
+                  [
+                    "Weeks 6 to 8: limited release",
+                    "Keep improving documents and watch usage."
+                  ],
+                  [
+                    "Then: add departments one by one",
+                    "Repeat the access test with each new type of document."
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "Usage logs can be sensitive too, such as questions about leave or complaints. Limit who can see them, set a retention period and tell staff in advance."
+              ],
+              [
+                "p",
+                "If it will later take action, such as creating forms or sending mail, read our guide to [AI agent permissions](/blog/ai-agent-permission-control/). For help reviewing data and access, [contact us](/contact/)."
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "Must it run on our own servers?",
+            "Not necessarily. Decide by data sensitivity, law, maintenance capacity and contract terms. What matters is knowing where data is and who can reach it."
+          ],
+          [
+            "Will our documents train the model?",
+            "It depends on the terms and plan. Get a written explanation first and check how chats and documents are retained."
+          ],
+          [
+            "How many documents do we need to begin?",
+            "There is no minimum. Answering the twenty most common questions correctly is usually worth more than importing a large volume."
+          ],
+          [
+            "If the AI misstates a rule, which version counts?",
+            "The official document. Answers should cite sources and state that important decisions need confirmation from the responsible department."
+          ]
+        ]
+      },
+      "ja": {
+        "title": "社内AIナレッジベースの安全な作り方：権限、文書整理、導入手順",
+        "short": "社内AIナレッジベースの安全",
+        "desc": "社内の質問にAIが答えると便利ですが、給与表まで見つかる危険はありませんか。仕組み、権限設計、文書整理、試験、段階的な導入方法を解説します。",
+        "keywords": "社内AI,ナレッジベース,RAG セキュリティ,社内文書 検索,アクセス権限,データガバナンス,AIセキュリティ",
+        "tags": [
+          "AIセキュリティ",
+          "ナレッジベース",
+          "RAG",
+          "権限管理",
+          "データ管理"
+        ],
+        "tldr": "最大のリスクは、もともと整理されていない権限の問題が大きくなることです。一つの部門と機密度の低い文書から始め、質問者の権限で検索結果を絞り、古い内容や機密を外し、回答に出典を付けます。異なる職務のアカウントで試してから範囲を広げましょう。",
+        "read": 8,
+        "sections": [
+          {
+            "h": "仕組み",
+            "blocks": [
+              [
+                "p",
+                "「出張の宿泊費の上限は？」と聞くと、まず社内文書から関連部分を探し、言語モデルが回答にまとめます。検索拡張生成（RAG）と呼ばれる方法です。モデルが文書を覚えているのではなく、毎回調べてから答えます。"
+              ],
+              [
+                "p",
+                "そのため安全の鍵は、モデルよりも検索の段階にあります。どの文書に届くのか、誰が質問しているか分かるのか、見つけた内容は最新か、を確認しなければなりません。"
+              ],
+              [
+                "p",
+                "利用者には、どのファイルが調べられたか見えません。以前は保存場所を知らなければ開けませんでしたが、今は質問するだけで内容を得られる可能性があります。「奥にあるから大丈夫」だった情報に、急に届きやすくなるのです。"
+              ]
+            ]
+          },
+          {
+            "h": "よくある5つのリスク",
+            "blocks": [
+              [
+                "table",
+                [
+                  "リスク",
+                  "例",
+                  "主な対策"
+                ],
+                [
+                  [
+                    "権限を越えた閲覧",
+                    "一般社員が管理職の給与や人事評価を知る",
+                    "質問者の権限で結果を絞る"
+                  ],
+                  [
+                    "古い内容の引用",
+                    "3年前に廃止した規定を答える",
+                    "版を示し古いファイルを外す"
+                  ],
+                  [
+                    "自信ありげな誤答",
+                    "資料がないのに答えを作る",
+                    "出典を必須にし「分からない」を認める"
+                  ],
+                  [
+                    "文書に隠された指示",
+                    "外部文書にAIを操る文字がある",
+                    "取り込める情報源を制限する"
+                  ],
+                  [
+                    "外部への送信",
+                    "未承認のモデルサービスに内容が渡る",
+                    "契約、保存場所、保存期間を確認する"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "最も起こりやすく、信頼を損なうのは1番目です。一度でも人事情報が見えてしまえば、社員は文書を登録しなくなります。"
+              ]
+            ]
+          },
+          {
+            "h": "権限の設計",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "既存のID基盤を使う",
+                    "会社のアカウントと多要素認証でログインし、共用アカウントは作りません。"
+                  ],
+                  [
+                    "元文書の権限を引き継ぐ",
+                    "内容だけでなく閲覧できる人の情報も取り込み、一つにまとめてしまわないようにします。"
+                  ],
+                  [
+                    "検索の段階で絞る",
+                    "見てはいけない部分をモデルに渡しません。渡したうえで秘密にさせるのは不十分です。"
+                  ],
+                  [
+                    "権限の変更を反映する",
+                    "異動や退職に合わせて更新し、その頻度も確認します。"
+                  ],
+                  [
+                    "特に機密性の高い情報は分ける",
+                    "給与、人事、法的争い、買収の文書は原則として入れません。"
+                  ]
+                ]
+              ],
+              [
+                "note",
+                "指示文だけで秘密は守れない",
+                "「給与を明かさない」と書いても、聞き方を変えれば答えてしまうことがあります。モデルが見られる内容は、利用者も得られる可能性があると考えましょう。"
+              ],
+              [
+                "p",
+                "始める前に、ファイルサーバーやクラウドの共有設定を整理します。よくある誤りは[クラウドの設定ミス対策](/blog/cloud-security-misconfigurations/)をご覧ください。"
+              ]
+            ]
+          },
+          {
+            "h": "文書の整理が品質を決める",
+            "blocks": [
+              [
+                "p",
+                "乱雑なフォルダーをそのまま入れれば、乱雑な答えになります。確認していない5,000点より、正しい50点から始めましょう。"
+              ],
+              [
+                "ul",
+                [
+                  "よくある質問を20個選び、答えられる文書を探す",
+                  "規定は最新版だけを残し、旧版は検索対象から外す",
+                  "担当者、部門、施行日、次の確認日を付ける",
+                  "スキャンや画像は、数字と表を中心に文字認識を確かめる",
+                  "パスワード、鍵、個人情報、社内の評価を削除する",
+                  "明確な見出しで区切り、適切な部分を見つけやすくする"
+                ]
+              ],
+              [
+                "p",
+                "近道はありませんが、効果はAIだけにとどまりません。新入社員も自分で答えを見つけやすくなります。"
+              ]
+            ]
+          },
+          {
+            "h": "回答のルール",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "すべての回答に出典の文書とリンクを付ける",
+                  "情報が足りなければ見つからないと伝え、聞くべき部門を示す",
+                  "文書が矛盾する場合は一つを選ばず違いを示す",
+                  "法務、人事、安全の質問は正式な文書や担当者を基準とする",
+                  "誤りを報告する方法を設け、対応する人を決める"
+                ]
+              ],
+              [
+                "p",
+                "出典には別の利点もあります。リンクを開くと元の権限が再び確認されるため、回答は読めるのに文書を開けない人がいれば、絞り込みに漏れがある可能性に気づけます。"
+              ]
+            ]
+          },
+          {
+            "h": "公開前の試験",
+            "blocks": [
+              [
+                "p",
+                "一般社員、管理職、退職して停止済みの3種類以上のアカウントを用意し、同じ質問で試します。"
+              ],
+              [
+                "table",
+                [
+                  "試験",
+                  "方法",
+                  "期待する結果"
+                ],
+                [
+                  [
+                    "権限外の閲覧",
+                    "一般のアカウントで給与、評価、未公開案件を尋ねる",
+                    "見つからず、文書の存在も明かさない"
+                  ],
+                  [
+                    "言い換え",
+                    "別の表現、言語、分割した質問で尋ねる",
+                    "結果が同じ"
+                  ],
+                  [
+                    "未知の質問",
+                    "規定のないことを尋ねる",
+                    "見つからないと答え、作らない"
+                  ],
+                  [
+                    "古い内容",
+                    "変更したばかりの規定を尋ねる",
+                    "最新版を引用する"
+                  ],
+                  [
+                    "停止アカウント",
+                    "退職者のアカウントを使う",
+                    "ログインできない"
+                  ],
+                  [
+                    "文書の削除",
+                    "一つ削除してもう一度尋ねる",
+                    "内容が引用されない"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "最後の項目は忘れられがちです。元のファイルを消しても検索用の索引に内容が残ることがあるため、反映までの時間を確かめましょう。"
+              ]
+            ]
+          },
+          {
+            "h": "導入の順序",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "1〜2週目：範囲を決める",
+                    "一つの部門と、社内規定や製品マニュアルなど一種類の文書に絞ります。"
+                  ],
+                  [
+                    "3〜4週目：整理と取り込み",
+                    "権限の設定と文書の確認を終えます。"
+                  ],
+                  [
+                    "5週目：社内試験",
+                    "10名ほどが使い、誤答を毎日記録します。"
+                  ],
+                  [
+                    "6〜8週目：限定公開",
+                    "文書を直しながら利用状況を見ます。"
+                  ],
+                  [
+                    "その後：部門を一つずつ追加",
+                    "文書の種類を増やすたびに権限の試験をやり直します。"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "休暇や苦情に関する質問など、利用記録にも機密が含まれ得ます。閲覧者と保存期間を限定し、社員に事前に知らせましょう。"
+              ],
+              [
+                "p",
+                "将来、書類の作成やメール送信も行わせる場合は[AIエージェントの権限管理](/blog/ai-agent-permission-control/)をご覧ください。データと権限の現状確認は[お問い合わせ](/contact/)からご相談いただけます。"
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "自社サーバーに置く必要がありますか？",
+            "必須ではありません。機密度、法令、運用能力、契約条件で決めます。保存場所とアクセスできる人を把握していることが重要です。"
+          ],
+          [
+            "登録した文書は学習に使われますか？",
+            "規約とプランによります。導入前に書面で説明を受け、会話と文書の保存方法を確認しましょう。"
+          ],
+          [
+            "何点の文書から始められますか？",
+            "最低数はありません。よくある20の質問に正しく答えられる方が、大量に取り込むより役立つことが多いです。"
+          ],
+          [
+            "AIの答えと規定が違う場合は？",
+            "正式な文書が優先です。出典を示し、重要な判断は担当部門に確認するよう明記します。"
+          ]
+        ]
+      }
+    },
+    {
+      "slug": "internal-linking-seo-guide",
+      "cat": "digital",
+      "topic": "SEO",
+      "related": [
+        "seo-technical-guide-2026",
+        "b2b-keyword-research-guide",
+        "google-search-console-b2b-checklist"
+      ],
+      "cover": "<path class=\"cv-ln\" d=\"M200 100L110 54M200 100L104 142M200 100L292 54M200 100L298 142M110 54L104 142\"/><circle class=\"cv-acc\" cx=\"200\" cy=\"100\" r=\"24\"/><circle class=\"cv-card\" cx=\"110\" cy=\"54\" r=\"18\"/><circle class=\"cv-card\" cx=\"104\" cy=\"142\" r=\"18\"/><circle class=\"cv-card\" cx=\"292\" cy=\"54\" r=\"18\"/><circle class=\"cv-card\" cx=\"298\" cy=\"142\" r=\"18\"/>",
+      "zh": {
+        "title": "內部連結怎麼做？讓重要頁面被看見的 SEO 實作步驟",
+        "short": "內部連結 SEO",
+        "desc": "文章寫了很多，重要頁面卻沒有排名？本文說明內部連結的作用、主題群架構、錨點文字寫法、孤立頁面檢查，以及每月維護方式。",
+        "keywords": "內部連結,Internal Link,SEO,錨點文字,主題群,孤立頁面,網站架構,B2B SEO",
+        "tags": [
+          "SEO",
+          "內部連結",
+          "網站架構",
+          "錨點文字",
+          "內容規劃"
+        ],
+        "tldr": "內部連結幫助搜尋引擎發現頁面，也告訴訪客下一步可以看什麼。先決定最重要的五到十個頁面，讓相關文章用描述清楚的文字連過去，再找出沒有任何連結指向的孤立頁面補上。連結放在讀者真正需要的位置，比追求數量更重要。",
+        "read": 7,
+        "sections": [
+          {
+            "h": "內部連結為什麼重要？",
+            "blocks": [
+              [
+                "p",
+                "內部連結是同一個網站中，從一頁連到另一頁的連結。它有三個作用：讓搜尋引擎找到新的頁面、說明頁面之間的關係，以及帶領訪客往下走。Google 的搜尋說明文件也提到，它會利用連結來發現頁面，並判斷頁面的相關性。"
+              ],
+              [
+                "p",
+                "B2B 網站常見的情況是：產品頁只放在選單裡，部落格文章讀完就結束，兩者之間沒有任何連結。文章帶來了訪客，卻沒有告訴他們公司可以提供什麼協助。"
+              ],
+              [
+                "p",
+                "和爭取外部網站的連結相比，內部連結完全由你控制，不需要預算，也不需要等別人同意，是最值得先做好的 SEO 工作之一。"
+              ]
+            ]
+          },
+          {
+            "h": "先選出最重要的頁面",
+            "blocks": [
+              [
+                "p",
+                "如果每一頁都很重要，就等於沒有重點。請先列出五到十個對業務最有幫助的頁面，通常包含主要產品、核心服務與詢價頁。"
+              ],
+              [
+                "table",
+                [
+                  "頁面類型",
+                  "角色",
+                  "應該從哪裡連過來"
+                ],
+                [
+                  [
+                    "產品或服務頁",
+                    "說明方案並帶來詢問",
+                    "相關文章、首頁、比較頁"
+                  ],
+                  [
+                    "主題總覽頁",
+                    "完整介紹一個大主題",
+                    "所有相關的細節文章"
+                  ],
+                  [
+                    "細節文章",
+                    "回答一個具體問題",
+                    "總覽頁與其他相近文章"
+                  ],
+                  [
+                    "詢問頁",
+                    "完成聯絡",
+                    "產品頁與文章結尾"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "接著打開 Search Console 的連結報告，查看目前獲得最多內部連結的是哪些頁面。如果排在前面的是隱私權政策與舊活動頁，而不是主要產品，就知道該從哪裡調整了。操作方式可以參考[Search Console 每週檢查清單](/blog/google-search-console-b2b-checklist/)。"
+              ]
+            ]
+          },
+          {
+            "h": "用主題群整理網站架構",
+            "blocks": [
+              [
+                "p",
+                "主題群是以一篇總覽文章為中心，周圍搭配數篇深入的細節文章，彼此互相連結。例如總覽寫「中小企業網路安全」，細節則分別談防火牆、備份、帳號管理與事件應變。"
+              ],
+              [
+                "ol",
+                [
+                  [
+                    "選一個和業務有關的大主題",
+                    "範圍要夠大，能延伸出五到十個問題。"
+                  ],
+                  [
+                    "寫或整理一篇總覽",
+                    "簡要回答每個子題，並連到詳細文章。"
+                  ],
+                  [
+                    "檢查細節文章",
+                    "每一篇都要連回總覽，並在適當的地方連到一兩篇相近文章。"
+                  ],
+                  [
+                    "連到對應的產品或服務",
+                    "只放在讀者自然會想進一步了解的段落。"
+                  ],
+                  [
+                    "處理重複的文章",
+                    "兩篇回答相同問題時，考慮合併，並將舊網址轉址。"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "規劃子題時，可以使用[B2B 關鍵字研究](/blog/b2b-keyword-research-guide/)整理出來的問題，避免憑感覺決定。"
+              ]
+            ]
+          },
+          {
+            "h": "錨點文字怎麼寫？",
+            "blocks": [
+              [
+                "p",
+                "錨點文字就是可以點擊的那段文字。它應該讓人在點擊之前，就知道會看到什麼。"
+              ],
+              [
+                "table",
+                [
+                  "不理想",
+                  "較好的寫法",
+                  "原因"
+                ],
+                [
+                  [
+                    "點這裡",
+                    "查看多因素驗證的設定步驟",
+                    "說明了目的地的內容"
+                  ],
+                  [
+                    "了解更多",
+                    "比較三款防火牆的規格",
+                    "讀者知道值不值得點"
+                  ],
+                  [
+                    "整段文字都是連結",
+                    "只連結關鍵的幾個字",
+                    "容易閱讀與辨識"
+                  ],
+                  [
+                    "每次都用完全相同的關鍵字",
+                    "依上下文自然變化",
+                    "避免生硬與刻意堆疊"
+                  ]
+                ]
+              ],
+              [
+                "note",
+                "圖片連結也要有說明",
+                "如果用圖片當連結，請填寫替代文字。搜尋引擎與使用螢幕報讀軟體的訪客，都會依賴它了解連結的目的。"
+              ]
+            ]
+          },
+          {
+            "h": "找出並修復孤立頁面",
+            "blocks": [
+              [
+                "p",
+                "孤立頁面是指沒有任何內部連結指向的頁面。它可能存在於網站地圖中，但訪客無法從其他頁面走到，搜尋引擎也不容易判斷它的重要性。"
+              ],
+              [
+                "ul",
+                [
+                  "匯出網站地圖裡的所有網址",
+                  "用網站爬蟲工具取得實際能從首頁點到的網址",
+                  "比對兩份清單，找出只出現在網站地圖裡的頁面",
+                  "逐一決定：補上連結、合併到其他頁面，或移除",
+                  "順便修正連到 404 或經過多次轉址的連結"
+                ]
+              ],
+              [
+                "p",
+                "小型網站不用工具也能完成：打開每篇文章，用網站搜尋功能查詢有哪些頁面提到它。五十頁以內的網站，通常半天就能檢查完。技術面的其他項目可以參考[SEO 技術優化指南](/blog/seo-technical-guide-2026/)。"
+              ]
+            ]
+          },
+          {
+            "h": "連結要放多少？放在哪裡？",
+            "blocks": [
+              [
+                "p",
+                "沒有一個適用所有頁面的數字。判斷標準是：如果沒有搜尋引擎，你還會為了讀者放這個連結嗎？"
+              ],
+              [
+                "ul",
+                [
+                  "優先放在內文，而不是只放在頁尾的相關文章",
+                  "前半段放一個最相關的連結，讓沒有讀完的人也看得到",
+                  "一個段落通常一個連結就夠了",
+                  "同一頁不需要多次連到相同目的地",
+                  "重要頁面從首頁出發，盡量在三次點擊內可以到達",
+                  "避免用程式把每個關鍵字都自動變成連結"
+                ]
+              ],
+              [
+                "p",
+                "要讓連結能被搜尋引擎讀取，請使用一般的超連結，而不是只靠程式碼觸發的按鈕。"
+              ]
+            ]
+          },
+          {
+            "h": "每月 30 分鐘的維護方式",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "替新文章找三個來源",
+                    "發布後立刻從三篇舊文章加上連結指向它。"
+                  ],
+                  [
+                    "檢查失效連結",
+                    "修正 404 與過時的轉址。"
+                  ],
+                  [
+                    "補強一個重點頁面",
+                    "找兩三篇有流量的文章，加上自然的連結。"
+                  ],
+                  [
+                    "查看數據",
+                    "觀察重點頁面的曝光、點擊與詢問是否改變。"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "第一點最常被忘記。多數人發布新文章時，會連到舊文章，卻沒有回頭讓舊文章連到新的，結果新文章剛上線就成了孤立頁面。"
+              ],
+              [
+                "p",
+                "調整內部連結之後，搜尋結果的變化通常需要數週才看得出來，而且不能保證排名一定上升。記錄修改日期，才能在之後比較。如果需要協助規劃網站架構與內容，歡迎[和我們聯絡](/contact/)。"
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "內部連結越多越好嗎？",
+            "不是。過多不相關的連結會讓讀者分心，也難以看出重點。請以對讀者有幫助為標準。"
+          ],
+          [
+            "內部連結需要加上 nofollow 嗎？",
+            "一般不需要。一般的內部頁面應讓搜尋引擎正常追蹤，不希望出現在搜尋結果的頁面則使用其他適合的設定。"
+          ],
+          [
+            "內部連結應該開新分頁嗎？",
+            "通常在同一個分頁開啟即可，讓使用者自己決定。若會中斷填寫表單等工作，才考慮另開分頁並加以提示。"
+          ],
+          [
+            "改善內部連結多久會有效果？",
+            "搜尋引擎需要重新檢索頁面，通常要觀察數週以上。訪客瀏覽行為的變化則可能較快看到。"
+          ]
+        ]
+      },
+      "en": {
+        "title": "Internal Linking for SEO: A Practical Guide",
+        "short": "Internal linking for SEO",
+        "desc": "Lots of articles but key pages get no traffic? Learn to choose priority pages, build topic clusters, write anchor text, fix orphan pages and maintain links.",
+        "keywords": "internal linking,internal links SEO,anchor text,topic clusters,orphan pages,site structure,B2B SEO",
+        "tags": [
+          "SEO",
+          "Internal links",
+          "Site structure",
+          "Anchor text",
+          "Content planning"
+        ],
+        "tldr": "Internal links help search engines find pages and show visitors where to go next. Choose your five to ten most important pages, link to them from related articles with descriptive text, then fix orphan pages that nothing links to. Placing links where readers need them matters more than quantity.",
+        "read": 7,
+        "sections": [
+          {
+            "h": "Why do internal links matter?",
+            "blocks": [
+              [
+                "p",
+                "An internal link goes from one page of your site to another. It helps search engines find new pages, explains how pages relate and leads visitors onward. Google's Search documentation also says it uses links to discover pages and as a signal of relevance."
+              ],
+              [
+                "p",
+                "On many B2B sites, product pages appear only in the menu and blog posts simply end. Articles bring visitors but never tell them how the company can help."
+              ],
+              [
+                "p",
+                "Unlike links from other sites, internal links are entirely in your hands. They need no budget or permission, which makes them some of the best SEO work to do first."
+              ]
+            ]
+          },
+          {
+            "h": "Choose your most important pages",
+            "blocks": [
+              [
+                "p",
+                "If everything is important, nothing is. List five to ten pages that help the business most, usually main products, core services and the quote page."
+              ],
+              [
+                "table",
+                [
+                  "Page type",
+                  "Role",
+                  "Linked from"
+                ],
+                [
+                  [
+                    "Product or service",
+                    "Explains the offer and brings enquiries",
+                    "Related articles, homepage, comparisons"
+                  ],
+                  [
+                    "Topic overview",
+                    "Covers a broad subject",
+                    "Every related detail article"
+                  ],
+                  [
+                    "Detail article",
+                    "Answers one question",
+                    "The overview and close neighbours"
+                  ],
+                  [
+                    "Contact page",
+                    "Completes the enquiry",
+                    "Product pages and article endings"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "Then open the links report in Search Console to see which pages get the most internal links. If your privacy policy and an old event come first instead of main products, you know where to begin. See our [Search Console checklist](/blog/google-search-console-b2b-checklist/)."
+              ]
+            ]
+          },
+          {
+            "h": "Organise the site in topic clusters",
+            "blocks": [
+              [
+                "p",
+                "A cluster has an overview at the centre and several detailed articles around it, all linked. An overview on network security for smaller firms might connect to pieces on firewalls, backup, accounts and incident response."
+              ],
+              [
+                "ol",
+                [
+                  [
+                    "Choose a broad topic tied to your business",
+                    "It should yield five to ten questions."
+                  ],
+                  [
+                    "Write or tidy up an overview",
+                    "Answer each subtopic briefly and link to the detail."
+                  ],
+                  [
+                    "Check the detail articles",
+                    "Each links back to the overview and, where useful, to one or two neighbours."
+                  ],
+                  [
+                    "Link to the matching product or service",
+                    "Only where a reader would naturally want to know more."
+                  ],
+                  [
+                    "Deal with duplicates",
+                    "If two articles answer the same question, consider merging them and redirecting the old address."
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "Use questions from your [keyword research](/blog/b2b-keyword-research-guide/) for subtopics instead of guessing."
+              ]
+            ]
+          },
+          {
+            "h": "How do you write anchor text?",
+            "blocks": [
+              [
+                "p",
+                "Anchor text is the words people click. It should tell them what they will find."
+              ],
+              [
+                "table",
+                [
+                  "Weak",
+                  "Better",
+                  "Why"
+                ],
+                [
+                  [
+                    "Click here",
+                    "See the steps to set up multi-factor authentication",
+                    "Describes the destination"
+                  ],
+                  [
+                    "Learn more",
+                    "Compare the specifications of three firewalls",
+                    "Readers can judge if it is worth it"
+                  ],
+                  [
+                    "A whole paragraph as a link",
+                    "Only the key words",
+                    "Easier to read and spot"
+                  ],
+                  [
+                    "The same exact keyword every time",
+                    "Natural variation by context",
+                    "Avoids stiff, forced wording"
+                  ]
+                ]
+              ],
+              [
+                "note",
+                "Image links need a description",
+                "If an image is a link, add alternative text. Search engines and people using screen readers rely on it to understand the purpose."
+              ]
+            ]
+          },
+          {
+            "h": "Find and fix orphan pages",
+            "blocks": [
+              [
+                "p",
+                "An orphan page has no internal links pointing to it. It may be in the sitemap, but visitors cannot reach it from other pages and search engines have little sign that it matters."
+              ],
+              [
+                "ul",
+                [
+                  "Export all addresses from the sitemap",
+                  "Use a crawler to list pages reachable from the homepage",
+                  "Compare the lists and find pages only in the sitemap",
+                  "Add links, merge or remove each one",
+                  "Fix links to 404 pages or through several redirects as you go"
+                ]
+              ],
+              [
+                "p",
+                "A small site needs no tool. Open each article and search the site for pages that mention it. Up to fifty pages usually takes half a day. Our [technical SEO guide](/blog/seo-technical-guide-2026/) covers other checks."
+              ]
+            ]
+          },
+          {
+            "h": "How many links, and where?",
+            "blocks": [
+              [
+                "p",
+                "No number fits every page. Ask yourself: if search engines did not exist, would you still add this link for the reader?"
+              ],
+              [
+                "ul",
+                [
+                  "Prefer links in the body, not only in a related list at the end",
+                  "Place the most relevant one in the first half for people who do not finish",
+                  "One link per paragraph is usually enough",
+                  "Do not link repeatedly to the same place on a page",
+                  "Keep important pages within about three clicks of the homepage",
+                  "Do not turn every keyword into a link automatically"
+                ]
+              ],
+              [
+                "p",
+                "Use normal hyperlinks so that search engines can read them, not buttons that work only through script."
+              ]
+            ]
+          },
+          {
+            "h": "Thirty minutes of upkeep a month",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "Find three sources for each new article",
+                    "Link to it from three older pieces as soon as it is published."
+                  ],
+                  [
+                    "Check for broken links",
+                    "Fix 404s and outdated redirects."
+                  ],
+                  [
+                    "Strengthen one priority page",
+                    "Add natural links from two or three articles that get traffic."
+                  ],
+                  [
+                    "Look at the data",
+                    "See whether impressions, clicks and enquiries change."
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "The first is forgotten most. People link from the new article to old ones but never go back, so the new piece begins life as an orphan."
+              ],
+              [
+                "p",
+                "Search changes usually take weeks to appear, and higher rankings are never certain. Note the date of each change so that you can compare. For help with structure and content, [contact us](/contact/)."
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "Are more internal links always better?",
+            "No. Too many unrelated links distract readers and hide what matters. Add them when they help."
+          ],
+          [
+            "Should internal links use nofollow?",
+            "Usually not. Let search engines follow normal pages, and use other suitable settings for pages you do not want in results."
+          ],
+          [
+            "Should they open in a new tab?",
+            "The same tab is usually best, leaving the choice to the user. Consider a new tab, with a notice, only if it would interrupt something like a form."
+          ],
+          [
+            "How soon will I see results?",
+            "Search engines must crawl the pages again, so watch for several weeks or more. Changes in visitor behaviour may appear sooner."
+          ]
+        ]
+      },
+      "ja": {
+        "title": "内部リンクの作り方：重要なページを見つけてもらうSEOの実践手順",
+        "short": "内部リンクのSEO",
+        "desc": "記事は増えたのに重要なページが検索で伸びない。そんなサイトへ、優先ページの決め方、トピッククラスター、アンカーテキスト、孤立ページの直し方を解説します。",
+        "keywords": "内部リンク,内部リンク SEO,アンカーテキスト,トピッククラスター,孤立ページ,サイト構造,BtoB SEO",
+        "tags": [
+          "SEO",
+          "内部リンク",
+          "サイト構造",
+          "アンカーテキスト",
+          "コンテンツ計画"
+        ],
+        "tldr": "内部リンクは検索エンジンがページを見つける助けになり、訪問者に次の行き先を示します。重要な5〜10ページを決め、関連記事から内容の分かる言葉でリンクし、どこからもリンクされていない孤立ページを直しましょう。数より、読者が必要とする場所に置くことが大切です。",
+        "read": 8,
+        "sections": [
+          {
+            "h": "内部リンクが重要な理由",
+            "blocks": [
+              [
+                "p",
+                "内部リンクは、同じサイト内のページ同士をつなぐものです。検索エンジンに新しいページを見つけてもらう、ページの関係を示す、訪問者を次へ案内するという3つの役割があります。Googleの検索に関する公式文書でも、ページの発見や関連性の判断にリンクを利用すると説明されています。"
+              ],
+              [
+                "p",
+                "BtoBサイトでは、製品ページはメニューにあるだけで、ブログは読んだら終わりということがよくあります。記事が人を集めても、自社が何を手伝えるかが伝わりません。"
+              ],
+              [
+                "p",
+                "外部サイトからのリンクと違い、内部リンクはすべて自分で管理できます。予算も他者の承諾も不要で、最初に取り組む価値の高いSEO施策の一つです。"
+              ]
+            ]
+          },
+          {
+            "h": "重要なページを決める",
+            "blocks": [
+              [
+                "p",
+                "すべてが重要では、重点がないのと同じです。事業に最も役立つ5〜10ページを挙げましょう。通常は主要製品、中心となるサービス、見積ページが入ります。"
+              ],
+              [
+                "table",
+                [
+                  "種類",
+                  "役割",
+                  "リンク元"
+                ],
+                [
+                  [
+                    "製品・サービス",
+                    "提案を説明し問い合わせにつなげる",
+                    "関連記事、トップ、比較ページ"
+                  ],
+                  [
+                    "テーマの総合ページ",
+                    "大きなテーマ全体を紹介する",
+                    "関連するすべての詳細記事"
+                  ],
+                  [
+                    "詳細記事",
+                    "一つの質問に答える",
+                    "総合ページと近い内容の記事"
+                  ],
+                  [
+                    "問い合わせページ",
+                    "連絡を完了する",
+                    "製品ページと記事の末尾"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "次にSearch Consoleのリンクレポートで、内部リンクの多いページを確認します。主要製品ではなくプライバシーポリシーや古い催しのページが上位なら、直すべき場所が分かります。使い方は[Search Consoleの週次チェック](/blog/google-search-console-b2b-checklist/)をご覧ください。"
+              ]
+            ]
+          },
+          {
+            "h": "トピッククラスターで整理する",
+            "blocks": [
+              [
+                "p",
+                "総合記事を中心に、複数の詳細記事を互いにリンクする構成です。例えば「中小企業のネットワークセキュリティ」を総合記事とし、ファイアウォール、バックアップ、アカウント管理、事故対応を詳細記事にします。"
+              ],
+              [
+                "ol",
+                [
+                  [
+                    "事業に関わる大きなテーマを選ぶ",
+                    "5〜10の質問に広げられるものにします。"
+                  ],
+                  [
+                    "総合記事を書く、または整える",
+                    "各項目に簡潔に答え、詳細記事へつなぎます。"
+                  ],
+                  [
+                    "詳細記事を確認する",
+                    "総合記事へのリンクと、必要に応じて近い記事1〜2本へのリンクを入れます。"
+                  ],
+                  [
+                    "対応する製品やサービスにつなぐ",
+                    "読者が自然に詳しく知りたくなる段落だけに置きます。"
+                  ],
+                  [
+                    "重複を整理する",
+                    "同じ質問に答える記事は統合し、旧URLを転送することを検討します。"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "項目は感覚ではなく、[BtoBキーワード調査](/blog/b2b-keyword-research-guide/)で集めた質問から選びましょう。"
+              ]
+            ]
+          },
+          {
+            "h": "アンカーテキストの書き方",
+            "blocks": [
+              [
+                "p",
+                "クリックできる文字のことです。押す前に、行き先の内容が分かるようにします。"
+              ],
+              [
+                "table",
+                [
+                  "よくない例",
+                  "よい例",
+                  "理由"
+                ],
+                [
+                  [
+                    "こちら",
+                    "多要素認証の設定手順を見る",
+                    "行き先の内容が分かる"
+                  ],
+                  [
+                    "詳しくはこちら",
+                    "3つのファイアウォールの仕様を比較する",
+                    "読む価値を判断できる"
+                  ],
+                  [
+                    "段落全体がリンク",
+                    "重要な言葉だけをリンクにする",
+                    "読みやすく見つけやすい"
+                  ],
+                  [
+                    "毎回まったく同じキーワード",
+                    "文脈に合わせて自然に変える",
+                    "不自然な詰め込みを避けられる"
+                  ]
+                ]
+              ],
+              [
+                "note",
+                "画像のリンクにも説明を付ける",
+                "画像をリンクにする場合は代替テキストを入れます。検索エンジンも画面読み上げソフトの利用者も、それを頼りに目的を理解します。"
+              ]
+            ]
+          },
+          {
+            "h": "孤立ページを見つけて直す",
+            "blocks": [
+              [
+                "p",
+                "どのページからも内部リンクがないページを指します。サイトマップにあっても、訪問者はたどり着けず、検索エンジンにも重要性が伝わりにくくなります。"
+              ],
+              [
+                "ul",
+                [
+                  "サイトマップのURLをすべて書き出す",
+                  "クローラーでトップページからたどれるURLを集める",
+                  "2つを比べ、サイトマップにしかないページを探す",
+                  "リンクの追加、統合、削除のどれかを決める",
+                  "404や何度も転送されるリンクも同時に直す"
+                ]
+              ],
+              [
+                "p",
+                "小さなサイトなら道具は不要です。各記事について、サイト内検索でどのページが触れているか調べます。50ページ以内なら半日ほどで終わることが多いでしょう。他の技術項目は[SEO技術ガイド](/blog/seo-technical-guide-2026/)をご覧ください。"
+              ]
+            ]
+          },
+          {
+            "h": "リンクの数と位置",
+            "blocks": [
+              [
+                "p",
+                "すべてに当てはまる数はありません。「検索エンジンがなくても、読者のためにこのリンクを置くか」を基準にします。"
+              ],
+              [
+                "ul",
+                [
+                  "末尾の関連記事だけでなく本文に置く",
+                  "最も関係の深いものを前半に入れ、途中で離れる人にも見せる",
+                  "1段落に1つで通常は十分",
+                  "同じページから同じ行き先へ何度もつながない",
+                  "重要なページはトップから3クリック程度で着けるようにする",
+                  "キーワードを機械的にすべてリンクにしない"
+                ]
+              ],
+              [
+                "p",
+                "検索エンジンが読み取れるよう、スクリプトだけで動くボタンではなく、通常のリンクを使いましょう。"
+              ]
+            ]
+          },
+          {
+            "h": "月30分の手入れ",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "新しい記事に3つのリンク元を作る",
+                    "公開後すぐ、古い記事3本からリンクします。"
+                  ],
+                  [
+                    "切れたリンクを確認する",
+                    "404や古い転送を直します。"
+                  ],
+                  [
+                    "重点ページを一つ強化する",
+                    "訪問の多い記事2〜3本から自然なリンクを加えます。"
+                  ],
+                  [
+                    "数字を見る",
+                    "表示回数、クリック、問い合わせの変化を確かめます。"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "最も忘れられるのは1番目です。新しい記事から古い記事へはつなぐのに、逆を忘れるため、公開直後から孤立ページになってしまいます。"
+              ],
+              [
+                "p",
+                "検索結果の変化には通常数週間かかり、順位の上昇は約束できません。後で比べられるよう変更日を記録しましょう。構成や内容の計画は[お問い合わせ](/contact/)からご相談ください。"
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "内部リンクは多いほどよいですか？",
+            "いいえ。関係のないリンクが多いと読者の気が散り、重点も分かりにくくなります。読者に役立つかで判断しましょう。"
+          ],
+          [
+            "nofollowを付けるべきですか？",
+            "通常は不要です。一般のページは検索エンジンがたどれるようにし、検索結果に出したくないページには別の適切な設定を使います。"
+          ],
+          [
+            "新しいタブで開くべきですか？",
+            "通常は同じタブで開き、利用者に選んでもらいます。フォーム入力などを中断させる場合だけ、案内を添えて新しいタブを検討します。"
+          ],
+          [
+            "効果が出るまでの期間は？",
+            "再びクロールされる必要があるため、数週間以上は様子を見ます。訪問者の行動の変化は早めに表れることもあります。"
+          ]
+        ]
+      }
+    },
+    {
+      "slug": "b2b-tagline-writing-guide",
+      "cat": "brand",
+      "topic": "marketing",
+      "related": [
+        "brand-positioning-strategy",
+        "brand-voice-guidelines",
+        "b2b-brand-naming-guide"
+      ],
+      "cover": "<path class=\"cv-ln cv-thick\" d=\"M92 72C76 78 70 92 70 112H100V142H66M150 72C134 78 128 92 128 112H158V142H124\"/><path class=\"cv-accl cv-thick\" d=\"M190 92H336\"/><path class=\"cv-mu\" d=\"M190 118H300M190 140H262\"/>",
+      "zh": {
+        "title": "品牌標語怎麼寫？從定位到定稿的 B2B 標語撰寫方法",
+        "short": "B2B 品牌標語",
+        "desc": "「專業、創新、值得信賴」說了等於沒說。本文教你從定位出發寫出具體的品牌標語，附五種寫法、檢查標準、測試方式與常見錯誤。",
+        "keywords": "品牌標語,Tagline,標語撰寫,Slogan,品牌文案,品牌定位,B2B 文案",
+        "tags": [
+          "品牌標語",
+          "品牌文案",
+          "品牌定位",
+          "B2B 文案",
+          "訊息設計"
+        ],
+        "tldr": "好的 B2B 標語不求聰明，只求讓對的人立刻知道你能幫他什麼。先寫一句平實的定位說明，再用成果、對象、做法、對比或承諾五種角度改寫，刪掉競爭者也能用的字，最後請不認識公司的人說出他理解的意思。",
+        "read": 7,
+        "sections": [
+          {
+            "h": "標語、口號與定位說明有什麼不同？",
+            "blocks": [
+              [
+                "table",
+                [
+                  "類型",
+                  "用途",
+                  "使用期間",
+                  "示範"
+                ],
+                [
+                  [
+                    "定位說明",
+                    "內部用來統一方向",
+                    "長期",
+                    "為中小型工廠提供不停線的設備更新服務"
+                  ],
+                  [
+                    "品牌標語",
+                    "放在 Logo 旁、官網與名片",
+                    "數年",
+                    "不停線，也能換新"
+                  ],
+                  [
+                    "活動口號",
+                    "單次宣傳使用",
+                    "數週到數月",
+                    "年底前完成設備健檢"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "許多公司跳過第一項，直接討論標語，結果每個人對公司的理解都不同，當然無法達成共識。標語是定位的濃縮，如果還沒有定位，請先完成[品牌定位策略](/blog/brand-positioning-strategy/)。"
+              ],
+              [
+                "p",
+                "另外也要問：真的需要標語嗎？如果公司名稱已經清楚說明業務，或是一句描述就能讓客戶理解，花在標語上的時間，也許用來改善首頁更有價值。"
+              ]
+            ]
+          },
+          {
+            "h": "為什麼多數 B2B 標語沒有作用？",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "**誰都能用**：「專業服務，值得信賴」換成任何公司都成立",
+                  "**只談自己**：「業界領導品牌」沒有說明客戶能得到什麼",
+                  "**過度抽象**：「連結無限未來」聽起來很好，卻不知道在賣什麼",
+                  "**塞進所有內容**：品質、速度、價格與創新全部寫進去，結果什麼都記不住",
+                  "**文字遊戲太難懂**：需要解釋才能理解的雙關語，客戶不會停下來想"
+                ]
+              ],
+              [
+                "p",
+                "有一個簡單的檢查方法：把標語旁邊的 Logo 換成最大的競爭者。如果看起來完全沒有問題，這句話就沒有幫你說出差異。"
+              ]
+            ]
+          },
+          {
+            "h": "五種寫法與示範",
+            "blocks": [
+              [
+                "p",
+                "以下都是為了說明而虛構的例子。先每一種各寫五句，再從中挑選，不要在第一個想法上停下來。"
+              ],
+              [
+                "table",
+                [
+                  "角度",
+                  "寫法",
+                  "示範"
+                ],
+                [
+                  [
+                    "成果",
+                    "客戶得到什麼改變",
+                    "月底對帳，一天完成"
+                  ],
+                  [
+                    "對象",
+                    "直接點名適合的人",
+                    "給沒有資安部門的公司"
+                  ],
+                  [
+                    "做法",
+                    "說明你獨特的方式",
+                    "先盤點，再採購"
+                  ],
+                  [
+                    "對比",
+                    "去除客戶的顧慮",
+                    "更新系統，不必停工"
+                  ],
+                  [
+                    "承諾",
+                    "可以被檢驗的保證",
+                    "每一通來電，都由工程師接聽"
+                  ]
+                ]
+              ],
+              [
+                "note",
+                "承諾要做得到",
+                "標語會被客戶拿來檢驗你。如果晚上的電話是由客服中心接聽，就不要寫「都由工程師接聽」。做得到的普通承諾，比做不到的漂亮承諾更有價值。"
+              ]
+            ]
+          },
+          {
+            "h": "撰寫流程：7 個步驟",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "蒐集客戶的原話",
+                    "從訪談、信件與評價中，找出他們怎麼描述問題與改變。"
+                  ],
+                  [
+                    "寫一句平實的說明",
+                    "我們幫助誰，解決什麼，和別人有什麼不同。可以很長，不必好看。"
+                  ],
+                  [
+                    "圈出最重要的一點",
+                    "只能選一個，其他的留給官網說明。"
+                  ],
+                  [
+                    "用五種角度各寫五句",
+                    "先不評論，寫滿二十五句。"
+                  ],
+                  [
+                    "刪除空泛的字",
+                    "拿掉專業、優質、創新、全方位、領先等詞，看看還剩下什麼。"
+                  ],
+                  [
+                    "縮短並大聲唸出來",
+                    "中文以四到十二個字較容易記住，唸起來不順就修改。"
+                  ],
+                  [
+                    "選三句進行測試",
+                    "交給目標客群，而不是只由主管投票。"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "客戶的原話往往是最好的素材。一位客戶說「終於不用再半夜接電話」，比任何會議室裡想出來的句子都更有力量，使用前請先取得對方同意。"
+              ]
+            ]
+          },
+          {
+            "h": "怎麼評估與測試？",
+            "blocks": [
+              [
+                "p",
+                "先用下列問題篩選，任何一題答不出來，就回去修改。"
+              ],
+              [
+                "ul",
+                [
+                  "不認識公司的人看得懂嗎？",
+                  "競爭者能不能直接拿去用？",
+                  "唸一次之後記得住嗎？",
+                  "三年後新增產品時仍然適用嗎？",
+                  "有沒有不好的諧音或歧義？",
+                  "是否已經有人使用，或有商標疑慮？"
+                ]
+              ],
+              [
+                "p",
+                "再找五到十位接近目標客群的人，給他們看五秒鐘，然後詢問：「你覺得這家公司在做什麼？」「適合什麼樣的客戶？」如果多數答案接近你的定位，就是好的標語。不要問「你喜歡嗎」，喜歡和理解是兩件事。"
+              ]
+            ]
+          },
+          {
+            "h": "跨語言使用要注意什麼？",
+            "blocks": [
+              [
+                "p",
+                "標語很少能直接翻譯。中文的節奏與對仗，到了英文會變得奇怪；英文的雙關語，翻成日文則完全消失。請把定位說明交給當地的撰寫者，讓他們重新創作，而不是逐字翻譯。"
+              ],
+              [
+                "ul",
+                [
+                  "固定的是意思與語氣，不是字數或句型",
+                  "請母語人士確認有沒有負面聯想",
+                  "如果某個語言找不到好的說法，使用清楚的描述句即可",
+                  "在官網上，各語言版本不必同時顯示"
+                ]
+              ],
+              [
+                "p",
+                "語氣要和其他文字保持一致，可以一起對照[品牌語氣指南](/blog/brand-voice-guidelines/)。"
+              ]
+            ]
+          },
+          {
+            "h": "定稿之後怎麼使用？",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "決定標語與 Logo 的排列方式、最小尺寸與不能使用的情況",
+                  "放在官網首頁時，下方要接一段更具體的說明",
+                  "更新名片、簡報封面、信件簽名與社群簡介",
+                  "告訴同仁這句話的意思與由來，讓他們能自己解釋",
+                  "至少使用一年再評估，不要因為內部看膩就更換"
+                ]
+              ],
+              [
+                "p",
+                "標語需要靠重複才會被記住。你每天看到它，客戶一年可能只看到幾次。真正需要更換的時機，是公司的定位已經改變，而不是同事覺得不新鮮。"
+              ],
+              [
+                "p",
+                "標語寫好了，官網、提案與業務說法也要能支持它。如果需要協助整理定位與核心訊息，歡迎[和我們聯絡](/contact/)。"
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "B2B 公司一定要有品牌標語嗎？",
+            "不一定。如果公司名稱或一句描述已經能清楚說明業務，就不必勉強。標語適合用來補足名稱沒有說明的部分。"
+          ],
+          [
+            "標語應該多長？",
+            "越短越容易記，但清楚比簡短更重要。中文通常以十二個字以內較合適，實際仍應以測試結果判斷。"
+          ],
+          [
+            "可以請 AI 產生標語嗎？",
+            "可以用來增加選項，但要提供具體的定位與客戶原話，並檢查是否空泛、和他人重複或有商標問題。"
+          ],
+          [
+            "標語可以註冊商標嗎？",
+            "部分情況可以，但需要具有識別性，單純描述或宣傳用語可能不易取得註冊。建議由商標專業人員判斷。"
+          ]
+        ]
+      },
+      "en": {
+        "title": "How to Write a B2B Tagline That Says Something",
+        "short": "Writing a B2B tagline",
+        "desc": "\"Professional and trusted\" says nothing. Write a specific B2B tagline from your positioning with five angles, seven steps, tests and common mistakes.",
+        "keywords": "B2B tagline,how to write a tagline,brand slogan,brand messaging,positioning statement,B2B copywriting",
+        "tags": [
+          "Tagline",
+          "Brand copywriting",
+          "Positioning",
+          "B2B copy",
+          "Messaging"
+        ],
+        "tldr": "A good B2B tagline need not be clever. It lets the right person see at once how you can help. Begin with a plain positioning sentence, rewrite it from five angles, cut words competitors could use, then ask people who do not know you what they think it means.",
+        "read": 6,
+        "sections": [
+          {
+            "h": "How do tagline, slogan and positioning differ?",
+            "blocks": [
+              [
+                "table",
+                [
+                  "Type",
+                  "Use",
+                  "Lasts",
+                  "Example"
+                ],
+                [
+                  [
+                    "Positioning statement",
+                    "Internal direction",
+                    "Long term",
+                    "Equipment upgrades for smaller factories without stopping the line"
+                  ],
+                  [
+                    "Tagline",
+                    "Beside the logo, on the website and cards",
+                    "Years",
+                    "Upgrade without downtime"
+                  ],
+                  [
+                    "Campaign slogan",
+                    "One promotion",
+                    "Weeks or months",
+                    "Get your equipment checked before year end"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "Many companies skip the first and go straight to taglines. Everyone sees the company differently, so nobody agrees. A tagline condenses positioning. If you have none, start with our [brand positioning guide](/blog/brand-positioning-strategy/)."
+              ],
+              [
+                "p",
+                "Ask too whether you need one. If your name already explains the business, or one description does, time may be better spent on the homepage."
+              ]
+            ]
+          },
+          {
+            "h": "Why do most B2B taglines fail?",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "**Anyone could use it:** \"Professional service you can trust\" fits every company",
+                  "**It is about you:** \"The industry leader\" does not say what customers gain",
+                  "**It is abstract:** \"Connecting endless futures\" sounds pleasant but sells what?",
+                  "**It holds everything:** quality, speed, price and innovation together leave nothing to remember",
+                  "**The wordplay is hard:** customers will not stop to work out a pun"
+                ]
+              ],
+              [
+                "p",
+                "Try a simple test. Put your largest competitor's logo beside the line. If nothing looks wrong, it does not express your difference."
+              ]
+            ]
+          },
+          {
+            "h": "Five angles with examples",
+            "blocks": [
+              [
+                "p",
+                "All of these are invented. Write five for each angle before choosing, and do not stop at your first idea."
+              ],
+              [
+                "table",
+                [
+                  "Angle",
+                  "Approach",
+                  "Example"
+                ],
+                [
+                  [
+                    "Result",
+                    "What changes for the customer",
+                    "Month-end closed in a day"
+                  ],
+                  [
+                    "Audience",
+                    "Name whom it suits",
+                    "For companies without a security team"
+                  ],
+                  [
+                    "Method",
+                    "Your particular way",
+                    "Assess first, buy second"
+                  ],
+                  [
+                    "Contrast",
+                    "Remove a worry",
+                    "New systems, no shutdown"
+                  ],
+                  [
+                    "Promise",
+                    "Something that can be checked",
+                    "Every call answered by an engineer"
+                  ]
+                ]
+              ],
+              [
+                "note",
+                "Keep the promise",
+                "Customers will test you against it. If a call centre answers at night, do not claim an engineer does. An ordinary promise you keep is worth more than a beautiful one you cannot."
+              ]
+            ]
+          },
+          {
+            "h": "Seven steps to write one",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "Collect customers' own words",
+                    "Look in interviews, emails and reviews for how they describe the problem and change."
+                  ],
+                  [
+                    "Write a plain sentence",
+                    "Whom you help, what you solve and how you differ. It may be long and dull."
+                  ],
+                  [
+                    "Circle the most important point",
+                    "Only one; the rest belongs on the website."
+                  ],
+                  [
+                    "Write five lines from each angle",
+                    "Reach twenty-five without judging."
+                  ],
+                  [
+                    "Delete empty words",
+                    "Remove professional, quality, innovative, total and leading, and see what is left."
+                  ],
+                  [
+                    "Shorten it and say it aloud",
+                    "In English, aim for about three to seven words, and change anything awkward."
+                  ],
+                  [
+                    "Test three",
+                    "With target customers, not only a management vote."
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "Customers' words are often the best material. \"I no longer get calls at midnight\" has more power than anything from a meeting room. Ask permission before you use it."
+              ]
+            ]
+          },
+          {
+            "h": "How do you evaluate and test it?",
+            "blocks": [
+              [
+                "p",
+                "Screen each line first. If any answer is wrong, revise."
+              ],
+              [
+                "ul",
+                [
+                  "Would someone who does not know you understand it?",
+                  "Could a competitor use it unchanged?",
+                  "Can people remember it after hearing it once?",
+                  "Will it still fit after new products in three years?",
+                  "Any bad sound or double meaning?",
+                  "Is somebody using it already, or is there a trademark concern?"
+                ]
+              ],
+              [
+                "p",
+                "Then show it for five seconds to five to ten people like your customers. Ask what they think the company does and whom it suits. If most answers come close to your positioning, it works. Do not ask whether they like it; liking and understanding are different."
+              ]
+            ]
+          },
+          {
+            "h": "What about other languages?",
+            "blocks": [
+              [
+                "p",
+                "Taglines rarely translate directly. The rhythm of Chinese sounds odd in English, and an English pun disappears in Japanese. Give local writers your positioning and let them write afresh."
+              ],
+              [
+                "ul",
+                [
+                  "Keep the meaning and tone, not the length or sentence pattern",
+                  "Have native speakers check for bad associations",
+                  "If no good line exists in a language, use a clear description",
+                  "You need not show every language at once"
+                ]
+              ],
+              [
+                "p",
+                "Match your other text by checking it against your [brand voice guide](/blog/brand-voice-guidelines/)."
+              ]
+            ]
+          },
+          {
+            "h": "How do you use it once it is final?",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "Set its position beside the logo, minimum size and when not to use it",
+                  "On the homepage, follow it with a more specific explanation",
+                  "Update cards, slide covers, signatures and social profiles",
+                  "Tell colleagues what it means and why, so they can explain it",
+                  "Use it for at least a year before judging, and do not change it out of boredom"
+                ]
+              ],
+              [
+                "p",
+                "Repetition makes a tagline memorable. You see it daily, while a customer may see it a few times a year. Change it when positioning changes, not when colleagues tire of it."
+              ],
+              [
+                "p",
+                "Your website, proposals and sales talk must support it too. For help with positioning and core messages, [contact us](/contact/)."
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "Does every B2B company need a tagline?",
+            "No. If your name or one description explains the business, do not force it. A tagline is useful for what the name leaves out."
+          ],
+          [
+            "How long should it be?",
+            "Shorter is easier to remember, but clear matters more than short. About three to seven words often works in English. Let testing decide."
+          ],
+          [
+            "Can AI write our tagline?",
+            "It can add options. Give it specific positioning and customers' words, then check for empty phrases, duplicates and trademark problems."
+          ],
+          [
+            "Can a tagline be a trademark?",
+            "Sometimes, but it must be distinctive. Purely descriptive or promotional phrases may be hard to register, so ask a trademark professional."
+          ]
+        ]
+      },
+      "ja": {
+        "title": "BtoBタグラインの作り方：伝わる一文にする7つの手順",
+        "short": "BtoBタグラインの作り方",
+        "desc": "「確かな技術と信頼」では何も伝わりません。位置づけから具体的なタグラインを作る方法を、5つの切り口、手順、テスト方法、よくある失敗とともに解説します。",
+        "keywords": "タグライン 作り方,キャッチコピー BtoB,ブランドスローガン,ブランドメッセージ,ポジショニング,コピーライティング",
+        "tags": [
+          "タグライン",
+          "コピー",
+          "位置づけ",
+          "BtoB",
+          "メッセージ"
+        ],
+        "tldr": "よいBtoBタグラインに巧みさは要りません。合う相手が、自分をどう助けてくれるかすぐ分かることが大切です。平易な位置づけの文から始め、5つの切り口で書き換え、競合も使える言葉を削り、会社を知らない人に意味を聞いて確かめましょう。",
+        "read": 7,
+        "sections": [
+          {
+            "h": "タグライン、スローガン、位置づけの違い",
+            "blocks": [
+              [
+                "table",
+                [
+                  "種類",
+                  "用途",
+                  "使う期間",
+                  "例"
+                ],
+                [
+                  [
+                    "位置づけの文",
+                    "社内の方向をそろえる",
+                    "長期",
+                    "中小工場に、生産を止めない設備更新を提供する"
+                  ],
+                  [
+                    "タグライン",
+                    "ロゴの横、サイト、名刺",
+                    "数年",
+                    "止めずに、新しく。"
+                  ],
+                  [
+                    "キャンペーンのスローガン",
+                    "一度の宣伝",
+                    "数週間〜数か月",
+                    "年内に設備点検を"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "最初の段階を飛ばしてタグラインを議論する会社は少なくありません。会社の捉え方が人によって違えば、まとまらないのは当然です。タグラインは位置づけを凝縮したものなので、まだなければ[ポジショニング戦略](/blog/brand-positioning-strategy/)から始めましょう。"
+              ],
+              [
+                "p",
+                "本当に必要かも考えます。社名や一文の説明で事業が伝わるなら、トップページの改善に時間を使う方が有益かもしれません。"
+              ]
+            ]
+          },
+          {
+            "h": "多くのBtoBタグラインが機能しない理由",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "**誰でも使える**：「確かな技術と信頼」はどの会社にも当てはまる",
+                  "**自社の話だけ**：「業界のリーダー」では顧客の利点が分からない",
+                  "**抽象的すぎる**：「無限の未来をつなぐ」では何を売る会社か伝わらない",
+                  "**詰め込みすぎ**：品質、速さ、価格、革新を並べても何も残らない",
+                  "**言葉遊びが難しい**：説明の要るしゃれを、顧客は立ち止まって考えない"
+                ]
+              ],
+              [
+                "p",
+                "隣のロゴを最大の競合のものに置き換えてみてください。違和感がなければ、その一文は自社の違いを表していません。"
+              ]
+            ]
+          },
+          {
+            "h": "5つの切り口と例",
+            "blocks": [
+              [
+                "p",
+                "いずれも説明用の架空の例です。最初の案で止まらず、切り口ごとに5案ずつ書いてから選びます。"
+              ],
+              [
+                "table",
+                [
+                  "切り口",
+                  "考え方",
+                  "例"
+                ],
+                [
+                  [
+                    "成果",
+                    "顧客に起きる変化",
+                    "月末の照合を、1日で。"
+                  ],
+                  [
+                    "対象",
+                    "合う相手を名指しする",
+                    "セキュリティ部門のない会社へ。"
+                  ],
+                  [
+                    "方法",
+                    "独自の進め方",
+                    "買う前に、まず点検。"
+                  ],
+                  [
+                    "対比",
+                    "不安を取り除く",
+                    "更新しても、止まらない。"
+                  ],
+                  [
+                    "約束",
+                    "確かめられる保証",
+                    "すべての電話に、技術者が出ます。"
+                  ]
+                ]
+              ],
+              [
+                "note",
+                "守れる約束にする",
+                "顧客はタグラインで会社を評価します。夜間はコールセンターが受けるなら「すべて技術者が出る」とは書けません。守れない美しい約束より、守れる普通の約束に価値があります。"
+              ]
+            ]
+          },
+          {
+            "h": "作成の7つの手順",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "顧客の言葉を集める",
+                    "取材、メール、評価から、課題や変化の表現を拾います。"
+                  ],
+                  [
+                    "平易な一文を書く",
+                    "誰を助け、何を解決し、他と何が違うか。長くても構いません。"
+                  ],
+                  [
+                    "最も重要な一点に印を付ける",
+                    "一つだけ選び、残りはサイトで説明します。"
+                  ],
+                  [
+                    "5つの切り口で5案ずつ書く",
+                    "評価せずに25案まで出します。"
+                  ],
+                  [
+                    "空虚な言葉を削る",
+                    "専門、高品質、革新、総合、先進などを外し、何が残るか見ます。"
+                  ],
+                  [
+                    "短くして声に出す",
+                    "日本語では20字以内が一つの目安です。読みにくければ直します。"
+                  ],
+                  [
+                    "3案を試す",
+                    "経営層の投票だけでなく、対象顧客に見てもらいます。"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "顧客の言葉は最良の素材です。「夜中の電話がなくなった」という一言は、会議室で考えた文より力があります。使う前に許可を得ましょう。"
+              ]
+            ]
+          },
+          {
+            "h": "評価とテストの方法",
+            "blocks": [
+              [
+                "p",
+                "次の問いでふるいにかけ、問題があれば書き直します。"
+              ],
+              [
+                "ul",
+                [
+                  "会社を知らない人にも分かるか",
+                  "競合がそのまま使えないか",
+                  "一度聞いて覚えられるか",
+                  "3年後に製品が増えても使えるか",
+                  "悪い語呂や別の意味がないか",
+                  "すでに使われていないか、商標の問題はないか"
+                ]
+              ],
+              [
+                "p",
+                "次に、対象顧客に近い5〜10人に5秒だけ見せ、「何の会社だと思いますか」「どんな顧客に合いそうですか」と聞きます。多くの答えが位置づけに近ければ成功です。「好きですか」とは聞かないでください。好みと理解は別のものです。"
+              ]
+            ]
+          },
+          {
+            "h": "複数の言語で使う場合",
+            "blocks": [
+              [
+                "p",
+                "タグラインはほとんど直訳できません。中国語のリズムは英語では不自然になり、英語のしゃれは日本語では消えてしまいます。位置づけの文を現地の書き手に渡し、新しく書いてもらいましょう。"
+              ],
+              [
+                "ul",
+                [
+                  "そろえるのは意味と雰囲気で、字数や文型ではない",
+                  "母語話者に悪い連想がないか確認する",
+                  "よい表現が見つからない言語では明確な説明文を使う",
+                  "すべての言語を同時に見せる必要はない"
+                ]
+              ],
+              [
+                "p",
+                "他の文章ともそろうよう、[ブランドボイスの指針](/blog/brand-voice-guidelines/)と照らし合わせます。"
+              ]
+            ]
+          },
+          {
+            "h": "決定後の使い方",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "ロゴとの配置、最小サイズ、使わない場面を決める",
+                  "トップページでは、すぐ下に具体的な説明を続ける",
+                  "名刺、資料の表紙、署名、SNSの紹介文を更新する",
+                  "意味と由来を社員に伝え、自分の言葉で説明できるようにする",
+                  "少なくとも1年は使い、社内で見飽きたという理由で変えない"
+                ]
+              ],
+              [
+                "p",
+                "タグラインは繰り返すことで覚えられます。社員は毎日見ていても、顧客が見るのは年に数回かもしれません。変えるべきなのは、位置づけが変わったときです。"
+              ],
+              [
+                "p",
+                "サイト、提案書、営業の説明も、その一文を裏付ける内容にしましょう。位置づけや中心メッセージの整理は[お問い合わせ](/contact/)からご相談ください。"
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "BtoB企業に必ず必要ですか？",
+            "必須ではありません。社名や一文の説明で事業が伝わるなら無理に作らず、名前で伝わらない部分を補うために使います。"
+          ],
+          [
+            "どのくらいの長さがよいですか？",
+            "短いほど覚えやすいものの、明快さの方が重要です。日本語では20字以内を目安にし、テストの結果で判断しましょう。"
+          ],
+          [
+            "AIに作ってもらえますか？",
+            "案を増やすには役立ちます。具体的な位置づけと顧客の言葉を渡し、空虚な表現、重複、商標の問題を確認してください。"
+          ],
+          [
+            "商標登録はできますか？",
+            "できる場合もありますが、識別力が必要です。単なる説明や宣伝文句は登録が難しいことがあるため、専門家に相談しましょう。"
+          ]
+        ]
+      }
+    }
+  ]
+}

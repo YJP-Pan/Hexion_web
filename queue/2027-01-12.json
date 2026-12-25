@@ -1772,6 +1772,53 @@
             ]
           },
           {
+            "h": "一天的時間怎麼安排？",
+            "blocks": [
+              [
+                "p",
+                "把健檢排成一天的工作坊，比分散在好幾週更容易完成。建議由四到六人參加，涵蓋業務、客服、行銷與一位主管。"
+              ],
+              [
+                "table",
+                [
+                  "時段",
+                  "工作",
+                  "產出"
+                ],
+                [
+                  [
+                    "上午前半",
+                    "各自安靜瀏覽所有素材，寫下第一印象",
+                    "便利貼或共用文件"
+                  ],
+                  [
+                    "上午後半",
+                    "分組檢查第 1 到 23 項",
+                    "符合與不符合的標記"
+                  ],
+                  [
+                    "下午前半",
+                    "實際走一次詢問流程，檢查第 24 到 30 項",
+                    "等待時間與問題紀錄"
+                  ],
+                  [
+                    "下午後半",
+                    "合併重複的問題，排定優先順序",
+                    "有負責人與日期的改善清單"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "上午安靜瀏覽的時間不要省略。如果一開始就討論，職位最高的人先開口之後，其他人往往會順著他的意見，反而看不到真正的問題。"
+              ],
+              [
+                "p",
+                "另外請避免在當天就開始爭論新的設計或標語。健檢的任務是找出問題，不是解決所有問題，把想法記下來，留到後續的專案再討論。"
+              ]
+            ]
+          },
+          {
             "h": "怎麼評分與排定順序？",
             "blocks": [
               [
@@ -1992,6 +2039,49 @@
             ]
           },
           {
+            "h": "How do you plan the day?",
+            "blocks": [
+              [
+                "p",
+                "A one-day workshop is easier to finish than work spread over weeks. Invite four to six people from sales, support and marketing, plus one manager."
+              ],
+              [
+                "table",
+                [
+                  "Time",
+                  "Work",
+                  "Output"
+                ],
+                [
+                  [
+                    "Early morning",
+                    "Look through everything in silence and note first impressions",
+                    "Sticky notes or a shared file"
+                  ],
+                  [
+                    "Late morning",
+                    "Check items 1 to 23 in small groups",
+                    "Met or not met"
+                  ],
+                  [
+                    "Early afternoon",
+                    "Go through a real enquiry and check items 24 to 30",
+                    "Waiting times and problems"
+                  ],
+                  [
+                    "Late afternoon",
+                    "Merge duplicates and set priorities",
+                    "A list with owners and dates"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "Do not skip the silent hour. If discussion starts at once, others tend to follow the most senior person and real problems stay hidden. Avoid debating new designs or taglines that day too. The audit finds problems; note ideas for later projects."
+              ]
+            ]
+          },
+          {
             "h": "How do you score and prioritise?",
             "blocks": [
               [
@@ -2208,6 +2298,49 @@
               [
                 "p",
                 "個人のメールアドレスからフォームを送り、窓口に電話して、待ち時間と感じたことを記録しましょう。一度顧客になってみると、報告書を読むより多くの気づきが得られることがあります。"
+              ]
+            ]
+          },
+          {
+            "h": "1日の進め方",
+            "blocks": [
+              [
+                "p",
+                "数週間に分けるより、1日の作業会にする方が終わらせやすくなります。営業、サポート、マーケティング、管理職を含む4〜6名で行いましょう。"
+              ],
+              [
+                "table",
+                [
+                  "時間",
+                  "作業",
+                  "成果物"
+                ],
+                [
+                  [
+                    "午前の前半",
+                    "各自が黙って素材を見て第一印象を書く",
+                    "付箋または共有文書"
+                  ],
+                  [
+                    "午前の後半",
+                    "小グループで1〜23を確認する",
+                    "判定の記録"
+                  ],
+                  [
+                    "午後の前半",
+                    "実際に問い合わせを行い24〜30を確認する",
+                    "待ち時間と問題の記録"
+                  ],
+                  [
+                    "午後の後半",
+                    "重複をまとめ優先順位を決める",
+                    "担当者と期日の入った改善一覧"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "最初の黙って見る時間は省かないでください。すぐに議論を始めると、役職の高い人の意見に流され、本当の問題が見えにくくなります。また、当日に新しいデザインやタグラインを議論するのは避けましょう。監査の役割は問題を見つけることなので、案は書き留めて後の計画に回します。"
               ]
             ]
           },
