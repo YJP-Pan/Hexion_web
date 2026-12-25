@@ -252,6 +252,58 @@
             ]
           },
           {
+            "h": "兩小時評估會議怎麼開？",
+            "blocks": [
+              [
+                "p",
+                "評估最怕變成一份沒有人看的文件。把相關的人聚在一起，當場完成並決定行動，效果會好得多。"
+              ],
+              [
+                "table",
+                [
+                  "時間",
+                  "工作",
+                  "主持人要問的問題"
+                ],
+                [
+                  [
+                    "0 到 20 分鐘",
+                    "說明目的與三個等級",
+                    "大家對「高影響」的理解是否相同？"
+                  ],
+                  [
+                    "20 到 60 分鐘",
+                    "逐一確認用途清單",
+                    "有沒有漏掉的工具或私下使用的情況？"
+                  ],
+                  [
+                    "60 到 90 分鐘",
+                    "評分並討論差異",
+                    "為什麼你認為可能性是高，他認為是低？"
+                  ],
+                  [
+                    "90 到 110 分鐘",
+                    "替前三項高風險用途設定控管",
+                    "能不能改變用途，而不是只增加規定？"
+                  ],
+                  [
+                    "110 到 120 分鐘",
+                    "確認負責人與日期",
+                    "下一次檢視是什麼時候？"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "評分出現差異時，不要用平均數解決。意見不同通常代表有人知道其他人不了解的細節，花兩分鐘說清楚，往往能找出真正的風險。"
+              ],
+              [
+                "p",
+                "會議最後只需要三項產出：一頁評估表、三項有負責人的行動，以及一份暫時停用的用途清單。其他想法可以留到下次再處理。"
+              ]
+            ]
+          },
+          {
             "h": "可以參考哪些外部框架？",
             "blocks": [
               [
@@ -556,6 +608,54 @@
               [
                 "p",
                 "That is where an assessment earns its value. It does not only decide yes or no. It finds a safer way to do the job."
+              ]
+            ]
+          },
+          {
+            "h": "How do you run a two-hour session?",
+            "blocks": [
+              [
+                "p",
+                "The danger is a document nobody reads. Bring the right people together, finish it on the spot and decide what to do."
+              ],
+              [
+                "table",
+                [
+                  "Time",
+                  "Work",
+                  "Ask"
+                ],
+                [
+                  [
+                    "0 to 20 min",
+                    "Explain purpose and levels",
+                    "Do we agree on what high impact means?"
+                  ],
+                  [
+                    "20 to 60 min",
+                    "Go through the uses",
+                    "Any missing tools or private use?"
+                  ],
+                  [
+                    "60 to 90 min",
+                    "Rate and discuss differences",
+                    "Why do you say likely and they say rare?"
+                  ],
+                  [
+                    "90 to 110 min",
+                    "Controls for the top three",
+                    "Can we change the use, not only add rules?"
+                  ],
+                  [
+                    "110 to 120 min",
+                    "Owners and dates",
+                    "When do we review next?"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "Do not settle different ratings with an average. Disagreement usually means somebody knows a detail that others do not, and two minutes of explanation may reveal the real risk. Leave with three things: the one-page table, three actions with owners and a list of uses paused for now."
               ]
             ]
           },
@@ -868,6 +968,54 @@
             ]
           },
           {
+            "h": "2時間の評価会議の進め方",
+            "blocks": [
+              [
+                "p",
+                "誰も読まない文書になるのが最も避けたい結果です。関係者を集め、その場で仕上げて行動まで決めましょう。"
+              ],
+              [
+                "table",
+                [
+                  "時間",
+                  "作業",
+                  "司会が聞くこと"
+                ],
+                [
+                  [
+                    "0〜20分",
+                    "目的と段階の説明",
+                    "「影響が高い」の理解は同じか"
+                  ],
+                  [
+                    "20〜60分",
+                    "用途を一つずつ確認",
+                    "漏れたツールや個人での利用はないか"
+                  ],
+                  [
+                    "60〜90分",
+                    "判定と違いの話し合い",
+                    "なぜ評価が分かれたのか"
+                  ],
+                  [
+                    "90〜110分",
+                    "上位3件の対策",
+                    "規則を増やすだけでなく用途を変えられないか"
+                  ],
+                  [
+                    "110〜120分",
+                    "担当者と期日の確認",
+                    "次の見直しはいつか"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "判定が分かれたときに平均を取らないでください。誰かが他の人の知らない事情を知っていることが多く、2分説明してもらうだけで本当のリスクが見つかることがあります。成果物は、1ページの表、担当者の付いた3つの行動、一時停止する用途の一覧の3つで十分です。"
+              ]
+            ]
+          },
+          {
             "h": "参考になる外部の枠組み",
             "blocks": [
               [
@@ -1090,6 +1238,63 @@
               [
                 "p",
                 "第一與第四項最適合被單獨引用，因此要寫得完整，包含名稱與條件。段落的寫法可以參考[AI 會引用的內容怎麼寫](/blog/write-content-ai-can-cite/)。"
+              ]
+            ]
+          },
+          {
+            "h": "比較表示範：自行管理與委外代管",
+            "blocks": [
+              [
+                "p",
+                "以下是依照前面原則製作的示範表。它描述一般情況，實際內容請依合約與供應商資料調整。"
+              ],
+              [
+                "table",
+                [
+                  "標準",
+                  "自行管理",
+                  "委外代管"
+                ],
+                [
+                  [
+                    "需要的人力",
+                    "至少一位能固定投入時間的人員，加上代理人",
+                    "一位負責溝通與決策的窗口"
+                  ],
+                  [
+                    "下班後處理",
+                    "需要自行安排輪值",
+                    "依合約提供，需確認時段與回應時間"
+                  ],
+                  [
+                    "設定掌控",
+                    "完全由內部決定",
+                    "變更需要申請，依約定時間處理"
+                  ],
+                  [
+                    "主要費用",
+                    "人員時間、教育訓練與工具",
+                    "每月或每年的服務費，超出範圍可能另計"
+                  ],
+                  [
+                    "對環境的了解",
+                    "熟悉公司的特殊情況",
+                    "初期需要時間了解"
+                  ],
+                  [
+                    "主要風險",
+                    "人員離職後無人接手",
+                    "依賴供應商，終止時需要完整交接"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "這張表有幾個值得參考的地方：兩邊都有優點與限制，每一格都是可以理解的短句，也沒有使用打勾。最後一列的「主要風險」尤其重要，它是多數比較文章省略、買家卻最想知道的內容。"
+              ],
+              [
+                "p",
+                "製作完成後，請找一位支持另一種做法的同事閱讀。如果他覺得描述合理，這張表就具備基本的公平性。"
               ]
             ]
           },
@@ -1342,6 +1547,59 @@
             ]
           },
           {
+            "h": "Example table: in-house versus managed",
+            "blocks": [
+              [
+                "p",
+                "This table follows the principles above. It describes the general case, so adapt it to your contracts and supplier information."
+              ],
+              [
+                "table",
+                [
+                  "Criterion",
+                  "In-house",
+                  "Managed service"
+                ],
+                [
+                  [
+                    "People needed",
+                    "At least one person with regular time, plus a deputy",
+                    "One contact for communication and decisions"
+                  ],
+                  [
+                    "After hours",
+                    "You arrange cover",
+                    "As agreed; check hours and response time"
+                  ],
+                  [
+                    "Control of settings",
+                    "Entirely yours",
+                    "Changes by request, within an agreed time"
+                  ],
+                  [
+                    "Main cost",
+                    "Staff time, training, tools",
+                    "Monthly or yearly fee; extras may be charged"
+                  ],
+                  [
+                    "Knowledge of your environment",
+                    "Knows your special cases",
+                    "Needs time at first"
+                  ],
+                  [
+                    "Main risk",
+                    "Nobody takes over when someone leaves",
+                    "Dependence; needs a full handover at the end"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "Both sides have strengths and limits, each cell is a short phrase and there are no ticks. The last row matters most, as many comparisons leave out what buyers most want to know. Ask a colleague who prefers the other approach to read it. If they find it reasonable, you have basic fairness."
+              ]
+            ]
+          },
+          {
             "h": "Example: conclusions with conditions",
             "blocks": [
               [
@@ -1586,6 +1844,59 @@
               [
                 "p",
                 "単独で引用されやすいのは1番目と4番目なので、名称と条件を含めて完結させます。書き方は[AIに引用される文章の書き方](/blog/write-content-ai-can-cite/)をご覧ください。"
+              ]
+            ]
+          },
+          {
+            "h": "比較表の例：自社運用と外部委託",
+            "blocks": [
+              [
+                "p",
+                "これまでの原則に沿った例です。一般的な状況を示しているため、実際の契約や提供会社の資料に合わせて調整してください。"
+              ],
+              [
+                "table",
+                [
+                  "基準",
+                  "自社運用",
+                  "外部委託"
+                ],
+                [
+                  [
+                    "必要な人員",
+                    "決まった時間を使える人が1名以上と代理",
+                    "連絡と判断を担う窓口1名"
+                  ],
+                  [
+                    "業務時間外の対応",
+                    "自社で当番を組む",
+                    "契約による。時間帯と返答時間を確認"
+                  ],
+                  [
+                    "設定の管理",
+                    "すべて社内で決める",
+                    "変更は依頼し、約束の時間内に対応"
+                  ],
+                  [
+                    "主な費用",
+                    "人の時間、教育、ツール",
+                    "月額・年額の費用。範囲外は別料金の場合あり"
+                  ],
+                  [
+                    "環境への理解",
+                    "自社の特殊な事情に詳しい",
+                    "初めは理解に時間が必要"
+                  ],
+                  [
+                    "主なリスク",
+                    "退職すると引き継ぐ人がいない",
+                    "提供会社への依存。終了時に十分な引き継ぎが必要"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "どちらにも長所と制約があり、各欄は短い説明で、○×を使っていません。特に大切なのは最後の「主なリスク」で、買い手が知りたいのに多くの記事が省く内容です。完成したら、反対の方法を支持する同僚に読んでもらい、妥当だと言われれば最低限の公平さがあるといえます。"
               ]
             ]
           },
@@ -1967,6 +2278,49 @@
             ]
           },
           {
+            "h": "面對反對意見時怎麼使用？",
+            "blocks": [
+              [
+                "p",
+                "訊息屋不只用來介紹公司，也能幫助業務回應疑慮。做法是先理解問題，再連到最相關的支柱，最後拿出證明，而不是立刻反駁或降價。"
+              ],
+              [
+                "table",
+                [
+                  "客戶的疑慮",
+                  "先理解",
+                  "連到支柱與證明"
+                ],
+                [
+                  [
+                    "你們比別家貴",
+                    "請問和哪一項內容比較？",
+                    "提早發現：說明檢查項目，並用報告樣本說明能避免哪些臨時支出"
+                  ],
+                  [
+                    "我們自己有維修人員",
+                    "他們目前最花時間的是什麼？",
+                    "快速到場：作為假日或人力不足時的支援"
+                  ],
+                  [
+                    "沒聽過你們公司",
+                    "很合理，您最擔心哪一點？",
+                    "看得懂：提供報告樣本與可聯絡的現有客戶"
+                  ],
+                  [
+                    "現在沒有問題，不急",
+                    "上次停機是什麼時候？",
+                    "提早發現：建議先做一次小範圍檢查"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "準備這張表時，請業務提供真實聽到的說法，並記錄哪種回答能讓對話繼續。如果某個疑慮找不到對應的支柱，可能代表訊息屋漏掉了客戶在意的事，也可能是這位客戶並不適合你們。"
+              ]
+            ]
+          },
+          {
             "h": "怎麼讓大家真的使用？",
             "blocks": [
               [
@@ -2276,6 +2630,49 @@
             ]
           },
           {
+            "h": "How do you use it with objections?",
+            "blocks": [
+              [
+                "p",
+                "A message house also helps sales respond to doubts. Understand the question first, connect it to the closest pillar, then show proof. Do not argue or cut the price at once."
+              ],
+              [
+                "table",
+                [
+                  "Doubt",
+                  "Understand first",
+                  "Pillar and proof"
+                ],
+                [
+                  [
+                    "You cost more",
+                    "Compared with which part?",
+                    "Find it early: show the inspection list and which surprise costs it can avoid"
+                  ],
+                  [
+                    "We have our own technicians",
+                    "What takes most of their time?",
+                    "Arrive fast: support on holidays or when short of staff"
+                  ],
+                  [
+                    "Never heard of you",
+                    "Fair enough. What worries you most?",
+                    "Easy to understand: a sample report and a customer they can call"
+                  ],
+                  [
+                    "No problems now, no hurry",
+                    "When was the last stoppage?",
+                    "Find it early: suggest one small inspection"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "Use words sales has really heard, and note which answers keep the conversation going. If no pillar fits a doubt, the house may be missing something customers care about, or this customer may not be right for you."
+              ]
+            ]
+          },
+          {
             "h": "How do you get people to use it?",
             "blocks": [
               [
@@ -2581,6 +2978,49 @@
                     "費用の見通しと、臨時支出の減少"
                   ]
                 ]
+              ]
+            ]
+          },
+          {
+            "h": "反論への使い方",
+            "blocks": [
+              [
+                "p",
+                "会社紹介だけでなく、営業が不安に答えるときにも役立ちます。まず質問を理解し、最も近い柱につなげ、根拠を示します。すぐに反論したり値引きしたりしないことです。"
+              ],
+              [
+                "table",
+                [
+                  "顧客の不安",
+                  "まず理解する",
+                  "柱と根拠"
+                ],
+                [
+                  [
+                    "他社より高い",
+                    "どの内容と比べていますか",
+                    "早く見つける：点検項目と、避けられる臨時費用を報告書の見本で示す"
+                  ],
+                  [
+                    "自社に保守担当がいる",
+                    "最も時間がかかる作業は何ですか",
+                    "早く駆けつける：休日や人手不足のときの支援として提案する"
+                  ],
+                  [
+                    "聞いたことのない会社だ",
+                    "もっともです。何が最もご心配ですか",
+                    "分かりやすい：報告書の見本と、連絡できる既存顧客を示す"
+                  ],
+                  [
+                    "今は問題がないので急がない",
+                    "前回止まったのはいつですか",
+                    "早く見つける：小さな範囲の点検から提案する"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "営業が実際に聞いた言葉を使い、どの答えで会話が続いたかも記録しましょう。対応する柱がない不安があれば、顧客が気にする点が抜けているか、その顧客が自社に合わない可能性があります。"
               ]
             ]
           },
