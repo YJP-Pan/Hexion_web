@@ -1,0 +1,2730 @@
+{
+  "date": "2027-02-02",
+  "articles": [
+    {
+      "slug": "anonymize-data-for-ai",
+      "cat": "security",
+      "topic": "security",
+      "related": [
+        "generative-ai-usage-policy",
+        "internal-ai-knowledge-base-security",
+        "ai-meeting-recorder-privacy"
+      ],
+      "cover": "<rect class=\"cv-card\" x=\"66\" y=\"44\" width=\"116\" height=\"112\" rx=\"6\"/><path class=\"cv-mu\" d=\"M82 70H166M82 92H166M82 114H166M82 136H140\"/><path class=\"cv-ln\" d=\"M192 100H226M216 90L226 100L216 110\"/><rect class=\"cv-card\" x=\"236\" y=\"44\" width=\"100\" height=\"112\" rx=\"6\"/><path class=\"cv-mu\" d=\"M250 70H274M250 92H290M250 136H300\"/><rect class=\"cv-ink\" x=\"280\" y=\"64\" width=\"42\" height=\"12\"/><rect class=\"cv-acc\" x=\"250\" y=\"108\" width=\"60\" height=\"12\"/>",
+      "zh": {
+        "title": "把資料給 AI 之前怎麼去識別化？員工看得懂的實作方法",
+        "short": "AI 資料去識別化",
+        "desc": "刪掉姓名就安全了嗎？本文說明直接與間接識別資訊、五種處理方法、改寫範例、試算表與截圖注意事項，以及送出前的檢查清單。",
+        "keywords": "資料去識別化,匿名化,個資保護,AI 資料安全,ChatGPT 個資,資料遮蔽,AI 資安",
+        "tags": [
+          "AI 資安",
+          "去識別化",
+          "個資保護",
+          "資料安全",
+          "員工指南"
+        ],
+        "tldr": "去識別化要同時處理直接資訊（姓名、電話、帳號）與能拼湊出身分的間接資訊（職稱、地點、日期、特殊情況）。先問 AI 需不需要這項資料，不需要就刪除；需要時用代號、區間或改寫取代。無法可靠去識別的資料，就不要輸入。",
+        "read": 8,
+        "sections": [
+          {
+            "h": "刪掉姓名為什麼還不夠？",
+            "blocks": [
+              [
+                "p",
+                "來看一段已經刪除姓名的文字：「高雄某電子廠的廠務副理，三月十二日因設備故障，要求賠償停工兩天的損失。」對熟悉這個產業的人來說，可能已經知道是哪一家公司、哪一個人。"
+              ],
+              [
+                "p",
+                "這就是間接識別：每一項資訊單獨看都沒有問題，組合起來就指向特定對象。資料越獨特，需要的線索就越少。"
+              ],
+              [
+                "table",
+                [
+                  "類型",
+                  "例子"
+                ],
+                [
+                  [
+                    "直接識別",
+                    "姓名、身分證字號、電話、電子郵件、地址、帳號、車牌、臉部照片"
+                  ],
+                  [
+                    "間接識別",
+                    "職稱、部門、年齡、日期、地點、罕見疾病、特殊訂單、專案名稱"
+                  ],
+                  [
+                    "技術資訊",
+                    "IP 位址、設備序號、主機名稱、API 金鑰、連線字串"
+                  ],
+                  [
+                    "商業機密",
+                    "客戶名稱、報價、成本、未公開計畫、合約條款"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "個人資料在台灣受個人資料保護法規範。去識別化是否足夠，要看能不能再辨識出當事人，涉及大量或敏感資料時，應該由法務與資安人員判斷。"
+              ]
+            ]
+          },
+          {
+            "h": "第一個問題：AI 真的需要這項資料嗎？",
+            "blocks": [
+              [
+                "p",
+                "最安全的處理方式，是根本不要提供。多數工作只需要結構與語意，不需要真實細節。"
+              ],
+              [
+                "table",
+                [
+                  "想完成的工作",
+                  "真正需要的內容",
+                  "可以拿掉的內容"
+                ],
+                [
+                  [
+                    "潤飾客訴回信",
+                    "事情經過、希望的語氣",
+                    "姓名、訂單編號、聯絡方式"
+                  ],
+                  [
+                    "修正試算表公式",
+                    "欄位名稱、公式、兩列假資料",
+                    "完整的真實資料"
+                  ],
+                  [
+                    "分析錯誤訊息",
+                    "錯誤代碼、軟體版本",
+                    "主機名稱、IP、帳號與金鑰"
+                  ],
+                  [
+                    "整理會議重點",
+                    "議題與決議",
+                    "發言者姓名、客戶名稱"
+                  ],
+                  [
+                    "翻譯合約條款",
+                    "條文內容",
+                    "當事人、金額、專案名稱"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "先刪掉不需要的部分，剩下的才進行去識別。這樣做通常只要一分鐘，也能避免逐字檢查整份文件。"
+              ]
+            ]
+          },
+          {
+            "h": "五種常用的處理方法",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "刪除",
+                    "整個欄位或句子直接移除。適用於對結果沒有影響的資料。"
+                  ],
+                  [
+                    "代號取代",
+                    "把「王小明」改為「客戶 A」，同一個人在全文使用相同代號，維持前後關係。"
+                  ],
+                  [
+                    "模糊化",
+                    "把「三月十二日」改為「第一季」，「四十七歲」改為「四十多歲」，「高雄」改為「南部」。"
+                  ],
+                  [
+                    "改寫情境",
+                    "保留問題本質，改變產業、角色與細節，寫成一般化的例子。"
+                  ],
+                  [
+                    "使用假資料",
+                    "測試公式或程式時，自行建立格式相同、內容虛構的幾列資料。"
+                  ]
+                ]
+              ],
+              [
+                "note",
+                "代號對照表要分開存放",
+                "如果需要把結果還原成真實名稱，對照表請保存在公司系統，不要和去識別後的內容放在同一份文件，更不要一起貼給 AI。"
+              ]
+            ]
+          },
+          {
+            "h": "改寫範例",
+            "blocks": [
+              [
+                "table",
+                [
+                  "原文（虛構）",
+                  "處理後",
+                  "用了什麼方法"
+                ],
+                [
+                  [
+                    "陳經理（0912-000-000）反映 3/12 送到路竹廠的 AB-200 有兩台故障",
+                    "客戶 A 反映近期交貨的設備中，有兩台無法使用",
+                    "代號、刪除、模糊化"
+                  ],
+                  [
+                    "本院 47 歲男性病患，罹患罕見疾病，住在某某鄉",
+                    "不建議輸入，改問一般性的衛教問題",
+                    "停止使用"
+                  ],
+                  [
+                    "連線到 10.0.3.15 的 finance-db 失敗，帳號 admin_lin",
+                    "連線到內部資料庫失敗，使用管理帳號",
+                    "改寫、刪除"
+                  ],
+                  [
+                    "對甲公司報價 128 萬，成本 91 萬，能再降多少？",
+                    "售價 100、成本 71 的產品，降價 5% 後毛利率剩多少？",
+                    "按比例改為假數字"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "第二列說明了一個重要原則：有些資料不管怎麼處理都容易辨識，或一旦外洩影響太大。這時正確的做法是不要輸入，而不是努力遮蔽。"
+              ]
+            ]
+          },
+          {
+            "h": "容易忽略的地方",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "**試算表**：隱藏的欄位、其他工作表、註解與樞紐分析的暫存資料",
+                  "**文件**：修訂紀錄、作者名稱、頁首頁尾與檔名",
+                  "**簡報**：備忘稿與被圖片蓋住的文字",
+                  "**截圖**：瀏覽器分頁、通知、網址列與背景視窗",
+                  "**照片**：拍攝地點資訊、白板、名牌與車牌",
+                  "**黑色方塊遮蔽**：有些只是蓋在上面，文字仍然可以複製"
+                ]
+              ],
+              [
+                "p",
+                "上傳檔案前，請複製需要的內容到一份新的文件，而不是直接上傳原始檔。截圖則先裁切，只留下必要的部分，再用不透明的色塊覆蓋，並重新存成圖片。"
+              ]
+            ]
+          },
+          {
+            "h": "可以用工具自動處理嗎？",
+            "blocks": [
+              [
+                "p",
+                "自動遮蔽工具能找出電話、電子郵件與身分證字號等格式固定的資料，適合處理大量文件。但它們較難判斷「南部唯一做這項產品的工廠」這種間接資訊，也可能漏掉名字或誤刪內容。"
+              ],
+              [
+                "ul",
+                [
+                  "先用小量樣本測試，計算漏掉與誤刪的情況",
+                  "由人員檢查間接識別資訊",
+                  "在公司核准的環境執行，不要為了遮蔽而把資料上傳到另一個未核准的服務",
+                  "保留處理紀錄，並定期更新規則"
+                ]
+              ],
+              [
+                "p",
+                "如果公司使用已簽約的企業版 AI，並且完成評估，部分內部資料可能可以依規定使用，不必每次都去識別。這要由公司明確決定，而不是由個人判斷。"
+              ]
+            ]
+          },
+          {
+            "h": "送出前的 30 秒檢查",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "把這段文字貼在公司公布欄，會不會有人知道是誰？",
+                  "有沒有姓名、電話、帳號、金鑰或客戶名稱？",
+                  "日期、地點與職稱組合起來，是否太過具體？",
+                  "有沒有合約禁止提供給第三方的內容？",
+                  "使用的是公司核准的工具與帳號嗎？",
+                  "不確定的時候，知道要問誰嗎？"
+                ]
+              ],
+              [
+                "p",
+                "建議把這六題印成小卡，放在常用 AI 的同仁桌上，並搭配[生成式 AI 使用規範](/blog/generative-ai-usage-policy/)的三級分類。已經貼錯時，請立即回報，若包含密碼或金鑰就馬上更換。"
+              ],
+              [
+                "p",
+                "如果要把大量文件提供給內部 AI 使用，請先參考[內部 AI 知識庫的權限與整理方式](/blog/internal-ai-knowledge-base-security/)。需要協助建立流程時，歡迎[和我們聯絡](/contact/)。"
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "去識別化和匿名化有什麼不同？",
+            "用語會依法規與情境而不同。一般來說，重點在於能不能再辨識出當事人。以代號取代、但仍保留對照表的資料，通常還是可以還原。"
+          ],
+          [
+            "把資料加密後再給 AI 可以嗎？",
+            "AI 無法理解加密後的內容，因此無法處理。加密適合用在儲存與傳輸，不能取代去識別化。"
+          ],
+          [
+            "用員工編號代替姓名可以嗎？",
+            "不夠。公司內部的人可以查出編號屬於誰。請改用這次專用、沒有其他意義的代號。"
+          ],
+          [
+            "已經公開在網路上的個人資料就可以使用嗎？",
+            "不一定。公開不代表可以任意蒐集與利用，仍應考慮目的與法規，也不要把零散資料彙整成個人檔案。"
+          ]
+        ]
+      },
+      "en": {
+        "title": "How to Anonymise Data Before Using AI",
+        "short": "Anonymising data for AI",
+        "desc": "Is deleting the name enough? Learn direct and indirect identifiers, five methods, rewritten examples, traps in files and a 30-second check for staff.",
+        "keywords": "anonymise data for AI,data anonymisation,personal data protection,ChatGPT privacy,data masking,AI security",
+        "tags": [
+          "AI security",
+          "Anonymisation",
+          "Privacy",
+          "Data security",
+          "Staff guide"
+        ],
+        "tldr": "Handle direct details such as names, phone numbers and accounts, and indirect ones such as job title, place, date and unusual facts that together reveal someone. Ask first whether AI needs the data. If not, delete it. If so, use codes, ranges or a rewrite. If you cannot anonymise it reliably, do not enter it.",
+        "read": 7,
+        "sections": [
+          {
+            "h": "Why is deleting the name not enough?",
+            "blocks": [
+              [
+                "p",
+                "Take a text with no names: \"On 12 March, the deputy facilities manager of an electronics factory in Kaohsiung claimed compensation for two days of stoppage.\" Someone in the industry may already know the company and the person."
+              ],
+              [
+                "p",
+                "That is indirect identification. Each fact is harmless alone, but together they point to someone. The more unusual the data, the fewer clues are needed."
+              ],
+              [
+                "table",
+                [
+                  "Type",
+                  "Examples"
+                ],
+                [
+                  [
+                    "Direct",
+                    "Name, ID number, phone, email, address, account, number plate, face"
+                  ],
+                  [
+                    "Indirect",
+                    "Job title, department, age, date, place, rare illness, special order, project name"
+                  ],
+                  [
+                    "Technical",
+                    "IP address, serial number, host name, API key, connection string"
+                  ],
+                  [
+                    "Commercial",
+                    "Customer name, quote, cost, unannounced plan, contract terms"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "Personal data is governed in Taiwan by the Personal Data Protection Act. Whether anonymising is sufficient depends on whether the person can still be identified. For large or sensitive data, legal and security staff should decide."
+              ]
+            ]
+          },
+          {
+            "h": "First question: does AI really need it?",
+            "blocks": [
+              [
+                "p",
+                "The safest approach is not to provide it. Most tasks need structure and meaning, not real details."
+              ],
+              [
+                "table",
+                [
+                  "Task",
+                  "Really needed",
+                  "Can go"
+                ],
+                [
+                  [
+                    "Polish a reply to a complaint",
+                    "What happened and the tone you want",
+                    "Name, order number, contact"
+                  ],
+                  [
+                    "Fix a spreadsheet formula",
+                    "Column names, formula, two made-up rows",
+                    "The full real data"
+                  ],
+                  [
+                    "Analyse an error",
+                    "Error code, software version",
+                    "Host names, IPs, accounts, keys"
+                  ],
+                  [
+                    "Summarise a meeting",
+                    "Topics and decisions",
+                    "Speakers and customer names"
+                  ],
+                  [
+                    "Translate a clause",
+                    "The clause",
+                    "Parties, amounts, project name"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "Delete what you do not need, then anonymise the rest. It usually takes a minute and saves checking a whole document word by word."
+              ]
+            ]
+          },
+          {
+            "h": "Five common methods",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "Delete",
+                    "Remove whole fields or sentences that do not affect the result."
+                  ],
+                  [
+                    "Replace with a code",
+                    "\"Ms Lin\" becomes \"Customer A\", with the same code throughout."
+                  ],
+                  [
+                    "Generalise",
+                    "\"12 March\" becomes \"first quarter\", \"47\" becomes \"in their forties\", a city becomes a region."
+                  ],
+                  [
+                    "Rewrite the scenario",
+                    "Keep the problem but change industry, roles and details."
+                  ],
+                  [
+                    "Use made-up data",
+                    "For formulas or code, create a few fictional rows in the same format."
+                  ]
+                ]
+              ],
+              [
+                "note",
+                "Keep the key separate",
+                "If you need to restore real names, store the list of codes in a company system, never in the same document and never pasted into AI."
+              ]
+            ]
+          },
+          {
+            "h": "Rewritten examples",
+            "blocks": [
+              [
+                "table",
+                [
+                  "Original (fictional)",
+                  "After",
+                  "Methods"
+                ],
+                [
+                  [
+                    "Manager Chen (0912-000-000) says two AB-200 units delivered to the Luzhu plant on 3/12 failed",
+                    "Customer A reports that two recently delivered devices do not work",
+                    "Code, delete, generalise"
+                  ],
+                  [
+                    "Our 47-year-old male patient with a rare disease lives in a certain village",
+                    "Do not enter; ask a general health education question",
+                    "Stop"
+                  ],
+                  [
+                    "Cannot connect to finance-db at 10.0.3.15 as admin_lin",
+                    "Cannot connect to an internal database with an administrator account",
+                    "Rewrite, delete"
+                  ],
+                  [
+                    "We quoted Company X 1.28 million, cost 910,000. How far can we go down?",
+                    "A product sells at 100 and costs 71. What margin remains after a 5% cut?",
+                    "Scaled to made-up figures"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "The second row shows an important principle. Some data stays recognisable whatever you do, or would cause too much harm if leaked. The right answer is not to enter it, rather than to mask it harder."
+              ]
+            ]
+          },
+          {
+            "h": "What people overlook",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "**Spreadsheets:** hidden columns, other sheets, comments and cached pivot data",
+                  "**Documents:** tracked changes, author, headers, footers and the file name",
+                  "**Slides:** speaker notes and text behind images",
+                  "**Screenshots:** browser tabs, notifications, address bar and windows behind",
+                  "**Photos:** location data, whiteboards, badges and number plates",
+                  "**Black boxes:** some only cover text that can still be copied"
+                ]
+              ],
+              [
+                "p",
+                "Copy what you need into a new file instead of uploading the original. Crop screenshots first, cover the rest with solid blocks and save as a new image."
+              ]
+            ]
+          },
+          {
+            "h": "Can tools do it automatically?",
+            "blocks": [
+              [
+                "p",
+                "Masking tools find data with a fixed format, such as phone numbers, emails and ID numbers, and suit large volumes. They struggle with indirect clues such as \"the only factory in the south making this product\", and may miss names or remove too much."
+              ],
+              [
+                "ul",
+                [
+                  "Test a small sample and count misses and wrong deletions",
+                  "Have a person check indirect identifiers",
+                  "Run it in an approved environment; do not upload data to another unapproved service to mask it",
+                  "Keep records and update the rules"
+                ]
+              ],
+              [
+                "p",
+                "If your company has assessed and contracted a business AI service, some internal data may be allowed without anonymising each time. The company must decide that clearly, not each individual."
+              ]
+            ]
+          },
+          {
+            "h": "A 30-second check before sending",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "If this were on the company noticeboard, would anyone know who it is?",
+                  "Any names, phone numbers, accounts, keys or customers?",
+                  "Are date, place and job title together too specific?",
+                  "Does a contract forbid sharing any of it?",
+                  "Is this an approved tool and account?",
+                  "If unsure, do you know whom to ask?"
+                ]
+              ],
+              [
+                "p",
+                "Print the six questions on a card for people who use AI often, alongside the three levels in your [generative AI policy](/blog/generative-ai-usage-policy/). If something was pasted by mistake, report it at once and replace any password or key."
+              ],
+              [
+                "p",
+                "Before giving many documents to an internal AI, read about [permissions and clean-up for a knowledge base](/blog/internal-ai-knowledge-base-security/). For help with a process, [contact us](/contact/)."
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "Do pseudonymised and anonymised mean the same?",
+            "Terms vary with law and context. The key is whether the person can be identified again. Data with codes and a stored key can usually be restored."
+          ],
+          [
+            "Can we encrypt data before giving it to AI?",
+            "AI cannot understand encrypted content, so it could not process it. Encryption protects storage and transfer and does not replace anonymising."
+          ],
+          [
+            "Is an employee number instead of a name enough?",
+            "No. People inside the company can look it up. Use a code made for this task with no other meaning."
+          ],
+          [
+            "May we use personal data already public online?",
+            "Not necessarily. Public does not mean free to collect and use. Consider purpose and law, and do not combine scattered facts into a profile."
+          ]
+        ]
+      },
+      "ja": {
+        "title": "AIに渡す前のデータ匿名化：社員が実践できる方法と確認表",
+        "short": "AI利用前のデータ匿名化",
+        "desc": "名前を消せば安全とは限りません。直接・間接の識別情報、5つの方法、書き換え例、表計算や画面写真の注意点、送信前30秒の確認項目を解説します。",
+        "keywords": "データ 匿名化,個人情報 AI,ChatGPT 個人情報,マスキング,仮名化,AIセキュリティ",
+        "tags": [
+          "AIセキュリティ",
+          "匿名化",
+          "個人情報",
+          "データ保護",
+          "社員向け"
+        ],
+        "tldr": "氏名、電話、アカウントなどの直接情報だけでなく、役職、場所、日付、特殊な事情など、組み合わせると本人が分かる間接情報も処理します。まずAIに必要かを考え、不要なら削除し、必要なら記号、範囲、書き換えで置き換えましょう。確実に匿名化できないデータは入力しないでください。",
+        "read": 8,
+        "sections": [
+          {
+            "h": "名前を消すだけでは足りない理由",
+            "blocks": [
+              [
+                "p",
+                "名前のない次の文を見てください。「高雄の電子工場の設備副責任者が、3月12日の故障で2日間止まった損害の賠償を求めた。」業界の人なら、どの会社の誰か分かるかもしれません。"
+              ],
+              [
+                "p",
+                "これが間接的な識別です。一つずつは問題なくても、組み合わせると特定の人を指します。珍しい情報ほど、少ない手がかりで分かってしまいます。"
+              ],
+              [
+                "table",
+                [
+                  "種類",
+                  "例"
+                ],
+                [
+                  [
+                    "直接的",
+                    "氏名、身分証番号、電話、メール、住所、アカウント、車のナンバー、顔写真"
+                  ],
+                  [
+                    "間接的",
+                    "役職、部門、年齢、日付、場所、まれな病気、特殊な注文、案件名"
+                  ],
+                  [
+                    "技術情報",
+                    "IPアドレス、製造番号、ホスト名、APIキー、接続文字列"
+                  ],
+                  [
+                    "企業秘密",
+                    "顧客名、見積、原価、未公開の計画、契約条件"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "台湾では個人情報保護法が適用されます。匿名化が十分かは、本人を再び特定できるかどうかで決まります。大量または機微なデータは、法務とセキュリティ担当が判断しましょう。"
+              ]
+            ]
+          },
+          {
+            "h": "最初の質問：AIに本当に必要か",
+            "blocks": [
+              [
+                "p",
+                "最も安全なのは渡さないことです。多くの作業に必要なのは構造と意味で、実際の細部ではありません。"
+              ],
+              [
+                "table",
+                [
+                  "したいこと",
+                  "本当に必要な内容",
+                  "外せる内容"
+                ],
+                [
+                  [
+                    "苦情への返信を整える",
+                    "経緯と望む語調",
+                    "氏名、注文番号、連絡先"
+                  ],
+                  [
+                    "表計算の数式を直す",
+                    "列名、数式、架空のデータ2行",
+                    "実データ全体"
+                  ],
+                  [
+                    "エラーを調べる",
+                    "エラーコード、ソフトの版",
+                    "ホスト名、IP、アカウント、鍵"
+                  ],
+                  [
+                    "会議を要約する",
+                    "議題と決定",
+                    "発言者名、顧客名"
+                  ],
+                  [
+                    "契約条項を訳す",
+                    "条文",
+                    "当事者、金額、案件名"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "不要な部分を先に消し、残りだけを匿名化します。多くの場合1分で終わり、文書全体を一字ずつ確認する手間も省けます。"
+              ]
+            ]
+          },
+          {
+            "h": "よく使う5つの方法",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "削除する",
+                    "結果に影響しない項目や文を丸ごと外します。"
+                  ],
+                  [
+                    "記号に置き換える",
+                    "「林さん」を「顧客A」にし、文中で同じ記号を使い続けます。"
+                  ],
+                  [
+                    "ぼかす",
+                    "「3月12日」を「第1四半期」、「47歳」を「40代」、市名を地方名にします。"
+                  ],
+                  [
+                    "状況を書き換える",
+                    "問題の本質を残し、業種、役割、細部を変えて一般化します。"
+                  ],
+                  [
+                    "架空のデータを使う",
+                    "数式やコードの試験では、同じ形式の架空のデータを数行作ります。"
+                  ]
+                ]
+              ],
+              [
+                "note",
+                "対応表は別に保管する",
+                "結果を実名に戻す必要がある場合、対応表は会社のシステムに保存します。匿名化した文書と一緒にせず、AIにも貼り付けないでください。"
+              ]
+            ]
+          },
+          {
+            "h": "書き換えの例",
+            "blocks": [
+              [
+                "table",
+                [
+                  "元の文（架空）",
+                  "処理後",
+                  "方法"
+                ],
+                [
+                  [
+                    "陳部長（0912-000-000）から、3/12に路竹工場へ納めたAB-200のうち2台が故障と連絡",
+                    "顧客Aから、最近納品した機器のうち2台が動かないと連絡",
+                    "記号、削除、ぼかし"
+                  ],
+                  [
+                    "当院の47歳男性患者はまれな病気で、ある村に住む",
+                    "入力しない。一般的な健康教育の質問に変える",
+                    "中止"
+                  ],
+                  [
+                    "admin_linで10.0.3.15のfinance-dbに接続できない",
+                    "管理用アカウントで社内データベースに接続できない",
+                    "書き換え、削除"
+                  ],
+                  [
+                    "甲社への見積128万、原価91万。あといくら下げられるか",
+                    "売価100、原価71の製品を5%値引きすると粗利率はいくらか",
+                    "比率を保った架空の数字"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "2行目は重要な原則を示しています。どう処理しても特定されやすい、または漏えい時の影響が大きすぎるデータもあります。その場合は、隠す努力をするのではなく、入力しないことが正解です。"
+              ]
+            ]
+          },
+          {
+            "h": "見落としやすい場所",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "**表計算**：非表示の列、別のシート、コメント、ピボットの保存データ",
+                  "**文書**：変更履歴、作成者名、ヘッダー、フッター、ファイル名",
+                  "**スライド**：発表者ノート、画像の下の文字",
+                  "**画面写真**：タブ、通知、アドレスバー、背後のウィンドウ",
+                  "**写真**：撮影場所の情報、ホワイトボード、名札、ナンバープレート",
+                  "**黒塗り**：上に重ねただけで、文字をコピーできることがある"
+                ]
+              ],
+              [
+                "p",
+                "元のファイルを送らず、必要な部分だけを新しい文書にコピーします。画面写真は先に切り取り、不透明な色で隠し、新しい画像として保存しましょう。"
+              ]
+            ]
+          },
+          {
+            "h": "ツールで自動処理できるか",
+            "blocks": [
+              [
+                "p",
+                "自動マスキングは、電話、メール、身分証番号など形式の決まったデータを見つけるのが得意で、大量の文書に向いています。しかし「南部で唯一この製品を作る工場」のような間接情報の判断は苦手で、名前の見落としや消しすぎもあります。"
+              ],
+              [
+                "ul",
+                [
+                  "少量の見本で、漏れと誤削除を数える",
+                  "間接的な識別情報は人が確認する",
+                  "承認された環境で行い、マスキングのために未承認の別サービスへ送らない",
+                  "処理の記録を残し、規則を更新する"
+                ]
+              ],
+              [
+                "p",
+                "会社が評価し契約した法人向けAIなら、毎回匿名化しなくても一部の社内データを使える場合があります。ただしそれは会社が明確に決めることで、個人が判断するものではありません。"
+              ]
+            ]
+          },
+          {
+            "h": "送信前30秒の確認",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "社内の掲示板に貼られたら、誰のことか分かるか",
+                  "氏名、電話、アカウント、鍵、顧客名が残っていないか",
+                  "日付、場所、役職の組み合わせが具体的すぎないか",
+                  "契約で第三者への提供が禁じられた内容はないか",
+                  "承認されたツールとアカウントか",
+                  "迷ったとき、誰に聞くか分かっているか"
+                ]
+              ],
+              [
+                "p",
+                "6つの質問をカードにして、AIをよく使う社員に配りましょう。[生成AI利用ルール](/blog/generative-ai-usage-policy/)の3段階分類と合わせて使います。誤って貼り付けたらすぐ報告し、パスワードや鍵は直ちに交換してください。"
+              ],
+              [
+                "p",
+                "社内AIに多くの文書を渡す前には、[ナレッジベースの権限と整理方法](/blog/internal-ai-knowledge-base-security/)をご覧ください。手順作りのご相談は[お問い合わせ](/contact/)から承ります。"
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "仮名化と匿名化は同じですか？",
+            "用語は法令や文脈で異なります。要点は本人を再び特定できるかです。記号に置き換えて対応表を残したデータは、通常、元に戻せます。"
+          ],
+          [
+            "暗号化してからAIに渡せばよいですか？",
+            "AIは暗号化された内容を理解できず処理できません。暗号化は保存と通信のためのもので、匿名化の代わりにはなりません。"
+          ],
+          [
+            "氏名を社員番号に変えれば十分ですか？",
+            "不十分です。社内の人が調べられるため、今回だけの意味のない記号を使いましょう。"
+          ],
+          [
+            "ネット上で公開済みの個人情報なら使えますか？",
+            "そうとは限りません。公開されていても自由に収集・利用できるわけではなく、目的と法令を考える必要があります。散らばった情報をまとめて個人の記録を作らないでください。"
+          ]
+        ]
+      }
+    },
+    {
+      "slug": "seo-report-for-managers",
+      "cat": "digital",
+      "topic": "SEO",
+      "related": [
+        "google-search-console-b2b-checklist",
+        "utm-campaign-tracking-guide",
+        "content-refresh-seo-guide"
+      ],
+      "cover": "<rect class=\"cv-card\" x=\"74\" y=\"36\" width=\"252\" height=\"128\" rx=\"8\"/><path class=\"cv-ln\" d=\"M100 140H300\"/><rect class=\"cv-soft\" x=\"112\" y=\"112\" width=\"22\" height=\"28\"/><rect class=\"cv-soft\" x=\"150\" y=\"98\" width=\"22\" height=\"42\"/><rect class=\"cv-soft\" x=\"188\" y=\"104\" width=\"22\" height=\"36\"/><rect class=\"cv-soft\" x=\"226\" y=\"82\" width=\"22\" height=\"58\"/><rect class=\"cv-acc\" x=\"264\" y=\"64\" width=\"22\" height=\"76\"/><path class=\"cv-ln\" d=\"M123 92L161 78L199 84L237 62L275 48\"/>",
+      "zh": {
+        "title": "SEO 報表怎麼看？給主管的 7 個指標與每月一頁報告",
+        "short": "主管看懂 SEO 報表",
+        "desc": "報表寫滿排名與曝光，卻看不出有沒有帶來生意？本文說明主管該看的 7 個指標、常見誤解、一頁報告範本與該問的問題。",
+        "keywords": "SEO 報表,SEO 成效,SEO KPI,Search Console,GA4,SEO 月報,自然流量",
+        "tags": [
+          "SEO",
+          "成效衡量",
+          "SEO 報表",
+          "主管指南",
+          "GA4"
+        ],
+        "tldr": "主管看 SEO，應該從有效詢問往回看，而不是從排名開始。每月用一頁呈現有效詢問、非品牌點擊、重點頁面表現、點閱率、索引問題、完成的工作與下一步。和去年同期比較，至少觀察一季，並把每個數字連到一個決定。",
+        "read": 8,
+        "sections": [
+          {
+            "h": "為什麼看了報表還是不知道好不好？",
+            "blocks": [
+              [
+                "p",
+                "許多 SEO 報表長達二十頁，列出三百個關鍵字的排名與各種顏色的箭頭。主管看完只剩下一個問題：「所以，這對公司有幫助嗎？」"
+              ],
+              [
+                "p",
+                "問題不在數字太少，而在沒有把數字連到目的。排名上升但沒有人點擊、點擊增加但都是找工作的人、流量下降但詢問變多，這些情況單看一個指標都會得到錯誤結論。"
+              ],
+              [
+                "table",
+                [
+                  "層次",
+                  "回答的問題",
+                  "例子"
+                ],
+                [
+                  [
+                    "結果",
+                    "有沒有帶來生意機會？",
+                    "有效詢問、洽談、成交"
+                  ],
+                  [
+                    "行為",
+                    "對的人有沒有來，並看到對的內容？",
+                    "非品牌點擊、重點頁面瀏覽"
+                  ],
+                  [
+                    "能見度",
+                    "有沒有被看見？",
+                    "曝光、平均排名、收錄狀況"
+                  ],
+                  [
+                    "工作",
+                    "做了什麼，下一步是什麼？",
+                    "更新頁面、修正問題"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "報告應該由上往下寫。結果層有變化時，再往下找原因。"
+              ]
+            ]
+          },
+          {
+            "h": "主管該看的 7 個指標",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "來自自然搜尋的有效詢問",
+                    "填表、來電或加入官方帳號提問，並排除推銷與求職。"
+                  ],
+                  [
+                    "詢問品質",
+                    "由業務標示適合與不適合，數量少時這比總數更重要。"
+                  ],
+                  [
+                    "非品牌點擊",
+                    "搜尋字詞不含公司名稱的點擊，代表原本不認識你的人。"
+                  ],
+                  [
+                    "重點頁面表現",
+                    "五到十個主要產品與服務頁的曝光、點擊與詢問。"
+                  ],
+                  [
+                    "點閱率",
+                    "相同頁面和過去比較，判斷標題是否吸引人。"
+                  ],
+                  [
+                    "索引與技術問題",
+                    "重要頁面是否被收錄，有沒有新增的嚴重錯誤。"
+                  ],
+                  [
+                    "完成的工作與影響",
+                    "上個月做了什麼，八週前的修改現在結果如何。"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "Search Console 可以篩選包含或不包含公司名稱的字詞，操作方法可以參考[Search Console 每週檢查清單](/blog/google-search-console-b2b-checklist/)。"
+              ]
+            ]
+          },
+          {
+            "h": "常見的誤解",
+            "blocks": [
+              [
+                "table",
+                [
+                  "報表寫的",
+                  "可能忽略的事",
+                  "應該追問"
+                ],
+                [
+                  [
+                    "平均排名進步 5 名",
+                    "可能是排名差的字詞消失了",
+                    "主要字詞與點擊有沒有改變？"
+                  ],
+                  [
+                    "曝光成長一倍",
+                    "可能來自不相關的搜尋",
+                    "新增的是哪些字詞？"
+                  ],
+                  [
+                    "流量下降兩成",
+                    "可能是假期或某篇舊文章",
+                    "和去年同期相比如何？詢問有沒有減少？"
+                  ],
+                  [
+                    "某個字排名第一",
+                    "可能沒有人搜尋",
+                    "這個字帶來多少點擊與詢問？"
+                  ],
+                  [
+                    "網站分數 95 分",
+                    "工具自己設計的分數，不是 Google 的評分",
+                    "哪些問題真的影響使用者？"
+                  ]
+                ]
+              ],
+              [
+                "note",
+                "數字小的時候要小心百分比",
+                "詢問從兩筆變成四筆，可以寫成「成長一倍」，但實際只多了兩筆。每月少於幾十筆時，請直接列出數量，並看三個月的合計。"
+              ]
+            ]
+          },
+          {
+            "h": "怎麼比較才公平？",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "優先和去年同期比較，避免把季節變化當成成效",
+                  "網站不到一年時，使用連續三個月的平均",
+                  "標示重大事件，例如改版、展會、廣告停止與長假",
+                  "把品牌與非品牌搜尋分開，因為展會與廣告也會增加品牌搜尋",
+                  "確認追蹤設定沒有改變，GA4 與 Search Console 的數字本來就不會完全相同"
+                ]
+              ],
+              [
+                "p",
+                "兩個工具的計算方式不同：Search Console 記錄搜尋結果中的點擊，GA4 記錄網站上的工作階段，還會受到追蹤同意與阻擋工具影響。看趨勢是否一致，不必追求數字相等。"
+              ]
+            ]
+          },
+          {
+            "h": "每月一頁報告範本",
+            "blocks": [
+              [
+                "table",
+                [
+                  "區塊",
+                  "內容",
+                  "示範"
+                ],
+                [
+                  [
+                    "一句話結論",
+                    "這個月最重要的變化",
+                    "有效詢問 9 筆，比去年同期多 3 筆，主要來自產品比較頁"
+                  ],
+                  [
+                    "三個數字",
+                    "有效詢問、非品牌點擊、重點頁面點擊",
+                    "附上去年同期與三個月平均"
+                  ],
+                  [
+                    "發生了什麼",
+                    "兩到三個原因",
+                    "更新兩個產品頁後，點擊逐步增加"
+                  ],
+                  [
+                    "完成的工作",
+                    "上月執行項目",
+                    "發布三篇文章、修正五個失效連結"
+                  ],
+                  [
+                    "問題與風險",
+                    "需要主管知道的事",
+                    "詢價表單在手機上有錯誤，已經修正"
+                  ],
+                  [
+                    "下一步",
+                    "最多三項，包含負責人與日期",
+                    "改寫詢價頁、訪談兩位客戶"
+                  ],
+                  [
+                    "需要的決定",
+                    "主管要回答的問題",
+                    "是否增加日文產品頁？"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "示範數字為虛構。詳細資料可以放在附件，有需要時再查看。如果報告沒有「需要的決定」，也可以考慮改成每季一次。"
+              ]
+            ]
+          },
+          {
+            "h": "主管可以問的 8 個問題",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "這個月帶來哪些詢問？可以看兩個實際的例子嗎？",
+                  "不認識我們的人是用哪些字詞找到我們的？",
+                  "哪個頁面最值得再投入？為什麼？",
+                  "上一季做的事情，有哪些沒有效果？",
+                  "競爭者做了什麼我們沒有做的？",
+                  "有沒有任何做法可能違反搜尋引擎規範？",
+                  "如果只能做一件事，下個月要做什麼？",
+                  "需要業務或工程部門協助什麼？"
+                ]
+              ],
+              [
+                "p",
+                "第四題能看出團隊是否誠實面對結果。如果每一季的報告都說全部有效，代表可能沒有真正檢查。"
+              ],
+              [
+                "p",
+                "委外合作時，請確認 Search Console、GA4 與網站帳號由公司擁有，並要求對方說明做了哪些具體工作，而不只是提供排名截圖。"
+              ]
+            ]
+          },
+          {
+            "h": "多久才能判斷成效？",
+            "blocks": [
+              [
+                "table",
+                [
+                  "時間",
+                  "合理的期待"
+                ],
+                [
+                  [
+                    "第 1 個月",
+                    "完成追蹤設定、修正技術問題、確認重點頁面"
+                  ],
+                  [
+                    "第 2 到 3 個月",
+                    "新內容開始被收錄，曝光逐漸增加"
+                  ],
+                  [
+                    "第 4 到 6 個月",
+                    "部分頁面帶來非品牌點擊與初步詢問"
+                  ],
+                  [
+                    "6 個月以後",
+                    "可以比較投入與詢問，決定擴大或調整"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "實際速度依網站基礎、競爭程度與投入而不同，沒有人能承諾確切時間或名次。如果六個月後，曝光、點擊與詢問都沒有改變，就應該重新檢視方向，而不是只被要求再等一等。"
+              ],
+              [
+                "p",
+                "先把詢問來源記錄清楚，才有辦法判斷價值，設定方式可以參考[UTM 追蹤指南](/blog/utm-campaign-tracking-guide/)。需要協助建立報告時，歡迎[和我們聯絡](/contact/)。"
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "SEO 最重要的指標是排名嗎？",
+            "不是。排名只是能見度的一部分，而且會因地點、裝置與個人情況不同。對公司更重要的是有效詢問與對的訪客。"
+          ],
+          [
+            "多久看一次 SEO 報表比較好？",
+            "執行人員可以每週檢查，主管每月看一頁摘要，並在每季討論方向與投入。每天看排名通常沒有幫助。"
+          ],
+          [
+            "AI 搜尋出現後，還需要看點擊嗎？",
+            "需要，但應同時觀察品牌搜尋、直接詢問與 AI 工具帶來的訪客，因為部分使用者看到答案後不會點擊。"
+          ],
+          [
+            "流量減少，就代表 SEO 失敗嗎？",
+            "不一定。先確認是哪些頁面與字詞減少，以及有效詢問是否受到影響，再判斷是季節、追蹤、競爭或內容問題。"
+          ]
+        ]
+      },
+      "en": {
+        "title": "SEO Reports for Managers: 7 Metrics That Matter",
+        "short": "SEO reports for managers",
+        "desc": "Pages of rankings but no idea if SEO brings business? See seven metrics, common misreadings, a one-page monthly report and eight questions to ask.",
+        "keywords": "SEO report,SEO KPIs,SEO metrics for managers,Search Console,GA4,monthly SEO report,organic traffic",
+        "tags": [
+          "SEO",
+          "Measurement",
+          "SEO reports",
+          "Managers",
+          "GA4"
+        ],
+        "tldr": "Read SEO backwards from qualified enquiries, not forwards from rankings. One page a month should show enquiries, non-brand clicks, key pages, click-through rate, indexing problems, work done and next steps. Compare with last year, look at a quarter or more and tie each number to a decision.",
+        "read": 7,
+        "sections": [
+          {
+            "h": "Why do reports still leave you unsure?",
+            "blocks": [
+              [
+                "p",
+                "Many SEO reports run to twenty pages, with three hundred keyword positions and coloured arrows. Managers finish with one question: does it help the business?"
+              ],
+              [
+                "p",
+                "The problem is not too few numbers but no link to a purpose. Rankings can rise with no clicks, clicks can come from job seekers, and traffic can fall while enquiries grow. Any single metric can mislead."
+              ],
+              [
+                "table",
+                [
+                  "Level",
+                  "Question",
+                  "Examples"
+                ],
+                [
+                  [
+                    "Results",
+                    "Does it bring opportunities?",
+                    "Qualified enquiries, talks, deals"
+                  ],
+                  [
+                    "Behaviour",
+                    "Do the right people see the right content?",
+                    "Non-brand clicks, key page views"
+                  ],
+                  [
+                    "Visibility",
+                    "Are we seen?",
+                    "Impressions, average position, indexing"
+                  ],
+                  [
+                    "Work",
+                    "What was done, and what is next?",
+                    "Updated pages, fixed problems"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "Write from the top down. When results change, look below for the cause."
+              ]
+            ]
+          },
+          {
+            "h": "Seven metrics for managers",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "Qualified enquiries from organic search",
+                    "Forms, calls or messages, without sales pitches and job seekers."
+                  ],
+                  [
+                    "Enquiry quality",
+                    "Marked suitable or not by sales; with small numbers this matters more than the total."
+                  ],
+                  [
+                    "Non-brand clicks",
+                    "Queries without your name, from people who did not know you."
+                  ],
+                  [
+                    "Key pages",
+                    "Impressions, clicks and enquiries for five to ten main products and services."
+                  ],
+                  [
+                    "Click-through rate",
+                    "The same page over time, to judge the title."
+                  ],
+                  [
+                    "Indexing and technical problems",
+                    "Are important pages indexed? Any new serious errors?"
+                  ],
+                  [
+                    "Work done and its effect",
+                    "Last month's work, and what changes from eight weeks ago have achieved."
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "Search Console can filter queries with or without your company name. See our [weekly checklist](/blog/google-search-console-b2b-checklist/)."
+              ]
+            ]
+          },
+          {
+            "h": "Common misreadings",
+            "blocks": [
+              [
+                "table",
+                [
+                  "The report says",
+                  "It may overlook",
+                  "Ask"
+                ],
+                [
+                  [
+                    "Average position up by 5",
+                    "Poorly ranked queries may have vanished",
+                    "Did main queries and clicks change?"
+                  ],
+                  [
+                    "Impressions doubled",
+                    "They may be irrelevant searches",
+                    "Which queries are new?"
+                  ],
+                  [
+                    "Traffic down by a fifth",
+                    "A holiday or one old article",
+                    "How does last year compare? Did enquiries fall?"
+                  ],
+                  [
+                    "Number one for a term",
+                    "Perhaps nobody searches for it",
+                    "How many clicks and enquiries?"
+                  ],
+                  [
+                    "Site score of 95",
+                    "The tool's own score, not Google's",
+                    "Which problems really affect users?"
+                  ]
+                ]
+              ],
+              [
+                "note",
+                "Be careful with percentages of small numbers",
+                "Two enquiries becoming four is \"100% growth\", yet only two more. Below a few dozen a month, give the count and look at three months together."
+              ]
+            ]
+          },
+          {
+            "h": "How do you compare fairly?",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "Compare with the same period last year so that season is not mistaken for success",
+                  "On a site under a year old, use three-month averages",
+                  "Mark major events such as redesigns, shows, stopped ads and long holidays",
+                  "Separate brand and non-brand, since events and ads also raise brand searches",
+                  "Check that tracking has not changed; GA4 and Search Console never match exactly"
+                ]
+              ],
+              [
+                "p",
+                "The tools count differently. Search Console records clicks in results, while GA4 records sessions on the site and is affected by consent and blockers. See whether trends agree, not whether totals are equal."
+              ]
+            ]
+          },
+          {
+            "h": "A one-page monthly report",
+            "blocks": [
+              [
+                "table",
+                [
+                  "Section",
+                  "Content",
+                  "Example"
+                ],
+                [
+                  [
+                    "One-line conclusion",
+                    "The most important change",
+                    "9 qualified enquiries, 3 more than last year, mainly from the comparison page"
+                  ],
+                  [
+                    "Three numbers",
+                    "Enquiries, non-brand clicks, key page clicks",
+                    "With last year and the three-month average"
+                  ],
+                  [
+                    "What happened",
+                    "Two or three causes",
+                    "Clicks rose steadily after two product pages were updated"
+                  ],
+                  [
+                    "Work done",
+                    "Last month",
+                    "Three articles published, five broken links fixed"
+                  ],
+                  [
+                    "Problems and risks",
+                    "What managers should know",
+                    "The quote form failed on phones; now fixed"
+                  ],
+                  [
+                    "Next",
+                    "Up to three, with owner and date",
+                    "Rewrite the quote page, interview two customers"
+                  ],
+                  [
+                    "Decision needed",
+                    "A question for the manager",
+                    "Add Japanese product pages?"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "The figures are fictional. Put detail in an appendix. If a report never needs a decision, consider making it quarterly."
+              ]
+            ]
+          },
+          {
+            "h": "Eight questions managers can ask",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "Which enquiries came in, and can I see two examples?",
+                  "Which words bring people who do not know us?",
+                  "Which page deserves more investment, and why?",
+                  "What did not work last quarter?",
+                  "What do competitors do that we do not?",
+                  "Could anything we do break search engine guidelines?",
+                  "If we could do only one thing next month, what would it be?",
+                  "What do you need from sales or engineering?"
+                ]
+              ],
+              [
+                "p",
+                "The fourth shows whether the team faces results honestly. If everything works every quarter, nobody may really be checking."
+              ],
+              [
+                "p",
+                "With an agency, make sure your company owns the Search Console, GA4 and website accounts, and ask what work was done instead of accepting screenshots of rankings."
+              ]
+            ]
+          },
+          {
+            "h": "How long before you can judge?",
+            "blocks": [
+              [
+                "table",
+                [
+                  "Time",
+                  "Reasonable expectation"
+                ],
+                [
+                  [
+                    "Month 1",
+                    "Tracking set up, technical problems fixed, key pages agreed"
+                  ],
+                  [
+                    "Months 2 to 3",
+                    "New content indexed, impressions beginning to grow"
+                  ],
+                  [
+                    "Months 4 to 6",
+                    "Some pages bring non-brand clicks and first enquiries"
+                  ],
+                  [
+                    "After 6 months",
+                    "Compare effort with enquiries and decide what to expand or change"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "Speed depends on the site, competition and effort, and nobody can promise a date or position. If impressions, clicks and enquiries have not moved after six months, review the direction rather than simply being told to wait."
+              ],
+              [
+                "p",
+                "Record where enquiries come from first, or you cannot judge value. See our [UTM tracking guide](/blog/utm-campaign-tracking-guide/). For help building a report, [contact us](/contact/)."
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "Is ranking the most important metric?",
+            "No. It is one part of visibility and varies by place, device and person. Qualified enquiries and the right visitors matter more to a company."
+          ],
+          [
+            "How often should we look at reports?",
+            "Weekly for those doing the work, one page a month for managers and a discussion of direction each quarter. Daily rankings rarely help."
+          ],
+          [
+            "Do clicks still matter with AI search?",
+            "Yes, but also watch brand searches, direct enquiries and visits from AI tools, because some people get an answer without clicking."
+          ],
+          [
+            "Does falling traffic mean SEO failed?",
+            "Not necessarily. See which pages and queries fell and whether enquiries suffered. Then judge if it is season, tracking, competition or content."
+          ]
+        ]
+      },
+      "ja": {
+        "title": "SEOレポートの見方：管理職が確認すべき7つの指標と月1ページの報告",
+        "short": "管理職向けSEOレポート",
+        "desc": "順位の一覧だけで、事業に役立っているか分からない。そんな管理職へ、見るべき7つの指標、よくある誤解、1ページ報告のひな形、聞くべき質問を紹介します。",
+        "keywords": "SEO レポート 見方,SEO 効果測定,SEO KPI,Search Console,GA4,SEO 月次報告,自然検索",
+        "tags": [
+          "SEO",
+          "効果測定",
+          "レポート",
+          "管理職",
+          "GA4"
+        ],
+        "tldr": "管理職は順位からではなく、有効な問い合わせから逆にたどって見ましょう。毎月1ページで、問い合わせ、社名以外のクリック、重点ページ、クリック率、インデックスの問題、行った作業、次の行動を示します。前年同期と比べ、四半期以上の動きを見て、数字を決定につなげます。",
+        "read": 8,
+        "sections": [
+          {
+            "h": "レポートを見ても良し悪しが分からない理由",
+            "blocks": [
+              [
+                "p",
+                "SEOレポートには、20ページにわたって300語の順位と色付きの矢印が並ぶものもあります。読み終えた管理職に残るのは「それで、会社の役に立っているのか」という疑問です。"
+              ],
+              [
+                "p",
+                "数字が少ないのではなく、目的とつながっていないことが問題です。順位が上がってもクリックがない、クリックが増えても求職者ばかり、訪問が減っても問い合わせは増えた。一つの指標だけでは判断を誤ります。"
+              ],
+              [
+                "table",
+                [
+                  "層",
+                  "答える問い",
+                  "例"
+                ],
+                [
+                  [
+                    "結果",
+                    "商談の機会を生んだか",
+                    "有効な問い合わせ、商談、受注"
+                  ],
+                  [
+                    "行動",
+                    "合う人が合う内容を見たか",
+                    "社名以外のクリック、重点ページの閲覧"
+                  ],
+                  [
+                    "見え方",
+                    "見つけてもらえたか",
+                    "表示回数、平均順位、登録状況"
+                  ],
+                  [
+                    "作業",
+                    "何をし、次に何をするか",
+                    "ページ更新、問題の修正"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "報告は上から下へ書きます。結果が変わったら、下の層で原因を探しましょう。"
+              ]
+            ]
+          },
+          {
+            "h": "管理職が見る7つの指標",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "自然検索からの有効な問い合わせ",
+                    "フォーム、電話、メッセージ。売り込みと求職を除きます。"
+                  ],
+                  [
+                    "問い合わせの質",
+                    "営業が合うかどうかを記録します。件数が少ないときは総数より重要です。"
+                  ],
+                  [
+                    "社名以外のクリック",
+                    "社名を含まない検索語で、まだ自社を知らない人を示します。"
+                  ],
+                  [
+                    "重点ページの成績",
+                    "主要製品とサービス5〜10ページの表示、クリック、問い合わせ。"
+                  ],
+                  [
+                    "クリック率",
+                    "同じページの過去と比べ、タイトルの魅力を判断します。"
+                  ],
+                  [
+                    "インデックスと技術の問題",
+                    "重要ページが登録されているか、新しい重大な誤りはないか。"
+                  ],
+                  [
+                    "行った作業と影響",
+                    "先月の作業と、8週間前の変更の結果。"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "Search Consoleでは社名を含む語と含まない語を絞り込めます。方法は[週次チェックリスト](/blog/google-search-console-b2b-checklist/)をご覧ください。"
+              ]
+            ]
+          },
+          {
+            "h": "よくある誤解",
+            "blocks": [
+              [
+                "table",
+                [
+                  "報告の内容",
+                  "見落とし",
+                  "聞くべきこと"
+                ],
+                [
+                  [
+                    "平均順位が5つ上がった",
+                    "低順位の語が消えただけかもしれない",
+                    "主要な語とクリックは変わったか"
+                  ],
+                  [
+                    "表示回数が2倍",
+                    "無関係な検索かもしれない",
+                    "新しく増えた語は何か"
+                  ],
+                  [
+                    "訪問が2割減った",
+                    "休暇や一つの古い記事の影響かもしれない",
+                    "前年同期はどうか。問い合わせも減ったか"
+                  ],
+                  [
+                    "ある語で1位",
+                    "誰も検索していないかもしれない",
+                    "クリックと問い合わせは何件か"
+                  ],
+                  [
+                    "サイトの点数が95点",
+                    "ツール独自の点数で、Googleの評価ではない",
+                    "利用者に影響する問題はどれか"
+                  ]
+                ]
+              ],
+              [
+                "note",
+                "小さな数の割合に注意",
+                "問い合わせが2件から4件になれば「2倍」ですが、増えたのは2件です。月に数十件未満なら件数をそのまま示し、3か月の合計で見ましょう。"
+              ]
+            ]
+          },
+          {
+            "h": "公平な比べ方",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "前年同期と比べ、季節の変化を成果と誤解しない",
+                  "1年未満のサイトは3か月平均を使う",
+                  "改修、展示会、広告停止、長期休暇などを記入する",
+                  "社名の検索とそれ以外を分ける（展示会や広告も社名検索を増やすため）",
+                  "計測設定が変わっていないか確かめる（GA4とSearch Consoleの数字は完全には一致しない）"
+                ]
+              ],
+              [
+                "p",
+                "Search Consoleは検索結果でのクリック、GA4はサイト上のセッションを数え、同意や遮断ツールの影響も受けます。数字が等しいかではなく、傾向が合っているかを見ましょう。"
+              ]
+            ]
+          },
+          {
+            "h": "月1ページの報告のひな形",
+            "blocks": [
+              [
+                "table",
+                [
+                  "項目",
+                  "内容",
+                  "例"
+                ],
+                [
+                  [
+                    "一文の結論",
+                    "最も重要な変化",
+                    "有効な問い合わせ9件、前年同期より3件増。主に比較ページから"
+                  ],
+                  [
+                    "3つの数字",
+                    "問い合わせ、社名以外のクリック、重点ページのクリック",
+                    "前年同期と3か月平均を添える"
+                  ],
+                  [
+                    "何が起きたか",
+                    "理由を2〜3点",
+                    "製品ページ2つの更新後、クリックが少しずつ増加"
+                  ],
+                  [
+                    "行った作業",
+                    "先月の実施項目",
+                    "記事3本公開、リンク切れ5件修正"
+                  ],
+                  [
+                    "問題とリスク",
+                    "管理職が知るべきこと",
+                    "見積フォームがスマートフォンで不具合、修正済み"
+                  ],
+                  [
+                    "次の行動",
+                    "最大3つ、担当者と期日付き",
+                    "見積ページの改善、顧客2社への聞き取り"
+                  ],
+                  [
+                    "必要な決定",
+                    "管理職が答える問い",
+                    "日本語の製品ページを増やすか"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "数字は架空です。詳細は別紙に置きましょう。毎回「必要な決定」がないなら、四半期ごとの報告に変えることも考えられます。"
+              ]
+            ]
+          },
+          {
+            "h": "管理職が聞ける8つの質問",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "今月の問い合わせは何か。実例を2件見せてもらえるか",
+                  "自社を知らない人は、どんな言葉で見つけたか",
+                  "さらに投資すべきページはどれか。その理由は",
+                  "前の四半期に効果がなかったことは何か",
+                  "競合がしていて自社がしていないことは何か",
+                  "検索エンジンの規定に反するおそれのある方法はないか",
+                  "来月一つしかできないなら、何をするか",
+                  "営業や技術部門に何を手伝ってほしいか"
+                ]
+              ],
+              [
+                "p",
+                "4番目の質問から、チームが結果に正直かどうかが分かります。毎回すべて成功と報告されるなら、本当には確認していないかもしれません。"
+              ],
+              [
+                "p",
+                "外注する場合は、Search Console、GA4、サイトのアカウントを自社で所有し、順位の画面だけでなく、具体的に何をしたかを説明してもらいましょう。"
+              ]
+            ]
+          },
+          {
+            "h": "判断できるまでの期間",
+            "blocks": [
+              [
+                "table",
+                [
+                  "時期",
+                  "妥当な期待"
+                ],
+                [
+                  [
+                    "1か月目",
+                    "計測の設定、技術的な修正、重点ページの確認"
+                  ],
+                  [
+                    "2〜3か月目",
+                    "新しい内容が登録され、表示が増え始める"
+                  ],
+                  [
+                    "4〜6か月目",
+                    "一部のページで社名以外のクリックと最初の問い合わせ"
+                  ],
+                  [
+                    "6か月以降",
+                    "投入と問い合わせを比べ、拡大や変更を決める"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "速さはサイトの状態、競争、投入量で異なり、時期や順位を約束できる人はいません。6か月たっても表示、クリック、問い合わせに変化がなければ、ただ待つのではなく方向を見直しましょう。"
+              ],
+              [
+                "p",
+                "価値を判断するには、まず問い合わせの経路を記録します。方法は[UTMパラメータの設定](/blog/utm-campaign-tracking-guide/)をご覧ください。報告の仕組み作りは[お問い合わせ](/contact/)からご相談いただけます。"
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "最も重要な指標は順位ですか？",
+            "いいえ。順位は見え方の一部で、場所、端末、人によって変わります。会社にとっては、有効な問い合わせと合う訪問者の方が重要です。"
+          ],
+          [
+            "どのくらいの頻度で見るべきですか？",
+            "担当者は毎週、管理職は月1ページ、方向と投資は四半期ごとが目安です。毎日の順位確認はあまり役に立ちません。"
+          ],
+          [
+            "AI検索の時代でもクリックを見ますか？",
+            "見ます。ただし答えだけを見てクリックしない人もいるため、社名の検索、直接の問い合わせ、AIツールからの訪問も合わせて確認しましょう。"
+          ],
+          [
+            "訪問が減ればSEOの失敗ですか？",
+            "そうとは限りません。どのページと語が減ったか、問い合わせに影響したかを確かめ、季節、計測、競合、内容のどれが原因か判断します。"
+          ]
+        ]
+      }
+    },
+    {
+      "slug": "company-profile-writing-guide",
+      "cat": "brand",
+      "topic": "marketing",
+      "related": [
+        "b2b-message-house-guide",
+        "company-entity-ai-search",
+        "brand-voice-guidelines"
+      ],
+      "cover": "<path class=\"cv-card\" d=\"M90 44H196V160H90Z\"/><path class=\"cv-card\" d=\"M204 44H310V160H204Z\"/><path class=\"cv-ln\" d=\"M200 44V160\"/><path class=\"cv-mu\" d=\"M106 66H180M106 84H180M106 102H160M220 120H294M220 138H276\"/><rect class=\"cv-acc\" x=\"220\" y=\"60\" width=\"74\" height=\"42\" rx=\"3\"/>",
+      "zh": {
+        "title": "公司簡介怎麼寫？B2B 五種長度範本與常見錯誤",
+        "short": "B2B 公司簡介",
+        "desc": "投標、展會、官網與提案都需要公司簡介，長度卻各不相同。本文提供一句話到兩頁的五種範本、撰寫順序、可證明的內容與更新方法。",
+        "keywords": "公司簡介,公司介紹範本,B2B 公司簡介,企業簡介,關於我們,公司介紹寫法,品牌文案",
+        "tags": [
+          "公司簡介",
+          "品牌文案",
+          "範本",
+          "B2B 行銷",
+          "業務工具"
+        ],
+        "tldr": "公司簡介要先說明你協助誰解決什麼問題，再談歷史與規模。準備一句話、五十字、一百五十字、一頁與兩頁共五個版本，共用同一組事實。用可以證明的內容取代「專業、領先、值得信賴」，並指定負責人每半年更新。",
+        "read": 7,
+        "sections": [
+          {
+            "h": "為什麼多數公司簡介沒有人看？",
+            "blocks": [
+              [
+                "p",
+                "常見的開頭是這樣：「本公司成立於某年，秉持誠信、專業、創新的理念，提供全方位的優質服務。」把公司名稱換掉，每一家都適用。"
+              ],
+              [
+                "p",
+                "讀者打開簡介時，心裡其實有三個問題：你們做的事和我有關嗎？你們真的做得到嗎？接下來要找誰？如果第一段沒有回答第一個問題，後面寫得再完整也很難被讀到。"
+              ],
+              [
+                "table",
+                [
+                  "讀者",
+                  "最想知道",
+                  "應該放在前面"
+                ],
+                [
+                  [
+                    "潛在客戶",
+                    "能不能解決我的問題",
+                    "服務對象、問題與成果"
+                  ],
+                  [
+                    "採購與投標單位",
+                    "是否符合資格",
+                    "登記資料、認證與實績"
+                  ],
+                  [
+                    "合作夥伴",
+                    "是否互補、可靠",
+                    "客群、能力與合作方式"
+                  ],
+                  [
+                    "應徵者",
+                    "是什麼樣的公司",
+                    "團隊、工作方式與發展"
+                  ],
+                  [
+                    "媒體",
+                    "能不能正確引用",
+                    "正式名稱、一句話說明與聯絡窗口"
+                  ]
+                ]
+              ]
+            ]
+          },
+          {
+            "h": "先準備一份事實清單",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "正式名稱、英文名稱、成立時間與地點",
+                  "服務對象：產業、規模與地區",
+                  "主要產品與服務，以及不提供的內容",
+                  "兩到三個客戶選擇你的理由，並附上證明",
+                  "認證、授權與合作關係，標示有效日期",
+                  "可以公開的案例或數據，附上來源與同意紀錄",
+                  "聯絡方式、營業時間與負責窗口"
+                ]
+              ],
+              [
+                "p",
+                "所有版本都從這份清單取材，日後更新也只需要改一個地方。如果公司的重點還沒有共識，請先用[訊息屋](/blog/b2b-message-house-guide/)整理核心訊息。"
+              ]
+            ]
+          },
+          {
+            "h": "五種長度的範本",
+            "blocks": [
+              [
+                "p",
+                "以下使用虛構的公司作為示範，請換成自己的事實。"
+              ],
+              [
+                "table",
+                [
+                  "長度",
+                  "使用場合",
+                  "示範"
+                ],
+                [
+                  [
+                    "一句話",
+                    "自我介紹、社群簡介",
+                    "我們協助中小型工廠在不停線的情況下，更新老舊網路設備。"
+                  ],
+                  [
+                    "約 50 字",
+                    "名錄、活動講者介紹",
+                    "範例網路公司位於高雄，協助五十到三百人的工廠規劃與更新網路設備，從現場盤點、分階段施工到後續維護，由同一個團隊負責。"
+                  ],
+                  [
+                    "約 150 字",
+                    "官網、提案開頭",
+                    "五十字版本，加上三個理由與一項證明"
+                  ],
+                  [
+                    "一頁",
+                    "業務拜訪、展會",
+                    "一百五十字版本，加上服務流程、案例與聯絡窗口"
+                  ],
+                  [
+                    "兩頁",
+                    "投標、夥伴評估",
+                    "一頁版本，加上公司資料、團隊、認證與服務範圍"
+                  ]
+                ]
+              ],
+              [
+                "note",
+                "先寫一句話，再往上增加",
+                "從兩頁濃縮成一句話非常困難，因為每一段看起來都重要。先決定最短的版本，再逐層加入內容，重點就不會跑掉。"
+              ]
+            ]
+          },
+          {
+            "h": "150 字版本怎麼組成？",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "第一句：對象與問題",
+                    "說明協助誰、處理什麼情況。"
+                  ],
+                  [
+                    "第二句：做法",
+                    "你如何完成，和常見做法有什麼不同。"
+                  ],
+                  [
+                    "第三到五句：三個理由",
+                    "每個理由都要具體，並且可以查證。"
+                  ],
+                  [
+                    "第六句：證明",
+                    "認證、授權、服務年數或經同意的案例。"
+                  ],
+                  [
+                    "最後一句：下一步",
+                    "告訴讀者怎麼開始，例如預約現場盤點。"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "寫完之後，把公司名稱遮住，請同事猜是哪一家。如果他覺得可能是任何同業，就再加入更具體的內容。"
+              ]
+            ]
+          },
+          {
+            "h": "把空泛的形容詞換成事實",
+            "blocks": [
+              [
+                "table",
+                [
+                  "常見寫法",
+                  "改寫方向"
+                ],
+                [
+                  [
+                    "經驗豐富",
+                    "說明服務年數、專案類型或處理過的情況"
+                  ],
+                  [
+                    "專業團隊",
+                    "列出角色、證照與實際負責的工作"
+                  ],
+                  [
+                    "優質服務",
+                    "寫出回覆時間、到場時間或交付內容"
+                  ],
+                  [
+                    "業界領先",
+                    "使用可以查證的排名或資格，沒有就刪除"
+                  ],
+                  [
+                    "客製化解決方案",
+                    "舉例說明哪些部分可以調整"
+                  ],
+                  [
+                    "完整的一站式服務",
+                    "列出從開始到結束的步驟"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "歷史與理念並不是不能寫，而是應該放在讀者知道你能提供什麼之後。創辦故事如果能說明「為什麼這樣做事」，就很有價值；如果只是年份列表，可以放在附錄。"
+              ],
+              [
+                "p",
+                "數字也需要小心。「服務超過五百家客戶」如果沒有紀錄可以佐證，就不要寫，投標文件中的不實內容還可能產生法律責任。"
+              ]
+            ]
+          },
+          {
+            "h": "改寫示範：從空泛到清楚",
+            "blocks": [
+              [
+                "p",
+                "以下同樣是虛構的內容，讓你看見一段常見的公司簡介如何調整。"
+              ],
+              [
+                "table",
+                [
+                  "段落",
+                  "原本",
+                  "改寫後",
+                  "改了什麼"
+                ],
+                [
+                  [
+                    "開頭",
+                    "本公司秉持專業與創新，提供全方位網路解決方案",
+                    "我們協助五十到三百人的工廠更新網路設備，過程中不必停線",
+                    "說出對象、問題與成果"
+                  ],
+                  [
+                    "做法",
+                    "以客戶為中心，量身打造最佳服務",
+                    "我們先到現場盤點，再把工程分成三到五個階段，每階段都能獨立驗收",
+                    "說明實際步驟"
+                  ],
+                  [
+                    "能力",
+                    "擁有經驗豐富的專業團隊",
+                    "由同一組工程師負責規劃、施工與維護，不需要重複說明狀況",
+                    "說出對客戶的好處"
+                  ],
+                  [
+                    "結尾",
+                    "歡迎各界先進不吝指教",
+                    "想了解現況，可以預約九十分鐘的現場盤點，結束後會收到一頁建議",
+                    "給出明確的下一步"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "改寫後的字數差不多，但讀者能立刻判斷是否和自己有關。這就是衡量簡介好壞的標準：不是讀起來多漂亮，而是合適的客戶會不會想繼續談。"
+              ],
+              [
+                "p",
+                "請拿出你們現在的版本，用同樣的四個段落逐一檢查。如果某一段找不到對應的事實，不要急著補上形容詞，先去詢問業務或客戶。"
+              ]
+            ]
+          },
+          {
+            "h": "版面與檔案要注意什麼？",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "第一頁上方三分之一就要看得到你做什麼",
+                  "使用真實的照片，並確認有使用權與人物同意",
+                  "內文不小於 10 到 11 點，列印後仍容易閱讀",
+                  "PDF 中的文字可以選取與搜尋，不要整頁都是圖片",
+                  "檔名包含公司名稱與更新年月",
+                  "附上可以點擊的官網與聯絡方式",
+                  "不要放入內部組織細節、完整客戶名單或資安架構"
+                ]
+              ],
+              [
+                "p",
+                "對外寄送時，盡量提供固定的下載網址，而不是每次附加檔案。這樣舊版本就不會在客戶的信箱中流傳多年。"
+              ]
+            ]
+          },
+          {
+            "h": "多語言與更新",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "英文與日文版本由熟悉商務溝通的母語人士審稿，不要逐字翻譯",
+                  "日文讀者通常期待清楚的公司基本資料表",
+                  "所有版本標示最後更新日期，並由同一位負責人管理",
+                  "地址、服務、認證或負責人改變時，立即更新所有版本",
+                  "每半年檢查一次，同時更新官網、名錄與社群簡介"
+                ]
+              ],
+              [
+                "p",
+                "官網的關於頁也應該和這份簡介一致，AI 工具與搜尋引擎才比較容易正確理解公司，做法可以參考[讓 AI 正確介紹公司](/blog/company-entity-ai-search/)。語氣則可以對照[品牌語氣指南](/blog/brand-voice-guidelines/)。"
+              ],
+              [
+                "p",
+                "今天可以先完成兩件事：寫下一句話版本，並找一位不認識公司的人讀過。需要協助整理時，歡迎[和我們聯絡](/contact/)。"
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "公司簡介應該寫多長？",
+            "依使用場合決定。準備一句話、五十字、一百五十字、一頁與兩頁五個版本，就能應付多數需求。"
+          ],
+          [
+            "剛成立的公司沒有實績，可以寫什麼？",
+            "說明解決的問題、團隊過去的相關經驗、做事方法與合作資格，並清楚區分個人經歷與公司實績。"
+          ],
+          [
+            "可以用 AI 撰寫公司簡介嗎？",
+            "可以協助整理與縮短，但要先提供事實清單，並檢查有沒有加入未經證實的數字、獎項或形容詞。"
+          ],
+          [
+            "公司簡介和關於頁有什麼不同？",
+            "簡介通常是可以寄送或列印的文件，關於頁則放在官網上，並可連到更多內容。兩者的事實與核心訊息應該相同。"
+          ]
+        ]
+      },
+      "en": {
+        "title": "How to Write a B2B Company Profile: 5 Lengths",
+        "short": "B2B company profile",
+        "desc": "Tenders, shows, websites and proposals all need a profile of a different length. Use five templates, a writing order, proof ideas and an update routine.",
+        "keywords": "company profile,how to write a company profile,B2B company description,About us,company profile template",
+        "tags": [
+          "Company profile",
+          "Brand copywriting",
+          "Templates",
+          "B2B marketing",
+          "Sales tools"
+        ],
+        "tldr": "Say whom you help and with what before you mention history or size. Prepare five versions, from one sentence to two pages, all drawn from the same facts. Replace \"professional, leading, trusted\" with things you can prove, and have one person update every version twice a year.",
+        "read": 6,
+        "sections": [
+          {
+            "h": "Why does nobody read most company profiles?",
+            "blocks": [
+              [
+                "p",
+                "A typical opening reads: \"Founded in a certain year, our company upholds integrity, professionalism and innovation and provides total quality service.\" Change the name and it fits anybody."
+              ],
+              [
+                "p",
+                "Readers have three questions. Does what you do concern me? Can you really do it? Whom do I contact? If the first paragraph does not answer the first, they rarely reach the rest."
+              ],
+              [
+                "table",
+                [
+                  "Reader",
+                  "Wants to know",
+                  "Put first"
+                ],
+                [
+                  [
+                    "Prospect",
+                    "Can you solve my problem?",
+                    "Customers, problem, result"
+                  ],
+                  [
+                    "Purchasing or tender office",
+                    "Do you qualify?",
+                    "Registration, certification, record"
+                  ],
+                  [
+                    "Partner",
+                    "Are you complementary and reliable?",
+                    "Customers, abilities, way of working"
+                  ],
+                  [
+                    "Applicant",
+                    "What kind of company is it?",
+                    "Team, working style, development"
+                  ],
+                  [
+                    "Media",
+                    "Can I quote it correctly?",
+                    "Official name, one sentence, contact"
+                  ]
+                ]
+              ]
+            ]
+          },
+          {
+            "h": "Prepare a fact list first",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "Official and English names, founding date and place",
+                  "Whom you serve: industry, size and region",
+                  "Main products and services, and what you do not offer",
+                  "Two or three reasons customers choose you, with proof",
+                  "Certifications, authorisations and partnerships, with expiry dates",
+                  "Cases or figures you may publish, with source and consent",
+                  "Contacts, hours and responsible person"
+                ]
+              ],
+              [
+                "p",
+                "Every version draws on this list, so later you change one place. If colleagues do not agree on the main points, settle them first with a [message house](/blog/b2b-message-house-guide/)."
+              ]
+            ]
+          },
+          {
+            "h": "Templates in five lengths",
+            "blocks": [
+              [
+                "p",
+                "These use a fictional company. Replace the facts with your own."
+              ],
+              [
+                "table",
+                [
+                  "Length",
+                  "Use",
+                  "Example"
+                ],
+                [
+                  [
+                    "One sentence",
+                    "Introductions, social profiles",
+                    "We help smaller factories replace ageing network equipment without stopping the line."
+                  ],
+                  [
+                    "About 40 words",
+                    "Directories, speaker introductions",
+                    "Sample Networks, based in Kaohsiung, plans and upgrades network equipment for factories with 50 to 300 people. One team handles the site survey, phased installation and maintenance."
+                  ],
+                  [
+                    "About 100 words",
+                    "Website, start of a proposal",
+                    "The short version plus three reasons and one proof"
+                  ],
+                  [
+                    "One page",
+                    "Sales visits, trade shows",
+                    "The 100-word version plus process, case and contact"
+                  ],
+                  [
+                    "Two pages",
+                    "Tenders, partner evaluation",
+                    "One page plus company data, team, certifications and scope"
+                  ]
+                ]
+              ],
+              [
+                "note",
+                "Begin with one sentence and build up",
+                "Cutting two pages down to one sentence is very hard, because every paragraph seems important. Decide the shortest version first and add layer by layer."
+              ]
+            ]
+          },
+          {
+            "h": "How is the 100-word version built?",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "Sentence 1: audience and problem",
+                    "Whom you help and in what situation."
+                  ],
+                  [
+                    "Sentence 2: approach",
+                    "How you do it and what differs from usual practice."
+                  ],
+                  [
+                    "Next: three reasons",
+                    "Each specific and checkable."
+                  ],
+                  [
+                    "Then: proof",
+                    "Certification, authorisation, years of service or a case with consent."
+                  ],
+                  [
+                    "Last: next step",
+                    "How to begin, such as booking a site survey."
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "Cover the name and ask a colleague to guess the company. If it could be any competitor, add something more specific."
+              ]
+            ]
+          },
+          {
+            "h": "Swap adjectives for facts",
+            "blocks": [
+              [
+                "table",
+                [
+                  "Common wording",
+                  "Direction"
+                ],
+                [
+                  [
+                    "Highly experienced",
+                    "Years, types of project, situations handled"
+                  ],
+                  [
+                    "Professional team",
+                    "Roles, certificates, actual responsibilities"
+                  ],
+                  [
+                    "Quality service",
+                    "Reply time, arrival time or deliverables"
+                  ],
+                  [
+                    "Industry-leading",
+                    "A ranking or status people can check; otherwise delete"
+                  ],
+                  [
+                    "Customised solutions",
+                    "Examples of what can be adapted"
+                  ],
+                  [
+                    "One-stop service",
+                    "The steps from start to finish"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "History and philosophy are welcome once readers know what you can do for them. A founding story is valuable if it explains why you work as you do. If it is only a list of years, move it to an appendix."
+              ],
+              [
+                "p",
+                "Take care with numbers. Do not write \"over 500 customers\" without records to support it. False statements in a tender may also bring legal liability."
+              ]
+            ]
+          },
+          {
+            "h": "A rewrite, step by step",
+            "blocks": [
+              [
+                "p",
+                "This fictional example shows how a common profile can change."
+              ],
+              [
+                "table",
+                [
+                  "Part",
+                  "Before",
+                  "After",
+                  "What changed"
+                ],
+                [
+                  [
+                    "Opening",
+                    "We uphold professionalism and innovation and provide total network solutions",
+                    "We help factories with 50 to 300 people upgrade network equipment without stopping the line",
+                    "Audience, problem, result"
+                  ],
+                  [
+                    "Approach",
+                    "Customer-centred, tailor-made service",
+                    "We survey the site, then split the work into three to five stages, each accepted separately",
+                    "Real steps"
+                  ],
+                  [
+                    "Ability",
+                    "A highly experienced professional team",
+                    "The same engineers plan, install and maintain, so you never explain twice",
+                    "The benefit to customers"
+                  ],
+                  [
+                    "Ending",
+                    "We welcome your valued guidance",
+                    "Book a 90-minute site survey and receive a one-page recommendation",
+                    "A clear next step"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "The length is similar, but readers can tell at once whether it concerns them. Judge a profile by whether the right customers want to talk, not by how elegant it sounds. If a part has no fact to support it, ask sales or a customer before reaching for an adjective."
+              ]
+            ]
+          },
+          {
+            "h": "What about layout and files?",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "Show what you do in the top third of page one",
+                  "Use real photos with usage rights and people's consent",
+                  "Keep body text at 10 to 11 points or more so that it prints well",
+                  "Make PDF text selectable and searchable, not full-page images",
+                  "Put company name and update month in the file name",
+                  "Include clickable website and contact links",
+                  "Leave out internal structure, full customer lists and security architecture"
+                ]
+              ],
+              [
+                "p",
+                "Give a permanent download address where you can instead of an attachment, so that old versions do not live in customers' inboxes for years."
+              ]
+            ]
+          },
+          {
+            "h": "Languages and updates",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "Have native speakers who know business review English and Japanese versions; do not translate word for word",
+                  "Japanese readers usually expect a clear table of company data",
+                  "Show the last update on every version and have one person manage them",
+                  "Change all versions at once when address, services, certifications or management change",
+                  "Check twice a year, together with your website, directories and social profiles"
+                ]
+              ],
+              [
+                "p",
+                "Your About page should match the profile, which also makes it easier for AI tools and search engines to understand you. See [helping AI describe your company](/blog/company-entity-ai-search/), and check tone against your [brand voice guide](/blog/brand-voice-guidelines/)."
+              ],
+              [
+                "p",
+                "Do two things today: write the one-sentence version and show it to someone who does not know you. For help, [contact us](/contact/)."
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "How long should a company profile be?",
+            "It depends on use. One sentence, about 40 words, about 100 words, one page and two pages cover most needs."
+          ],
+          [
+            "What can a new company write without a track record?",
+            "The problem you solve, the team's relevant experience, your method and qualifications. Keep personal experience separate from company achievements."
+          ],
+          [
+            "Can AI write it?",
+            "It can organise and shorten. Give it your fact list first, then check for unproven figures, awards or adjectives."
+          ],
+          [
+            "How does it differ from an About page?",
+            "A profile is usually a document to send or print, while the About page is on your website and links onward. Facts and core message should match."
+          ]
+        ]
+      },
+      "ja": {
+        "title": "会社案内の書き方：BtoBで使える5つの長さのひな形とよくある失敗",
+        "short": "BtoB会社案内の書き方",
+        "desc": "入札、展示会、サイト、提案書で必要な長さは違います。一文から2ページまで5種類のひな形、書く順序、根拠の示し方、更新方法を解説します。",
+        "keywords": "会社案内 書き方,会社紹介文 例文,会社概要,BtoB 会社紹介,企業紹介 テンプレート,コピーライティング",
+        "tags": [
+          "会社案内",
+          "コピー",
+          "ひな形",
+          "BtoB",
+          "営業資料"
+        ],
+        "tldr": "歴史や規模より先に、誰のどんな課題を解決するかを書きます。一文、短文、中文、1ページ、2ページの5種類を、同じ事実から用意しましょう。「専門的・先進的・信頼」といった言葉を根拠のある内容に置き換え、担当者を決めて半年ごとに更新します。",
+        "read": 7,
+        "sections": [
+          {
+            "h": "多くの会社案内が読まれない理由",
+            "blocks": [
+              [
+                "p",
+                "よくある書き出しは「当社は○年に創業し、誠実・専門・革新を理念に、総合的で高品質なサービスを提供しています」です。社名を変えれば、どの会社にも当てはまります。"
+              ],
+              [
+                "p",
+                "読者が知りたいのは3つです。自分に関係があるか、本当にできるのか、誰に連絡すればよいか。最初の段落で1つ目に答えなければ、その後は読まれにくくなります。"
+              ],
+              [
+                "table",
+                [
+                  "読者",
+                  "知りたいこと",
+                  "先に書く内容"
+                ],
+                [
+                  [
+                    "見込み客",
+                    "自分の課題を解決できるか",
+                    "対象、課題、成果"
+                  ],
+                  [
+                    "購買・入札担当",
+                    "資格を満たすか",
+                    "登記情報、認証、実績"
+                  ],
+                  [
+                    "提携先",
+                    "補い合えて信頼できるか",
+                    "顧客層、能力、協力の仕方"
+                  ],
+                  [
+                    "応募者",
+                    "どんな会社か",
+                    "チーム、働き方、成長"
+                  ],
+                  [
+                    "報道機関",
+                    "正しく引用できるか",
+                    "正式名称、一文の説明、窓口"
+                  ]
+                ]
+              ]
+            ]
+          },
+          {
+            "h": "まず事実の一覧を作る",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "正式名称、英語名、設立時期、所在地",
+                  "対象とする業種、規模、地域",
+                  "主な製品とサービス、提供していないもの",
+                  "選ばれる理由2〜3点とその根拠",
+                  "認証、正規代理店資格、提携関係と有効期限",
+                  "公開できる事例や数値、その出典と同意の記録",
+                  "連絡先、営業時間、担当窓口"
+                ]
+              ],
+              [
+                "p",
+                "すべての版をこの一覧から作れば、更新も一か所で済みます。要点について社内の合意がなければ、先に[メッセージハウス](/blog/b2b-message-house-guide/)で中心のメッセージを整理しましょう。"
+              ]
+            ]
+          },
+          {
+            "h": "5つの長さのひな形",
+            "blocks": [
+              [
+                "p",
+                "架空の会社を例にしています。自社の事実に置き換えてください。"
+              ],
+              [
+                "table",
+                [
+                  "長さ",
+                  "用途",
+                  "例"
+                ],
+                [
+                  [
+                    "一文",
+                    "自己紹介、SNS",
+                    "中小工場の老朽化したネットワーク機器を、生産を止めずに更新します。"
+                  ],
+                  [
+                    "約80字",
+                    "名簿、講師紹介",
+                    "サンプルネットワークスは高雄を拠点に、従業員50〜300名の工場のネットワーク機器を計画・更新しています。現地調査から段階的な工事、保守まで一つのチームが担当します。"
+                  ],
+                  [
+                    "約250字",
+                    "サイト、提案書の冒頭",
+                    "短い版に、3つの理由と根拠を1点加える"
+                  ],
+                  [
+                    "1ページ",
+                    "営業訪問、展示会",
+                    "約250字版に、流れ、事例、窓口を加える"
+                  ],
+                  [
+                    "2ページ",
+                    "入札、提携の審査",
+                    "1ページ版に、会社情報、チーム、認証、対応範囲を加える"
+                  ]
+                ]
+              ],
+              [
+                "note",
+                "一文から書き始める",
+                "2ページを一文に縮めるのは、すべてが重要に見えるため非常に困難です。最も短い版を先に決め、層を重ねるように加えれば、要点がぶれません。"
+              ]
+            ]
+          },
+          {
+            "h": "約250字版の組み立て方",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "1文目：対象と課題",
+                    "誰のどんな状況を助けるか示します。"
+                  ],
+                  [
+                    "2文目：方法",
+                    "どう実現し、一般的な方法と何が違うか書きます。"
+                  ],
+                  [
+                    "続く文：3つの理由",
+                    "それぞれ具体的で確認できる内容にします。"
+                  ],
+                  [
+                    "その次：根拠",
+                    "認証、正規代理店資格、年数、同意を得た事例などです。"
+                  ],
+                  [
+                    "最後：次の一歩",
+                    "現地調査の予約など、始め方を伝えます。"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "社名を隠して同僚に見せ、どの会社か当ててもらいましょう。同業のどこでも当てはまると言われたら、より具体的な内容を加えます。"
+              ]
+            ]
+          },
+          {
+            "h": "形容詞を事実に置き換える",
+            "blocks": [
+              [
+                "table",
+                [
+                  "よくある表現",
+                  "書き換えの方向"
+                ],
+                [
+                  [
+                    "経験豊富",
+                    "年数、案件の種類、対応した状況を書く"
+                  ],
+                  [
+                    "専門チーム",
+                    "役割、資格、実際の担当業務を示す"
+                  ],
+                  [
+                    "高品質なサービス",
+                    "返答時間、到着時間、納品内容を書く"
+                  ],
+                  [
+                    "業界をリード",
+                    "確認できる順位や資格を示す。なければ削る"
+                  ],
+                  [
+                    "オーダーメイドの提案",
+                    "調整できる部分の例を挙げる"
+                  ],
+                  [
+                    "ワンストップ",
+                    "開始から終了までの手順を示す"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "歴史や理念は書いてもかまいませんが、何を提供できるか伝えた後に置きます。創業の話は「なぜこの進め方をするのか」を説明できれば価値があり、年表だけなら付録に回しましょう。"
+              ],
+              [
+                "p",
+                "数字にも注意が必要です。記録がなければ「取引500社以上」とは書かないでください。入札書類の虚偽は法的責任につながることもあります。"
+              ]
+            ]
+          },
+          {
+            "h": "書き換えの例",
+            "blocks": [
+              [
+                "p",
+                "これも架空の例です。よくある会社案内がどう変わるかを見てみましょう。"
+              ],
+              [
+                "table",
+                [
+                  "部分",
+                  "書き換え前",
+                  "書き換え後",
+                  "変えた点"
+                ],
+                [
+                  [
+                    "冒頭",
+                    "専門性と革新を大切に、総合的なネットワークソリューションを提供します",
+                    "従業員50〜300名の工場のネットワーク機器を、生産を止めずに更新します",
+                    "対象、課題、成果を示した"
+                  ],
+                  [
+                    "方法",
+                    "お客様第一で最適なサービスをご提案します",
+                    "現地を調査し、工事を3〜5段階に分け、段階ごとに検収できるようにします",
+                    "実際の手順を示した"
+                  ],
+                  [
+                    "能力",
+                    "経験豊富な専門チームがいます",
+                    "同じ技術者が計画、工事、保守を担当するため、状況を何度も説明する必要がありません",
+                    "顧客の利点を示した"
+                  ],
+                  [
+                    "結び",
+                    "ご指導ご鞭撻のほどお願いいたします",
+                    "90分の現地調査をご予約ください。終了後に1ページの提案をお渡しします",
+                    "次の一歩を示した"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "長さはほぼ同じでも、読者は自分に関係があるかをすぐ判断できます。美しい文章かどうかより、合う顧客が話を続けたくなるかを基準にしましょう。裏付けとなる事実が見つからない部分は、形容詞で埋めず、営業や顧客に聞いてください。"
+              ]
+            ]
+          },
+          {
+            "h": "レイアウトとファイルの注意点",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "1ページ目の上3分の1で事業内容が分かる",
+                  "実際の写真を使い、使用権と人物の同意を確かめる",
+                  "本文は10〜11ポイント以上にし、印刷しても読みやすくする",
+                  "PDFの文字を選択・検索できるようにし、全面を画像にしない",
+                  "ファイル名に社名と更新年月を入れる",
+                  "クリックできるサイトと連絡先を載せる",
+                  "社内組織の詳細、全顧客の一覧、セキュリティ構成は載せない"
+                ]
+              ],
+              [
+                "p",
+                "できるだけ添付ではなく固定のダウンロードURLを案内しましょう。古い版が顧客のメールに何年も残るのを防げます。"
+              ]
+            ]
+          },
+          {
+            "h": "多言語版と更新",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "英語版と日本語版は商習慣を知る母語話者が確認し、逐語訳にしない",
+                  "日本の読者は会社概要の一覧表を期待することが多い",
+                  "全版に最終更新日を示し、一人の担当者が管理する",
+                  "住所、サービス、認証、代表者が変わったら全版をすぐ更新する",
+                  "半年ごとに、サイト、名簿、SNSの紹介文と一緒に確認する"
+                ]
+              ],
+              [
+                "p",
+                "サイトの会社概要とも内容をそろえると、AIツールや検索エンジンにも正しく理解されやすくなります。方法は[AIに会社を正しく伝える](/blog/company-entity-ai-search/)、文体は[ブランドボイスの指針](/blog/brand-voice-guidelines/)をご覧ください。"
+              ],
+              [
+                "p",
+                "今日は2つだけ始めましょう。一文の版を書き、会社を知らない人に読んでもらうことです。整理のお手伝いは[お問い合わせ](/contact/)から承ります。"
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "どのくらいの長さがよいですか？",
+            "用途によります。一文、約80字、約250字、1ページ、2ページの5種類があれば、多くの場面に対応できます。"
+          ],
+          [
+            "設立したばかりで実績がない場合は？",
+            "解決する課題、チームの関連経験、進め方、資格を書きます。個人の経歴と会社の実績は明確に分けましょう。"
+          ],
+          [
+            "AIに書いてもらえますか？",
+            "整理や短縮には役立ちます。先に事実の一覧を渡し、根拠のない数字、受賞歴、形容詞が加わっていないか確認してください。"
+          ],
+          [
+            "会社案内とサイトの会社概要は何が違いますか？",
+            "会社案内は送付や印刷ができる文書、会社概要はサイト上のページで詳しい内容につなげられます。事実と中心メッセージは同じにしましょう。"
+          ]
+        ]
+      }
+    }
+  ]
+}
