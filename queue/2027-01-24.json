@@ -1,0 +1,2657 @@
+{
+  "date": "2027-01-24",
+  "articles": [
+    {
+      "slug": "choose-ai-security-tools-sme",
+      "cat": "security",
+      "topic": "security",
+      "related": [
+        "ransomware-defense",
+        "ai-vendor-security-questions",
+        "incident-response-first-24-hours"
+      ],
+      "cover": "<rect class=\"cv-card\" x=\"66\" y=\"56\" width=\"70\" height=\"88\" rx=\"6\"/><rect class=\"cv-card\" x=\"154\" y=\"40\" width=\"92\" height=\"120\" rx=\"6\"/><rect class=\"cv-card\" x=\"264\" y=\"56\" width=\"70\" height=\"88\" rx=\"6\"/><path class=\"cv-mu\" d=\"M80 78H122M80 96H122M278 78H320M278 96H320M172 126H228M172 142H212\"/><path class=\"cv-accl cv-thick\" d=\"M180 88L196 104L222 70\"/>",
+      "zh": {
+        "title": "標榜 AI 的資安產品怎麼選？中小企業的評估與試用方法",
+        "short": "AI 資安產品選購",
+        "desc": "每家資安產品都說有 AI，差別在哪裡？本文教中小企業看懂常見說法，依需求排定順序，並用 30 天試用計畫、提問清單與總成本做決定。",
+        "keywords": "AI 資安產品,資安產品選購,EDR,UTM,中小企業資安,資安試用,資安預算",
+        "tags": [
+          "AI 資安",
+          "產品選購",
+          "中小企業資安",
+          "EDR",
+          "UTM"
+        ],
+        "tldr": "不要從「有沒有 AI」開始比較，而要從公司最可能遇到的風險開始。先補齊備份、更新、多因素驗證與基本防護，再評估 AI 偵測能替你省下什麼工作。要求廠商在你的環境試用三十天，記錄誤報、處理時間與實際總成本。",
+        "read": 8,
+        "sections": [
+          {
+            "h": "產品說的「AI」通常是指什麼？",
+            "blocks": [
+              [
+                "p",
+                "資安產品使用機器學習已經有很長一段時間，並不是這幾年才出現的新功能。同樣寫著「AI 防護」，背後可能是完全不同的東西，先弄清楚是哪一種，才有辦法比較。"
+              ],
+              [
+                "table",
+                [
+                  "說法",
+                  "通常的意思",
+                  "應該追問"
+                ],
+                [
+                  [
+                    "AI 惡意程式偵測",
+                    "用模型判斷檔案是否像已知的惡意程式",
+                    "在本機還是雲端判斷？離線時怎麼辦？"
+                  ],
+                  [
+                    "行為分析",
+                    "學習平常的狀況，找出異常",
+                    "需要多久學習？環境改變時誤報多不多？"
+                  ],
+                  [
+                    "AI 自動回應",
+                    "偵測後自動隔離設備或封鎖連線",
+                    "哪些動作可以自動？怎麼復原？"
+                  ],
+                  [
+                    "AI 資安助理",
+                    "用一般語言查詢或摘要警示",
+                    "資料送到哪裡？摘要錯誤時怎麼發現？"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "這些功能都可能有用，但沒有一種可以取代基本防護。如果廠商只能重複「我們的 AI 非常先進」，卻說不出它在你的環境會做什麼決定，就需要保持懷疑。"
+              ]
+            ]
+          },
+          {
+            "h": "先確認自己需要什麼",
+            "blocks": [
+              [
+                "p",
+                "選購之前，先用一頁寫下公司的情況。沒有這一步，最後往往會買到展示效果最好、而不是最需要的產品。"
+              ],
+              [
+                "ul",
+                [
+                  "最不能中斷的三個系統是什麼？停一天的影響有多大？",
+                  "有多少電腦、伺服器、分公司與在家工作的人？",
+                  "過去兩年發生過哪些問題，例如釣魚信、中毒或帳號被盜？",
+                  "誰負責看警示？下班之後由誰處理？",
+                  "有哪些客戶或法規要求必須符合？"
+                ]
+              ],
+              [
+                "p",
+                "第四題常常決定答案。如果沒有人能處理警示，再靈敏的偵測也只會產生沒人看的通知，這時應該優先考慮自動化程度高，或附帶代管服務的方案。"
+              ]
+            ]
+          },
+          {
+            "h": "先補基本功，再談 AI",
+            "blocks": [
+              [
+                "p",
+                "下表依照多數中小企業的情況排列，實際順序請依風險調整。"
+              ],
+              [
+                "table",
+                [
+                  "順序",
+                  "項目",
+                  "為什麼要先做"
+                ],
+                [
+                  [
+                    "1",
+                    "離線或隔離的備份，並測試還原",
+                    "遭遇勒索軟體時最後的依靠"
+                  ],
+                  [
+                    "2",
+                    "電子郵件與管理員帳號啟用多因素驗證",
+                    "減少密碼外洩造成的影響"
+                  ],
+                  [
+                    "3",
+                    "系統與設備更新",
+                    "許多攻擊利用已經有修補程式的弱點"
+                  ],
+                  [
+                    "4",
+                    "網路邊界防護，例如 UTM",
+                    "在入口集中過濾與記錄"
+                  ],
+                  [
+                    "5",
+                    "端點偵測與回應（EDR）",
+                    "發現已經進入內部的威脅，並能隔離設備"
+                  ],
+                  [
+                    "6",
+                    "集中日誌與進階分析",
+                    "前面都穩定之後，才有足夠的資料與人力"
+                  ]
+                ]
+              ],
+              [
+                "note",
+                "可以從最弱的一項開始",
+                "如果前三項還沒有完成，把預算先用在這裡，通常比購買進階的 AI 功能更有效。這三項的成本多半是時間，而不是授權費。"
+              ],
+              [
+                "p",
+                "整體的防護層次，可以參考[勒索軟體防禦完整策略](/blog/ransomware-defense/)。"
+              ]
+            ]
+          },
+          {
+            "h": "UTM 和 EDR 該先買哪一個？",
+            "blocks": [
+              [
+                "table",
+                [
+                  "",
+                  "UTM 防火牆",
+                  "EDR"
+                ],
+                [
+                  [
+                    "保護位置",
+                    "網路出入口",
+                    "每一台電腦與伺服器"
+                  ],
+                  [
+                    "擅長",
+                    "過濾惡意網站、入侵行為與病毒",
+                    "發現端點上的可疑行為並隔離"
+                  ],
+                  [
+                    "限制",
+                    "設備離開公司網路後就保護不到",
+                    "需要安裝代理程式，也需要有人看警示"
+                  ],
+                  [
+                    "適合先買",
+                    "員工多在辦公室，且尚無邊界防護",
+                    "在家工作的人多，或曾經發生端點中毒"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "兩者互相補足，不是二選一。預算有限時，依照人員與資料所在的位置決定先後。小型辦公室可以從整合式設備開始，例如[Pico-UTM 100](/products/pico-utm-100/)，它整合防毒、入侵防禦、惡意網頁防護與防火牆；端點部分則可以比較不同的[EDR 方案](/products/edr/)。"
+              ]
+            ]
+          },
+          {
+            "h": "30 天試用怎麼做？",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "第 1 週：安裝在少數設備",
+                    "選擇不同部門的五到十台電腦，或一個辦公室，並記錄安裝花費的時間。"
+                  ],
+                  [
+                    "第 2 週：正常使用",
+                    "只觀察，不調整。記錄誤報、電腦變慢與被擋下的正常網站。"
+                  ],
+                  [
+                    "第 3 週：測試處理流程",
+                    "用廠商提供的安全測試檔模擬一次警示，計算從通知到處理完成的時間。"
+                  ],
+                  [
+                    "第 4 週：測試復原與支援",
+                    "解除隔離、還原誤刪檔案，並實際撥打一次支援電話。"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "不要自行下載真正的惡意程式測試，請使用廠商提供的安全方法。也不要只看廠商準備好的展示環境，因為裡面沒有你的老舊系統與特殊軟體。"
+              ],
+              [
+                "p",
+                "試用結束時，請實際使用的同仁各寫三個優點與三個困擾。他們的感受，往往比規格表更能預測之後會不會持續使用。"
+              ]
+            ]
+          },
+          {
+            "h": "要問廠商的 10 個問題",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "1. 發現威脅之後，系統會自動做什麼？哪些需要我們決定？",
+                  "2. 誤判時怎麼放行？需要多久？",
+                  "3. 離線或雲端服務中斷時，還有哪些保護？",
+                  "4. 會上傳哪些資料？存放在哪裡？是否用於訓練模型？",
+                  "5. 支援我們現有的作業系統與舊設備嗎？",
+                  "6. 開啟所有安全功能之後，實際效能是多少？",
+                  "7. 警示會用什麼語言與方式通知？",
+                  "8. 技術支援的時間與回應方式是什麼？",
+                  "9. 授權到期之後，哪些功能會停止？",
+                  "10. 三年的總費用包含哪些項目？"
+                ]
+              ],
+              [
+                "p",
+                "第六題特別重要。防火牆的規格常會列出多種數字，請比較啟用全部安全功能後的處理能力，而不是只看單純防火牆的最高值。涉及資料處理的問題，可以搭配[AI 供應商資安評估 15 題](/blog/ai-vendor-security-questions/)。"
+              ]
+            ]
+          },
+          {
+            "h": "怎麼計算總成本並做決定？",
+            "blocks": [
+              [
+                "p",
+                "設備價格只是其中一部分。請把三年內的所有費用放在一起比較。"
+              ],
+              [
+                "ul",
+                [
+                  "設備、授權與續約費用",
+                  "安裝、設定與教育訓練",
+                  "每週處理警示與更新需要的工時",
+                  "增加人員或分公司時的費用",
+                  "更換產品時移除與轉換的成本"
+                ]
+              ],
+              [
+                "p",
+                "最後用三個問題確認：它是否降低了一開始寫下的主要風險？現有人員有沒有能力維護？發生事件時，知不知道該怎麼使用它？三個答案都是肯定的，才算適合。"
+              ],
+              [
+                "p",
+                "如果需要依照公司規模與環境整理需求，歡迎[和我們聯絡](/contact/)。我們是 LIONIC 在台灣的授權經銷商，也提供 EDR 方案，會說明適合與不適合的情況。"
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "沒有 AI 功能的資安產品就是過時的嗎？",
+            "不一定。清楚的規則、定期更新與正確設定仍然非常有效。應該比較實際的防護結果與維護負擔，而不是名稱。"
+          ],
+          [
+            "AI 資安產品可以取代資安人員嗎？",
+            "不能完全取代。它能減少重複工作並加快初步判斷，但設定、例外處理、業務影響與事件決策仍需要人員負責。"
+          ],
+          [
+            "小公司預算有限，應該先買什麼？",
+            "先完成備份、更新與多因素驗證，再依員工工作地點選擇邊界防護或端點防護，並確認有人負責處理警示。"
+          ],
+          [
+            "誤報太多該怎麼辦？",
+            "先確認是否仍在學習階段，再依原因調整規則與例外。如果試用期間無法降到可以接受的程度，就應考慮其他產品。"
+          ]
+        ]
+      },
+      "en": {
+        "title": "Choosing AI Security Tools: A Guide for SMEs",
+        "short": "Choosing AI security tools",
+        "desc": "Every security product claims AI. Learn what the claims mean, what to fix first, UTM or EDR, a 30-day trial plan, ten vendor questions and total cost.",
+        "keywords": "AI security tools,choose security product,EDR,UTM,SME cybersecurity,security trial,security budget",
+        "tags": [
+          "AI security",
+          "Buying guide",
+          "SME security",
+          "EDR",
+          "UTM"
+        ],
+        "tldr": "Start from your most likely risks, not from whether a product has AI. Get backup, updates, multi-factor authentication and basic protection in place, then judge what work AI detection saves you. Ask for a thirty-day trial in your own environment and record false alarms, handling time and true total cost.",
+        "read": 7,
+        "sections": [
+          {
+            "h": "What does \"AI\" usually mean in a product?",
+            "blocks": [
+              [
+                "p",
+                "Security products have used machine learning for a long time; it did not begin in the last few years. The same \"AI protection\" label can cover very different things, so find out which one you are being offered."
+              ],
+              [
+                "table",
+                [
+                  "Claim",
+                  "Usual meaning",
+                  "Ask"
+                ],
+                [
+                  [
+                    "AI malware detection",
+                    "A model judges whether a file resembles malware",
+                    "On the device or in the cloud? What happens offline?"
+                  ],
+                  [
+                    "Behaviour analysis",
+                    "Learns what is normal and finds deviations",
+                    "How long is the learning period? Many false alarms after changes?"
+                  ],
+                  [
+                    "AI automated response",
+                    "Isolates devices or blocks connections",
+                    "Which actions are automatic, and how are they undone?"
+                  ],
+                  [
+                    "AI security assistant",
+                    "Queries or summarises alerts in plain language",
+                    "Where does data go? How would you spot a wrong summary?"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "All of these can help, and none replaces the basics. Be sceptical if a vendor keeps saying its AI is advanced but cannot say what it would decide in your environment."
+              ]
+            ]
+          },
+          {
+            "h": "Know what you need first",
+            "blocks": [
+              [
+                "p",
+                "Write one page about your company before shopping. Without it, you tend to buy the best demonstration rather than what you need."
+              ],
+              [
+                "ul",
+                [
+                  "Which three systems can least afford to stop, and what would a day cost?",
+                  "How many computers, servers, branches and home workers do you have?",
+                  "What went wrong in the last two years: phishing, infection, stolen accounts?",
+                  "Who watches alerts, and who deals with them after hours?",
+                  "Which customer or legal requirements apply?"
+                ]
+              ],
+              [
+                "p",
+                "The fourth question often decides. If nobody can handle alerts, sensitive detection only creates unread messages. Look first at highly automated products or a managed service."
+              ]
+            ]
+          },
+          {
+            "h": "Basics before AI",
+            "blocks": [
+              [
+                "p",
+                "This order suits most smaller companies. Adjust it to your risks."
+              ],
+              [
+                "table",
+                [
+                  "Order",
+                  "Item",
+                  "Why first"
+                ],
+                [
+                  [
+                    "1",
+                    "Offline or isolated backup, with restore tests",
+                    "Your last resort against ransomware"
+                  ],
+                  [
+                    "2",
+                    "Multi-factor authentication for email and administrators",
+                    "Limits the effect of leaked passwords"
+                  ],
+                  [
+                    "3",
+                    "System and device updates",
+                    "Many attacks use flaws that already have a fix"
+                  ],
+                  [
+                    "4",
+                    "Protection at the network edge, such as UTM",
+                    "Filters and records at one entrance"
+                  ],
+                  [
+                    "5",
+                    "Endpoint detection and response (EDR)",
+                    "Finds threats already inside and isolates devices"
+                  ],
+                  [
+                    "6",
+                    "Central logs and advanced analysis",
+                    "Needs the data and people the earlier steps provide"
+                  ]
+                ]
+              ],
+              [
+                "note",
+                "Begin with your weakest item",
+                "If the first three are unfinished, money spent there usually achieves more than advanced AI features. Their cost is mostly time, not licences."
+              ],
+              [
+                "p",
+                "Our [ransomware defence guide](/blog/ransomware-defense/) shows how the layers fit together."
+              ]
+            ]
+          },
+          {
+            "h": "UTM or EDR first?",
+            "blocks": [
+              [
+                "table",
+                [
+                  "",
+                  "UTM firewall",
+                  "EDR"
+                ],
+                [
+                  [
+                    "Protects",
+                    "The network entrance",
+                    "Each computer and server"
+                  ],
+                  [
+                    "Good at",
+                    "Filtering malicious sites, intrusions and viruses",
+                    "Finding suspicious behaviour on devices and isolating them"
+                  ],
+                  [
+                    "Limits",
+                    "Does not cover devices away from the office network",
+                    "Needs an agent installed and someone to read alerts"
+                  ],
+                  [
+                    "Buy first if",
+                    "Most staff are in the office with no edge protection",
+                    "Many work from home, or devices have been infected"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "They complement each other. With a limited budget, decide by where people and data are. A small office can begin with an integrated appliance such as the [Pico-UTM 100](/products/pico-utm-100/), which combines anti-virus, anti-intrusion, anti-web-threat and firewall. For devices, compare [EDR options](/products/edr/)."
+              ]
+            ]
+          },
+          {
+            "h": "How do you run a 30-day trial?",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "Week 1: install on a few devices",
+                    "Five to ten computers from different teams, or one office. Record the time it takes."
+                  ],
+                  [
+                    "Week 2: work normally",
+                    "Observe without tuning. Note false alarms, slow computers and blocked legitimate sites."
+                  ],
+                  [
+                    "Week 3: test your response",
+                    "Trigger an alert with the vendor's safe test file and time it from notice to resolution."
+                  ],
+                  [
+                    "Week 4: test recovery and support",
+                    "Release an isolated device, restore a wrongly removed file and call support once."
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "Never download real malware to test with; use the vendor's safe method. Do not rely on a prepared demonstration either, because it lacks your old systems and unusual software."
+              ],
+              [
+                "p",
+                "At the end, ask each user for three advantages and three annoyances. That often predicts continued use better than a specification sheet."
+              ]
+            ]
+          },
+          {
+            "h": "Ten questions for vendors",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "1. What happens automatically after detection, and what must we decide?",
+                  "2. How do we release a false positive, and how long does it take?",
+                  "3. What protection remains offline or if the cloud service fails?",
+                  "4. What data is uploaded, where is it kept and is it used for training?",
+                  "5. Does it support our operating systems and older devices?",
+                  "6. What is the performance with every security feature on?",
+                  "7. In which language and how are alerts sent?",
+                  "8. What are the support hours and response methods?",
+                  "9. Which functions stop when the licence expires?",
+                  "10. What does the three-year total include?"
+                ]
+              ],
+              [
+                "p",
+                "The sixth matters a great deal. Firewall sheets list several figures. Compare throughput with all security features enabled, not only the highest plain firewall value. For data questions, use our [15 questions for AI vendors](/blog/ai-vendor-security-questions/)."
+              ]
+            ]
+          },
+          {
+            "h": "How do you compare total cost and decide?",
+            "blocks": [
+              [
+                "p",
+                "The price of a device is only part of it. Put all costs over three years side by side."
+              ],
+              [
+                "ul",
+                [
+                  "Device, licences and renewals",
+                  "Installation, setup and training",
+                  "Weekly hours for alerts and updates",
+                  "Cost of adding staff or branches",
+                  "Cost of removing or replacing it later"
+                ]
+              ],
+              [
+                "p",
+                "Then ask three final questions. Does it reduce the main risk you wrote down? Can your current people maintain it? Would you know how to use it in an incident? It fits only if all three answers are yes."
+              ],
+              [
+                "p",
+                "If you would like help setting out your needs, [contact us](/contact/). We are an authorised LIONIC reseller in Taiwan and also offer EDR solutions, and we will tell you when something does not suit you."
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "Is a product without AI outdated?",
+            "Not necessarily. Clear rules, regular updates and correct settings remain very effective. Compare real protection and upkeep, not labels."
+          ],
+          [
+            "Can AI security replace security staff?",
+            "Not completely. It cuts repetitive work and speeds up first judgement, but people still handle settings, exceptions, business impact and incident decisions."
+          ],
+          [
+            "What should a small company with a tight budget buy first?",
+            "Complete backup, updates and multi-factor authentication. Then choose edge or endpoint protection by where staff work, and make sure somebody handles alerts."
+          ],
+          [
+            "What if there are too many false alarms?",
+            "Check whether it is still learning, then adjust rules and exceptions by cause. If it does not reach an acceptable level during the trial, consider another product."
+          ]
+        ]
+      },
+      "ja": {
+        "title": "「AI搭載」セキュリティ製品の選び方：中小企業の評価と試用方法",
+        "short": "AIセキュリティ製品の選び方",
+        "desc": "どの製品もAIをうたう中、何を比べるべきか。言葉の意味、先に整える基本対策、UTMとEDRの違い、30日の試用、10の質問、総費用の考え方を解説します。",
+        "keywords": "AIセキュリティ製品,セキュリティ製品 選び方,EDR,UTM,中小企業 セキュリティ,試用,セキュリティ予算",
+        "tags": [
+          "AIセキュリティ",
+          "製品選び",
+          "中小企業",
+          "EDR",
+          "UTM"
+        ],
+        "tldr": "「AIがあるか」ではなく、自社で起こりやすいリスクから考えます。バックアップ、更新、多要素認証、基本的な防御を整えてから、AI検知がどの作業を減らすかを評価しましょう。自社の環境で30日間試し、誤検知、対応時間、実際の総費用を記録して判断します。",
+        "read": 8,
+        "sections": [
+          {
+            "h": "製品がうたう「AI」の意味",
+            "blocks": [
+              [
+                "p",
+                "セキュリティ製品では以前から機械学習が使われており、ここ数年で突然現れたものではありません。同じ「AI防御」でも中身はさまざまなので、どれを指すのかを確かめてから比べましょう。"
+              ],
+              [
+                "table",
+                [
+                  "うたい文句",
+                  "一般的な意味",
+                  "聞くべきこと"
+                ],
+                [
+                  [
+                    "AIマルウェア検知",
+                    "ファイルが悪意あるものに似ているかをモデルで判断",
+                    "端末とクラウドのどちらで判断するか。オフラインではどうなるか"
+                  ],
+                  [
+                    "振る舞い分析",
+                    "普段の状態を学び、異常を見つける",
+                    "学習期間はどのくらいか。環境の変化で誤検知は増えるか"
+                  ],
+                  [
+                    "AI自動対応",
+                    "検知後に端末の隔離や通信の遮断を行う",
+                    "何が自動か。どう元に戻すか"
+                  ],
+                  [
+                    "AIセキュリティアシスタント",
+                    "普通の言葉で検索や要約を行う",
+                    "データの送信先はどこか。要約の誤りにどう気づくか"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "どれも役立つ可能性がありますが、基本対策の代わりにはなりません。「先進的なAI」と繰り返すだけで、自社の環境でどんな判断をするか説明できない場合は注意しましょう。"
+              ]
+            ]
+          },
+          {
+            "h": "必要なものを先に確かめる",
+            "blocks": [
+              [
+                "p",
+                "製品を見る前に、自社の状況を1ページにまとめます。これがないと、必要なものではなく、実演の見栄えがよいものを買いがちです。"
+              ],
+              [
+                "ul",
+                [
+                  "最も止められないシステム3つと、1日止まったときの影響",
+                  "パソコン、サーバー、拠点、在宅勤務者の数",
+                  "過去2年に起きた詐欺メール、感染、乗っ取りなどの問題",
+                  "警告を見る人と、業務時間外に対応する人",
+                  "顧客や法令から求められる要件"
+                ]
+              ],
+              [
+                "p",
+                "4番目が答えを左右することも多くあります。対応できる人がいなければ、感度の高い検知も読まれない通知を増やすだけです。自動化が進んだ製品や、運用代行の付いたサービスを優先して検討しましょう。"
+              ]
+            ]
+          },
+          {
+            "h": "AIより先に基本を整える",
+            "blocks": [
+              [
+                "p",
+                "多くの中小企業を想定した順序です。実際のリスクに合わせて調整してください。"
+              ],
+              [
+                "table",
+                [
+                  "順序",
+                  "項目",
+                  "先に行う理由"
+                ],
+                [
+                  [
+                    "1",
+                    "切り離したバックアップと復元の試験",
+                    "ランサムウェア被害時の最後の頼み"
+                  ],
+                  [
+                    "2",
+                    "メールと管理者への多要素認証",
+                    "パスワード漏えいの影響を減らす"
+                  ],
+                  [
+                    "3",
+                    "システムと機器の更新",
+                    "修正済みの弱点を狙う攻撃が多い"
+                  ],
+                  [
+                    "4",
+                    "UTMなどネットワーク境界の防御",
+                    "入口でまとめて検査し記録する"
+                  ],
+                  [
+                    "5",
+                    "端末の検知と対応（EDR）",
+                    "内部に入った脅威を見つけ隔離する"
+                  ],
+                  [
+                    "6",
+                    "ログの集約と高度な分析",
+                    "前の段階が整って初めて、データと人員を生かせる"
+                  ]
+                ]
+              ],
+              [
+                "note",
+                "最も弱い部分から始める",
+                "最初の3つが終わっていなければ、高度なAI機能よりそこに予算を使う方が効果的なことが多いです。必要なのは主にライセンス費ではなく時間です。"
+              ],
+              [
+                "p",
+                "防御全体の考え方は[ランサムウェア対策の総合ガイド](/blog/ransomware-defense/)をご覧ください。"
+              ]
+            ]
+          },
+          {
+            "h": "UTMとEDR、どちらが先か",
+            "blocks": [
+              [
+                "table",
+                [
+                  "",
+                  "UTMファイアウォール",
+                  "EDR"
+                ],
+                [
+                  [
+                    "守る場所",
+                    "ネットワークの出入口",
+                    "各パソコンとサーバー"
+                  ],
+                  [
+                    "得意なこと",
+                    "悪意あるサイト、侵入、ウイルスの遮断",
+                    "端末の不審な動きの発見と隔離"
+                  ],
+                  [
+                    "限界",
+                    "社内ネットワークを離れた端末は守れない",
+                    "導入作業と、警告を見る人が必要"
+                  ],
+                  [
+                    "先に選ぶ場合",
+                    "社員の多くが社内勤務で、境界の防御がない",
+                    "在宅勤務が多い、端末が感染したことがある"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "どちらか一方ではなく、互いに補うものです。予算が限られるなら、人とデータのある場所で順序を決めます。小規模オフィスなら、ウイルス対策、侵入防御、悪性サイト対策、ファイアウォールをまとめた[Pico-UTM 100](/products/pico-utm-100/)のような統合機器から始める方法があります。端末については[EDRの選択肢](/products/edr/)を比べてください。"
+              ]
+            ]
+          },
+          {
+            "h": "30日間の試用方法",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "1週目：少数の機器に入れる",
+                    "異なる部門の5〜10台、または1拠点に導入し、かかった時間を記録します。"
+                  ],
+                  [
+                    "2週目：普段どおり使う",
+                    "調整せずに、誤検知、動作の遅さ、止められた正常なサイトを記録します。"
+                  ],
+                  [
+                    "3週目：対応の流れを試す",
+                    "メーカーの安全な試験ファイルで警告を出し、通知から完了までの時間を測ります。"
+                  ],
+                  [
+                    "4週目：復旧と支援を試す",
+                    "隔離の解除、誤って消えたファイルの復元、サポートへの電話を実際に行います。"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "本物のマルウェアを入手して試すことは避け、メーカーの安全な方法を使います。用意された実演環境だけで判断するのも危険です。自社の古いシステムや特殊なソフトは含まれていないからです。"
+              ],
+              [
+                "p",
+                "最後に、使った社員に利点と困った点を3つずつ書いてもらいましょう。使い続けられるかは、仕様書より現場の感想に表れることが多いものです。"
+              ]
+            ]
+          },
+          {
+            "h": "メーカーに聞く10の質問",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "1. 検知後に自動で何をし、何を自社で判断しますか",
+                  "2. 誤検知はどう解除し、どのくらいかかりますか",
+                  "3. オフラインやクラウド障害時に残る防御は何ですか",
+                  "4. どのデータを送信し、どこに保存し、学習に使いますか",
+                  "5. 現在のOSと古い機器に対応していますか",
+                  "6. 全機能を有効にしたときの性能はどのくらいですか",
+                  "7. 警告はどの言語と方法で届きますか",
+                  "8. サポートの時間と対応方法は何ですか",
+                  "9. ライセンスが切れると何が止まりますか",
+                  "10. 3年間の総費用に何が含まれますか"
+                ]
+              ],
+              [
+                "p",
+                "特に重要なのは6番目です。ファイアウォールの仕様には複数の数値があります。単純な通信の最大値ではなく、すべてのセキュリティ機能を有効にした処理能力で比べましょう。データの扱いは[AIベンダーへの15の質問](/blog/ai-vendor-security-questions/)も参考になります。"
+              ]
+            ]
+          },
+          {
+            "h": "総費用と最終判断",
+            "blocks": [
+              [
+                "p",
+                "機器の価格は一部にすぎません。3年間の費用をすべて並べて比べます。"
+              ],
+              [
+                "ul",
+                [
+                  "機器、ライセンス、更新費",
+                  "設置、設定、教育",
+                  "警告と更新に毎週かかる時間",
+                  "人員や拠点が増えたときの費用",
+                  "将来の撤去や乗り換えの費用"
+                ]
+              ],
+              [
+                "p",
+                "最後に3つを確かめます。最初に書いた主なリスクを下げられるか。今の人員で維持できるか。事故のときに使い方が分かるか。すべて「はい」なら、自社に合う製品といえます。"
+              ],
+              [
+                "p",
+                "規模や環境に合わせた要件の整理は[お問い合わせ](/contact/)からご相談ください。当社はLIONICの台湾における正規販売代理店で、EDRも取り扱っており、合わない場合もその旨をお伝えします。"
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "AI機能のない製品は時代遅れですか？",
+            "そうとは限りません。明確な規則、定期的な更新、正しい設定は今も効果的です。名称ではなく、実際の防御と運用の負担で比べましょう。"
+          ],
+          [
+            "AI製品はセキュリティ担当者の代わりになりますか？",
+            "完全には代われません。繰り返し作業を減らし初期判断を速めますが、設定、例外、事業への影響、事故時の決定には人が必要です。"
+          ],
+          [
+            "予算の少ない会社は何から買うべきですか？",
+            "まずバックアップ、更新、多要素認証を整えます。その後、社員の働く場所で境界か端末の防御を選び、警告に対応する人を決めましょう。"
+          ],
+          [
+            "誤検知が多いときは？",
+            "学習期間中かを確認し、原因に合わせて規則と例外を調整します。試用中に許容できる水準まで下がらなければ、別の製品を検討しましょう。"
+          ]
+        ]
+      }
+    },
+    {
+      "slug": "company-entity-ai-search",
+      "cat": "digital",
+      "topic": "GEO",
+      "related": [
+        "ai-visibility-self-check",
+        "write-content-ai-can-cite",
+        "local-seo-google-business-profile"
+      ],
+      "cover": "<rect class=\"cv-card\" x=\"150\" y=\"62\" width=\"100\" height=\"76\" rx=\"8\"/><circle class=\"cv-acc\" cx=\"178\" cy=\"92\" r=\"11\"/><path class=\"cv-mu\" d=\"M200 86H234M200 100H226M166 120H234\"/><circle class=\"cv-card\" cx=\"80\" cy=\"56\" r=\"16\"/><circle class=\"cv-card\" cx=\"80\" cy=\"146\" r=\"16\"/><circle class=\"cv-card\" cx=\"320\" cy=\"56\" r=\"16\"/><circle class=\"cv-card\" cx=\"320\" cy=\"146\" r=\"16\"/><path class=\"cv-ln\" d=\"M95 63L150 82M95 139L150 118M305 63L250 82M305 139L250 118\"/>",
+      "zh": {
+        "title": "AI 為什麼把公司介紹錯？讓品牌資訊被正確理解的 GEO 做法",
+        "short": "讓 AI 正確介紹公司",
+        "desc": "AI 把你和別家公司搞混，或說出過時資訊？本文說明原因，並提供品牌事實表、關於頁、結構化資料、外部資料修正與追蹤方式。",
+        "keywords": "品牌實體,GEO,AI 搜尋,公司資訊,Organization 結構化資料,關於我們,AI 品牌介紹",
+        "tags": [
+          "GEO",
+          "品牌實體",
+          "AI 搜尋",
+          "結構化資料",
+          "關於頁"
+        ],
+        "tldr": "AI 介紹錯誤，常見原因是公司名稱相近、各處資料不一致，或官網沒有用文字說清楚。先建立一份品牌事實表，把官網的關於頁寫成清楚的事實，加上正確的結構化資料，再逐一修正外部平台。改善需要時間，也沒有辦法直接命令 AI 改答案。",
+        "read": 8,
+        "sections": [
+          {
+            "h": "AI 為什麼會說錯公司的資訊？",
+            "blocks": [
+              [
+                "p",
+                "詢問 AI 工具「某某公司是做什麼的」，有時得到的是同名的另一家公司、多年前的地址，或根本沒有提供的服務。這通常不是單一原因造成的。"
+              ],
+              [
+                "table",
+                [
+                  "看到的錯誤",
+                  "可能的原因",
+                  "優先處理"
+                ],
+                [
+                  [
+                    "和別家公司混在一起",
+                    "名稱相同或相近，缺少可以區分的資訊",
+                    "每次都搭配產業與地點說明"
+                  ],
+                  [
+                    "地址或服務過時",
+                    "舊網頁、名錄與新聞仍在",
+                    "更新或移除舊資料"
+                  ],
+                  [
+                    "服務內容太籠統",
+                    "官網只有口號，沒有具體描述",
+                    "改寫首頁與關於頁"
+                  ],
+                  [
+                    "完全不認識",
+                    "公開資料太少，或網站無法被讀取",
+                    "檢查可讀取性，增加可靠來源"
+                  ],
+                  [
+                    "編造細節",
+                    "模型在資訊不足時自行補上",
+                    "提供清楚的事實頁，並持續觀察"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "AI 工具可能使用訓練時的資料，也可能即時搜尋網頁，因此同一個問題在不同工具、不同時間會有不同答案。你無法控制模型本身，但可以讓正確的資訊更清楚、更一致，也更容易找到。"
+              ]
+            ]
+          },
+          {
+            "h": "第一步：建立品牌事實表",
+            "blocks": [
+              [
+                "p",
+                "先寫一份所有人共用的標準資料，之後更新任何平台都以它為準。以下項目可以在一小時內完成初稿。"
+              ],
+              [
+                "ul",
+                [
+                  "公司正式名稱、常用名稱、英文名稱與過去使用過的名稱",
+                  "一句話說明：在哪裡、為誰、提供什麼",
+                  "成立時間、地址、營業時間與官方聯絡方式",
+                  "主要產品、服務與正式的合作或代理關係",
+                  "不提供的服務，以及容易被混淆的公司",
+                  "官方網站與官方社群帳號清單",
+                  "最後更新日期與負責人"
+                ]
+              ],
+              [
+                "p",
+                "一句話說明最重要。比較下列兩種寫法：「致力於創新的解決方案領導者」與「位於高雄的顧問公司，協助中小企業處理資安、品牌與數位轉型」。後者讓人與系統都能分辨。"
+              ],
+              [
+                "note",
+                "名稱很常見時怎麼辦？",
+                "固定在名稱旁加上產業或地點，例如「某某科技（高雄，網路安全）」。標題、社群簡介與新聞稿都使用相同方式，久而久之就能和同名公司分開。"
+              ]
+            ]
+          },
+          {
+            "h": "第二步：把關於頁寫成事實，而不是感言",
+            "blocks": [
+              [
+                "p",
+                "許多公司的關於頁有一大段理念，卻找不到公司在哪裡、賣什麼。理念可以保留，但請先放事實。"
+              ],
+              [
+                "ol",
+                [
+                  [
+                    "開頭兩句直接說明",
+                    "寫出名稱、地點、服務對象與主要服務。"
+                  ],
+                  [
+                    "列出主要服務與產品",
+                    "每一項連到對應的詳細頁面。"
+                  ],
+                  [
+                    "說明關係",
+                    "例如哪些品牌的授權經銷商，並避免誇大。"
+                  ],
+                  [
+                    "呈現可以查證的資料",
+                    "成立時間、認證、地址與負責團隊。"
+                  ],
+                  [
+                    "加上常見問題",
+                    "例如「你們和某某公司有關係嗎？」、「服務哪些地區？」"
+                  ],
+                  [
+                    "標示更新日期",
+                    "內容有變動時才更新。"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "重要資訊要以文字呈現，不要只放在圖片、影片或需要點擊後才由程式載入的區塊。段落的寫法可以參考[AI 會引用的內容怎麼寫](/blog/write-content-ai-can-cite/)。"
+              ]
+            ]
+          },
+          {
+            "h": "第三步：加上結構化資料",
+            "blocks": [
+              [
+                "p",
+                "結構化資料是寫給機器看的標籤。對公司資訊來說，最常用的是 Organization 或更具體的類型，例如 LocalBusiness。"
+              ],
+              [
+                "table",
+                [
+                  "欄位",
+                  "用途",
+                  "注意事項"
+                ],
+                [
+                  [
+                    "name 與 alternateName",
+                    "正式名稱與其他名稱",
+                    "不要塞入關鍵字"
+                  ],
+                  [
+                    "url 與 logo",
+                    "官方網站與標誌",
+                    "使用固定網址"
+                  ],
+                  [
+                    "description",
+                    "一句話說明",
+                    "和頁面內容一致"
+                  ],
+                  [
+                    "address 與 contactPoint",
+                    "地址與聯絡方式",
+                    "只填公開的資料"
+                  ],
+                  [
+                    "sameAs",
+                    "官方社群與其他官方檔案",
+                    "只連到真正由公司管理的頁面"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "結構化資料能減少歧義，但不是讓 AI 採用的開關，也不會彌補頁面上缺少的內容。填入的資訊必須和使用者看得到的內容相符，並用驗證工具檢查語法。"
+              ]
+            ]
+          },
+          {
+            "h": "第四步：修正外部平台上的資料",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "Google 商家檔案：名稱、類別、地址、營業時間與說明",
+                  "LinkedIn、Facebook 等官方帳號的簡介",
+                  "產業名錄、公會、展會與求職網站",
+                  "原廠或合作夥伴網站上的經銷商介紹",
+                  "舊的新聞稿與部落格文章",
+                  "已經不使用的網站與帳號"
+                ]
+              ],
+              [
+                "p",
+                "用搜尋引擎查詢公司名稱、舊地址與舊電話，就能找到許多被遺忘的頁面。無法自行修改的，寫信請對方更新，並附上正確的文字，對方只需要複製貼上。"
+              ],
+              [
+                "p",
+                "有實體地點的公司，請優先處理商家檔案，做法可以參考[在地 SEO 與 Google 商家檔案](/blog/local-seo-google-business-profile/)。"
+              ]
+            ]
+          },
+          {
+            "h": "第五步：讓可信的第三方提到你",
+            "blocks": [
+              [
+                "p",
+                "如果只有自己的網站說自己很好，不論是人或系統，都比較難判斷可信度。來自外部的正確說明很有幫助，但必須是真實的。"
+              ],
+              [
+                "ul",
+                [
+                  "請原廠或合作夥伴在官方名單中列出公司",
+                  "參與產業活動，並提供正確的講者與公司介紹",
+                  "投稿或接受專業媒體訪問，內容著重在實務經驗",
+                  "經客戶同意後，共同發表案例"
+                ]
+              ],
+              [
+                "p",
+                "不要購買假評論、大量發布相同的新聞稿，或自行建立看似中立的評比網站。這些做法可能違反平台規範，也會傷害真正的信任。"
+              ]
+            ]
+          },
+          {
+            "h": "怎麼追蹤改善情況？",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "準備固定的十個問題",
+                    "例如公司做什麼、在哪裡、代理哪些品牌、與某公司有何不同。"
+                  ],
+                  [
+                    "每月詢問三種 AI 工具",
+                    "使用新的對話，避免先前的內容影響回答。"
+                  ],
+                  [
+                    "分項記錄",
+                    "是否提到、是否正確、引用哪些來源。"
+                  ],
+                  [
+                    "從來源著手修正",
+                    "如果引用了舊頁面，就先處理那個頁面。"
+                  ],
+                  [
+                    "保留日期與截圖",
+                    "觀察數個月的趨勢，而不是單次結果。"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "部分 AI 工具提供回報錯誤的功能，可以附上正確資料回報，但無法確定何時會更新。涉及嚴重不實內容時，請保存證據並諮詢法務。"
+              ],
+              [
+                "p",
+                "完整的測試方法，可以參考[AI 能見度自我檢查](/blog/ai-visibility-self-check/)。如果需要協助整理品牌事實與網站內容，歡迎[和我們聯絡](/contact/)。"
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "可以直接要求 ChatGPT 修改公司的介紹嗎？",
+            "在對話中糾正，通常只影響那次對話。更有效的是更新官網與外部資料，並使用工具提供的回報功能。"
+          ],
+          [
+            "更新網站之後，多久 AI 會改變回答？",
+            "沒有固定時間。會即時搜尋的工具可能較快反映，依賴訓練資料的回答則可能較久。建議每月追蹤趨勢。"
+          ],
+          [
+            "一定要有維基百科頁面嗎？",
+            "不需要，多數中小企業也不符合收錄標準。清楚的官網、一致的公開資料與可信的產業來源更為實際。"
+          ],
+          [
+            "結構化資料可以寫頁面上沒有的內容嗎？",
+            "不建議。標記內容應與頁面可見的資訊一致，否則可能違反搜尋引擎規範，也會造成新的混淆。"
+          ]
+        ]
+      },
+      "en": {
+        "title": "Why AI Gets Your Company Wrong and How to Fix It",
+        "short": "Help AI describe you correctly",
+        "desc": "Does AI confuse you with another firm or give old facts? Learn why, then fix it with a fact sheet, About page, structured data, listings and tracking.",
+        "keywords": "brand entity,GEO,AI search,company information,Organization schema,About page,AI brand description",
+        "tags": [
+          "GEO",
+          "Brand entity",
+          "AI search",
+          "Structured data",
+          "About page"
+        ],
+        "tldr": "AI often misdescribes a company because its name resembles another, information differs across sites or its own website never says plainly what it does. Write one brand fact sheet, make the About page factual, add accurate structured data and correct outside listings. It takes time, and you cannot simply order AI to change an answer.",
+        "read": 7,
+        "sections": [
+          {
+            "h": "Why does AI get company facts wrong?",
+            "blocks": [
+              [
+                "p",
+                "Ask an AI tool what a company does and you may get another firm with the same name, an address from years ago or a service it never offered. There is rarely one cause."
+              ],
+              [
+                "table",
+                [
+                  "Error",
+                  "Possible cause",
+                  "First step"
+                ],
+                [
+                  [
+                    "Mixed up with another company",
+                    "Same or similar name and little to tell them apart",
+                    "Always add industry and location"
+                  ],
+                  [
+                    "Old address or service",
+                    "Old pages, directories and news remain",
+                    "Update or remove them"
+                  ],
+                  [
+                    "Vague description",
+                    "The site has slogans but no details",
+                    "Rewrite the homepage and About page"
+                  ],
+                  [
+                    "Not known at all",
+                    "Little public information, or an unreadable site",
+                    "Check access and add reliable sources"
+                  ],
+                  [
+                    "Invented details",
+                    "The model fills gaps",
+                    "Publish clear facts and keep watching"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "Tools may rely on training data or search live, so answers differ by tool and time. You cannot control the model. You can make correct information clearer, more consistent and easier to find."
+              ]
+            ]
+          },
+          {
+            "h": "Step 1: write a brand fact sheet",
+            "blocks": [
+              [
+                "p",
+                "Create one standard version that everyone uses when updating any platform. A first draft takes about an hour."
+              ],
+              [
+                "ul",
+                [
+                  "Legal name, everyday name, English name and former names",
+                  "One sentence: where you are, whom you serve and what you provide",
+                  "Founding date, address, hours and official contacts",
+                  "Main products, services and formal partner or reseller relationships",
+                  "What you do not offer, and companies you are confused with",
+                  "Official website and social accounts",
+                  "Last update and owner"
+                ]
+              ],
+              [
+                "p",
+                "The one sentence matters most. Compare \"a leader committed to innovative solutions\" with \"a consultancy in Kaohsiung, Taiwan, that helps smaller companies with cybersecurity, branding and digital transformation\". Only the second lets people and systems tell you apart."
+              ],
+              [
+                "note",
+                "What if your name is common?",
+                "Always place industry or location beside it, such as \"Example Tech (Kaohsiung, network security)\". Used in titles, profiles and press releases, it separates you from namesakes over time."
+              ]
+            ]
+          },
+          {
+            "h": "Step 2: put facts on the About page",
+            "blocks": [
+              [
+                "p",
+                "Many About pages have long passages on philosophy but never say where the company is or what it sells. Keep the philosophy, but lead with facts."
+              ],
+              [
+                "ol",
+                [
+                  [
+                    "Two plain opening sentences",
+                    "Name, location, customers and main services."
+                  ],
+                  [
+                    "List services and products",
+                    "Link each to its page."
+                  ],
+                  [
+                    "Explain relationships",
+                    "Such as which brands you resell, without exaggeration."
+                  ],
+                  [
+                    "Show what can be checked",
+                    "Founding date, certifications, address and team."
+                  ],
+                  [
+                    "Add an FAQ",
+                    "\"Are you related to company X?\" or \"Which areas do you serve?\""
+                  ],
+                  [
+                    "Show the update date",
+                    "Change it only when content changes."
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "Give important information as text, not only in images, video or sections loaded by script after a click. Our guide to [writing content AI can cite](/blog/write-content-ai-can-cite/) covers paragraphs."
+              ]
+            ]
+          },
+          {
+            "h": "Step 3: add structured data",
+            "blocks": [
+              [
+                "p",
+                "Structured data is labelling for machines. For company facts, use Organization or a more specific type such as LocalBusiness."
+              ],
+              [
+                "table",
+                [
+                  "Field",
+                  "Use",
+                  "Note"
+                ],
+                [
+                  [
+                    "name, alternateName",
+                    "Official and other names",
+                    "Do not add keywords"
+                  ],
+                  [
+                    "url, logo",
+                    "Official site and logo",
+                    "Use stable addresses"
+                  ],
+                  [
+                    "description",
+                    "Your one sentence",
+                    "Match the page"
+                  ],
+                  [
+                    "address, contactPoint",
+                    "Location and contact",
+                    "Only public details"
+                  ],
+                  [
+                    "sameAs",
+                    "Official social and other profiles",
+                    "Only pages you really control"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "It reduces ambiguity, but it is not a switch that makes AI use you, and it cannot replace missing content. Values must match what visitors can see. Check the syntax with a validator."
+              ]
+            ]
+          },
+          {
+            "h": "Step 4: correct outside listings",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "Google Business Profile: name, category, address, hours and description",
+                  "LinkedIn, Facebook and other official profiles",
+                  "Directories, associations, trade shows and job sites",
+                  "Reseller descriptions on manufacturers' and partners' sites",
+                  "Old press releases and blog posts",
+                  "Websites and accounts you no longer use"
+                ]
+              ],
+              [
+                "p",
+                "Search for your name, old address and old phone number to find forgotten pages. Where you cannot edit, ask the owner and include the correct text so that they need only paste it."
+              ],
+              [
+                "p",
+                "If you have a physical location, begin with the business profile. See our [local SEO guide](/blog/local-seo-google-business-profile/)."
+              ]
+            ]
+          },
+          {
+            "h": "Step 5: be mentioned by credible others",
+            "blocks": [
+              [
+                "p",
+                "If only your own site praises you, both people and systems find it harder to judge. Correct descriptions elsewhere help, provided they are genuine."
+              ],
+              [
+                "ul",
+                [
+                  "Ask manufacturers or partners to include you in official lists",
+                  "Take part in industry events with an accurate speaker and company profile",
+                  "Write for or speak to trade media about practical experience",
+                  "Publish joint case studies with customers' consent"
+                ]
+              ],
+              [
+                "p",
+                "Do not buy reviews, spread identical press releases or set up comparison sites that pretend to be neutral. These may break platform rules and damage real trust."
+              ]
+            ]
+          },
+          {
+            "h": "How do you track progress?",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "Prepare ten fixed questions",
+                    "What the company does, where it is, which brands it carries and how it differs from company X."
+                  ],
+                  [
+                    "Ask three AI tools monthly",
+                    "Use a new chat so that earlier content does not affect answers."
+                  ],
+                  [
+                    "Record each part",
+                    "Mentioned or not, correct or not, and which sources."
+                  ],
+                  [
+                    "Work from the source",
+                    "If an old page is cited, fix that page first."
+                  ],
+                  [
+                    "Keep dates and screenshots",
+                    "Follow several months, not a single result."
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "Some tools let you report errors. Do so with correct sources, although nobody can say when an update will appear. For seriously false content, save evidence and consult legal counsel."
+              ],
+              [
+                "p",
+                "Our [AI visibility self-check](/blog/ai-visibility-self-check/) has the full test. For help with brand facts and website content, [contact us](/contact/)."
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "Can I simply tell ChatGPT to change our description?",
+            "Correcting it usually affects only that conversation. Updating your site and outside sources, and using the report function, is more effective."
+          ],
+          [
+            "How soon will answers change after an update?",
+            "There is no fixed time. Tools that search live may reflect it sooner, while answers from training data may take longer. Follow the trend monthly."
+          ],
+          [
+            "Do we need a Wikipedia page?",
+            "No, and most smaller companies do not meet its criteria. A clear website, consistent public data and credible industry sources are more practical."
+          ],
+          [
+            "May structured data include facts not on the page?",
+            "It is not advisable. It should match visible content, or it may break search engine rules and create new confusion."
+          ]
+        ]
+      },
+      "ja": {
+        "title": "AIが会社を誤って紹介する理由：正しく理解してもらうGEOの方法",
+        "short": "AIに会社を正しく伝える",
+        "desc": "AIが別の会社と混同したり、古い情報を答えたりしていませんか。原因と、事実シート、会社概要、構造化データ、外部情報の修正、追跡の方法を解説します。",
+        "keywords": "ブランドエンティティ,GEO,AI検索,会社情報,Organization 構造化データ,会社概要,AI ブランド紹介",
+        "tags": [
+          "GEO",
+          "エンティティ",
+          "AI検索",
+          "構造化データ",
+          "会社概要"
+        ],
+        "tldr": "誤りの主な原因は、似た社名、場所によって異なる情報、自社サイトの説明不足です。事実シートを作り、会社概要に事実を明記し、正しい構造化データを加え、外部の情報を直しましょう。改善には時間がかかり、AIに直接答えの変更を命じることはできません。",
+        "read": 8,
+        "sections": [
+          {
+            "h": "AIが会社の情報を間違える理由",
+            "blocks": [
+              [
+                "p",
+                "「この会社は何をしていますか」とAIに聞くと、同名の別会社、何年も前の住所、提供していないサービスが返ることがあります。原因は一つとは限りません。"
+              ],
+              [
+                "table",
+                [
+                  "誤り",
+                  "考えられる原因",
+                  "最初の対応"
+                ],
+                [
+                  [
+                    "別の会社と混同する",
+                    "社名が同じか似ていて、区別する情報が少ない",
+                    "業種と所在地を必ず添える"
+                  ],
+                  [
+                    "住所やサービスが古い",
+                    "古いページ、名簿、記事が残っている",
+                    "更新または削除する"
+                  ],
+                  [
+                    "説明が曖昧",
+                    "サイトが標語だけで具体的でない",
+                    "トップと会社概要を書き直す"
+                  ],
+                  [
+                    "まったく知らない",
+                    "公開情報が少ない、またはサイトを読めない",
+                    "読み取りの可否を確認し、信頼できる情報源を増やす"
+                  ],
+                  [
+                    "細部を作り上げる",
+                    "情報不足をモデルが補う",
+                    "明確な事実を公開し、観察を続ける"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "AIは学習データを使う場合も、その場で検索する場合もあり、答えはツールや時期で異なります。モデルは制御できませんが、正しい情報をより明確に、統一して、見つけやすくすることはできます。"
+              ]
+            ]
+          },
+          {
+            "h": "手順1：ブランドの事実シートを作る",
+            "blocks": [
+              [
+                "p",
+                "全員が使う標準情報を一つ作り、どの媒体を更新するときも基準にします。初稿は1時間ほどでできます。"
+              ],
+              [
+                "ul",
+                [
+                  "正式名称、通称、英語名、以前の名称",
+                  "所在地、対象顧客、提供内容を示す一文",
+                  "設立時期、住所、営業時間、公式の連絡先",
+                  "主な製品、サービス、正式な提携や代理店関係",
+                  "提供していないサービスと、混同されやすい会社",
+                  "公式サイトと公式SNSの一覧",
+                  "最終更新日と担当者"
+                ]
+              ],
+              [
+                "p",
+                "最も重要なのは一文の説明です。「革新的なソリューションのリーダー」と「台湾・高雄の顧問会社で、中小企業のセキュリティ、ブランド、デジタル化を支援」を比べてください。人にもシステムにも区別できるのは後者です。"
+              ],
+              [
+                "note",
+                "よくある社名の場合",
+                "「○○テクノロジー（高雄・ネットワークセキュリティ）」のように、業種か所在地を必ず添えます。見出し、SNS、プレスリリースで統一すれば、時間とともに同名の会社と区別されやすくなります。"
+              ]
+            ]
+          },
+          {
+            "h": "手順2：会社概要に事実を書く",
+            "blocks": [
+              [
+                "p",
+                "理念は長いのに、所在地や売っているものが分からない会社概要は珍しくありません。理念は残しても、まず事実を示しましょう。"
+              ],
+              [
+                "ol",
+                [
+                  [
+                    "冒頭2文で説明する",
+                    "名称、所在地、対象、主なサービスを書きます。"
+                  ],
+                  [
+                    "サービスと製品を並べる",
+                    "それぞれ詳細ページへリンクします。"
+                  ],
+                  [
+                    "関係を説明する",
+                    "どのブランドの正規代理店かなどを、誇張せずに書きます。"
+                  ],
+                  [
+                    "確認できる情報を示す",
+                    "設立時期、認証、住所、担当チームを載せます。"
+                  ],
+                  [
+                    "よくある質問を加える",
+                    "「○○社と関係がありますか」「対応地域はどこですか」などです。"
+                  ],
+                  [
+                    "更新日を示す",
+                    "内容が変わったときだけ更新します。"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "重要な情報は、画像や動画、クリック後にスクリプトで表示される部分だけに置かず、文字で書きます。段落の作り方は[AIに引用される文章の書き方](/blog/write-content-ai-can-cite/)をご覧ください。"
+              ]
+            ]
+          },
+          {
+            "h": "手順3：構造化データを加える",
+            "blocks": [
+              [
+                "p",
+                "構造化データは機械向けの目印です。会社情報にはOrganizationや、より具体的なLocalBusinessなどを使います。"
+              ],
+              [
+                "table",
+                [
+                  "項目",
+                  "用途",
+                  "注意点"
+                ],
+                [
+                  [
+                    "name、alternateName",
+                    "正式名称と別名",
+                    "キーワードを詰め込まない"
+                  ],
+                  [
+                    "url、logo",
+                    "公式サイトとロゴ",
+                    "変わらないURLを使う"
+                  ],
+                  [
+                    "description",
+                    "一文の説明",
+                    "ページの内容と一致させる"
+                  ],
+                  [
+                    "address、contactPoint",
+                    "住所と連絡先",
+                    "公開している情報だけを入れる"
+                  ],
+                  [
+                    "sameAs",
+                    "公式SNSなど",
+                    "自社が管理するページだけにする"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "曖昧さは減りますが、AIに採用させるスイッチではなく、ページにない内容も補えません。利用者に見える内容と一致させ、検証ツールで構文を確かめましょう。"
+              ]
+            ]
+          },
+          {
+            "h": "手順4：外部の情報を直す",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "Googleビジネスプロフィールの名称、分類、住所、営業時間、説明",
+                  "LinkedInやFacebookなど公式アカウントの紹介文",
+                  "業界名簿、団体、展示会、求人サイト",
+                  "メーカーや提携先サイトの代理店紹介",
+                  "古いプレスリリースやブログ記事",
+                  "使わなくなったサイトとアカウント"
+                ]
+              ],
+              [
+                "p",
+                "社名、旧住所、旧電話番号で検索すると、忘れていたページが見つかります。自分で直せない場合は、正しい文を添えて更新を依頼しましょう。相手は貼り付けるだけで済みます。"
+              ],
+              [
+                "p",
+                "実店舗や事務所がある会社は、ビジネスプロフィールを優先してください。方法は[ローカルSEOの解説](/blog/local-seo-google-business-profile/)で紹介しています。"
+              ]
+            ]
+          },
+          {
+            "h": "手順5：信頼できる第三者に紹介してもらう",
+            "blocks": [
+              [
+                "p",
+                "自社サイトだけが自社をほめていても、人にもシステムにも信頼性の判断は難しくなります。外部の正しい説明は役立ちますが、本物でなければなりません。"
+              ],
+              [
+                "ul",
+                [
+                  "メーカーや提携先の公式一覧に載せてもらう",
+                  "業界の催しに参加し、正確な講師・会社紹介を渡す",
+                  "専門媒体で実務経験について寄稿や取材対応をする",
+                  "顧客の同意を得て、共同で事例を発表する"
+                ]
+              ],
+              [
+                "p",
+                "口コミの購入、同じプレスリリースの大量配信、中立を装った比較サイトの作成は避けましょう。規約に反するおそれがあり、本当の信頼も損ないます。"
+              ]
+            ]
+          },
+          {
+            "h": "改善の追跡方法",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "決まった質問を10個用意する",
+                    "事業内容、所在地、取扱ブランド、他社との違いなどです。"
+                  ],
+                  [
+                    "毎月3種類のAIに聞く",
+                    "以前の会話の影響を避けるため、新しい会話で行います。"
+                  ],
+                  [
+                    "項目ごとに記録する",
+                    "言及の有無、正誤、引用元を書きます。"
+                  ],
+                  [
+                    "引用元から直す",
+                    "古いページが使われていたら、まずそのページを直します。"
+                  ],
+                  [
+                    "日付と画面を残す",
+                    "一度の結果ではなく数か月の傾向を見ます。"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "誤りを報告できるツールもあるため、正しい資料を添えて知らせましょう。ただし反映の時期は分かりません。重大な虚偽がある場合は証拠を保存し、法務に相談してください。"
+              ],
+              [
+                "p",
+                "試験方法の詳細は[AIでの見え方の自己診断](/blog/ai-visibility-self-check/)で説明しています。事実の整理やサイトの内容については[お問い合わせ](/contact/)からご相談ください。"
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "ChatGPTに直接、紹介文を直すよう頼めますか？",
+            "会話での訂正は、通常その会話にしか影響しません。自社サイトと外部の情報を更新し、報告機能を使う方が効果的です。"
+          ],
+          [
+            "更新後、いつ回答が変わりますか？",
+            "決まった時期はありません。その場で検索するツールは早く反映することがあり、学習データに基づく回答はより長くかかる場合があります。毎月の傾向を見ましょう。"
+          ],
+          [
+            "Wikipediaのページは必要ですか？",
+            "必要ありません。多くの中小企業は掲載基準を満たしません。明確なサイト、統一された公開情報、信頼できる業界の情報源の方が現実的です。"
+          ],
+          [
+            "ページにない内容を構造化データに書けますか？",
+            "お勧めしません。見える内容と一致しないと検索エンジンの規定に反するおそれがあり、新たな混乱も生みます。"
+          ]
+        ]
+      }
+    },
+    {
+      "slug": "multilingual-brand-consistency",
+      "cat": "brand",
+      "topic": "marketing",
+      "related": [
+        "geo-seo-cross-border-strategy",
+        "brand-voice-guidelines",
+        "b2b-tagline-writing-guide"
+      ],
+      "cover": "<rect class=\"cv-card\" x=\"70\" y=\"50\" width=\"74\" height=\"100\" rx=\"6\"/><rect class=\"cv-card\" x=\"163\" y=\"50\" width=\"74\" height=\"100\" rx=\"6\"/><rect class=\"cv-card\" x=\"256\" y=\"50\" width=\"74\" height=\"100\" rx=\"6\"/><circle class=\"cv-acc\" cx=\"107\" cy=\"80\" r=\"10\"/><circle class=\"cv-acc\" cx=\"200\" cy=\"80\" r=\"10\"/><circle class=\"cv-acc\" cx=\"293\" cy=\"80\" r=\"10\"/><path class=\"cv-mu\" d=\"M84 108H130M84 126H118M177 108H223M177 126H211M270 108H316M270 126H304\"/><path class=\"cv-ln cv-dash\" d=\"M144 80H163M237 80H256\"/>",
+      "zh": {
+        "title": "多語言網站怎麼維持品牌一致？中英日內容的在地化流程",
+        "short": "多語言品牌一致性",
+        "desc": "中文很專業，英文像機器翻譯，日文敬語又不對？本文說明哪些要統一、哪些該在地化，並提供詞彙表、翻譯流程、審稿清單與更新方法。",
+        "keywords": "多語言網站,品牌在地化,翻譯流程,詞彙表,日文網站,英文網站,品牌一致性",
+        "tags": [
+          "多語言",
+          "在地化",
+          "品牌一致性",
+          "翻譯流程",
+          "B2B 品牌"
+        ],
+        "tldr": "品牌的事實、定位與產品名稱要一致，標題、例子、語氣與行動呼籲則應該依市場調整。先建立詞彙表與語氣說明，用 AI 或譯者完成初稿，再由熟悉該市場的母語人士審稿。沒有人力維護的語言版本，寧可少做幾頁，也不要全部上線後放著不管。",
+        "read": 8,
+        "sections": [
+          {
+            "h": "一致性和在地化會互相衝突嗎？",
+            "blocks": [
+              [
+                "p",
+                "很多公司以為「一致」就是每一句都逐字翻譯。結果英文出現三行長的句子，日文讀起來像說明書，反而讓人覺得公司不夠專業。真正需要一致的是意思，不是句子。"
+              ],
+              [
+                "table",
+                [
+                  "項目",
+                  "應該統一",
+                  "可以調整"
+                ],
+                [
+                  [
+                    "品牌",
+                    "Logo、名稱、定位與承諾",
+                    "標語的說法"
+                  ],
+                  [
+                    "產品",
+                    "型號、規格、限制與保固條件",
+                    "介紹順序與使用情境"
+                  ],
+                  [
+                    "內容",
+                    "事實、數據與來源",
+                    "例子、標題與長短"
+                  ],
+                  [
+                    "語氣",
+                    "個性，例如清楚、務實",
+                    "敬語程度、句型與稱呼"
+                  ],
+                  [
+                    "行動",
+                    "不做無法履行的承諾",
+                    "聯絡方式與下一步的說法"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "簡單的原則是：客戶看過兩種語言之後，應該覺得是同一家公司，而且得到相同的事實，但每一種語言都像是專門寫給他的。"
+              ]
+            ]
+          },
+          {
+            "h": "先決定要做哪些頁面",
+            "blocks": [
+              [
+                "p",
+                "不是每一頁都需要翻譯。如果某個市場目前沒有銷售或支援，大量翻譯只會增加維護負擔，也可能讓訪客誤會你提供當地服務。"
+              ],
+              [
+                "ol",
+                [
+                  [
+                    "確認目的",
+                    "是要取得詢問、支援現有客戶，還是讓合作夥伴了解公司？"
+                  ],
+                  [
+                    "選出核心頁面",
+                    "首頁、公司介紹、主要產品與聯絡方式，通常五到十頁就夠了。"
+                  ],
+                  [
+                    "說明服務範圍",
+                    "清楚寫出能服務的地區、可以使用的語言與回覆時間。"
+                  ],
+                  [
+                    "再加入內容文章",
+                    "選擇當地讀者真正會搜尋的主題，而不是全部照翻。"
+                  ],
+                  [
+                    "指定負責人",
+                    "沒有人負責更新的語言版本，先不要擴充。"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "網站網址、語言標記與跨國搜尋的設定，可以參考[跨國 SEO 策略](/blog/geo-seo-cross-border-strategy/)。"
+              ]
+            ]
+          },
+          {
+            "h": "建立三語詞彙表",
+            "blocks": [
+              [
+                "p",
+                "詞彙表是成本最低、效果最明顯的工具。沒有它，同一個產品功能可能會出現四種譯名。先整理三十到五十個最常用的詞。"
+              ],
+              [
+                "table",
+                [
+                  "中文",
+                  "English",
+                  "日本語",
+                  "備註"
+                ],
+                [
+                  [
+                    "入侵防禦",
+                    "intrusion prevention",
+                    "侵入防御",
+                    "不使用「反駭客」"
+                  ],
+                  [
+                    "授權經銷商",
+                    "authorised reseller",
+                    "正規販売代理店",
+                    "依合約確認用語"
+                  ],
+                  [
+                    "詢價",
+                    "request a quote",
+                    "見積依頼",
+                    "按鈕統一使用"
+                  ],
+                  [
+                    "中小企業",
+                    "small and mid-sized companies",
+                    "中小企業",
+                    "避免只寫縮寫"
+                  ]
+                ]
+              ],
+              [
+                "ul",
+                [
+                  "標示不翻譯的詞，例如品牌、型號與特定技術名稱",
+                  "寫出禁用詞與常見的錯誤譯法",
+                  "註明英文採用美式或英式拼法",
+                  "日文固定片假名與長音的寫法",
+                  "每個詞都有負責人，修改時記錄日期"
+                ]
+              ]
+            ]
+          },
+          {
+            "h": "中文、英文與日文各要注意什麼？",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "**繁體中文**：使用台灣慣用語，例如「網路」、「軟體」、「資訊」，並避免過長的形容詞",
+                  "**英文**：先講結論，使用主動句與短句；避免把「賦能」、「打造生態系」直接翻譯",
+                  "**日文**：對客戶使用一致的丁寧語，避免過度直接的命令；公司介紹與聯絡窗口需要寫得更清楚"
+                ]
+              ],
+              [
+                "table",
+                [
+                  "中文原意",
+                  "過於直譯",
+                  "較自然的寫法"
+                ],
+                [
+                  [
+                    "歡迎洽詢",
+                    "Welcome to inquire",
+                    "Contact us to discuss your needs"
+                  ],
+                  [
+                    "提供一站式服務",
+                    "We provide one-stop service",
+                    "We handle selection, setup and support"
+                  ],
+                  [
+                    "歡迎洽詢",
+                    "照会を歓迎します",
+                    "お気軽にお問い合わせください"
+                  ]
+                ]
+              ],
+              [
+                "note",
+                "日期、數字與單位也是內容",
+                "確認日期順序、時區、貨幣、小數點與度量單位。例如 03/04 在不同地區可能是三月四日或四月三日，寫出月份名稱比較安全。"
+              ]
+            ]
+          },
+          {
+            "h": "翻譯與審稿流程",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "先整理原文",
+                    "刪除模糊的形容詞，補上主詞。原文不清楚，任何翻譯都救不回來。"
+                  ],
+                  [
+                    "附上說明",
+                    "提供讀者、目的、詞彙表與語氣指南。"
+                  ],
+                  [
+                    "完成初稿",
+                    "可以使用 AI 或譯者。涉及機密的文件，請使用公司核准的工具。"
+                  ],
+                  [
+                    "母語人士審稿",
+                    "最好也了解產業。請他只看譯文，確認讀起來是否自然。"
+                  ],
+                  [
+                    "核對事實",
+                    "比對型號、數字、否定句、保固與法律文字。"
+                  ],
+                  [
+                    "在頁面上檢查",
+                    "確認換行、按鈕長度、字型與手機版面。"
+                  ],
+                  [
+                    "發布並記錄版本",
+                    "寫下對應的原文日期，方便日後更新。"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "AI 翻譯已經相當流暢，但流暢不代表正確。最需要人工確認的是否定詞、數字、產品限制與承諾。合約、安全說明與醫療相關內容，則應由專業人員處理。"
+              ]
+            ]
+          },
+          {
+            "h": "設計上要預留哪些彈性？",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "英文通常比中文長，按鈕與選單要能容納較長的文字",
+                  "日文混合漢字、平假名與片假名，行距需要更寬鬆",
+                  "避免把文字放在圖片裡，否則每次更新都要重新製作",
+                  "選擇能完整顯示各語言的字型，檢查是否有缺字",
+                  "語言切換應連到同一篇內容，而不是一律回到首頁",
+                  "圖片中的人物、手勢與顏色，請當地人確認是否合適"
+                ]
+              ],
+              [
+                "p",
+                "語言選單使用該語言自己的名稱，例如「日本語」，不要只用國旗。國旗代表國家，不代表語言，同一種語言也可能在許多國家使用。"
+              ]
+            ]
+          },
+          {
+            "h": "怎麼維持更新？",
+            "blocks": [
+              [
+                "p",
+                "多語言網站最常見的問題不是翻譯，而是半年之後只有中文更新。請把更新變成固定流程。"
+              ],
+              [
+                "ul",
+                [
+                  "用一張表列出每個頁面、各語言版本與最後更新日期",
+                  "規格、價格、聯絡方式與法律內容變動時，所有語言同一天更新",
+                  "一般文章可以分階段更新，但要標示優先順序",
+                  "無法維護的頁面，寧可下架並轉址，也不要留下錯誤資訊",
+                  "每半年由母語人士抽查十頁"
+                ]
+              ],
+              [
+                "p",
+                "可以從現在最常被瀏覽的五個外文頁面開始，請一位當地客戶或朋友閱讀，並問他：「這家公司在做什麼？哪一句讓你覺得奇怪？」語氣的設定可以配合[品牌語氣指南](/blog/brand-voice-guidelines/)。需要協助規劃多語言內容時，歡迎[和我們聯絡](/contact/)。"
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "可以直接用 AI 翻譯整個網站嗎？",
+            "可以產生初稿，但發布前應由熟悉市場的母語人士審稿，並核對事實與承諾。大量未經檢查的譯文，可能傷害品牌與搜尋表現。"
+          ],
+          [
+            "英文網站應該使用美式還是英式英文？",
+            "依主要市場選擇一種並保持一致。如果沒有明確市場，重點是全站統一，而不是選哪一種。"
+          ],
+          [
+            "有日文網站，就代表要提供日本當地服務嗎？",
+            "不需要，但應清楚說明能夠服務的地區、語言與方式，避免訪客誤會。"
+          ],
+          [
+            "每一篇部落格文章都要翻成三種語言嗎？",
+            "不一定。優先處理和該市場相關、有人搜尋而且能夠持續更新的內容，其餘可以只保留原文。"
+          ]
+        ]
+      },
+      "en": {
+        "title": "Multilingual Brand Consistency: A Practical Guide",
+        "short": "Multilingual brand consistency",
+        "desc": "Keep your brand consistent in Chinese, English and Japanese: what to standardise, what to localise, a glossary, a review process and an update plan.",
+        "keywords": "multilingual website,brand localisation,translation process,glossary,Japanese website,brand consistency",
+        "tags": [
+          "Multilingual",
+          "Localisation",
+          "Brand consistency",
+          "Translation",
+          "B2B branding"
+        ],
+        "tldr": "Keep facts, positioning and product names the same, and adapt headlines, examples, tone and calls to action to each market. Build a glossary and voice notes, let AI or a translator draft, then have a native speaker who knows the market review it. If you cannot maintain a language, publish fewer pages rather than neglecting all of them.",
+        "read": 7,
+        "sections": [
+          {
+            "h": "Do consistency and localisation conflict?",
+            "blocks": [
+              [
+                "p",
+                "Many companies think consistency means translating every sentence word for word. English then has sentences three lines long, Japanese reads like a manual and the company looks less professional. What must match is meaning, not sentences."
+              ],
+              [
+                "table",
+                [
+                  "Item",
+                  "Keep the same",
+                  "May change"
+                ],
+                [
+                  [
+                    "Brand",
+                    "Logo, name, positioning, promises",
+                    "Wording of the tagline"
+                  ],
+                  [
+                    "Product",
+                    "Models, specifications, limits, warranty terms",
+                    "Order of presentation and uses"
+                  ],
+                  [
+                    "Content",
+                    "Facts, figures, sources",
+                    "Examples, headlines, length"
+                  ],
+                  [
+                    "Voice",
+                    "Personality, such as clear and practical",
+                    "Politeness, sentence style, forms of address"
+                  ],
+                  [
+                    "Action",
+                    "No promise you cannot keep",
+                    "Contact method and wording of the next step"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "A simple rule: someone who reads two languages should recognise one company and get the same facts, while each version feels written for its reader."
+              ]
+            ]
+          },
+          {
+            "h": "Decide which pages to publish",
+            "blocks": [
+              [
+                "p",
+                "Not every page needs translation. If you do not sell or give support in a market, mass translation only adds upkeep and may suggest that you offer local service."
+              ],
+              [
+                "ol",
+                [
+                  [
+                    "Confirm the purpose",
+                    "New enquiries, support for existing customers or information for partners?"
+                  ],
+                  [
+                    "Choose core pages",
+                    "Homepage, company, main products and contact; five to ten are often enough."
+                  ],
+                  [
+                    "Explain your scope",
+                    "State areas served, languages available and reply times."
+                  ],
+                  [
+                    "Then add articles",
+                    "Topics local readers really search for, not everything you have."
+                  ],
+                  [
+                    "Name an owner",
+                    "Do not expand a language nobody updates."
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "For addresses, language tags and international search, see our [cross-border SEO guide](/blog/geo-seo-cross-border-strategy/)."
+              ]
+            ]
+          },
+          {
+            "h": "Build a three-language glossary",
+            "blocks": [
+              [
+                "p",
+                "A glossary costs least and helps most. Without one, a single feature can end up with four names. Begin with the thirty to fifty words you use most."
+              ],
+              [
+                "table",
+                [
+                  "Chinese",
+                  "English",
+                  "Japanese",
+                  "Note"
+                ],
+                [
+                  [
+                    "入侵防禦",
+                    "intrusion prevention",
+                    "侵入防御",
+                    "Do not use \"anti-hacker\""
+                  ],
+                  [
+                    "授權經銷商",
+                    "authorised reseller",
+                    "正規販売代理店",
+                    "Check against the contract"
+                  ],
+                  [
+                    "詢價",
+                    "request a quote",
+                    "見積依頼",
+                    "Same on every button"
+                  ],
+                  [
+                    "中小企業",
+                    "small and mid-sized companies",
+                    "中小企業",
+                    "Avoid the abbreviation alone"
+                  ]
+                ]
+              ],
+              [
+                "ul",
+                [
+                  "Mark words that stay untranslated, such as brands, models and some technical names",
+                  "List banned words and common mistranslations",
+                  "State whether English follows American or British spelling",
+                  "Fix katakana spellings and long vowels in Japanese",
+                  "Give each term an owner and record the date of changes"
+                ]
+              ]
+            ]
+          },
+          {
+            "h": "What to watch for in each language",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "**Traditional Chinese:** use Taiwanese terms and avoid long strings of adjectives",
+                  "**English:** put the conclusion first, use short active sentences and do not translate buzzwords such as \"empower\" or \"build an ecosystem\" literally",
+                  "**Japanese:** use consistent polite forms, avoid blunt commands and be more explicit about the company and contact point"
+                ]
+              ],
+              [
+                "table",
+                [
+                  "Intended meaning",
+                  "Too literal",
+                  "More natural"
+                ],
+                [
+                  [
+                    "Get in touch",
+                    "Welcome to inquire",
+                    "Contact us to discuss your needs"
+                  ],
+                  [
+                    "One-stop service",
+                    "We provide one-stop service",
+                    "We handle selection, setup and support"
+                  ],
+                  [
+                    "Get in touch (Japanese)",
+                    "照会を歓迎します",
+                    "お気軽にお問い合わせください"
+                  ]
+                ]
+              ],
+              [
+                "note",
+                "Dates, numbers and units are content too",
+                "Check date order, time zone, currency, decimals and measurements. 03/04 may mean 4 March or 3 April, so writing the month as a word is safer."
+              ]
+            ]
+          },
+          {
+            "h": "A translation and review process",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "Tidy the source text",
+                    "Remove vague adjectives and add missing subjects. No translation can rescue an unclear original."
+                  ],
+                  [
+                    "Add a brief",
+                    "Give reader, purpose, glossary and voice guide."
+                  ],
+                  [
+                    "Produce a draft",
+                    "AI or a translator may do this. Use approved tools for confidential text."
+                  ],
+                  [
+                    "Native review",
+                    "Ideally by someone who knows the industry, reading only the translation."
+                  ],
+                  [
+                    "Check facts",
+                    "Compare models, numbers, negatives, warranty and legal text."
+                  ],
+                  [
+                    "Check on the page",
+                    "Look at line breaks, buttons, fonts and the mobile layout."
+                  ],
+                  [
+                    "Publish and record the version",
+                    "Note the date of the source text for later updates."
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "AI translation is fluent, but fluent is not the same as correct. People should check negatives, numbers, product limits and promises above all. Contracts, safety instructions and medical content need professionals."
+              ]
+            ]
+          },
+          {
+            "h": "What flexibility should the design allow?",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "English is usually longer than Chinese, so buttons and menus need space",
+                  "Japanese mixes three scripts and needs more generous line spacing",
+                  "Do not put text in images, or each update means making them again",
+                  "Use fonts that cover every language and check for missing characters",
+                  "The language switch should open the same article, not always the homepage",
+                  "Ask local people whether figures, gestures and colours are suitable"
+                ]
+              ],
+              [
+                "p",
+                "List each language by its own name, such as 日本語, rather than only a flag. A flag stands for a country, and one language may be used in many."
+              ]
+            ]
+          },
+          {
+            "h": "How do you keep it up to date?",
+            "blocks": [
+              [
+                "p",
+                "The usual problem is not translation but that after six months only the main language is updated. Make updates a routine."
+              ],
+              [
+                "ul",
+                [
+                  "List every page, language version and last update in one table",
+                  "Change specifications, prices, contacts and legal text in all languages on the same day",
+                  "Update ordinary articles in stages, in order of priority",
+                  "Remove and redirect a page you cannot maintain rather than leave wrong information",
+                  "Have a native speaker check ten pages every six months"
+                ]
+              ],
+              [
+                "p",
+                "Begin with the five foreign-language pages people visit most. Ask a local customer or friend, \"What does this company do? Which sentence sounds odd?\" Pair this with your [brand voice guide](/blog/brand-voice-guidelines/). For help planning multilingual content, [contact us](/contact/)."
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "Can we translate the whole site with AI?",
+            "It can produce a draft, but a native speaker who knows the market should review it and check facts and promises. Masses of unchecked text may harm your brand and search performance."
+          ],
+          [
+            "American or British English?",
+            "Choose by main market and stay consistent. With no clear market, being uniform matters more than which one you choose."
+          ],
+          [
+            "Does a Japanese website mean we must offer service in Japan?",
+            "No, but state clearly which areas, languages and methods you support so that visitors are not misled."
+          ],
+          [
+            "Must every blog post be in three languages?",
+            "No. Prioritise content that suits the market, is searched for and can be kept up to date. The rest can stay in its original language."
+          ]
+        ]
+      },
+      "ja": {
+        "title": "多言語サイトでブランドを統一する方法：中国語・英語・日本語の進め方",
+        "short": "多言語ブランドの統一",
+        "desc": "中国語は専門的なのに、英語は機械翻訳のよう、日本語は敬語が不自然。そんなサイトへ、統一する点、現地化する点、用語集、確認手順、更新方法を解説します。",
+        "keywords": "多言語サイト,ブランド ローカライズ,翻訳 手順,用語集,日本語サイト,英語サイト,ブランドの一貫性",
+        "tags": [
+          "多言語",
+          "ローカライズ",
+          "一貫性",
+          "翻訳",
+          "BtoBブランド"
+        ],
+        "tldr": "事実、位置づけ、製品名は統一し、見出し、例、言葉遣い、行動の促し方は市場に合わせます。用語集と文体の指針を作り、AIや翻訳者の下書きを、市場を知る母語話者が確認しましょう。更新できない言語は、全ページを放置するよりページ数を絞る方が適切です。",
+        "read": 8,
+        "sections": [
+          {
+            "h": "統一と現地化は矛盾するか",
+            "blocks": [
+              [
+                "p",
+                "一文ずつ直訳することが「統一」だと考える会社は少なくありません。その結果、英語は3行も続く文になり、日本語は説明書のようになって、かえって専門性が低く見えます。そろえるべきなのは文ではなく意味です。"
+              ],
+              [
+                "table",
+                [
+                  "項目",
+                  "統一する",
+                  "調整してよい"
+                ],
+                [
+                  [
+                    "ブランド",
+                    "ロゴ、名称、位置づけ、約束",
+                    "タグラインの表現"
+                  ],
+                  [
+                    "製品",
+                    "型番、仕様、制約、保証条件",
+                    "紹介の順序と使用場面"
+                  ],
+                  [
+                    "内容",
+                    "事実、数値、出典",
+                    "例、見出し、長さ"
+                  ],
+                  [
+                    "文体",
+                    "明快、実務的などの個性",
+                    "敬語の程度、文型、呼び方"
+                  ],
+                  [
+                    "行動",
+                    "守れない約束をしない",
+                    "連絡方法と次の一歩の表現"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "2つの言語を読んだ顧客が、同じ会社だと感じ、同じ事実を得られ、しかもどちらも自分のために書かれたと思える状態を目指しましょう。"
+              ]
+            ]
+          },
+          {
+            "h": "どのページを作るか決める",
+            "blocks": [
+              [
+                "p",
+                "すべてのページを翻訳する必要はありません。販売や支援を行っていない市場向けに大量に翻訳すると、管理の負担が増え、現地で対応していると誤解されるおそれもあります。"
+              ],
+              [
+                "ol",
+                [
+                  [
+                    "目的を確かめる",
+                    "問い合わせの獲得、既存顧客の支援、提携先への説明のどれかを決めます。"
+                  ],
+                  [
+                    "中心のページを選ぶ",
+                    "トップ、会社概要、主要製品、連絡先など、5〜10ページで足りることが多いです。"
+                  ],
+                  [
+                    "対応範囲を示す",
+                    "対応できる地域、言語、返答の目安を明記します。"
+                  ],
+                  [
+                    "記事を加える",
+                    "全記事ではなく、現地の読者が実際に検索するテーマを選びます。"
+                  ],
+                  [
+                    "担当者を決める",
+                    "更新する人がいない言語は広げません。"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "URL、言語の指定、国際的な検索の設定は[海外向けSEO戦略](/blog/geo-seo-cross-border-strategy/)をご覧ください。"
+              ]
+            ]
+          },
+          {
+            "h": "3言語の用語集を作る",
+            "blocks": [
+              [
+                "p",
+                "最も安く、効果が分かりやすい道具です。用語集がないと、一つの機能に4つの訳語が生まれかねません。よく使う30〜50語から始めましょう。"
+              ],
+              [
+                "table",
+                [
+                  "中国語",
+                  "英語",
+                  "日本語",
+                  "備考"
+                ],
+                [
+                  [
+                    "入侵防禦",
+                    "intrusion prevention",
+                    "侵入防御",
+                    "「ハッカー対策」とは書かない"
+                  ],
+                  [
+                    "授權經銷商",
+                    "authorised reseller",
+                    "正規販売代理店",
+                    "契約の用語を確認"
+                  ],
+                  [
+                    "詢價",
+                    "request a quote",
+                    "見積依頼",
+                    "全ボタンで統一"
+                  ],
+                  [
+                    "中小企業",
+                    "small and mid-sized companies",
+                    "中小企業",
+                    "略語だけにしない"
+                  ]
+                ]
+              ],
+              [
+                "ul",
+                [
+                  "ブランド、型番、一部の技術名など、訳さない言葉を示す",
+                  "使わない言葉とよくある誤訳を書く",
+                  "英語は米国式か英国式かを決める",
+                  "日本語はカタカナと長音の表記を固定する",
+                  "用語ごとに担当者を決め、変更日を記録する"
+                ]
+              ]
+            ]
+          },
+          {
+            "h": "各言語の注意点",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "**繁体字中国語**：台湾で使われる言葉を選び、長い形容詞を重ねない",
+                  "**英語**：結論を先に、能動態の短い文で書く。「エンパワー」などの流行語を直訳しない",
+                  "**日本語**：丁寧語を統一し、直接的すぎる命令を避ける。会社情報と窓口をより明確に示す"
+                ]
+              ],
+              [
+                "table",
+                [
+                  "伝えたい意味",
+                  "直訳調",
+                  "自然な表現"
+                ],
+                [
+                  [
+                    "お問い合わせを促す（英語）",
+                    "Welcome to inquire",
+                    "Contact us to discuss your needs"
+                  ],
+                  [
+                    "ワンストップ対応（英語）",
+                    "We provide one-stop service",
+                    "We handle selection, setup and support"
+                  ],
+                  [
+                    "お問い合わせを促す（日本語）",
+                    "照会を歓迎します",
+                    "お気軽にお問い合わせください"
+                  ]
+                ]
+              ],
+              [
+                "note",
+                "日付、数字、単位も内容の一部",
+                "日付の順、時差、通貨、小数点、単位を確認します。03/04は地域により3月4日とも4月3日とも読めるため、月を言葉で書く方が安全です。"
+              ]
+            ]
+          },
+          {
+            "h": "翻訳と確認の手順",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "原文を整える",
+                    "曖昧な形容詞を削り、主語を補います。原文が不明確なら、どんな翻訳でも救えません。"
+                  ],
+                  [
+                    "説明を添える",
+                    "読者、目的、用語集、文体の指針を渡します。"
+                  ],
+                  [
+                    "下書きを作る",
+                    "AIでも翻訳者でも構いません。機密文書には承認済みのツールを使います。"
+                  ],
+                  [
+                    "母語話者が確認する",
+                    "業界を知る人が望ましく、訳文だけを読んで自然かどうか見てもらいます。"
+                  ],
+                  [
+                    "事実を照合する",
+                    "型番、数字、否定文、保証、法律の文を比べます。"
+                  ],
+                  [
+                    "ページ上で確認する",
+                    "改行、ボタンの長さ、書体、スマートフォンの表示を見ます。"
+                  ],
+                  [
+                    "公開し版を記録する",
+                    "対応する原文の日付を残し、後の更新に備えます。"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "AI翻訳は自然に読めますが、自然さと正確さは別です。否定、数字、製品の制約、約束は特に人が確認してください。契約、安全の説明、医療に関する内容は専門家に任せましょう。"
+              ]
+            ]
+          },
+          {
+            "h": "デザインに必要な余裕",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "英語は中国語より長くなりやすく、ボタンやメニューに余裕が必要",
+                  "日本語は漢字、ひらがな、カタカナが混ざるため、行間を広めにする",
+                  "画像に文字を入れない（更新のたびに作り直しになる）",
+                  "全言語を表示できる書体を選び、文字の欠けを確認する",
+                  "言語を切り替えたら、トップではなく同じ記事を開く",
+                  "人物、身ぶり、色が適切か現地の人に確認する"
+                ]
+              ],
+              [
+                "p",
+                "言語の一覧は国旗だけでなく「日本語」「English」のように、その言語自身の名称で示します。国旗は国を表すもので、一つの言語が多くの国で使われることもあるからです。"
+              ]
+            ]
+          },
+          {
+            "h": "更新を続ける方法",
+            "blocks": [
+              [
+                "p",
+                "よくある問題は翻訳そのものではなく、半年後に元の言語しか更新されなくなることです。更新を決まった手順にしましょう。"
+              ],
+              [
+                "ul",
+                [
+                  "全ページの各言語版と最終更新日を一つの表にまとめる",
+                  "仕様、価格、連絡先、法律の内容は全言語を同じ日に更新する",
+                  "通常の記事は優先順位を付けて段階的に更新する",
+                  "維持できないページは、誤りを残すより外して転送する",
+                  "半年ごとに母語話者が10ページを確認する"
+                ]
+              ],
+              [
+                "p",
+                "まず閲覧の多い外国語ページを5つ選び、現地の顧客や知人に「何の会社ですか。不自然な文はどれですか」と聞いてみてください。文体は[ブランドボイスの指針](/blog/brand-voice-guidelines/)とそろえます。多言語の内容の計画は[お問い合わせ](/contact/)からご相談ください。"
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "サイト全体をAIで翻訳してもよいですか？",
+            "下書きには使えますが、公開前に市場を知る母語話者が確認し、事実と約束を照合しましょう。未確認の大量の訳文は、ブランドと検索の評価を損なうおそれがあります。"
+          ],
+          [
+            "英語は米国式と英国式のどちらがよいですか？",
+            "主な市場に合わせて一つに決めます。市場が明確でなければ、どちらかより全体で統一されていることが重要です。"
+          ],
+          [
+            "日本語サイトがあれば日本での対応も必要ですか？",
+            "必須ではありませんが、対応できる地域、言語、方法を明記し、訪問者の誤解を防ぎましょう。"
+          ],
+          [
+            "ブログの全記事を3言語にすべきですか？",
+            "その必要はありません。市場に合い、検索され、更新を続けられる内容を優先し、残りは原文だけでも構いません。"
+          ]
+        ]
+      }
+    }
+  ]
+}
