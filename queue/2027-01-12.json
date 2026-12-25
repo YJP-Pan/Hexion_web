@@ -1612,6 +1612,677 @@
           ]
         ]
       }
+    },
+    {
+      "slug": "brand-audit-checklist",
+      "cat": "brand",
+      "topic": "marketing",
+      "related": [
+        "brand-equity-measurement",
+        "brand-voice-guidelines",
+        "rebranding-decision-guide"
+      ],
+      "cover": "<rect class=\"cv-card\" x=\"70\" y=\"36\" width=\"130\" height=\"128\" rx=\"6\"/><path class=\"cv-ln\" d=\"M88 66L96 74L110 58M88 100L96 108L110 92\"/><path class=\"cv-mu\" d=\"M122 66H184M122 100H184M122 134H170\"/><circle class=\"cv-ln\" cx=\"98\" cy=\"134\" r=\"8\"/><path class=\"cv-ln\" d=\"M236 150A64 64 0 0 1 340 150\"/><path class=\"cv-accl cv-thick\" d=\"M288 150L314 108\"/><circle class=\"cv-ink\" cx=\"288\" cy=\"150\" r=\"5\"/>",
+      "zh": {
+        "title": "品牌健檢怎麼做？一天完成的 30 項檢查清單",
+        "short": "品牌健檢清單",
+        "desc": "官網、報價單、社群與業務說法是否一致？用這份 30 項品牌健檢清單，一天內找出問題，再依影響與難度排出修正順序。",
+        "keywords": "品牌健檢,品牌稽核,Brand Audit,品牌一致性,品牌檢查清單,品牌管理,B2B 品牌",
+        "tags": [
+          "品牌健檢",
+          "品牌一致性",
+          "檢查清單",
+          "品牌管理",
+          "B2B 品牌"
+        ],
+        "tldr": "品牌健檢是站在客戶的角度，檢查每個接觸點說的是不是同一件事。蒐集實際使用中的素材，依定位、訊息、視覺、數位與客戶體驗五個面向逐項檢查，再挑出影響大又容易改的項目先處理。每年做一次，就能避免小問題累積成大改版。",
+        "read": 8,
+        "sections": [
+          {
+            "h": "什麼時候需要做品牌健檢？",
+            "blocks": [
+              [
+                "p",
+                "品牌很少在一夜之間變亂。通常是業務自己改了一版簡報、行銷換了一位設計師、經銷商使用三年前的 Logo，幾年下來，客戶看到的就像是好幾家公司。"
+              ],
+              [
+                "ul",
+                [
+                  "準備改版官網、參加大型展會或進入新市場之前",
+                  "公司合併、換主管或調整主力產品之後",
+                  "業務反映客戶經常誤會公司在做什麼",
+                  "已經超過一年沒有整體檢查過對外素材"
+                ]
+              ],
+              [
+                "p",
+                "健檢和[品牌資產衡量](/blog/brand-equity-measurement/)不同。後者追蹤客戶心中的印象如何變化，健檢則是檢查公司自己送出去的訊息是否清楚一致。先把自己能控制的部分做好，衡量結果才有意義。"
+              ]
+            ]
+          },
+          {
+            "h": "事前準備：蒐集真正在使用的素材",
+            "blocks": [
+              [
+                "p",
+                "不要拿設計部門存檔的標準版本來檢查，而要找客戶真正看到的東西。"
+              ],
+              [
+                "ol",
+                [
+                  [
+                    "請五位同仁各提供三份最近寄出的文件",
+                    "例如報價單、簡報與信件，不要事先整理。"
+                  ],
+                  [
+                    "截圖所有線上頁面",
+                    "包含官網、社群、Google 商家檔案、徵才網站與經銷商網頁。"
+                  ],
+                  [
+                    "用無痕視窗搜尋公司名稱",
+                    "記錄第一頁出現的內容，也問問 AI 工具你們是做什麼的。"
+                  ],
+                  [
+                    "拍攝實體物品",
+                    "名片、招牌、包裝、制服與展場素材。"
+                  ],
+                  [
+                    "找兩位不熟悉公司的人協助",
+                    "他們會看到你早已習慣而忽略的問題。"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "把所有素材貼在同一面牆或同一份文件上。很多時候還沒開始逐項檢查，問題就已經非常明顯。"
+              ]
+            ]
+          },
+          {
+            "h": "定位與訊息：第 1 到 12 項",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "1. 首頁在幾秒內說得出你為誰解決什麼問題",
+                  "2. 業務、客服與主管對公司的一句話介紹大致相同",
+                  "3. 能說出和主要競爭者不同的地方，而且有證據",
+                  "4. 目標客群明確，不是「各行各業」",
+                  "5. 主要產品的名稱在所有文件中一致",
+                  "6. 沒有仍在宣傳已停售的產品或服務",
+                  "7. 標語與實際提供的服務相符",
+                  "8. 常用的承諾做得到，沒有無法證明的「第一」或「最佳」",
+                  "9. 文字語氣在官網、信件與社群上像同一家公司",
+                  "10. 專有名詞與縮寫有解釋",
+                  "11. 案例與數據有來源，並取得客戶同意",
+                  "12. 中文、英文與其他語言版本的內容沒有互相矛盾"
+                ]
+              ],
+              [
+                "p",
+                "第二項最容易看出問題。請分別詢問五位同事「我們公司是做什麼的」，並逐字記錄。如果得到五種答案，請先處理定位，不要急著改設計。"
+              ]
+            ]
+          },
+          {
+            "h": "視覺與數位：第 13 到 23 項",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "13. 所有地方使用的都是目前版本的 Logo",
+                  "14. Logo 沒有被拉長、換色或加上陰影",
+                  "15. 顏色與字體符合規範",
+                  "16. 圖片風格一致，沒有明顯過時的照片",
+                  "17. 簡報、報價單與型錄使用同一套範本",
+                  "18. 官網在手機上容易閱讀與操作",
+                  "19. 公司名稱、地址與電話在各平台上完全相同",
+                  "20. 社群帳號的大頭照、簡介與連結是最新的",
+                  "21. 搜尋公司名稱時，官網出現在前面",
+                  "22. AI 工具對公司的描述大致正確",
+                  "23. 沒有無人管理、但仍掛著公司名稱的舊帳號或舊網站"
+                ]
+              ],
+              [
+                "note",
+                "舊帳號也是資安問題",
+                "沒有人管理的社群帳號與過期網域，可能被他人取得後冒用。請列出清單，確認保留、轉移或關閉，並替仍在使用的帳號啟用多因素驗證。"
+              ]
+            ]
+          },
+          {
+            "h": "客戶體驗：第 24 到 30 項",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "24. 詢問後多久會收到回覆，符合對外的承諾",
+                  "25. 自動回覆信的內容正確，而且語氣友善",
+                  "26. 電話接聽方式一致",
+                  "27. 報價單清楚易懂，並有聯絡窗口",
+                  "28. 客戶成交後，知道下一步會發生什麼",
+                  "29. 客訴有固定的處理方式與負責人",
+                  "30. 經銷商或合作夥伴對公司的介紹是正確的"
+                ]
+              ],
+              [
+                "p",
+                "請實際走一次流程：用私人信箱填寫官網表單、撥打客服電話，並記錄等待時間與感受。自己當一次客戶，往往比讀完所有報告更有收穫。"
+              ]
+            ]
+          },
+          {
+            "h": "怎麼評分與排定順序？",
+            "blocks": [
+              [
+                "p",
+                "每一項標示「符合」、「部分符合」或「不符合」，不需要複雜的分數。接著依照影響與難度，把不符合的項目分成四類。"
+              ],
+              [
+                "table",
+                [
+                  "",
+                  "容易修正",
+                  "需要較多資源"
+                ],
+                [
+                  [
+                    "影響大",
+                    "本週處理，例如錯誤的電話與舊 Logo",
+                    "排入季度計畫，例如重寫首頁訊息"
+                  ],
+                  [
+                    "影響小",
+                    "順手修正，例如頭像尺寸",
+                    "先記錄，等相關專案一起處理"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "每個項目都要有一位負責人與完成日。建議先完成五個容易又影響大的項目，讓同仁看到改變，之後要推動較大的調整也會容易許多。"
+              ]
+            ]
+          },
+          {
+            "h": "健檢之後怎麼維持？",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "把最新的 Logo、範本與介紹文字放在一個所有人都找得到的地方",
+                  "刪除或標示舊版檔案，避免再次被使用",
+                  "指定一位負責人回答品牌使用問題",
+                  "新進同仁報到時，花十五分鐘說明品牌規範",
+                  "每季抽查五份對外文件，每年完整檢查一次"
+                ]
+              ],
+              [
+                "p",
+                "如果多數問題集中在文字，可以先建立[品牌語氣指南](/blog/brand-voice-guidelines/)；如果發現連定位都已經改變，則參考[品牌重塑的判斷標準](/blog/rebranding-decision-guide/)。想請外部的人用客觀的角度看一次，也歡迎[和我們聯絡](/contact/)。"
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "品牌健檢需要請外部顧問嗎？",
+            "不一定。第一次可以自己依清單完成。如果內部意見分歧，或準備投入較大的重塑預算，外部觀點會比較有幫助。"
+          ],
+          [
+            "多久做一次品牌健檢？",
+            "建議每年一次完整檢查，每季抽查少量文件。公司合併、改名或更換主力產品時，應該另外安排。"
+          ],
+          [
+            "小公司也需要檢查 30 項嗎？",
+            "可以先從 10 項開始：定位、公司介紹、Logo、官網、聯絡資訊、搜尋結果、報價單、社群、回覆速度與舊帳號。"
+          ],
+          [
+            "健檢後發現問題很多，該先改哪一個？",
+            "先修正會讓客戶找不到你或誤解你的錯誤，例如聯絡資訊與產品說明，再處理視覺一致性。"
+          ]
+        ]
+      },
+      "en": {
+        "title": "Brand Audit Checklist: 30 Checks in One Day",
+        "short": "Brand audit checklist",
+        "desc": "Do your website, quotes, social pages and sales team say the same thing? Run this 30-point brand audit in a day, then rank fixes by impact and effort.",
+        "keywords": "brand audit,brand audit checklist,brand consistency,brand management,brand review,B2B branding",
+        "tags": [
+          "Brand audit",
+          "Brand consistency",
+          "Checklist",
+          "Brand management",
+          "B2B branding"
+        ],
+        "tldr": "A brand audit checks, from the customer's side, whether every contact point says the same thing. Collect materials really in use, check positioning, message, visuals, digital presence and experience, then fix what matters most and is easiest first. Once a year keeps small problems from becoming a big redesign.",
+        "read": 7,
+        "sections": [
+          {
+            "h": "When do you need a brand audit?",
+            "blocks": [
+              [
+                "p",
+                "Brands rarely become messy overnight. A salesperson edits the slides, a new designer arrives, a reseller uses a logo from three years ago, and in time customers seem to see several companies."
+              ],
+              [
+                "ul",
+                [
+                  "Before a website redesign, a major show or a new market",
+                  "After a merger, change of leadership or new main product",
+                  "When sales says customers often misunderstand what you do",
+                  "When nobody has reviewed public materials for more than a year"
+                ]
+              ],
+              [
+                "p",
+                "This differs from [measuring brand equity](/blog/brand-equity-measurement/), which follows how impressions change in customers' minds. An audit looks at whether the messages you send are clear and consistent. Fix what you control first, and measurement will mean more."
+              ]
+            ]
+          },
+          {
+            "h": "Preparation: collect what is really in use",
+            "blocks": [
+              [
+                "p",
+                "Do not audit the approved versions in the design folder. Find what customers actually see."
+              ],
+              [
+                "ol",
+                [
+                  [
+                    "Ask five colleagues for three recent documents each",
+                    "Quotes, slides and emails, without tidying them first."
+                  ],
+                  [
+                    "Capture every online page",
+                    "Website, social media, Google Business Profile, job sites and reseller pages."
+                  ],
+                  [
+                    "Search your name in a private window",
+                    "Record the first page, and ask AI tools what your company does."
+                  ],
+                  [
+                    "Photograph physical items",
+                    "Cards, signs, packaging, uniforms and show material."
+                  ],
+                  [
+                    "Bring in two people who do not know the company",
+                    "They will notice what you have stopped seeing."
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "Put everything on one wall or in one file. The problems are often obvious before you begin checking."
+              ]
+            ]
+          },
+          {
+            "h": "Positioning and message: checks 1 to 12",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "1. The homepage says within seconds whose problem you solve",
+                  "2. Sales, support and managers describe the company in roughly the same sentence",
+                  "3. You can state how you differ from main competitors, with evidence",
+                  "4. The target customer is specific, not \"all industries\"",
+                  "5. Main product names match in every document",
+                  "6. Nothing discontinued is still promoted",
+                  "7. The tagline fits what you really provide",
+                  "8. Promises can be kept, with no unproven \"first\" or \"best\"",
+                  "9. Website, email and social media sound like one company",
+                  "10. Technical terms and abbreviations are explained",
+                  "11. Cases and figures have sources and customer consent",
+                  "12. Language versions do not contradict one another"
+                ]
+              ],
+              [
+                "p",
+                "The second check reveals most. Ask five colleagues separately what the company does and write down their exact words. Five different answers mean positioning comes before design."
+              ]
+            ]
+          },
+          {
+            "h": "Visual and digital: checks 13 to 23",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "13. The current logo is used everywhere",
+                  "14. It is not stretched, recoloured or given a shadow",
+                  "15. Colours and type follow the rules",
+                  "16. Images share a style, with no clearly dated photos",
+                  "17. Slides, quotes and brochures use one template set",
+                  "18. The website is easy to read and use on a phone",
+                  "19. Name, address and phone number are identical on every platform",
+                  "20. Social profile pictures, descriptions and links are current",
+                  "21. Your website appears near the top when people search your name",
+                  "22. AI tools describe the company broadly correctly",
+                  "23. No unmanaged old accounts or sites still carry your name"
+                ]
+              ],
+              [
+                "note",
+                "Old accounts are a security issue too",
+                "Someone may take over unmanaged social accounts or expired domains and pose as you. List them, decide whether to keep, transfer or close each, and turn on multi-factor authentication for those in use."
+              ]
+            ]
+          },
+          {
+            "h": "Customer experience: checks 24 to 30",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "24. Replies arrive as quickly as you promise",
+                  "25. Automatic replies are correct and friendly",
+                  "26. Phones are answered in a consistent way",
+                  "27. Quotes are clear and name a contact",
+                  "28. New customers know what happens next",
+                  "29. Complaints have a set process and an owner",
+                  "30. Resellers and partners describe you correctly"
+                ]
+              ],
+              [
+                "p",
+                "Go through it yourself. Fill in the website form from a private address, call support, and note the wait and how it felt. Being your own customer once can teach more than any report."
+              ]
+            ]
+          },
+          {
+            "h": "How do you score and prioritise?",
+            "blocks": [
+              [
+                "p",
+                "Mark each item as met, partly met or not met. No complex score is needed. Then sort the gaps by impact and effort."
+              ],
+              [
+                "table",
+                [
+                  "",
+                  "Easy to fix",
+                  "Needs more resources"
+                ],
+                [
+                  [
+                    "High impact",
+                    "This week, such as a wrong phone number or old logo",
+                    "Next quarter's plan, such as rewriting the homepage message"
+                  ],
+                  [
+                    "Low impact",
+                    "Fix in passing, such as image size",
+                    "Note it and handle it with a related project"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "Give each item an owner and a date. Finish five easy, high-impact items first. Once colleagues see a difference, larger changes are easier to support."
+              ]
+            ]
+          },
+          {
+            "h": "How do you keep it in order?",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "Keep the latest logo, templates and descriptions in one place everyone can find",
+                  "Delete or label old files so that they are not reused",
+                  "Name one person to answer questions about brand use",
+                  "Spend fifteen minutes on brand rules with each new employee",
+                  "Check five public documents each quarter and everything once a year"
+                ]
+              ],
+              [
+                "p",
+                "If most problems are in the wording, start with a [brand voice guide](/blog/brand-voice-guidelines/). If positioning itself has changed, read [when to rebrand](/blog/rebranding-decision-guide/). For an outside view, [contact us](/contact/)."
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "Do we need an outside consultant?",
+            "Not necessarily. You can do the first audit with this list. An outside view helps when opinions differ or a larger rebrand budget is at stake."
+          ],
+          [
+            "How often should we do it?",
+            "Fully once a year, with a small sample each quarter. Add one after a merger, name change or new main product."
+          ],
+          [
+            "Does a small company need all 30?",
+            "Start with ten: positioning, company description, logo, website, contact details, search results, quotes, social media, reply speed and old accounts."
+          ],
+          [
+            "We found many problems. What comes first?",
+            "Fix errors that stop customers finding or understanding you, such as contact details and product descriptions, then visual consistency."
+          ]
+        ]
+      },
+      "ja": {
+        "title": "ブランド監査のチェックリスト30項目：1日でできる進め方",
+        "short": "ブランド監査チェックリスト",
+        "desc": "サイト、見積書、SNS、営業の説明は一致していますか。30項目のブランド監査で1日のうちに問題を見つけ、影響と手間で直す順番を決める方法を紹介します。",
+        "keywords": "ブランド監査,ブランド診断,ブランドの一貫性,ブランド管理,チェックリスト,BtoBブランド",
+        "tags": [
+          "ブランド監査",
+          "一貫性",
+          "チェックリスト",
+          "ブランド管理",
+          "BtoBブランド"
+        ],
+        "tldr": "ブランド監査とは、すべての接点が同じことを伝えているかを顧客の視点で確かめる作業です。実際に使われている素材を集め、位置づけ、メッセージ、見た目、デジタル、顧客体験を点検し、影響が大きく直しやすいものから対処します。年1回行えば、大規模な刷新を防ぎやすくなります。",
+        "read": 8,
+        "sections": [
+          {
+            "h": "ブランド監査が必要なとき",
+            "blocks": [
+              [
+                "p",
+                "ブランドは一晩で乱れるわけではありません。営業が資料を直し、デザイナーが代わり、販売店が3年前のロゴを使う。数年たつと、顧客にはいくつもの会社のように見えてしまいます。"
+              ],
+              [
+                "ul",
+                [
+                  "サイトの改修、大きな展示会、新市場への進出の前",
+                  "合併、経営者の交代、主力製品の変更の後",
+                  "事業内容をよく誤解されると営業が言うとき",
+                  "1年以上、社外向けの素材を全体的に見直していないとき"
+                ]
+              ],
+              [
+                "p",
+                "[ブランド資産の測定](/blog/brand-equity-measurement/)は顧客の印象の変化を追うものですが、監査は自社の発信が明確でそろっているかを見ます。自分で直せる部分を先に整えれば、測定の結果にも意味が出ます。"
+              ]
+            ]
+          },
+          {
+            "h": "準備：実際に使われている素材を集める",
+            "blocks": [
+              [
+                "p",
+                "デザイン部門の正式版ではなく、顧客が本当に目にしているものを集めます。"
+              ],
+              [
+                "ol",
+                [
+                  [
+                    "社員5名から最近送った文書を3点ずつ集める",
+                    "見積書、資料、メールなどを、手直しせずに出してもらいます。"
+                  ],
+                  [
+                    "オンラインの画面をすべて保存する",
+                    "サイト、SNS、Googleビジネスプロフィール、求人サイト、販売店のページを含めます。"
+                  ],
+                  [
+                    "シークレットウィンドウで社名を検索する",
+                    "1ページ目を記録し、AIツールにも何の会社か尋ねます。"
+                  ],
+                  [
+                    "実物を撮影する",
+                    "名刺、看板、包装、制服、展示会の素材です。"
+                  ],
+                  [
+                    "会社をよく知らない2名に協力してもらう",
+                    "見慣れて気づかなくなった問題を見つけてくれます。"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "すべてを一つの壁かファイルに並べましょう。項目を確認する前に、問題がはっきり見えることも珍しくありません。"
+              ]
+            ]
+          },
+          {
+            "h": "位置づけとメッセージ：1〜12",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "1. トップページで、誰のどんな課題を解決するかが数秒で分かる",
+                  "2. 営業、サポート、管理職の会社紹介がほぼ同じ",
+                  "3. 主な競合との違いを根拠とともに説明できる",
+                  "4. 対象顧客が明確で「あらゆる業種」になっていない",
+                  "5. 主要製品の名称が全文書で一致している",
+                  "6. 終売した製品やサービスを宣伝していない",
+                  "7. タグラインが実際の提供内容と合っている",
+                  "8. 約束を守れ、根拠のない「No.1」「最高」がない",
+                  "9. サイト、メール、SNSの言葉遣いがそろっている",
+                  "10. 専門用語や略語を説明している",
+                  "11. 事例と数値に出典と顧客の同意がある",
+                  "12. 各言語版の内容が矛盾していない"
+                ]
+              ],
+              [
+                "p",
+                "最も分かりやすいのは2番目です。社員5名に別々に「何の会社ですか」と聞き、言葉どおり記録します。答えが5通りなら、デザインより先に位置づけを整理しましょう。"
+              ]
+            ]
+          },
+          {
+            "h": "見た目とデジタル：13〜23",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "13. すべての場所で最新のロゴを使っている",
+                  "14. ロゴを伸ばす、色を変える、影を付けるなどをしていない",
+                  "15. 色と書体が規定どおり",
+                  "16. 画像の雰囲気がそろい、古い写真がない",
+                  "17. 資料、見積書、カタログが同じひな形を使っている",
+                  "18. スマートフォンでも読みやすく操作しやすい",
+                  "19. 社名、住所、電話番号が全媒体で同じ",
+                  "20. SNSの画像、紹介文、リンクが最新",
+                  "21. 社名で検索すると自社サイトが上位に出る",
+                  "22. AIツールの説明がおおむね正しい",
+                  "23. 社名の付いた、管理者のいない古いアカウントやサイトがない"
+                ]
+              ],
+              [
+                "note",
+                "古いアカウントはセキュリティの問題でもある",
+                "放置されたSNSや期限切れのドメインは、第三者に取得され悪用されるおそれがあります。維持、移管、閉鎖を決め、使用中のものには多要素認証を設定しましょう。"
+              ]
+            ]
+          },
+          {
+            "h": "顧客体験：24〜30",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "24. 問い合わせへの返答が約束どおりの速さ",
+                  "25. 自動返信の内容が正しく、感じがよい",
+                  "26. 電話の受け答えがそろっている",
+                  "27. 見積書が分かりやすく、担当者が明記されている",
+                  "28. 契約後に次の流れが分かる",
+                  "29. 苦情への対応手順と責任者が決まっている",
+                  "30. 販売店や提携先が会社を正しく紹介している"
+                ]
+              ],
+              [
+                "p",
+                "個人のメールアドレスからフォームを送り、窓口に電話して、待ち時間と感じたことを記録しましょう。一度顧客になってみると、報告書を読むより多くの気づきが得られることがあります。"
+              ]
+            ]
+          },
+          {
+            "h": "評価と優先順位の付け方",
+            "blocks": [
+              [
+                "p",
+                "各項目を「できている」「一部できている」「できていない」で判定します。複雑な点数は不要です。次に、影響と手間で分類します。"
+              ],
+              [
+                "table",
+                [
+                  "",
+                  "直しやすい",
+                  "多くの資源が必要"
+                ],
+                [
+                  [
+                    "影響が大きい",
+                    "今週対応（誤った電話番号、古いロゴなど）",
+                    "四半期計画に入れる（トップページの書き直しなど）"
+                  ],
+                  [
+                    "影響が小さい",
+                    "ついでに直す（画像サイズなど）",
+                    "記録し、関連する計画と一緒に対応する"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "項目ごとに担当者と期日を決めます。まず影響が大きく簡単な5項目を終えましょう。変化が見えると、大きな見直しにも協力を得やすくなります。"
+              ]
+            ]
+          },
+          {
+            "h": "監査後に維持する方法",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "最新のロゴ、ひな形、紹介文を全員が見つけられる場所に置く",
+                  "古いファイルを削除するか、旧版だと分かるようにする",
+                  "ブランドの使い方に答える担当者を決める",
+                  "新入社員に15分で規定を説明する",
+                  "四半期ごとに文書5点、年1回は全体を確認する"
+                ]
+              ],
+              [
+                "p",
+                "問題が文章に集中しているなら[ブランドボイスの指針](/blog/brand-voice-guidelines/)から、位置づけ自体が変わっているなら[リブランディングの判断基準](/blog/rebranding-decision-guide/)をご覧ください。外部の視点が必要な場合は[お問い合わせ](/contact/)を承ります。"
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "外部のコンサルタントは必要ですか？",
+            "必須ではありません。最初は一覧に沿って自社で行えます。社内の意見が分かれる場合や、大きな刷新を予定している場合は外部の視点が役立ちます。"
+          ],
+          [
+            "どのくらいの頻度で行いますか？",
+            "全体の確認は年1回、四半期ごとに少数の文書を見ます。合併、社名変更、主力製品の変更時は別に行いましょう。"
+          ],
+          [
+            "小さな会社でも30項目すべて必要ですか？",
+            "まず位置づけ、会社紹介、ロゴ、サイト、連絡先、検索結果、見積書、SNS、返答の速さ、古いアカウントの10項目から始められます。"
+          ],
+          [
+            "問題が多い場合、何から直しますか？",
+            "連絡先や製品説明など、見つけてもらえない、誤解される原因から直し、その後に見た目をそろえます。"
+          ]
+        ]
+      }
     }
   ]
 }
