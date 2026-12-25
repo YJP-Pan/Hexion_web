@@ -1,0 +1,2633 @@
+{
+  "date": "2027-01-30",
+  "articles": [
+    {
+      "slug": "ai-risk-assessment-template",
+      "cat": "security",
+      "topic": "security",
+      "related": [
+        "generative-ai-usage-policy",
+        "ai-vendor-security-questions",
+        "choose-ai-security-tools-sme"
+      ],
+      "cover": "<path class=\"cv-ln\" d=\"M120 36V160H290\"/><rect class=\"cv-soft\" x=\"128\" y=\"112\" width=\"48\" height=\"40\"/><rect class=\"cv-soft\" x=\"180\" y=\"112\" width=\"48\" height=\"40\"/><rect class=\"cv-accs\" x=\"232\" y=\"112\" width=\"48\" height=\"40\"/><rect class=\"cv-soft\" x=\"128\" y=\"68\" width=\"48\" height=\"40\"/><rect class=\"cv-accs\" x=\"180\" y=\"68\" width=\"48\" height=\"40\"/><rect class=\"cv-acc\" x=\"232\" y=\"68\" width=\"48\" height=\"40\"/>",
+      "zh": {
+        "title": "企業 AI 風險評估怎麼做？中小企業可用的表格與步驟",
+        "short": "企業 AI 風險評估",
+        "desc": "導入 AI 之前，先花兩小時評估風險。本文提供用途清單、影響與可能性評分、控管對策、核准門檻與檢討頻率，附虛構範例。",
+        "keywords": "AI 風險評估,AI 治理,AI 風險管理,NIST AI RMF,ISO 42001,中小企業 AI,AI 資安",
+        "tags": [
+          "AI 資安",
+          "風險評估",
+          "AI 治理",
+          "中小企業",
+          "管理流程"
+        ],
+        "tldr": "以「用途」而不是「工具」為單位，列出 AI 會讀取什麼、影響誰、出錯時會怎樣，再用影響與可能性評分。高風險的用途要有人工把關與停用方法，低風險的則簡化處理。整份評估控制在一頁，用途或資料改變時重新檢視。",
+        "read": 8,
+        "sections": [
+          {
+            "h": "為什麼要以用途為單位來評估？",
+            "blocks": [
+              [
+                "p",
+                "同一個 AI 聊天工具，用來替活動想標題幾乎沒有風險，用來篩選履歷卻可能影響一個人的工作機會。如果只評估「這個工具安不安全」，就會把兩件完全不同的事混在一起。"
+              ],
+              [
+                "p",
+                "因此請把每一個用途當成一列：誰用、做什麼、輸入什麼、輸出影響誰。這樣做還有一個好處：同仁不需要了解模型的技術細節，也能說明自己的使用方式。"
+              ],
+              [
+                "ul",
+                [
+                  "行銷部用 AI 產生社群貼文初稿",
+                  "客服部用 AI 建議回覆內容，由人員送出",
+                  "人資部用 AI 整理履歷重點",
+                  "財務部用 AI 辨識發票並填入系統",
+                  "工程部用 AI 協助撰寫程式"
+                ]
+              ]
+            ]
+          },
+          {
+            "h": "第一步：蒐集用途清單",
+            "blocks": [
+              [
+                "p",
+                "請每個部門用十五分鐘填寫下列欄位，不必追求完整，先求真實。"
+              ],
+              [
+                "table",
+                [
+                  "欄位",
+                  "填寫說明"
+                ],
+                [
+                  [
+                    "用途",
+                    "一句話描述要完成的工作"
+                  ],
+                  [
+                    "工具與供應商",
+                    "包含內建在其他軟體裡的 AI 功能"
+                  ],
+                  [
+                    "輸入資料",
+                    "公開、內部、個資或客戶機密"
+                  ],
+                  [
+                    "輸出去向",
+                    "只供參考、內部使用、對外提供或自動執行"
+                  ],
+                  [
+                    "受影響的人",
+                    "同仁、客戶、應徵者或一般大眾"
+                  ],
+                  [
+                    "人工檢查",
+                    "由誰在什麼時候確認"
+                  ],
+                  [
+                    "負責人",
+                    "出現問題時由誰決定停用"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "別忘了詢問「有沒有自己私下使用的工具？」並先說明不會追究。清單上看不到的用途，才是最難管理的風險。"
+              ]
+            ]
+          },
+          {
+            "h": "第二步：評估影響與可能性",
+            "blocks": [
+              [
+                "p",
+                "用三個等級就足夠。分成十級看起來精確，實際上每個人的標準都不同。"
+              ],
+              [
+                "table",
+                [
+                  "等級",
+                  "影響",
+                  "可能性"
+                ],
+                [
+                  [
+                    "低",
+                    "造成不便，容易修正",
+                    "很少發生，或有可靠的檢查"
+                  ],
+                  [
+                    "中",
+                    "影響客戶、費用或工作進度",
+                    "偶爾發生，檢查不一定抓得到"
+                  ],
+                  [
+                    "高",
+                    "影響權益、安全、法律責任或大量個資",
+                    "容易發生，或沒有檢查機制"
+                  ]
+                ]
+              ],
+              [
+                "ul",
+                [
+                  "AI 給出錯誤答案時，最糟的結果是什麼？",
+                  "錯誤會被發現嗎？多久會發現？",
+                  "資料外洩時會影響多少人？",
+                  "結果是否可能對某些人不公平？",
+                  "服務中斷時，工作還能不能進行？"
+                ]
+              ],
+              [
+                "note",
+                "影響優先於可能性",
+                "如果影響是「高」，即使可能性低，也應該設定控管。不要用「應該不會發生」來略過無法挽回的後果。"
+              ]
+            ]
+          },
+          {
+            "h": "第三步：決定對應的控管",
+            "blocks": [
+              [
+                "table",
+                [
+                  "風險等級",
+                  "最低要求",
+                  "核准者"
+                ],
+                [
+                  [
+                    "低",
+                    "使用核准工具，遵守資料分級",
+                    "部門主管"
+                  ],
+                  [
+                    "中",
+                    "人工確認輸出、保留紀錄、完成供應商檢查",
+                    "部門主管與資訊人員"
+                  ],
+                  [
+                    "高",
+                    "正式測試、雙人確認、停用方法、告知受影響的人，並請法務審閱",
+                    "經營層"
+                  ],
+                  [
+                    "無法接受",
+                    "不採用，或重新設計用途",
+                    "經營層"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "降低風險的方法通常有四種：減少輸入的資料、限制 AI 能做的動作、增加人工確認，以及縮小使用範圍。先嘗試改變用途設計，再考慮購買新的工具。"
+              ],
+              [
+                "p",
+                "中風險以上而且使用外部服務時，可以搭配[AI 供應商資安評估 15 題](/blog/ai-vendor-security-questions/)。"
+              ]
+            ]
+          },
+          {
+            "h": "示範：一家虛構公司的評估結果",
+            "blocks": [
+              [
+                "table",
+                [
+                  "用途",
+                  "主要風險",
+                  "影響",
+                  "可能性",
+                  "決定"
+                ],
+                [
+                  [
+                    "社群貼文初稿",
+                    "內容錯誤、語氣不符",
+                    "低",
+                    "中",
+                    "由行銷人員審稿後使用"
+                  ],
+                  [
+                    "客服建議回覆",
+                    "承諾錯誤的退款條件",
+                    "中",
+                    "中",
+                    "人員送出前確認，並限制可引用的文件"
+                  ],
+                  [
+                    "整理履歷",
+                    "遺漏合適的人或產生偏見",
+                    "高",
+                    "中",
+                    "只整理事實，不評分、不排序，由人資閱讀原始履歷"
+                  ],
+                  [
+                    "發票辨識",
+                    "金額或統編錯誤",
+                    "中",
+                    "中",
+                    "超過一定金額需雙人核對"
+                  ],
+                  [
+                    "自動核准信用額度",
+                    "不公平與財務損失",
+                    "高",
+                    "高",
+                    "不採用"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "請注意第三列的處理方式。公司沒有禁止使用 AI，而是把用途從「幫我選出適合的人」改成「幫我整理學經歷」，風險就明顯降低，仍然節省了時間。"
+              ],
+              [
+                "p",
+                "這就是評估最有價值的地方：不是決定能不能用，而是找出比較安全的使用方式。"
+              ]
+            ]
+          },
+          {
+            "h": "可以參考哪些外部框架？",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "**NIST AI 風險管理框架**：以治理、對應、衡量與管理四項功能組織風險工作，屬於自願採用",
+                  "**ISO/IEC 42001**：人工智慧管理系統的國際標準，適合需要驗證或已有管理制度的公司",
+                  "**歐盟人工智慧法**：依風險等級規範，若在歐盟提供產品或服務，應請法務確認是否適用",
+                  "**國內法規與主管機關指引**：特別是個人資料與所屬產業的要求"
+                ]
+              ],
+              [
+                "p",
+                "中小企業不需要完整導入每一套制度。先把這些框架當成檢查表，看看自己是否遺漏重要項目，客戶或法規有要求時再進一步規劃。"
+              ]
+            ]
+          },
+          {
+            "h": "怎麼維持評估有效？",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "設定重新檢視的條件",
+                    "更換工具、增加資料、改變使用對象，或允許自動執行時，都要重新評估。"
+                  ],
+                  [
+                    "記錄事件與錯誤",
+                    "把答錯、誤用與客訴寫在同一份清單，評估才不會只是想像。"
+                  ],
+                  [
+                    "每半年檢視一次",
+                    "刪除已經停用的用途，更新負責人。"
+                  ],
+                  [
+                    "回報經營層",
+                    "用一頁說明高風險用途、已採取的控管與尚待決定的事項。"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "第一次可以用兩小時完成：一小時蒐集用途，半小時評分，半小時決定前三項行動。之後再與[生成式 AI 使用規範](/blog/generative-ai-usage-policy/)合併管理。需要協助主持評估會議時，歡迎[和我們聯絡](/contact/)。"
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "小公司也需要做 AI 風險評估嗎？",
+            "需要，但可以很簡單。列出五到十個用途，並找出影響最高的項目，就能處理多數重要的風險。"
+          ],
+          [
+            "AI 風險評估應該由誰負責？",
+            "由一位主管統籌，資訊、法務與使用部門共同參與。最終接受風險的人，應該具有相應的決策權。"
+          ],
+          [
+            "評估完成之後可以維持多久？",
+            "建議至少每半年檢視一次。用途、資料、供應商或法規改變時，應該提前重新評估。"
+          ],
+          [
+            "使用知名廠商的 AI，還需要評估嗎？",
+            "需要。供應商只能處理部分風險，輸入什麼資料、如何使用結果與是否有人檢查，仍由使用的公司負責。"
+          ]
+        ]
+      },
+      "en": {
+        "title": "AI Risk Assessment for SMEs: Table and Steps",
+        "short": "AI risk assessment",
+        "desc": "Spend two hours assessing AI risk before you roll it out. Use a use-case list, impact and likelihood ratings, controls, approval levels and an example.",
+        "keywords": "AI risk assessment,AI governance,AI risk management,NIST AI RMF,ISO 42001,SME AI",
+        "tags": [
+          "AI security",
+          "Risk assessment",
+          "AI governance",
+          "SMEs",
+          "Process"
+        ],
+        "tldr": "Assess each use, not each tool. Write down what the AI reads, whom it affects and what happens if it is wrong, then rate impact and likelihood. High-risk uses need human checks and a way to stop, while low-risk ones stay simple. Keep it to one page and review it when the use or data changes.",
+        "read": 7,
+        "sections": [
+          {
+            "h": "Why assess uses rather than tools?",
+            "blocks": [
+              [
+                "p",
+                "The same chat tool carries almost no risk when it suggests event titles, but may affect someone's livelihood when it screens CVs. Asking only whether the tool is safe mixes two very different things."
+              ],
+              [
+                "p",
+                "So give each use one row: who, for what, with which input and affecting whom. Staff can then describe what they do without knowing how models work."
+              ],
+              [
+                "ul",
+                [
+                  "Marketing drafts social posts",
+                  "Support gets suggested replies that a person sends",
+                  "HR summarises CVs",
+                  "Finance reads invoices into a system",
+                  "Engineering gets help writing code"
+                ]
+              ]
+            ]
+          },
+          {
+            "h": "Step 1: collect the uses",
+            "blocks": [
+              [
+                "p",
+                "Ask each department to spend fifteen minutes on these fields. Honest matters more than complete."
+              ],
+              [
+                "table",
+                [
+                  "Field",
+                  "What to write"
+                ],
+                [
+                  [
+                    "Use",
+                    "The job in one sentence"
+                  ],
+                  [
+                    "Tool and vendor",
+                    "Include AI built into other software"
+                  ],
+                  [
+                    "Input data",
+                    "Public, internal, personal or client confidential"
+                  ],
+                  [
+                    "Where output goes",
+                    "Reference, internal, external or automatic action"
+                  ],
+                  [
+                    "People affected",
+                    "Staff, customers, applicants or the public"
+                  ],
+                  [
+                    "Human check",
+                    "Who confirms, and when"
+                  ],
+                  [
+                    "Owner",
+                    "Who decides to stop it if something goes wrong"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "Ask about tools people use on their own as well, and say first that nobody will be blamed. Uses you cannot see are the hardest to manage."
+              ]
+            ]
+          },
+          {
+            "h": "Step 2: rate impact and likelihood",
+            "blocks": [
+              [
+                "p",
+                "Three levels are enough. Ten look precise, but everybody applies them differently."
+              ],
+              [
+                "table",
+                [
+                  "Level",
+                  "Impact",
+                  "Likelihood"
+                ],
+                [
+                  [
+                    "Low",
+                    "Inconvenient, easy to correct",
+                    "Rare, or reliably checked"
+                  ],
+                  [
+                    "Medium",
+                    "Affects customers, cost or progress",
+                    "Occasional, and checks may miss it"
+                  ],
+                  [
+                    "High",
+                    "Affects rights, safety, legal liability or much personal data",
+                    "Likely, or nobody checks"
+                  ]
+                ]
+              ],
+              [
+                "ul",
+                [
+                  "What is the worst result of a wrong answer?",
+                  "Would anyone notice, and how soon?",
+                  "How many people would a leak affect?",
+                  "Could results be unfair to some people?",
+                  "Could work continue if the service stopped?"
+                ]
+              ],
+              [
+                "note",
+                "Impact comes before likelihood",
+                "If impact is high, set controls even when likelihood is low. \"It probably won't happen\" is no reason to ignore something that cannot be undone."
+              ]
+            ]
+          },
+          {
+            "h": "Step 3: choose controls",
+            "blocks": [
+              [
+                "table",
+                [
+                  "Risk",
+                  "Minimum",
+                  "Approved by"
+                ],
+                [
+                  [
+                    "Low",
+                    "Approved tool and data levels followed",
+                    "Department manager"
+                  ],
+                  [
+                    "Medium",
+                    "Human check, records and vendor review",
+                    "Manager and IT"
+                  ],
+                  [
+                    "High",
+                    "Formal test, two-person check, stop method, notice to those affected and legal review",
+                    "Leadership"
+                  ],
+                  [
+                    "Unacceptable",
+                    "Do not use, or redesign",
+                    "Leadership"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "There are usually four ways to reduce risk: enter less data, limit what AI can do, add human checks or narrow the scope. Try changing the design before buying another tool."
+              ],
+              [
+                "p",
+                "For medium risk and above with an outside service, use our [15 questions for AI vendors](/blog/ai-vendor-security-questions/)."
+              ]
+            ]
+          },
+          {
+            "h": "Example: results at a fictional company",
+            "blocks": [
+              [
+                "table",
+                [
+                  "Use",
+                  "Main risk",
+                  "Impact",
+                  "Likelihood",
+                  "Decision"
+                ],
+                [
+                  [
+                    "Social post drafts",
+                    "Errors, wrong tone",
+                    "Low",
+                    "Medium",
+                    "Use after marketing review"
+                  ],
+                  [
+                    "Suggested support replies",
+                    "Wrong refund promise",
+                    "Medium",
+                    "Medium",
+                    "A person confirms; limit the source documents"
+                  ],
+                  [
+                    "Summarising CVs",
+                    "Missing suitable people, bias",
+                    "High",
+                    "Medium",
+                    "Facts only, no scoring or ranking; HR reads the originals"
+                  ],
+                  [
+                    "Reading invoices",
+                    "Wrong amount or tax number",
+                    "Medium",
+                    "Medium",
+                    "Two people check above a set amount"
+                  ],
+                  [
+                    "Automatic credit approval",
+                    "Unfairness, financial loss",
+                    "High",
+                    "High",
+                    "Not adopted"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "Look at the third row. The company did not ban AI. It changed the task from \"choose the right person\" to \"summarise education and experience\". Risk fell, and time was still saved."
+              ],
+              [
+                "p",
+                "That is where an assessment earns its value. It does not only decide yes or no. It finds a safer way to do the job."
+              ]
+            ]
+          },
+          {
+            "h": "Which outside frameworks help?",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "**NIST AI Risk Management Framework:** voluntary, organised around govern, map, measure and manage",
+                  "**ISO/IEC 42001:** the international standard for AI management systems, for companies that need certification or already run such systems",
+                  "**EU AI Act:** sets rules by risk level; if you offer products or services in the EU, ask counsel whether it applies",
+                  "**Local law and regulator guidance:** above all on personal data and your industry"
+                ]
+              ],
+              [
+                "p",
+                "A smaller company need not adopt them all. Use them as checklists to find gaps, and plan further when customers or law require it."
+              ]
+            ]
+          },
+          {
+            "h": "How do you keep it current?",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "Set triggers for review",
+                    "A new tool, more data, different users or automatic action."
+                  ],
+                  [
+                    "Record incidents and errors",
+                    "Put wrong answers, misuse and complaints in one list, so that ratings rest on experience."
+                  ],
+                  [
+                    "Review every six months",
+                    "Remove ended uses and update owners."
+                  ],
+                  [
+                    "Report to leadership",
+                    "One page on high-risk uses, controls and open decisions."
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "The first round fits in two hours: one to collect uses, half to rate and half to choose three actions. Then manage it with your [generative AI policy](/blog/generative-ai-usage-policy/). For help running the session, [contact us](/contact/)."
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "Does a small company need this?",
+            "Yes, in simple form. List five to ten uses and find those with the highest impact. That covers most important risks."
+          ],
+          [
+            "Who should be responsible?",
+            "One manager coordinates, with IT, legal and user departments. Whoever accepts a risk should have the authority to do so."
+          ],
+          [
+            "How long is an assessment valid?",
+            "Review it at least every six months, and earlier if the use, data, vendor or law changes."
+          ],
+          [
+            "Is it needed with a famous vendor's AI?",
+            "Yes. A vendor covers only part of the risk. What you enter, how you use results and whether someone checks remain your responsibility."
+          ]
+        ]
+      },
+      "ja": {
+        "title": "企業のAIリスク評価の進め方：中小企業で使える表と手順",
+        "short": "企業のAIリスク評価",
+        "desc": "AIを導入する前に2時間でリスクを評価しましょう。用途の一覧、影響と起こりやすさの判定、対策、承認の基準、見直しの方法を架空の例とともに解説します。",
+        "keywords": "AI リスク評価,AIガバナンス,AIリスク管理,NIST AI RMF,ISO 42001,中小企業 AI",
+        "tags": [
+          "AIセキュリティ",
+          "リスク評価",
+          "AIガバナンス",
+          "中小企業",
+          "管理手順"
+        ],
+        "tldr": "ツールではなく「用途」ごとに、AIが何を読み、誰に影響し、誤ったらどうなるかを書き、影響と起こりやすさを判定します。高リスクの用途には人の確認と停止方法を設け、低リスクは簡単に扱いましょう。1ページに収め、用途やデータが変わったら見直します。",
+        "read": 8,
+        "sections": [
+          {
+            "h": "用途ごとに評価する理由",
+            "blocks": [
+              [
+                "p",
+                "同じAIチャットでも、催しの題名を考えるだけならリスクはほとんどありませんが、履歴書の選考に使えば人の仕事の機会を左右します。「このツールは安全か」だけを問うと、まったく違う2つの話が混ざってしまいます。"
+              ],
+              [
+                "p",
+                "用途ごとに一行とし、誰が、何のために、何を入力し、結果が誰に影響するかを書きましょう。社員はモデルの仕組みを知らなくても、自分の使い方を説明できます。"
+              ],
+              [
+                "ul",
+                [
+                  "マーケティング：SNS投稿の下書き",
+                  "サポート：返信案の提示（送信は人が行う）",
+                  "人事：履歴書の要点整理",
+                  "経理：請求書の読み取りと入力",
+                  "技術：コード作成の補助"
+                ]
+              ]
+            ]
+          },
+          {
+            "h": "手順1：用途を集める",
+            "blocks": [
+              [
+                "p",
+                "各部門に15分で次の項目を書いてもらいます。完全さより、実態に合っていることを優先します。"
+              ],
+              [
+                "table",
+                [
+                  "項目",
+                  "書き方"
+                ],
+                [
+                  [
+                    "用途",
+                    "行う仕事を一文で"
+                  ],
+                  [
+                    "ツールと提供会社",
+                    "他のソフトに組み込まれたAIも含める"
+                  ],
+                  [
+                    "入力データ",
+                    "公開、社内、個人情報、顧客の機密"
+                  ],
+                  [
+                    "出力の行き先",
+                    "参考、社内、社外、自動実行"
+                  ],
+                  [
+                    "影響を受ける人",
+                    "社員、顧客、応募者、一般の人"
+                  ],
+                  [
+                    "人の確認",
+                    "誰がいつ確かめるか"
+                  ],
+                  [
+                    "責任者",
+                    "問題時に停止を決める人"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "個人で使っているツールがないかも、責任を問わないと伝えたうえで聞きます。一覧に見えない用途こそ、最も管理しにくいリスクです。"
+              ]
+            ]
+          },
+          {
+            "h": "手順2：影響と起こりやすさを判定する",
+            "blocks": [
+              [
+                "p",
+                "3段階で十分です。10段階は正確に見えても、人によって基準がばらつきます。"
+              ],
+              [
+                "table",
+                [
+                  "段階",
+                  "影響",
+                  "起こりやすさ"
+                ],
+                [
+                  [
+                    "低",
+                    "不便だが直しやすい",
+                    "まれ、または確実に確認できる"
+                  ],
+                  [
+                    "中",
+                    "顧客、費用、進み具合に影響する",
+                    "時々起こり、確認で漏れることがある"
+                  ],
+                  [
+                    "高",
+                    "権利、安全、法的責任、大量の個人情報に影響する",
+                    "起こりやすい、または確認がない"
+                  ]
+                ]
+              ],
+              [
+                "ul",
+                [
+                  "誤った答えによる最悪の結果は何か",
+                  "誤りに気づけるか。どのくらいで気づくか",
+                  "漏えいすると何人に影響するか",
+                  "一部の人に不公平になる可能性はないか",
+                  "サービスが止まっても仕事を続けられるか"
+                ]
+              ],
+              [
+                "note",
+                "起こりやすさより影響を優先する",
+                "影響が「高」なら、起こりにくくても対策を設けます。取り返しのつかない結果を「たぶん起こらない」で見過ごさないでください。"
+              ]
+            ]
+          },
+          {
+            "h": "手順3：対策を決める",
+            "blocks": [
+              [
+                "table",
+                [
+                  "リスク",
+                  "最低限の対策",
+                  "承認者"
+                ],
+                [
+                  [
+                    "低",
+                    "承認済みツールを使い、データ分類を守る",
+                    "部門長"
+                  ],
+                  [
+                    "中",
+                    "人が出力を確認し、記録を残し、提供会社を確認する",
+                    "部門長と情報システム"
+                  ],
+                  [
+                    "高",
+                    "正式な試験、2人での確認、停止方法、影響を受ける人への告知、法務の確認",
+                    "経営層"
+                  ],
+                  [
+                    "許容できない",
+                    "採用しないか、用途を設計し直す",
+                    "経営層"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "リスクを下げる方法は主に4つです。入力データを減らす、AIの操作を制限する、人の確認を増やす、使う範囲を狭める。新しいツールを買う前に、用途の設計を変えられないか考えましょう。"
+              ],
+              [
+                "p",
+                "中リスク以上で外部サービスを使う場合は、[AIベンダーへの15の質問](/blog/ai-vendor-security-questions/)を併用してください。"
+              ]
+            ]
+          },
+          {
+            "h": "例：架空の会社の評価結果",
+            "blocks": [
+              [
+                "table",
+                [
+                  "用途",
+                  "主なリスク",
+                  "影響",
+                  "起こりやすさ",
+                  "判断"
+                ],
+                [
+                  [
+                    "SNS投稿の下書き",
+                    "誤り、文体の不一致",
+                    "低",
+                    "中",
+                    "担当者が確認して使う"
+                  ],
+                  [
+                    "サポートの返信案",
+                    "誤った返金条件の約束",
+                    "中",
+                    "中",
+                    "人が確認し、参照文書を限定する"
+                  ],
+                  [
+                    "履歴書の整理",
+                    "適任者の見落とし、偏り",
+                    "高",
+                    "中",
+                    "事実の整理だけにし、採点や順位付けをせず、人事が原本を読む"
+                  ],
+                  [
+                    "請求書の読み取り",
+                    "金額や番号の誤り",
+                    "中",
+                    "中",
+                    "一定額を超えたら2人で照合する"
+                  ],
+                  [
+                    "与信の自動承認",
+                    "不公平、金銭的な損失",
+                    "高",
+                    "高",
+                    "採用しない"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "3行目に注目してください。AIを禁止したのではなく、「適任者を選ぶ」から「学歴と職歴を整理する」に用途を変えたことで、時間を節約しながらリスクを下げています。"
+              ],
+              [
+                "p",
+                "評価の価値は、使えるかどうかを決めるだけでなく、より安全な使い方を見つけられる点にあります。"
+              ]
+            ]
+          },
+          {
+            "h": "参考になる外部の枠組み",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "**NIST AIリスクマネジメントフレームワーク**：統治、把握、測定、管理の4機能で整理する、任意の枠組み",
+                  "**ISO/IEC 42001**：AIマネジメントシステムの国際規格。認証が必要な会社や、管理制度のある会社に向く",
+                  "**EUのAI法**：リスクに応じて規制する。EUで製品やサービスを提供する場合は、適用の有無を法務に確認する",
+                  "**国内の法令と監督官庁の指針**：特に個人情報と所属業界の要件"
+                ]
+              ],
+              [
+                "p",
+                "中小企業がすべてを導入する必要はありません。まず抜けを探す確認表として使い、顧客や法令の求めがあれば次の段階に進みましょう。"
+              ]
+            ]
+          },
+          {
+            "h": "評価を生かし続ける方法",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "見直す条件を決める",
+                    "ツールの変更、データの追加、利用者の変更、自動実行の許可があれば評価し直します。"
+                  ],
+                  [
+                    "事故と誤りを記録する",
+                    "誤答、誤用、苦情を一つの一覧にまとめ、想像だけの評価にしないようにします。"
+                  ],
+                  [
+                    "半年ごとに見直す",
+                    "終わった用途を外し、責任者を更新します。"
+                  ],
+                  [
+                    "経営層に報告する",
+                    "高リスクの用途、対策、未決定の事項を1ページで示します。"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "初回は2時間で終えられます。用途の収集に1時間、判定に30分、最初の3つの行動の決定に30分です。その後は[生成AI利用ルール](/blog/generative-ai-usage-policy/)と合わせて管理しましょう。評価会議の進行は[お問い合わせ](/contact/)からご相談ください。"
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "小さな会社にも必要ですか？",
+            "簡単な形で必要です。用途を5〜10個挙げ、影響の大きいものを見つければ、重要なリスクの多くに対応できます。"
+          ],
+          [
+            "誰が担当すべきですか？",
+            "一人の管理職が統括し、情報システム、法務、利用部門が参加します。リスクを受け入れる人には、それに見合う決定権が必要です。"
+          ],
+          [
+            "評価はどのくらい有効ですか？",
+            "少なくとも半年ごとに見直します。用途、データ、提供会社、法令が変わったら早めに評価し直しましょう。"
+          ],
+          [
+            "有名企業のAIでも評価は必要ですか？",
+            "必要です。提供会社が対応できるのは一部です。何を入力し、結果をどう使い、誰が確認するかは、利用する会社の責任です。"
+          ]
+        ]
+      }
+    },
+    {
+      "slug": "comparison-content-geo-guide",
+      "cat": "digital",
+      "topic": "GEO",
+      "related": [
+        "write-content-ai-can-cite",
+        "company-entity-ai-search",
+        "b2b-product-page-seo"
+      ],
+      "cover": "<rect class=\"cv-card\" x=\"80\" y=\"40\" width=\"240\" height=\"120\" rx=\"6\"/><path class=\"cv-ln\" d=\"M80 70H320M160 40V160M240 40V160\"/><path class=\"cv-mu\" d=\"M94 90H146M94 114H146M94 138H140\"/><path class=\"cv-ln\" d=\"M190 90L198 98L212 82M190 114L198 122L212 106\"/><path class=\"cv-accl cv-thick\" d=\"M268 90L278 100L296 80M268 124L278 134L296 114\"/>",
+      "zh": {
+        "title": "比較文章怎麼寫，AI 與買家才會信任？B2B 比較內容指南",
+        "short": "B2B 比較內容寫法",
+        "desc": "買家常問 AI「A 和 B 哪個適合我？」本文說明公平比較的寫法、標準設定、表格設計、自家產品的處理與法律風險，附範本。",
+        "keywords": "比較文章,產品比較,GEO,AI 搜尋,B2B 內容,比較表,選購指南",
+        "tags": [
+          "GEO",
+          "比較內容",
+          "選購指南",
+          "AI 搜尋",
+          "B2B 內容"
+        ],
+        "tldr": "比較內容要先說明適合誰，再用一致的標準、可以查證的來源與更新日期呈現差異。清楚揭露你和產品的關係，也寫出自家方案不適合的情況。結論以「如果你的情況是這樣，就選那一個」表達，不要宣稱哪一個永遠最好。",
+        "read": 8,
+        "sections": [
+          {
+            "h": "為什麼比較內容在 AI 搜尋時代更重要？",
+            "blocks": [
+              [
+                "p",
+                "買家以前會開十個分頁自己整理，現在常直接問 AI：「五十人的公司，防火牆和雲端資安服務哪個適合？」要回答這種問題，系統需要找到清楚說明條件與差異的內容。"
+              ],
+              [
+                "p",
+                "可惜多數公司的比較頁只有一張表：自己全部打勾，競爭者全部打叉。讀者一眼就看得出偏頗，而這種內容也沒有說明在什麼條件下該如何選擇，很難對任何人有幫助。"
+              ],
+              [
+                "p",
+                "寫得公平，對自己其實有利。它能過濾不適合的客戶，也讓適合的客戶在第一次會議前就已經建立信任。"
+              ]
+            ]
+          },
+          {
+            "h": "有哪些比較類型？",
+            "blocks": [
+              [
+                "table",
+                [
+                  "類型",
+                  "示範題目",
+                  "適合的情況"
+                ],
+                [
+                  [
+                    "做法比較",
+                    "自行管理與委外代管，哪個適合？",
+                    "買家還在確認方向"
+                  ],
+                  [
+                    "類別比較",
+                    "UTM 與 EDR 的差別",
+                    "買家不清楚需要哪種產品"
+                  ],
+                  [
+                    "型號比較",
+                    "同系列兩個型號怎麼選？",
+                    "買家準備詢價"
+                  ],
+                  [
+                    "品牌比較",
+                    "A 品牌與 B 品牌的差異",
+                    "需要最謹慎處理"
+                  ],
+                  [
+                    "前後比較",
+                    "換新設備與繼續使用的成本",
+                    "客戶猶豫是否要行動"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "建議從前三種開始。它們不涉及批評特定公司，又最接近業務每天被問到的問題。"
+              ]
+            ]
+          },
+          {
+            "h": "先設定標準，再填答案",
+            "blocks": [
+              [
+                "p",
+                "如果先知道想要的結論，再挑選對自己有利的項目，讀者會感覺到。請先寫下買家真正關心的標準，再逐一查證。"
+              ],
+              [
+                "ul",
+                [
+                  "詢問三位客戶：選擇時最重要的三件事是什麼？",
+                  "每一項標準都能說明「為什麼這很重要」",
+                  "所有選項使用相同的測試條件與單位",
+                  "包含至少一項自己表現較弱的標準",
+                  "區分事實與判斷，例如「重量兩公斤」與「容易操作」",
+                  "控制在六到十項，太多反而看不出重點"
+                ]
+              ],
+              [
+                "note",
+                "避免只用打勾與打叉",
+                "「支援 VPN」打勾之後，仍然可能差異很大。請用短句說明，例如「支援站對站 VPN，遠端使用者需另外授權」，並附上來源。"
+              ]
+            ]
+          },
+          {
+            "h": "文章架構範本",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "兩句話的結論",
+                    "分別說明各選項適合誰，不要讓讀者等到最後。"
+                  ],
+                  [
+                    "快速比較表",
+                    "六到十項標準，每格都能單獨看懂。"
+                  ],
+                  [
+                    "選項說明",
+                    "各用一段介紹，篇幅與語氣相近。"
+                  ],
+                  [
+                    "依情境建議",
+                    "用「如果……就選……」的方式列出三到五種情況。"
+                  ],
+                  [
+                    "不適合的情況",
+                    "每個選項都要寫，包括自己的方案。"
+                  ],
+                  [
+                    "成本與轉換",
+                    "說明費用包含哪些項目，以及更換時的工作。"
+                  ],
+                  [
+                    "常見問題",
+                    "回答比較之後仍然存在的疑問。"
+                  ],
+                  [
+                    "來源、日期與揭露",
+                    "列出資料出處、更新日期與你的利益關係。"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "第一與第四項最適合被單獨引用，因此要寫得完整，包含名稱與條件。段落的寫法可以參考[AI 會引用的內容怎麼寫](/blog/write-content-ai-can-cite/)。"
+              ]
+            ]
+          },
+          {
+            "h": "示範：依情境寫結論",
+            "blocks": [
+              [
+                "p",
+                "以下以常見的管理方式為例，說明如何把籠統的結論改成有條件的建議。"
+              ],
+              [
+                "table",
+                [
+                  "不理想",
+                  "較好的寫法"
+                ],
+                [
+                  [
+                    "委外代管是最佳選擇",
+                    "沒有專職資訊人員，而且需要下班後有人處理警示的公司，通常比較適合委外代管"
+                  ],
+                  [
+                    "自行管理比較便宜",
+                    "已經有資訊人員，也能每週固定檢視紀錄的公司，自行管理可能較省費用，但要把人力時間計算進去"
+                  ],
+                  [
+                    "兩者各有優缺點",
+                    "如果最在意的是反應時間，選擇委外；如果必須由內部掌握所有設定，選擇自行管理"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "「各有優缺點，看個人需求」是最沒有幫助的結論。讀者就是不知道怎麼依需求判斷，才會來看這篇文章。"
+              ]
+            ]
+          },
+          {
+            "h": "比較自家產品時的原則",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "在開頭揭露關係，例如「我們是某某品牌的授權經銷商」",
+                  "寫出兩到三種應該選擇其他方案的情況",
+                  "競爭產品的資料只引用官方公開文件，並附上日期",
+                  "不推測競爭者的未來計畫、財務狀況或服務品質",
+                  "不使用對方的標誌，除非確認可以使用",
+                  "提供更正管道，收到通知時迅速修改"
+                ]
+              ],
+              [
+                "p",
+                "比較性廣告在許多國家受到公平交易或廣告法規規範，不實或引人誤解的比較可能帶來法律責任。點名特定品牌的內容，發布前請由法務審閱。"
+              ],
+              [
+                "p",
+                "如果沒有把握維持公平，就改為比較產品類別，或製作一份讓買家自行評分的檢查表，同樣能提供幫助。"
+              ]
+            ]
+          },
+          {
+            "h": "發布後怎麼維護？",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "每季檢查規格、價格與產品是否仍然存在",
+                  "頁面上標示「資料最後確認日期」",
+                  "從相關產品頁與文章連到比較頁，並從比較頁連回詳細說明",
+                  "每月用固定問題詢問 AI 工具，檢查引用是否正確",
+                  "記錄業務會議中出現的新問題，補進文章"
+                ]
+              ],
+              [
+                "p",
+                "過期的比較比沒有比較更糟，因為它會讓買家做出錯誤決定。如果無法定期維護，就減少比較的品牌與項目。"
+              ],
+              [
+                "p",
+                "比較頁也應該和[產品頁](/blog/b2b-product-page-seo/)互相配合：比較頁協助選擇，產品頁提供完整規格與詢價方式。需要協助規劃時，歡迎[和我們聯絡](/contact/)。"
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "可以在文章裡直接寫出競爭者的名稱嗎？",
+            "許多情況可以，但必須真實、公平並有來源。各地法規不同，發布前建議由法務確認，尤其是涉及價格或效能時。"
+          ],
+          [
+            "比較文章一定要得出贏家嗎？",
+            "不需要。更有幫助的是說明不同條件下該選哪一個，讓讀者依自己的情況判斷。"
+          ],
+          [
+            "承認自己產品的缺點，會不會失去客戶？",
+            "可能會減少不適合的詢問，但能提高信任與後續洽談的品質，也能避免成交後的落差。"
+          ],
+          [
+            "比較表要用圖片還是文字？",
+            "使用網頁文字表格。文字容易搜尋、更新與在手機上閱讀，也方便螢幕報讀軟體與搜尋系統理解。"
+          ]
+        ]
+      },
+      "en": {
+        "title": "Comparison Content Buyers and AI Can Trust",
+        "short": "B2B comparison content",
+        "desc": "Buyers ask AI, \"A or B for my company?\" Write fair B2B comparisons with clear criteria, useful tables, disclosure, legal care and an eight-part template.",
+        "keywords": "comparison content,product comparison article,GEO,AI search,B2B content,comparison table,buying guide",
+        "tags": [
+          "GEO",
+          "Comparison content",
+          "Buying guides",
+          "AI search",
+          "B2B content"
+        ],
+        "tldr": "Say first whom each option suits, then show differences with consistent criteria, checkable sources and an update date. Disclose your relationship to the products and say when your own does not fit. Conclude with \"if this is your situation, choose that\", never that one is always best.",
+        "read": 7,
+        "sections": [
+          {
+            "h": "Why does comparison matter more with AI search?",
+            "blocks": [
+              [
+                "p",
+                "Buyers used to open ten tabs and make their own notes. Now many ask AI, \"Is a firewall or a cloud security service better for fifty people?\" To answer, a system needs content that states conditions and differences clearly."
+              ],
+              [
+                "p",
+                "Yet most company comparisons are one table in which they have every tick and rivals have every cross. Readers see the bias at once, and since nothing explains when to choose what, it helps nobody."
+              ],
+              [
+                "p",
+                "Fairness works in your favour. It filters out poor fits and builds trust with good ones before the first meeting."
+              ]
+            ]
+          },
+          {
+            "h": "Which types are there?",
+            "blocks": [
+              [
+                "table",
+                [
+                  "Type",
+                  "Example",
+                  "When"
+                ],
+                [
+                  [
+                    "Approach",
+                    "Manage it yourself or outsource?",
+                    "Buyers are choosing a direction"
+                  ],
+                  [
+                    "Category",
+                    "UTM versus EDR",
+                    "They do not know which kind they need"
+                  ],
+                  [
+                    "Model",
+                    "Two models in one range",
+                    "They are ready for a quote"
+                  ],
+                  [
+                    "Brand",
+                    "Brand A versus brand B",
+                    "Needs the most care"
+                  ],
+                  [
+                    "Before and after",
+                    "Cost of replacing versus keeping",
+                    "They hesitate to act"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "Start with the first three. They criticise no particular company and come closest to the questions sales hears every day."
+              ]
+            ]
+          },
+          {
+            "h": "Set criteria before you fill in answers",
+            "blocks": [
+              [
+                "p",
+                "If you decide the winner first and then choose flattering criteria, readers can tell. Write what buyers care about, then check each point."
+              ],
+              [
+                "ul",
+                [
+                  "Ask three customers which three things mattered most",
+                  "Be able to say why each criterion matters",
+                  "Use the same conditions and units for every option",
+                  "Include at least one where you are weaker",
+                  "Separate fact (\"weighs two kilograms\") from judgement (\"easy to use\")",
+                  "Keep to six to ten; more hides what matters"
+                ]
+              ],
+              [
+                "note",
+                "Go beyond ticks and crosses",
+                "Two products with a tick for VPN may differ greatly. Write a short phrase such as \"site-to-site VPN; remote users need another licence\", and give the source."
+              ]
+            ]
+          },
+          {
+            "h": "A template for the article",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "Conclusion in two sentences",
+                    "Say whom each option suits. Do not make readers wait."
+                  ],
+                  [
+                    "Quick table",
+                    "Six to ten criteria, each cell clear by itself."
+                  ],
+                  [
+                    "Each option",
+                    "One section each, similar in length and tone."
+                  ],
+                  [
+                    "Advice by situation",
+                    "Three to five in the form \"if ... choose ...\"."
+                  ],
+                  [
+                    "When it does not fit",
+                    "For every option, including yours."
+                  ],
+                  [
+                    "Cost and switching",
+                    "What the price includes and the work of changing."
+                  ],
+                  [
+                    "FAQ",
+                    "Doubts that remain after comparing."
+                  ],
+                  [
+                    "Sources, date and disclosure",
+                    "Where data came from, when it was checked and your interest."
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "The first and fourth are the likeliest to be quoted alone, so make them complete, with names and conditions. See [writing content AI can cite](/blog/write-content-ai-can-cite/)."
+              ]
+            ]
+          },
+          {
+            "h": "Example: conclusions with conditions",
+            "blocks": [
+              [
+                "p",
+                "Here is how to turn vague conclusions into useful advice, using management models as the example."
+              ],
+              [
+                "table",
+                [
+                  "Weak",
+                  "Better"
+                ],
+                [
+                  [
+                    "Outsourcing is best",
+                    "Companies without IT staff that need alerts handled after hours are usually better served by a managed service"
+                  ],
+                  [
+                    "Managing it yourself is cheaper",
+                    "Companies with IT staff who can review logs weekly may spend less, provided staff time is counted"
+                  ],
+                  [
+                    "Both have pros and cons",
+                    "If response time matters most, outsource. If every setting must stay in-house, manage it yourself"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "\"It depends on your needs\" is the least helpful ending. Readers came because they do not know how to judge by their needs."
+              ]
+            ]
+          },
+          {
+            "h": "Rules when your own product is included",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "Disclose at the top, such as \"we are an authorised reseller of brand X\"",
+                  "Name two or three situations in which another option is better",
+                  "Use only official public documents for competing products, with dates",
+                  "Do not guess at rivals' plans, finances or service quality",
+                  "Do not use their logos unless you know you may",
+                  "Offer a way to correct errors, and act quickly"
+                ]
+              ],
+              [
+                "p",
+                "Comparative advertising is regulated in many countries, and false or misleading comparison may bring liability. Have counsel review anything that names a brand."
+              ],
+              [
+                "p",
+                "If you cannot be sure of staying fair, compare categories, or offer a checklist with which buyers score options themselves."
+              ]
+            ]
+          },
+          {
+            "h": "How do you maintain it?",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "Check quarterly that specifications, prices and products still hold",
+                  "Show the date data was last confirmed",
+                  "Link from product pages and articles to the comparison, and back",
+                  "Ask AI tools a fixed set of questions monthly and check that they cite you correctly",
+                  "Add new questions from sales meetings"
+                ]
+              ],
+              [
+                "p",
+                "An outdated comparison is worse than none, because it leads buyers to the wrong decision. If you cannot maintain it, cover fewer brands and criteria."
+              ],
+              [
+                "p",
+                "Let it work with your [product pages](/blog/b2b-product-page-seo/): one helps people choose, the other gives full specifications and a way to ask for a quote. For help planning, [contact us](/contact/)."
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "May we name competitors?",
+            "Often yes, if it is true, fair and sourced. Laws differ, so have counsel check first, above all on price or performance."
+          ],
+          [
+            "Must there be a winner?",
+            "No. It is more useful to say which to choose under which conditions."
+          ],
+          [
+            "Will admitting weaknesses lose customers?",
+            "You may get fewer unsuitable enquiries, but more trust and better conversations, and less disappointment after the sale."
+          ],
+          [
+            "Should the table be an image or text?",
+            "Text. It is easier to search, update and read on phones, and screen readers and search systems understand it better."
+          ]
+        ]
+      },
+      "ja": {
+        "title": "買い手とAIに信頼される比較記事の書き方：BtoB比較コンテンツガイド",
+        "short": "BtoB比較記事の書き方",
+        "desc": "買い手はAIに「AとBのどちらが合う？」と尋ねます。公平な基準、比較表、自社製品の扱い、法的な注意点、8項目のひな形、更新方法を解説します。",
+        "keywords": "比較記事 書き方,製品比較,GEO,AI検索,BtoB コンテンツ,比較表,選び方ガイド",
+        "tags": [
+          "GEO",
+          "比較記事",
+          "選び方",
+          "AI検索",
+          "BtoBコンテンツ"
+        ],
+        "tldr": "まず誰に向くかを示し、統一した基準、確認できる出典、更新日とともに違いを見せます。製品との関係を明らかにし、自社の提案が向かない場合も書きましょう。結論は「この状況ならこちら」と条件付きで述べ、どれかが常に最良だとは主張しません。",
+        "read": 8,
+        "sections": [
+          {
+            "h": "AI検索の時代に比較記事が重要な理由",
+            "blocks": [
+              [
+                "p",
+                "以前の買い手は10個のタブを開いて自分で整理していましたが、今は「50人の会社にはファイアウォールとクラウド型のどちらが合うか」とAIに直接聞くことが増えました。答えるには、条件と違いを明確に書いた内容が必要です。"
+              ],
+              [
+                "p",
+                "ところが多くの比較ページは、自社だけがすべて○で競合は×という表です。読者は偏りにすぐ気づき、どんな条件で何を選ぶかの説明もないため、誰の役にも立ちません。"
+              ],
+              [
+                "p",
+                "公平に書くことは自社の利益にもなります。合わない顧客を減らし、合う顧客とは最初の商談の前に信頼を築けます。"
+              ]
+            ]
+          },
+          {
+            "h": "比較の種類",
+            "blocks": [
+              [
+                "table",
+                [
+                  "種類",
+                  "題名の例",
+                  "向いている場面"
+                ],
+                [
+                  [
+                    "方法の比較",
+                    "自社運用と外部委託、どちらが合うか",
+                    "方向を決めている段階"
+                  ],
+                  [
+                    "分類の比較",
+                    "UTMとEDRの違い",
+                    "どの種類が必要か分からない"
+                  ],
+                  [
+                    "機種の比較",
+                    "同じ系列の2機種の選び方",
+                    "見積を取る直前"
+                  ],
+                  [
+                    "ブランドの比較",
+                    "A社とB社の違い",
+                    "最も慎重さが必要"
+                  ],
+                  [
+                    "前後の比較",
+                    "買い替えと継続使用の費用",
+                    "行動を迷っている"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "最初の3つから始めましょう。特定の会社を批判せず、営業が毎日受ける質問に最も近いからです。"
+              ]
+            ]
+          },
+          {
+            "h": "基準を先に決めてから答えを埋める",
+            "blocks": [
+              [
+                "p",
+                "結論を先に決めて有利な項目だけを選べば、読者に伝わります。買い手が本当に気にする基準を書き出し、一つずつ確かめましょう。"
+              ],
+              [
+                "ul",
+                [
+                  "顧客3社に、選ぶ際に最も重視した3点を聞く",
+                  "各基準がなぜ重要か説明できる",
+                  "すべての選択肢に同じ条件と単位を使う",
+                  "自社が劣る基準を一つ以上含める",
+                  "「重さ2kg」という事実と「使いやすい」という判断を分ける",
+                  "6〜10項目に絞る（多すぎると要点が見えない）"
+                ]
+              ],
+              [
+                "note",
+                "○×だけにしない",
+                "どちらも「VPN対応」が○でも、内容は大きく違うことがあります。「拠点間VPNに対応、遠隔利用者は別ライセンス」のように短く説明し、出典を付けましょう。"
+              ]
+            ]
+          },
+          {
+            "h": "記事のひな形",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "2文の結論",
+                    "各選択肢が誰に向くかを示し、最後まで待たせません。"
+                  ],
+                  [
+                    "簡易比較表",
+                    "6〜10項目とし、各欄だけで意味が通るようにします。"
+                  ],
+                  [
+                    "選択肢の説明",
+                    "分量と語調をそろえて一つずつ紹介します。"
+                  ],
+                  [
+                    "状況別の提案",
+                    "「〜なら〜を選ぶ」の形で3〜5例挙げます。"
+                  ],
+                  [
+                    "向かない場合",
+                    "自社の提案も含め、すべてについて書きます。"
+                  ],
+                  [
+                    "費用と切り替え",
+                    "費用に含まれるものと、変更時の作業を示します。"
+                  ],
+                  [
+                    "よくある質問",
+                    "比較後も残る疑問に答えます。"
+                  ],
+                  [
+                    "出典、日付、利害関係",
+                    "情報源、更新日、自社の立場を示します。"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "単独で引用されやすいのは1番目と4番目なので、名称と条件を含めて完結させます。書き方は[AIに引用される文章の書き方](/blog/write-content-ai-can-cite/)をご覧ください。"
+              ]
+            ]
+          },
+          {
+            "h": "例：条件付きの結論",
+            "blocks": [
+              [
+                "p",
+                "運用方法を例に、曖昧な結論を条件付きの助言に変えてみます。"
+              ],
+              [
+                "table",
+                [
+                  "よくない例",
+                  "よい例"
+                ],
+                [
+                  [
+                    "外部委託が最適",
+                    "専任のIT担当がおらず、業務時間外の警告対応も必要な会社には、外部委託が向いていることが多い"
+                  ],
+                  [
+                    "自社運用の方が安い",
+                    "IT担当がいて毎週記録を確認できる会社なら費用を抑えられる可能性があるが、人の時間も計算に入れる"
+                  ],
+                  [
+                    "どちらも一長一短",
+                    "対応の速さを最優先するなら外部委託、すべての設定を社内で管理する必要があるなら自社運用"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "「一長一短なので、ニーズ次第」は最も役に立たない結論です。読者は、ニーズからどう判断するか分からないからこそ記事を読んでいます。"
+              ]
+            ]
+          },
+          {
+            "h": "自社製品を含める場合の原則",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "冒頭で「当社は○○の正規販売代理店です」のように関係を示す",
+                  "他の選択肢の方がよい場合を2〜3例書く",
+                  "競合製品は公式の公開資料だけを、日付とともに引用する",
+                  "競合の将来計画、財務、サービス品質を推測しない",
+                  "使用できると確認できない限り、相手のロゴを使わない",
+                  "訂正の連絡先を設け、指摘があれば速やかに直す"
+                ]
+              ],
+              [
+                "p",
+                "比較広告は多くの国で規制されており、虚偽や誤解を招く比較は法的責任を伴うことがあります。特定のブランド名を出す内容は、公開前に法務に確認してもらいましょう。"
+              ],
+              [
+                "p",
+                "公平さを保つ自信がなければ、製品の分類を比べるか、買い手が自分で採点できる確認表を作る方法でも十分役立ちます。"
+              ]
+            ]
+          },
+          {
+            "h": "公開後の管理",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "四半期ごとに仕様、価格、販売状況を確認する",
+                  "「情報の最終確認日」を表示する",
+                  "製品ページや記事と比較ページを互いにリンクする",
+                  "毎月同じ質問をAIに投げ、正しく引用されているか見る",
+                  "商談で出た新しい質問を加える"
+                ]
+              ],
+              [
+                "p",
+                "古い比較は買い手を誤った決定に導くため、比較がないより有害です。定期的に管理できなければ、ブランドと項目を減らしましょう。"
+              ],
+              [
+                "p",
+                "比較ページは選択を助け、[製品ページ](/blog/b2b-product-page-seo/)は完全な仕様と見積の方法を示すというように、役割を分けて連携させます。計画のご相談は[お問い合わせ](/contact/)から承ります。"
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "競合の名前を出してもよいですか？",
+            "真実で公平、出典があれば可能な場合が多いですが、法令は地域で異なります。特に価格や性能に触れる場合は、公開前に法務に確認しましょう。"
+          ],
+          [
+            "必ず勝者を決める必要がありますか？",
+            "ありません。どんな条件なら何を選ぶかを示す方が、読者の役に立ちます。"
+          ],
+          [
+            "自社製品の弱点を認めると顧客を失いませんか？",
+            "合わない問い合わせは減るかもしれませんが、信頼と商談の質が高まり、購入後の食い違いも防げます。"
+          ],
+          [
+            "比較表は画像と文字のどちらがよいですか？",
+            "文字の表にしましょう。検索、更新、スマートフォンでの閲覧がしやすく、画面読み上げソフトや検索システムにも理解されやすくなります。"
+          ]
+        ]
+      }
+    },
+    {
+      "slug": "b2b-message-house-guide",
+      "cat": "brand",
+      "topic": "marketing",
+      "related": [
+        "brand-positioning-strategy",
+        "b2b-tagline-writing-guide",
+        "brand-storytelling-b2b"
+      ],
+      "cover": "<path class=\"cv-acc\" d=\"M200 30L310 80H90Z\"/><rect class=\"cv-card\" x=\"102\" y=\"88\" width=\"56\" height=\"54\"/><rect class=\"cv-card\" x=\"172\" y=\"88\" width=\"56\" height=\"54\"/><rect class=\"cv-card\" x=\"242\" y=\"88\" width=\"56\" height=\"54\"/><rect class=\"cv-card\" x=\"94\" y=\"150\" width=\"212\" height=\"16\"/><path class=\"cv-mu\" d=\"M112 106H148M112 122H140M182 106H218M182 122H210M252 106H288M252 122H280\"/>",
+      "zh": {
+        "title": "訊息屋是什麼？讓全公司講同一套重點的 B2B 訊息架構",
+        "short": "B2B 訊息屋",
+        "desc": "業務說價格、工程師說規格、老闆談願景，客戶到底記得什麼？本文教你用一頁訊息屋整理核心訊息、三大支柱與證據，並依對象調整。",
+        "keywords": "訊息屋,Message House,核心訊息,品牌訊息,價值主張,銷售訊息,B2B 行銷",
+        "tags": [
+          "訊息屋",
+          "核心訊息",
+          "品牌策略",
+          "業務溝通",
+          "B2B 行銷"
+        ],
+        "tldr": "訊息屋用一頁整理公司最重要的說法：屋頂是一句核心訊息，三根支柱是客戶選擇你的理由，地基是證明。先由客戶訪談找出內容，再依決策者、使用者與採購調整重點。它不是講稿，而是讓每個人用自己的話說出相同的意思。",
+        "read": 8,
+        "sections": [
+          {
+            "h": "訊息屋解決什麼問題？",
+            "blocks": [
+              [
+                "p",
+                "請五位同事介紹公司，你可能會得到五個版本。客戶在展場聽到一種說法，在官網看到另一種，收到提案時又是第三種。每一種都沒有錯，但合起來卻很難記住。"
+              ],
+              [
+                "p",
+                "訊息屋是一張簡單的圖，把最重要的內容放在同一頁。它介於定位與文案之間：[品牌定位策略](/blog/brand-positioning-strategy/)決定你要站在哪裡，訊息屋決定要說哪幾件事，標語與文章則決定怎麼說。"
+              ],
+              [
+                "table",
+                [
+                  "部分",
+                  "內容",
+                  "數量"
+                ],
+                [
+                  [
+                    "屋頂",
+                    "一句核心訊息：為誰解決什麼，帶來什麼改變",
+                    "1 句"
+                  ],
+                  [
+                    "支柱",
+                    "客戶選擇你的主要理由",
+                    "3 個"
+                  ],
+                  [
+                    "地基",
+                    "每個理由的證明",
+                    "每根支柱 2 到 3 項"
+                  ]
+                ]
+              ]
+            ]
+          },
+          {
+            "h": "動手之前要準備什麼？",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "五到八位客戶的訪談內容，尤其是「為什麼選我們」",
+                  "三個成交與三個沒有成交的案例，以及原因",
+                  "業務最常被問到的十個問題與反對意見",
+                  "三個主要競爭者的官網首頁與介紹",
+                  "可以公開使用的數據、認證與案例"
+                ]
+              ],
+              [
+                "p",
+                "缺少客戶的聲音，訊息屋就會變成內部願望清單。客戶說的理由常常出乎意料，例如他選擇你，不是因為技術最先進，而是因為你願意在現場把問題處理到完成。"
+              ]
+            ]
+          },
+          {
+            "h": "怎麼寫出屋頂的一句話？",
+            "blocks": [
+              [
+                "p",
+                "核心訊息不需要華麗，要讓人聽完就知道和自己有沒有關係。可以從這個句型開始：「我們協助（誰），在（什麼情況）下，做到（什麼結果）。」"
+              ],
+              [
+                "table",
+                [
+                  "不理想",
+                  "改寫示範"
+                ],
+                [
+                  [
+                    "提供全方位解決方案的領導品牌",
+                    "我們協助沒有資安人員的中小企業，用現有人力維持基本防護"
+                  ],
+                  [
+                    "以創新科技驅動未來",
+                    "我們協助工廠在不停線的情況下，分階段更新老舊設備"
+                  ],
+                  [
+                    "您最值得信賴的夥伴",
+                    "我們替跨國團隊把合約文件的審核時間縮短，並保留完整紀錄"
+                  ]
+                ]
+              ],
+              [
+                "ul",
+                [
+                  "不超過四十個字，一口氣可以唸完",
+                  "說明客戶的改變，而不只是你提供的東西",
+                  "競爭者不能直接套用",
+                  "三年內仍然成立"
+                ]
+              ]
+            ]
+          },
+          {
+            "h": "怎麼選出三根支柱？",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "列出所有理由",
+                    "從訪談與業務經驗寫下十到二十個。"
+                  ],
+                  [
+                    "合併相似的內容",
+                    "例如「回覆快」與「找得到人」可以歸為同一類。"
+                  ],
+                  [
+                    "用三個問題篩選",
+                    "客戶在意嗎？我們真的做得到嗎？和別人有差別嗎？"
+                  ],
+                  [
+                    "選出三個",
+                    "三個都必須支持屋頂的那句話。"
+                  ],
+                  [
+                    "寫成客戶語言",
+                    "用一個短句加上一段說明，避免內部術語。"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "很多團隊卡在第四步，因為每個部門都希望自己的項目能入選。這時請提醒大家：沒有放進來不代表不重要，而是不需要在第一次見面時說明。客戶能記住三件事，已經非常不容易。"
+              ]
+            ]
+          },
+          {
+            "h": "地基：每個理由都要有證明",
+            "blocks": [
+              [
+                "table",
+                [
+                  "證明類型",
+                  "示範",
+                  "注意事項"
+                ],
+                [
+                  [
+                    "可查證的事實",
+                    "授權經銷商身分、認證、服務時間",
+                    "確認仍在有效期間"
+                  ],
+                  [
+                    "客戶案例",
+                    "經同意公開的前後變化",
+                    "寫明條件，不誇大成通則"
+                  ],
+                  [
+                    "做法與流程",
+                    "固定的盤點表與交付清單",
+                    "能夠當場展示"
+                  ],
+                  [
+                    "數據",
+                    "回覆時間、準時完成比例",
+                    "註明統計期間與計算方式"
+                  ],
+                  [
+                    "第三方說法",
+                    "客戶引述、媒體報導",
+                    "取得同意並標示來源"
+                  ]
+                ]
+              ],
+              [
+                "note",
+                "找不到證明怎麼辦？",
+                "表示這可能是願望，而不是優勢。你可以先把它移出訊息屋，開始蒐集紀錄，等有證據之後再放回來。"
+              ]
+            ]
+          },
+          {
+            "h": "完整示範",
+            "blocks": [
+              [
+                "p",
+                "以下是虛構的設備維護公司，讓你看見三個層次如何互相支持。"
+              ],
+              [
+                "table",
+                [
+                  "層次",
+                  "內容"
+                ],
+                [
+                  [
+                    "屋頂",
+                    "我們協助中小型工廠減少非預期停機，不必增加自己的維修人員"
+                  ],
+                  [
+                    "支柱一：提早發現",
+                    "定期檢查並提出更換建議，讓維修能事先安排"
+                  ],
+                  [
+                    "證明",
+                    "標準檢查表、每月報告範例"
+                  ],
+                  [
+                    "支柱二：快速到場",
+                    "在服務區域內，有明確的到場時間與備品"
+                  ],
+                  [
+                    "證明",
+                    "服務協議、過去一年的到場紀錄"
+                  ],
+                  [
+                    "支柱三：看得懂",
+                    "用非技術語言說明狀況與選項"
+                  ],
+                  [
+                    "證明",
+                    "報告樣本、客戶引述"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "同一份內容，可以依對象改變開頭與比重，但三個理由不變。"
+              ],
+              [
+                "table",
+                [
+                  "對象",
+                  "先說什麼"
+                ],
+                [
+                  [
+                    "老闆或總經理",
+                    "停機減少、風險與總成本"
+                  ],
+                  [
+                    "廠務主管",
+                    "到場時間、檢查內容與配合方式"
+                  ],
+                  [
+                    "採購",
+                    "服務範圍、合約與計價方式"
+                  ],
+                  [
+                    "財務",
+                    "費用可以預測，並減少臨時支出"
+                  ]
+                ]
+              ]
+            ]
+          },
+          {
+            "h": "怎麼讓大家真的使用？",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "用三十分鐘讓每個人練習一分鐘介紹，並互相回饋",
+                  "鼓勵用自己的話說，不要逐字背誦",
+                  "改寫官網首頁、業務簡報第一頁與開發信，先讓三處一致",
+                  "把常見的反對意見與對應的支柱整理成一頁",
+                  "新人報到第一週就練習",
+                  "每半年用新的客戶訪談檢查內容是否仍然正確"
+                ]
+              ],
+              [
+                "p",
+                "驗收方法很簡單：會議結束一天後，詢問客戶「你會怎麼向同事介紹我們？」如果他說出的內容接近屋頂那句話，訊息屋就發揮作用了。"
+              ],
+              [
+                "p",
+                "接下來可以把核心訊息濃縮成[品牌標語](/blog/b2b-tagline-writing-guide/)，或發展成[客戶記得住的故事](/blog/brand-storytelling-b2b/)。需要協助整理時，歡迎[和我們聯絡](/contact/)。"
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "訊息屋和品牌定位有什麼不同？",
+            "定位說明你要在市場中占據什麼位置，訊息屋則把定位轉換成可以對外溝通的重點與證明。應該先有定位，再建立訊息屋。"
+          ],
+          [
+            "一定要剛好三根支柱嗎？",
+            "不一定，但三個最容易記憶與使用。超過四個時，通常代表還沒有做出取捨。"
+          ],
+          [
+            "不同產品線可以有自己的訊息屋嗎？",
+            "可以。先建立公司層級的版本，再為重要產品線製作較小的版本，並確認兩者不互相矛盾。"
+          ],
+          [
+            "訊息屋可以直接放在官網上嗎？",
+            "它是內部工具，不適合原封不動公開。應該依頁面與讀者改寫成自然的文字。"
+          ]
+        ]
+      },
+      "en": {
+        "title": "Message House: One Page to Align B2B Messaging",
+        "short": "B2B message house",
+        "desc": "Sales talks price, engineers talk specs, the owner talks vision. Use a one-page message house with a core message, three pillars and proof for each audience.",
+        "keywords": "message house,brand messaging framework,core message,value proposition,sales messaging,B2B marketing",
+        "tags": [
+          "Message house",
+          "Core message",
+          "Brand strategy",
+          "Sales messaging",
+          "B2B marketing"
+        ],
+        "tldr": "A message house puts what matters most on one page. The roof is one core message, three pillars are reasons customers choose you and the foundation is proof. Build it from customer interviews, then adjust the emphasis for decision makers, users and purchasing. It is not a script: people use their own words for the same meaning.",
+        "read": 7,
+        "sections": [
+          {
+            "h": "What problem does it solve?",
+            "blocks": [
+              [
+                "p",
+                "Ask five colleagues to describe the company and you may get five versions. Customers hear one at a show, read another on the website and find a third in the proposal. None is wrong, but together they are hard to remember."
+              ],
+              [
+                "p",
+                "A message house is a simple drawing that keeps the essentials on one page. It sits between positioning and copy. [Positioning](/blog/brand-positioning-strategy/) decides where you stand, the message house decides what to say, and taglines and articles decide how."
+              ],
+              [
+                "table",
+                [
+                  "Part",
+                  "Content",
+                  "Number"
+                ],
+                [
+                  [
+                    "Roof",
+                    "Core message: whom you help with what, and the change",
+                    "1 sentence"
+                  ],
+                  [
+                    "Pillars",
+                    "Main reasons customers choose you",
+                    "3"
+                  ],
+                  [
+                    "Foundation",
+                    "Proof for each reason",
+                    "2 to 3 per pillar"
+                  ]
+                ]
+              ]
+            ]
+          },
+          {
+            "h": "What do you prepare?",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "Interviews with five to eight customers, above all on why they chose you",
+                  "Three deals won and three lost, with reasons",
+                  "The ten questions and objections sales hears most",
+                  "Homepages and descriptions of three main competitors",
+                  "Figures, certifications and cases you may publish"
+                ]
+              ],
+              [
+                "p",
+                "Without customers' voices it becomes a list of internal wishes. Their reasons often surprise. They may have chosen you not for the most advanced technology but because you stayed on site until the problem was solved."
+              ]
+            ]
+          },
+          {
+            "h": "How do you write the roof?",
+            "blocks": [
+              [
+                "p",
+                "It need not be elegant. People should know at once whether it concerns them. Begin with: \"We help (whom), in (what situation), to (what result).\""
+              ],
+              [
+                "table",
+                [
+                  "Weak",
+                  "Rewritten example"
+                ],
+                [
+                  [
+                    "A leading brand of total solutions",
+                    "We help smaller companies without security staff keep basic protection going with the people they have"
+                  ],
+                  [
+                    "Driving the future through innovation",
+                    "We help factories replace ageing equipment in stages without stopping the line"
+                  ],
+                  [
+                    "Your most trusted partner",
+                    "We help international teams review contracts faster, with a complete record"
+                  ]
+                ]
+              ],
+              [
+                "ul",
+                [
+                  "Short enough to say in one breath",
+                  "Describes the customer's change, not only what you supply",
+                  "Cannot be copied by a competitor",
+                  "Will still be true in three years"
+                ]
+              ]
+            ]
+          },
+          {
+            "h": "How do you choose three pillars?",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "List every reason",
+                    "Ten to twenty from interviews and sales experience."
+                  ],
+                  [
+                    "Combine similar ones",
+                    "\"Quick replies\" and \"easy to reach\" belong together."
+                  ],
+                  [
+                    "Filter with three questions",
+                    "Do customers care? Can we really do it? Is it different?"
+                  ],
+                  [
+                    "Choose three",
+                    "All must support the roof."
+                  ],
+                  [
+                    "Write in customers' language",
+                    "A short phrase plus an explanation, without jargon."
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "Teams get stuck at step four, because every department wants its own item included. Leaving something out does not make it unimportant. It only means it need not come up at the first meeting. Remembering three things is already a lot."
+              ]
+            ]
+          },
+          {
+            "h": "The foundation: proof for every reason",
+            "blocks": [
+              [
+                "table",
+                [
+                  "Proof",
+                  "Example",
+                  "Note"
+                ],
+                [
+                  [
+                    "Verifiable fact",
+                    "Authorised reseller status, certification, service hours",
+                    "Check that it is current"
+                  ],
+                  [
+                    "Customer case",
+                    "Before and after, published with consent",
+                    "State conditions; do not generalise"
+                  ],
+                  [
+                    "Method",
+                    "A fixed inventory form and handover list",
+                    "Something you can show"
+                  ],
+                  [
+                    "Figures",
+                    "Reply time, share finished on time",
+                    "Give period and method"
+                  ],
+                  [
+                    "Third party",
+                    "Customer quote, media report",
+                    "Get consent and name the source"
+                  ]
+                ]
+              ],
+              [
+                "note",
+                "What if you have no proof?",
+                "It may be a wish rather than a strength. Take it out, begin keeping records and return it once you have evidence."
+              ]
+            ]
+          },
+          {
+            "h": "A complete example",
+            "blocks": [
+              [
+                "p",
+                "This fictional equipment maintenance company shows how the levels support each other."
+              ],
+              [
+                "table",
+                [
+                  "Level",
+                  "Content"
+                ],
+                [
+                  [
+                    "Roof",
+                    "We help smaller factories reduce unplanned downtime without hiring more maintenance staff"
+                  ],
+                  [
+                    "Pillar 1: find it early",
+                    "Regular inspections and replacement advice, so repairs can be planned"
+                  ],
+                  [
+                    "Proof",
+                    "Standard checklist, sample monthly report"
+                  ],
+                  [
+                    "Pillar 2: arrive fast",
+                    "A stated arrival time and spare parts within the service area"
+                  ],
+                  [
+                    "Proof",
+                    "Service agreement, last year's arrival records"
+                  ],
+                  [
+                    "Pillar 3: easy to understand",
+                    "Conditions and options explained without technical language"
+                  ],
+                  [
+                    "Proof",
+                    "Sample report, customer quote"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "Change the opening and emphasis for each audience, but keep the three reasons."
+              ],
+              [
+                "table",
+                [
+                  "Audience",
+                  "Begin with"
+                ],
+                [
+                  [
+                    "Owner or general manager",
+                    "Less downtime, risk and total cost"
+                  ],
+                  [
+                    "Facilities manager",
+                    "Arrival time, inspection and cooperation"
+                  ],
+                  [
+                    "Purchasing",
+                    "Scope, contract and pricing method"
+                  ],
+                  [
+                    "Finance",
+                    "Predictable cost, fewer surprises"
+                  ]
+                ]
+              ]
+            ]
+          },
+          {
+            "h": "How do you get people to use it?",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "Spend thirty minutes practising one-minute introductions with feedback",
+                  "Encourage people's own words, not recitation",
+                  "Rewrite the homepage, first sales slide and outreach email so that these three match",
+                  "Put common objections and the matching pillar on one page",
+                  "Have new employees practise in their first week",
+                  "Check it against new customer interviews every six months"
+                ]
+              ],
+              [
+                "p",
+                "The test is simple. A day after a meeting, ask the customer how they would describe you to a colleague. If the answer is close to your roof, it works."
+              ],
+              [
+                "p",
+                "Next, condense the message into a [tagline](/blog/b2b-tagline-writing-guide/) or develop it into [stories customers remember](/blog/brand-storytelling-b2b/). For help, [contact us](/contact/)."
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "How does it differ from positioning?",
+            "Positioning says which place you want in the market. A message house turns it into points and proof you can communicate. Do positioning first."
+          ],
+          [
+            "Must there be exactly three pillars?",
+            "No, but three are easiest to remember and use. More than four usually means you have not made choices."
+          ],
+          [
+            "Can product lines have their own?",
+            "Yes. Build one for the company first, then smaller ones for important lines, and check that they do not contradict."
+          ],
+          [
+            "Can we publish it on the website?",
+            "It is an internal tool. Rewrite it as natural text for each page and reader."
+          ]
+        ]
+      },
+      "ja": {
+        "title": "メッセージハウスとは？全社で同じ要点を伝えるBtoBの枠組み",
+        "short": "BtoBメッセージハウス",
+        "desc": "営業は価格、技術者は仕様、社長は理想を語る。顧客は何を覚えるでしょうか。1ページのメッセージハウスで、中心の一文、3つの理由、根拠を整理する方法を解説します。",
+        "keywords": "メッセージハウス,ブランドメッセージ,コアメッセージ,価値提案,営業トーク 統一,BtoBマーケティング",
+        "tags": [
+          "メッセージハウス",
+          "コアメッセージ",
+          "ブランド戦略",
+          "営業",
+          "BtoB"
+        ],
+        "tldr": "メッセージハウスは、会社の最も重要な伝え方を1ページにまとめたものです。屋根は中心となる一文、3本の柱は選ばれる理由、土台はその根拠です。顧客への聞き取りから作り、決定者、利用者、購買担当に合わせて重点を変えます。台本ではなく、各自の言葉で同じ意味を伝えるための道具です。",
+        "read": 8,
+        "sections": [
+          {
+            "h": "どんな問題を解決するか",
+            "blocks": [
+              [
+                "p",
+                "社員5人に会社を紹介してもらうと、5通りの答えが返るかもしれません。顧客は展示会、サイト、提案書で違う説明を受けます。どれも間違いではなくても、合わせると覚えにくくなります。"
+              ],
+              [
+                "p",
+                "メッセージハウスは要点を1ページに収める簡単な図で、位置づけと文章の間に入ります。[ポジショニング](/blog/brand-positioning-strategy/)でどこに立つかを決め、メッセージハウスで何を言うかを決め、タグラインや記事でどう言うかを決めます。"
+              ],
+              [
+                "table",
+                [
+                  "部分",
+                  "内容",
+                  "数"
+                ],
+                [
+                  [
+                    "屋根",
+                    "中心の一文：誰の何を解決し、どう変わるか",
+                    "1文"
+                  ],
+                  [
+                    "柱",
+                    "顧客が選ぶ主な理由",
+                    "3つ"
+                  ],
+                  [
+                    "土台",
+                    "各理由の根拠",
+                    "柱ごとに2〜3点"
+                  ]
+                ]
+              ]
+            ]
+          },
+          {
+            "h": "事前に準備するもの",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "顧客5〜8社への聞き取り、特に「なぜ当社を選んだか」",
+                  "受注3件と失注3件、その理由",
+                  "営業がよく受ける質問と反論10個",
+                  "主な競合3社のトップページと紹介文",
+                  "公開できる数値、認証、事例"
+                ]
+              ],
+              [
+                "p",
+                "顧客の声がなければ、社内の願望を並べただけになります。理由は意外なことが多く、最先端の技術ではなく「解決するまで現場にいてくれたから」選ばれているかもしれません。"
+              ]
+            ]
+          },
+          {
+            "h": "屋根となる一文の書き方",
+            "blocks": [
+              [
+                "p",
+                "美しい文である必要はありません。聞いた人が自分に関係あるか分かることが大切です。「私たちは（誰）が（どんな状況）で（どんな結果）を得られるよう支援します」から始めましょう。"
+              ],
+              [
+                "table",
+                [
+                  "よくない例",
+                  "書き換え例"
+                ],
+                [
+                  [
+                    "総合ソリューションのリーディングカンパニー",
+                    "セキュリティ担当のいない中小企業が、今の人員で基本的な防御を維持できるよう支援します"
+                  ],
+                  [
+                    "革新的な技術で未来を拓く",
+                    "工場が生産を止めずに、老朽設備を段階的に更新できるよう支援します"
+                  ],
+                  [
+                    "最も信頼できるパートナー",
+                    "国際チームの契約確認を速め、記録もすべて残せるようにします"
+                  ]
+                ]
+              ],
+              [
+                "ul",
+                [
+                  "一息で言える長さにする",
+                  "提供物だけでなく顧客の変化を示す",
+                  "競合がそのまま使えない",
+                  "3年後も成り立つ"
+                ]
+              ]
+            ]
+          },
+          {
+            "h": "3本の柱の選び方",
+            "blocks": [
+              [
+                "ol",
+                [
+                  [
+                    "理由をすべて挙げる",
+                    "聞き取りと営業経験から10〜20個書きます。"
+                  ],
+                  [
+                    "似たものをまとめる",
+                    "「返信が早い」と「すぐ連絡がつく」は一つにします。"
+                  ],
+                  [
+                    "3つの問いで絞る",
+                    "顧客は気にするか。本当にできるか。他社と違うか。"
+                  ],
+                  [
+                    "3つを選ぶ",
+                    "すべてが屋根の一文を支える必要があります。"
+                  ],
+                  [
+                    "顧客の言葉で書く",
+                    "短い句と説明にし、社内用語を避けます。"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "多くのチームは4番目で止まります。各部門が自分の項目を入れたがるからです。外したものが重要でないのではなく、初対面で説明しなくてもよいだけだと伝えましょう。3つ覚えてもらえれば十分です。"
+              ]
+            ]
+          },
+          {
+            "h": "土台：すべての理由に根拠を",
+            "blocks": [
+              [
+                "table",
+                [
+                  "種類",
+                  "例",
+                  "注意点"
+                ],
+                [
+                  [
+                    "確認できる事実",
+                    "正規代理店、認証、対応時間",
+                    "有効期間を確かめる"
+                  ],
+                  [
+                    "顧客事例",
+                    "同意を得て公開した前後の変化",
+                    "条件を書き、一般論にしない"
+                  ],
+                  [
+                    "方法と手順",
+                    "決まった点検表と納品一覧",
+                    "その場で見せられる"
+                  ],
+                  [
+                    "数値",
+                    "返答時間、期限内の完了率",
+                    "期間と計算方法を示す"
+                  ],
+                  [
+                    "第三者の声",
+                    "顧客の言葉、報道",
+                    "同意を得て出典を示す"
+                  ]
+                ]
+              ],
+              [
+                "note",
+                "根拠が見つからないとき",
+                "強みではなく願望かもしれません。いったん外して記録を集め、証拠がそろってから戻しましょう。"
+              ]
+            ]
+          },
+          {
+            "h": "完成例",
+            "blocks": [
+              [
+                "p",
+                "架空の設備保守会社の例です。3つの層がどう支え合うかを見てください。"
+              ],
+              [
+                "table",
+                [
+                  "層",
+                  "内容"
+                ],
+                [
+                  [
+                    "屋根",
+                    "中小工場が保守要員を増やさずに、予期しない停止を減らせるよう支援します"
+                  ],
+                  [
+                    "柱1：早く見つける",
+                    "定期点検と交換の提案で、修理を計画的に行える"
+                  ],
+                  [
+                    "根拠",
+                    "標準点検表、月次報告の見本"
+                  ],
+                  [
+                    "柱2：早く駆けつける",
+                    "対応地域内での到着時間の明示と予備部品"
+                  ],
+                  [
+                    "根拠",
+                    "サービス契約、過去1年の到着記録"
+                  ],
+                  [
+                    "柱3：分かりやすい",
+                    "専門用語を使わず状況と選択肢を説明する"
+                  ],
+                  [
+                    "根拠",
+                    "報告書の見本、顧客の言葉"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "相手によって話の始め方と重点を変えても、3つの理由は変えません。"
+              ],
+              [
+                "table",
+                [
+                  "相手",
+                  "最初に話すこと"
+                ],
+                [
+                  [
+                    "社長・経営者",
+                    "停止の減少、リスク、総費用"
+                  ],
+                  [
+                    "設備責任者",
+                    "到着時間、点検内容、協力の仕方"
+                  ],
+                  [
+                    "購買",
+                    "対応範囲、契約、料金の決め方"
+                  ],
+                  [
+                    "経理",
+                    "費用の見通しと、臨時支出の減少"
+                  ]
+                ]
+              ]
+            ]
+          },
+          {
+            "h": "社内で使ってもらうには",
+            "blocks": [
+              [
+                "ul",
+                [
+                  "30分で1分間の紹介を練習し、互いに意見を伝える",
+                  "丸暗記ではなく自分の言葉で話してもらう",
+                  "トップページ、営業資料の1枚目、最初の営業メールをまずそろえる",
+                  "よくある反論と対応する柱を1ページにまとめる",
+                  "新入社員は最初の週に練習する",
+                  "半年ごとに新しい聞き取りと照らし合わせる"
+                ]
+              ],
+              [
+                "p",
+                "確認方法は簡単です。商談の翌日、「同僚に当社をどう紹介しますか」と聞きます。答えが屋根の一文に近ければ機能しています。"
+              ],
+              [
+                "p",
+                "次は中心の一文を[タグライン](/blog/b2b-tagline-writing-guide/)に凝縮するか、[覚えてもらえる物語](/blog/brand-storytelling-b2b/)に広げましょう。整理のお手伝いは[お問い合わせ](/contact/)から承ります。"
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "ポジショニングとの違いは？",
+            "ポジショニングは市場での立ち位置を決めるもの、メッセージハウスはそれを伝える要点と根拠に変えるものです。先にポジショニングを決めましょう。"
+          ],
+          [
+            "柱は必ず3本ですか？",
+            "必須ではありませんが、3つが最も覚えやすく使いやすい数です。4つを超える場合は、まだ絞り切れていないことが多いです。"
+          ],
+          [
+            "製品群ごとに作ってもよいですか？",
+            "できます。まず会社全体の版を作り、重要な製品群には小さな版を用意して、矛盾がないか確かめます。"
+          ],
+          [
+            "そのままサイトに載せられますか？",
+            "社内用の道具なので適しません。ページと読者に合わせて自然な文章に書き直しましょう。"
+          ]
+        ]
+      }
+    }
+  ]
+}
