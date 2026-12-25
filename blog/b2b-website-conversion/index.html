@@ -11,12 +11,14 @@
   <meta name="geo.placename" content="高雄市, 台灣" />
   <meta name="geo.position" content="22.627;120.302" />
   <meta name="ICBM" content="22.627, 120.302" />
-  <meta name="robots" content="index, follow" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="https://hexionnetworks.com/blog/b2b-website-conversion/" />
   <link rel="alternate" hreflang="zh-TW" href="https://hexionnetworks.com/blog/b2b-website-conversion/" />
   <link rel="alternate" hreflang="en" href="https://hexionnetworks.com/en/blog/b2b-website-conversion/" />
   <link rel="alternate" hreflang="ja" href="https://hexionnetworks.com/ja/blog/b2b-website-conversion/" />
   <link rel="alternate" hreflang="x-default" href="https://hexionnetworks.com/blog/b2b-website-conversion/" />
+  <link rel="alternate" type="application/rss+xml" title="Hexion 合續科技部落格" href="/feed.xml" />
+  <meta property="og:site_name" content="Hexion Networks 合續科技" />
   <meta property="og:title" content="B2B 官網轉換率優化：讓訪客變成詢價的 7 個關鍵 — Hexion Networks" />
   <meta property="og:description" content="B2B 官網有流量卻沒有詢價？本文說明 B2B 網站轉換率的定義、追蹤方式，以及從首屏訊息、行動呼籲、表單設計到信任證據的 7 個優化重點，協助台灣企業把網站變成業務入口。" />
   <meta property="og:type" content="article" />
@@ -56,15 +58,35 @@
 <div class="topbar">
   <div class="topbar-social-group"><a href="https://www.facebook.com/profile.php?id=61576794144217" target="_blank" rel="noopener noreferrer" class="topbar-social" aria-label="Facebook"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a><a href="https://www.instagram.com/tdb_lab/" target="_blank" rel="noopener noreferrer" class="topbar-social" aria-label="Instagram"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a></div><a href="/contact/">聯絡我們</a>
   <a href="/blog/" class="topbar-highlight">最新資安報告</a>
-  <a href="#" id="lang-toggle" class="lang-btn">EN</a>
-  <a href="#" id="ja-toggle" class="lang-btn">JA</a>
+  <a href="/en/blog/b2b-website-conversion/" id="lang-toggle" class="lang-btn" hreflang="en" lang="en">EN</a>
+  <a href="/ja/blog/b2b-website-conversion/" id="ja-toggle" class="lang-btn" hreflang="ja" lang="ja">JA</a>
 </div>
 <nav>
   <a href="/" class="nav-logo"><img src="/brand_assets/logo.webp" alt="Hexion Networks" width="270" height="112" /></a>
   <div class="nav-links">
-    <div class="nav-item"><a href="/services/">服務</a></div>
     <div class="nav-item">
-      <button>
+      <button type="button" aria-expanded="false">
+        服務
+        <svg aria-hidden="true" class="nav-chevron" viewBox="0 0 16 16" fill="currentColor"><path d="M8 11L3 6h10z"/></svg>
+      </button>
+      <div class="mega" style="width:480px;grid-template-columns:1fr 1fr">
+        <div class="mega-col" style="border-right:1px solid color-mix(in oklch, var(--color-ink) 10%, transparent)">
+          <a href="/services/" class="mega-label">所有顧問服務</a>
+          <a href="/services/strategy/" class="mega-link">商業策略顧問</a>
+          <a href="/services/brand/" class="mega-link">品牌顧問</a>
+          <a href="/services/seo/" class="mega-link">SEO／GEO 搜尋優化</a>
+          <a href="/services/digital/" class="mega-link">數位轉型顧問</a>
+        </div>
+        <div class="mega-col">
+          <div class="mega-label mega-label-gap" aria-hidden="true">&nbsp;</div>
+          <a href="/services/cybersecurity/" class="mega-link">企業資安顧問</a>
+          <a href="/services/ai/" class="mega-link">AI 與數據顧問</a>
+          <a href="/services/integrated/" class="mega-link">整合顧問與落地</a>
+        </div>
+      </div>
+    </div>
+    <div class="nav-item">
+      <button type="button" aria-expanded="false">
         產品
         <svg aria-hidden="true" class="nav-chevron" viewBox="0 0 16 16" fill="currentColor"><path d="M8 11L3 6h10z"/></svg>
       </button>
@@ -89,7 +111,7 @@
           </a>
         </div>
         <div class="mega-col" style="background:color-mix(in oklch, var(--c-green) 3%, transparent)">
-          <div class="mega-label" style="color:var(--c-green)">端點偵測回應</div>
+          <a href="/products/edr/" class="mega-label" style="color:var(--c-green)">EDR 端點偵測回應</a>
           <a href="/products/endblock/" class="mega-link mega-link-product">
             <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--c-green) 15%, transparent);color:var(--c-green)">EDR</span>
             Endblock
@@ -121,6 +143,7 @@
             <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--c-red) 10%, transparent);color:var(--c-red)">SOC</span>
             FortiAnalyzer
           </a>
+          <a href="/products/" class="mega-link mega-all">查看所有產品</a>
         </div>
       </div>
     </div>
@@ -129,7 +152,7 @@
     <div class="nav-item"><a href="/about/">關於</a></div>
   </div>
   <div class="nav-cta">
-    <a href="https://line.me/R/ti/p/@278zhddk" target="_blank" class="nav-line-btn">LINE 諮詢</a>
+    <a href="https://line.me/R/ti/p/@278zhddk" target="_blank" rel="noopener" class="nav-line-btn">LINE 諮詢</a>
     <a href="/contact/" class="btn btn-orange btn-sm">取得報價</a>
   </div>
 </nav>
@@ -182,6 +205,15 @@
     <div class="article-qa"><h3>詢價表單應該放哪些欄位？</h3><p>通常保留姓名、公司、電子郵件與需求說明即可，電話可設為選填。讓訪客先選擇諮詢項目，可以幫助業務分類。</p></div>
     <div class="article-qa"><h3>轉換率優化會影響 SEO 嗎？</h3><p>清楚的標題、好用的手機版與更快的速度，同時有助於使用者體驗與搜尋表現；但不要為了轉換而刪掉對搜尋有幫助的說明內容。</p></div>
   </section>
+  <section class="article-next" aria-labelledby="next">
+    <h2 id="next">相關服務</h2>
+    <ul class="link-list">
+    <li><a href="/services/seo/">SEO／GEO 搜尋優化</a><span>網站健檢、內容規劃與 AI 能見度</span></li>
+    <li><a href="/services/brand/">品牌顧問服務</a><span>定位、訊息架構、視覺識別與品牌重塑</span></li>
+    <li><a href="/services/strategy/">商業策略顧問</a><span>市場定位、競爭策略與營收模型</span></li>
+    <li><a href="/services/digital/">數位轉型顧問</a><span>IT 架構、雲端遷移與流程數位化</span></li>
+    </ul>
+  </section>
   <ul class="article-tags"><li>轉換率優化</li><li>CRO</li><li>B2B 網站</li><li>行動呼籲</li><li>詢價表單</li></ul>
   <div class="article-cta">
     <h2>想讓品牌被 AI 與搜尋引擎找到？</h2>
@@ -193,19 +225,20 @@
 <aside class="article-related" aria-labelledby="related">
   <div class="article-related-head"><h2 id="related">相關文章</h2><a href="/blog/">查看全部</a></div>
   <div class="article-related-grid">
-    <a href="/blog/brand-positioning-strategy/" class="article-related-card"><span class="article-related-art"><svg class="cv" aria-hidden="true" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet"><rect class="cv-bg" width="400" height="200"/><g transform="translate(20.0 10.0) scale(0.9000)"><path class="cv-ln" d="M200 20V180M60 100H340"/><circle class="cv-ink" cx="110" cy="58" r="5"/><circle class="cv-ink" cx="150" cy="76" r="5"/><circle class="cv-ink" cx="126" cy="140" r="5"/><circle class="cv-ink" cx="258" cy="142" r="5"/><circle class="cv-ink" cx="292" cy="128" r="5"/><circle class="cv-ink" cx="96" cy="120" r="5"/><circle class="cv-accl" cx="276" cy="56" r="22"/><circle class="cv-acc" cx="276" cy="56" r="10"/></g></svg></span><span class="article-related-title">B2B 品牌定位策略：如何找到對手無法複製的差異化位置</span></a>
-    <a href="/blog/b2b-email-marketing/" class="article-related-card"><span class="article-related-art"><svg class="cv" aria-hidden="true" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet"><rect class="cv-bg" width="400" height="200"/><g transform="translate(20.0 10.0) scale(0.9000)"><rect class="cv-soft" x="120" y="40" width="150" height="96" rx="4"/><rect class="cv-card" x="132" y="56" width="150" height="96" rx="4"/><path class="cv-ln" d="M132 60l75 50l75-50"/><circle class="cv-acc" cx="207" cy="110" r="11"/></g></svg></span><span class="article-related-title">B2B 電子報行銷指南</span></a>
-    <a href="/blog/seo-technical-guide-2026/" class="article-related-card"><span class="article-related-art"><svg class="cv" aria-hidden="true" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet"><rect class="cv-bg" width="400" height="200"/><g transform="translate(20.0 10.0) scale(0.9000)"><path class="cv-mu cv-thick" d="M80 180A120 120 0 0 1 320 180"/><path class="cv-accl cv-thick" d="M272 92A120 120 0 0 1 320 180"/><path class="cv-ln" d="M200 180L282 120"/><circle class="cv-ink" cx="200" cy="180" r="9"/></g></svg></span><span class="article-related-title">2026 年 SEO 技術優化完整指南：Core Web Vitals、Schema 結構化資料與 AI 搜尋時代策略</span></a>
-    <a href="/blog/brand-equity-measurement/" class="article-related-card"><span class="article-related-art"><svg class="cv" aria-hidden="true" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet"><rect class="cv-bg" width="400" height="200"/><g transform="translate(20.0 10.0) scale(0.9000)"><path class="cv-mu cv-dash" d="M40 48H360"/><path class="cv-mu" d="M40 176H360"/><rect class="cv-soft" x="62" y="126" width="30" height="50" rx="2"/><rect class="cv-soft" x="112" y="102" width="30" height="74" rx="2"/><rect class="cv-soft" x="162" y="110" width="30" height="66" rx="2"/><rect class="cv-soft" x="212" y="78" width="30" height="98" rx="2"/><rect class="cv-soft" x="262" y="60" width="30" height="116" rx="2"/><rect class="cv-acc" x="312" y="48" width="30" height="128" rx="2"/></g></svg></span><span class="article-related-title">品牌資產怎麼衡量？B2B 企業的品牌健康度指標與追蹤方法</span></a>
+    <a href="/blog/website-redesign-checklist/" class="article-related-card"><span class="article-related-art"><svg class="cv" aria-hidden="true" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet"><rect class="cv-bg" width="400" height="200"/><g transform="translate(20.0 10.0) scale(0.9000)"><rect class="cv-soft" x="52" y="40" width="128" height="104" rx="5"/><path class="cv-mu" d="M52 58H180M70 78h70M70 92h50M70 106h80"/><rect class="cv-card" x="220" y="56" width="128" height="104" rx="5"/><path class="cv-ln" d="M220 74H348"/><path class="cv-ln" d="M238 94h72M238 108h52"/><rect class="cv-acc" x="238" y="124" width="46" height="18" rx="3"/><path class="cv-ln" d="M186 92H212M206 86l6 6l-6 6"/></g></svg></span><span class="article-related-title">企業官網改版指南：改版前的 10 項檢查與不掉排名的做法</span></a>
+    <a href="/blog/google-search-console-b2b-checklist/" class="article-related-card"><span class="article-related-art"><svg class="cv" aria-hidden="true" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet"><rect class="cv-bg" width="400" height="200"/><g transform="translate(20.0 10.0) scale(0.9000)"><rect class="cv-card" x="70" y="34" width="220" height="132" rx="6"/><path class="cv-mu" d="M90 142H270M90 112H270M90 82H270"/><path class="cv-ln" d="M90 130L126 118L158 124L192 96L226 88L262 62"/><circle class="cv-accs" cx="270" cy="72" r="38"/><circle class="cv-accl" cx="270" cy="72" r="38"/><path class="cv-ln" d="M298 100L338 142"/></g></svg></span><span class="article-related-title">Google Search Console 怎麼用？B2B 網站每週檢查清單</span></a>
+    <a href="/blog/b2b-customer-case-study-writing/" class="article-related-card"><span class="article-related-art"><svg class="cv" aria-hidden="true" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet"><rect class="cv-bg" width="400" height="200"/><g transform="translate(20.0 10.0) scale(0.9000)"><rect class="cv-card" x="60" y="44" width="110" height="112" rx="6"/><path class="cv-mu" d="M78 70H152M78 90H152M78 110H130"/><path class="cv-ln" d="M184 100H216M206 90L216 100L206 110"/><rect class="cv-card" x="230" y="44" width="110" height="112" rx="6"/><path class="cv-ln" d="M248 136H322"/><rect class="cv-soft" x="254" y="112" width="14" height="24"/><rect class="cv-soft" x="278" y="94" width="14" height="42"/><rect class="cv-acc" x="302" y="70" width="14" height="66"/></g></svg></span><span class="article-related-title">B2B 客戶案例怎麼寫？訪談問題、文章架構與授權流程</span></a>
+    <a href="/blog/b2b-keyword-research-guide/" class="article-related-card"><span class="article-related-art"><svg class="cv" aria-hidden="true" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet"><rect class="cv-bg" width="400" height="200"/><g transform="translate(20.0 10.0) scale(0.9000)"><rect class="cv-card" x="60" y="40" width="150" height="34" rx="6"/><rect class="cv-card" x="60" y="86" width="190" height="34" rx="6"/><rect class="cv-card" x="60" y="132" width="120" height="34" rx="6"/><path class="cv-mu" d="M76 57H170M76 103H220M76 149H150"/><circle class="cv-accs" cx="290" cy="96" r="40"/><circle class="cv-accl" cx="290" cy="96" r="40"/><path class="cv-ln cv-thick" d="M319 125L352 160"/></g></svg></span><span class="article-related-title">B2B 關鍵字研究怎麼做？找出會帶來詢價的搜尋字詞</span></a>
   </div>
 </aside>
 
 <footer>
   <div class="footer-top">
     <div><a href="/"><img src="/brand_assets/logo.webp" alt="Hexion Networks" style="height:36px;width:auto;filter:brightness(0) invert(1);opacity:0.85" width="270" height="112" loading="lazy" decoding="async" /></a><p class="footer-brand-desc">結合商業策略、品牌顧問、資訊科技與資安的整合型服務公司。</p></div>
-    <div><div class="f-col-title">產品</div><a href="/products/lionic/" class="f-link">LIONIC 授權經銷</a><a href="/products/pico-utm-100/" class="f-link">Pico-UTM 100</a><a href="/products/dual-ark-utm-16/" class="f-link">Ark-UTM 16</a><a href="/products/tera-utm-12/" class="f-link">Tera-UTM 12</a><a href="/products/lionfilter-200/" class="f-link">Lionfilter 200</a><a href="/products/endblock/" class="f-link">Endblock</a><a href="/products/teamt5/" class="f-link">TeamT5</a><a href="/products/cycraft/" class="f-link">奧義智慧 CyCraft</a><a href="/products/defender-xdr/" class="f-link">Defender XDR</a></div>
-    <div><div class="f-col-title">服務</div><a href="/services/" class="f-link">商業策略</a><a href="/services/" class="f-link">品牌顧問</a><a href="/services/" class="f-link">資安評估</a></div>
+    <div><div class="f-col-title">產品</div><a href="/products/lionic/" class="f-link">LIONIC 授權經銷</a><a href="/products/pico-utm-100/" class="f-link">Pico-UTM 100</a><a href="/products/dual-ark-utm-16/" class="f-link">Ark-UTM 16</a><a href="/products/tera-utm-12/" class="f-link">Tera-UTM 12</a><a href="/products/lionfilter-200/" class="f-link">Lionfilter 200</a><a href="/products/edr/" class="f-link">EDR 方案比較</a><a href="/products/endblock/" class="f-link">Endblock</a><a href="/products/teamt5/" class="f-link">TeamT5</a><a href="/products/cycraft/" class="f-link">奧義智慧 CyCraft</a><a href="/products/defender-xdr/" class="f-link">Defender XDR</a><a href="/products/" class="f-link">查看所有產品</a></div>
+    <div><div class="f-col-title">服務</div><a href="/services/strategy/" class="f-link">商業策略顧問</a><a href="/services/brand/" class="f-link">品牌顧問</a><a href="/services/seo/" class="f-link">SEO／GEO 搜尋優化</a><a href="/services/digital/" class="f-link">數位轉型顧問</a><a href="/services/cybersecurity/" class="f-link">企業資安顧問</a><a href="/services/ai/" class="f-link">AI 與數據顧問</a><a href="/services/integrated/" class="f-link">整合顧問與落地</a></div>
     <div><div class="f-col-title">公司</div><a href="/about/" class="f-link">關於我們</a><a href="/blog/" class="f-link">部落格</a><a href="/contact/" class="f-link">聯絡我們</a></div>
+    <div><div class="f-col-title">聯絡</div><address class="f-nap">高雄市新興區復興一路89號7樓<br>每天 09:00–18:00<br><a href="mailto:support@hexionnetworks.com" class="f-link">support<wbr>@hexionnetworks.com</a></address></div>
   </div>
   <div class="footer-bottom">
     <span class="footer-copy">© 2026 Hexion Networks.</span>

@@ -3,22 +3,24 @@
 <head>
 <meta charset="UTF-8" />
   <script>try{if(sessionStorage.getItem("hxl"))document.documentElement.classList.add("ld-quick")}catch(e){}</script><meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>クラウドセキュリティ設定ミス：企業向けクラウドセキュリティガイド｜Hexion</title>
-  <meta name="description" content="最も一般的なクラウドセキュリティ設定ミスを分析：公開S3バケット・過剰権限IAMからリポジトリへの秘密情報漏洩まで — CSPMツールとクラウドセキュリティガバナンスの完全ガイド。" />
+  <title>クラウドの設定ミスとは？主な 6 例と対策・修復方法｜Hexion</title>
+  <meta name="description" content="クラウドの設定ミスはなぜ起きるのか。S3 バケットの公開、過剰な IAM 権限、秘密情報の漏洩など主な 6 例のリスクと修復方法、CSPM による監視の進め方を解説します。" />
   <meta name="keywords" content="cloud security, misconfiguration, CSPM, AWS, Azure, IAM, S3, shared responsibility model, Landing Zone, Hexion Networks" />
   <meta name="language" content="ja" />
   <meta name="geo.region" content="TW-KHH" />
   <meta name="geo.placename" content="Kaohsiung, Taiwan" />
   <meta name="geo.position" content="22.627;120.302" />
   <meta name="ICBM" content="22.627, 120.302" />
-  <meta name="robots" content="index, follow" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="https://hexionnetworks.com/ja/blog/cloud-security-misconfigurations/" />
   <link rel="alternate" hreflang="zh-TW" href="https://hexionnetworks.com/blog/cloud-security-misconfigurations/" />
   <link rel="alternate" hreflang="en" href="https://hexionnetworks.com/en/blog/cloud-security-misconfigurations/" />
   <link rel="alternate" hreflang="ja" href="https://hexionnetworks.com/ja/blog/cloud-security-misconfigurations/" />
   <link rel="alternate" hreflang="x-default" href="https://hexionnetworks.com/blog/cloud-security-misconfigurations/" />
-  <meta property="og:title" content="クラウドセキュリティ設定ミス：企業向けクラウドセキュリティガイド — Hexion Networks" />
-  <meta property="og:description" content="最も一般的なクラウドセキュリティ設定ミスを分析し、CSPMツールとクラウドセキュリティガバナンスの完全な戦略を提供します。" />
+  <link rel="alternate" type="application/rss+xml" title="Hexion Networks ブログ" href="/ja/feed.xml" />
+  <meta property="og:site_name" content="Hexion Networks" />
+  <meta property="og:title" content="クラウドの設定ミスとは？主な 6 例と対策・修復方法｜Hexion" />
+  <meta property="og:description" content="クラウドの設定ミスはなぜ起きるのか。S3 バケットの公開、過剰な IAM 権限、秘密情報の漏洩など主な 6 例のリスクと修復方法、CSPM による監視の進め方を解説します。" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="ja_JP" />
   <meta property="og:locale:alternate" content="zh_TW" />
@@ -28,14 +30,14 @@
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="クラウドセキュリティ設定ミス：企業向けクラウドセキュリティガイド — Hexion Networks" />
-  <meta name="twitter:description" content="最も一般的なクラウド設定ミスを分析：公開S3バケットから過剰権限IAMまで — CSPMとクラウドガバナンスの完全ガイド。" />
+  <meta name="twitter:title" content="クラウドの設定ミスとは？主な 6 例と対策・修復方法｜Hexion" />
+  <meta name="twitter:description" content="クラウドの設定ミスはなぜ起きるのか。S3 バケットの公開、過剰な IAM 権限、秘密情報の漏洩など主な 6 例のリスクと修復方法、CSPM による監視の進め方を解説します。" />
   <meta name="twitter:image" content="https://hexionnetworks.com/brand_assets/og/cloud-security-misconfigurations.png" />
   <link rel="icon" href="/brand_assets/favicon.png" />
   <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&display=swap" rel="stylesheet" />
   <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/style.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"クラウドセキュリティ設定ミス：企業向けクラウドセキュリティガイド","description":"最も一般的なクラウドセキュリティ設定ミスを分析：公開S3バケット・過剰権限IAMからリポジトリへの秘密情報漏洩まで — CSPMツールとクラウドセキュリティガバナンスの完全ガイド。","inLanguage":"ja","datePublished":"2025-08-05","dateModified":"2025-08-05","url":"https://hexionnetworks.com/ja/blog/cloud-security-misconfigurations/","mainEntityOfPage":{"@type":"WebPage","@id":"https://hexionnetworks.com/ja/blog/cloud-security-misconfigurations/"},"image":"https://hexionnetworks.com/brand_assets/og/cloud-security-misconfigurations.png","author":{"@type":"Organization","name":"Hexion Networks"},"publisher":{"@type":"Organization","name":"Hexion Networks","url":"https://hexionnetworks.com","logo":{"@type":"ImageObject","url":"https://hexionnetworks.com/brand_assets/logo.png"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"クラウドの設定ミス：よくある 6 つの例と対策・修復方法","description":"クラウドの設定ミスはなぜ起きるのか。S3 バケットの公開、過剰な IAM 権限、秘密情報の漏洩など主な 6 例のリスクと修復方法、CSPM による監視の進め方を解説します。","inLanguage":"ja","datePublished":"2025-08-05","dateModified":"2026-12-25","url":"https://hexionnetworks.com/ja/blog/cloud-security-misconfigurations/","mainEntityOfPage":{"@type":"WebPage","@id":"https://hexionnetworks.com/ja/blog/cloud-security-misconfigurations/"},"image":"https://hexionnetworks.com/brand_assets/og/cloud-security-misconfigurations.png","author":{"@type":"Organization","name":"Hexion Networks"},"publisher":{"@type":"Organization","name":"Hexion Networks","url":"https://hexionnetworks.com","logo":{"@type":"ImageObject","url":"https://hexionnetworks.com/brand_assets/logo.png"}}}</script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-78TQ277930"></script>
 <script>
@@ -58,22 +60,42 @@
   ]
 }
 </script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"責任共有モデルとは？","acceptedAnswer":{"@type":"Answer","text":"クラウド事業者は基盤インフラのセキュリティを担い、企業は自社のデータ、アカウント権限、サービス設定に責任を持ちます。多くのクラウド事故は企業側の範囲で起きています。"}},{"@type":"Question","name":"CSPM とは？","acceptedAnswer":{"@type":"Answer","text":"CSPM（クラウドセキュリティ態勢管理）は、クラウド環境の設定を継続的にスキャンし、セキュリティ基準に合わない項目を検出して修正を促します。"}},{"@type":"Question","name":"ランディングゾーンの役割は？","acceptedAnswer":{"@type":"Answer","text":"アカウント構成、ネットワーク、権限、ログなどの基本設定をあらかじめ定義し、新しいクラウド環境が最初から基準を満たすようにします。"}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"責任共有モデルとは？","acceptedAnswer":{"@type":"Answer","text":"クラウド事業者は基盤インフラのセキュリティを担い、企業は自社のデータ、アカウント権限、サービス設定に責任を持ちます。多くのクラウド事故は企業側の範囲で起きています。"}},{"@type":"Question","name":"CSPM とは？","acceptedAnswer":{"@type":"Answer","text":"CSPM（クラウドセキュリティ態勢管理）は、クラウド環境の設定を継続的にスキャンし、セキュリティ基準に合わない項目を検出して修正を促します。"}},{"@type":"Question","name":"ランディングゾーンの役割は？","acceptedAnswer":{"@type":"Answer","text":"アカウント構成、ネットワーク、権限、ログなどの基本設定をあらかじめ定義し、新しいクラウド環境が最初から基準を満たすようにします。"}},{"@type":"Question","name":"クラウドの設定ミスはなぜ起こるのですか？","acceptedAnswer":{"@type":"Answer","text":"技術的に難しいからではなく、テストのために一時的に緩めた設定を戻し忘れる、標準のテンプレートがなく複数人が手作業で変更する、どの設定が自社の責任か分からない、といった理由がほとんどです。"}},{"@type":"Question","name":"クラウドの設定はどのくらいの頻度で確認すべきですか？","acceptedAnswer":{"@type":"Answer","text":"CSPM で常時自動チェックし、四半期ごとに権限と例外の一覧を人の目で見直すのがおすすめです。アカウントの追加や大きな変更の後は、すぐに確認しましょう。"}}]}</script>
 </head>
 <body>
 <div id="page-loader" aria-hidden="true"><div class="ld-core"><svg viewBox="0 0 140 140" aria-hidden="true"><path class="ld-corner" d="M1 15V1H15M125 1H139V15M139 125V139H125M15 139H1V125"/><circle class="ld-orbit" cx="70" cy="70" r="60"/><circle class="ld-arc" cx="70" cy="70" r="54"/><polygon class="ld-hex" points="70,24 109.8,47 109.8,93 70,116 30.2,93 30.2,47"/><polygon class="ld-hex-in" points="70,40 96,55 96,85 70,100 44,85 44,55"/><circle class="ld-node" cx="70" cy="24" r="3.5"/><circle class="ld-node" cx="109.8" cy="47" r="3.5"/><circle class="ld-node" cx="109.8" cy="93" r="3.5"/><circle class="ld-node" cx="70" cy="116" r="3.5"/><circle class="ld-node" cx="30.2" cy="93" r="3.5"/><circle class="ld-node" cx="30.2" cy="47" r="3.5"/><circle class="ld-dot" cx="70" cy="70" r="5"/></svg></div><img src="/brand_assets/logo.webp" alt="" class="loader-logo" width="270" height="112" /><div class="ld-meta"><span class="ld-state"><span>Handshake</span><span>Verified</span></span><span class="ld-pct"></span></div><div class="loader-ring-wrap"></div></div>
 <div class="topbar">
   <div class="topbar-social-group"><a href="https://www.facebook.com/profile.php?id=61576794144217" target="_blank" rel="noopener noreferrer" class="topbar-social" aria-label="Facebook"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a><a href="https://www.instagram.com/tdb_lab/" target="_blank" rel="noopener noreferrer" class="topbar-social" aria-label="Instagram"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a></div><a href="/ja/contact/">お問い合わせ</a>
   <a href="/ja/blog/" class="topbar-highlight">最新セキュリティレポート</a>
-  <a href="#" id="zh-toggle" class="lang-btn">中文</a>
-  <a href="#" id="en-toggle" class="lang-btn">EN</a>
+  <a href="/blog/cloud-security-misconfigurations/" id="zh-toggle" class="lang-btn" hreflang="zh-TW" lang="zh-TW">中文</a>
+  <a href="/en/blog/cloud-security-misconfigurations/" id="en-toggle" class="lang-btn" hreflang="en" lang="en">EN</a>
 </div>
 <nav>
   <a href="/ja/" class="nav-logo"><img src="/brand_assets/logo.webp" alt="Hexion Networks" width="270" height="112" /></a>
   <div class="nav-links">
-    <div class="nav-item"><a href="/ja/services/">サービス</a></div>
     <div class="nav-item">
-      <button>
+      <button type="button" aria-expanded="false">
+        サービス
+        <svg aria-hidden="true" class="nav-chevron" viewBox="0 0 16 16" fill="currentColor"><path d="M8 11L3 6h10z"/></svg>
+      </button>
+      <div class="mega" style="width:480px;grid-template-columns:1fr 1fr">
+        <div class="mega-col" style="border-right:1px solid color-mix(in oklch, var(--color-ink) 10%, transparent)">
+          <a href="/ja/services/" class="mega-label">すべてのコンサルティング</a>
+          <a href="/ja/services/strategy/" class="mega-link">ビジネス戦略コンサルティング</a>
+          <a href="/ja/services/brand/" class="mega-link">ブランドコンサルティング</a>
+          <a href="/ja/services/seo/" class="mega-link">SEO・GEO 対策</a>
+          <a href="/ja/services/digital/" class="mega-link">DX・IT アーキテクチャ</a>
+        </div>
+        <div class="mega-col">
+          <div class="mega-label mega-label-gap" aria-hidden="true">&nbsp;</div>
+          <a href="/ja/services/cybersecurity/" class="mega-link">セキュリティコンサルティング</a>
+          <a href="/ja/services/ai/" class="mega-link">AI・データ活用支援</a>
+          <a href="/ja/services/integrated/" class="mega-link">統合コンサルティング</a>
+        </div>
+      </div>
+    </div>
+    <div class="nav-item">
+      <button type="button" aria-expanded="false">
         製品
         <svg aria-hidden="true" class="nav-chevron" viewBox="0 0 16 16" fill="currentColor"><path d="M8 11L3 6h10z"/></svg>
       </button>
@@ -98,7 +120,7 @@
           </a>
         </div>
         <div class="mega-col" style="background:color-mix(in oklch, var(--c-green) 3%, transparent)">
-          <div class="mega-label" style="color:var(--c-green)">EDR Endpoint Detection & Response</div>
+          <a href="/ja/products/edr/" class="mega-label" style="color:var(--c-green)">EDR エンドポイント検知・対応</a>
           <a href="/ja/products/endblock/" class="mega-link mega-link-product">
             <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--c-green) 15%, transparent);color:var(--c-green)">EDR</span>
             Endblock
@@ -130,6 +152,7 @@
             <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--c-red) 10%, transparent);color:var(--c-red)">SOC</span>
             FortiAnalyzer
           </a>
+          <a href="/ja/products/" class="mega-link mega-all">すべての製品を見る</a>
         </div>
       </div>
     </div>
@@ -137,7 +160,7 @@
     <div class="nav-item"><a href="/ja/about/">会社概要</a></div>
   </div>
   <div class="nav-cta">
-    <a href="https://line.me/R/ti/p/@278zhddk" target="_blank" class="nav-line-btn">LINE チャット</a>
+    <a href="https://line.me/R/ti/p/@278zhddk" target="_blank" rel="noopener" class="nav-line-btn">LINE チャット</a>
     <a href="/ja/contact/" class="btn btn-orange btn-sm">お見積り</a>
   </div>
 </nav>
@@ -151,14 +174,14 @@
     </div>
     <div class="reveal">
       <div style="display:inline-flex;align-items:center;gap:0.5rem;background:color-mix(in oklch, var(--color-ink) 6%, transparent);border:1px solid color-mix(in oklch, var(--color-ink) 30%, transparent);border-radius:4px;padding:0.25rem 0.75rem;font-family:var(--font-body);font-size:0.65rem;color:var(--color-ink-2);letter-spacing:0;margin-bottom:1.25rem">テクニカルガイド</div>
-      <h1 style="font-family:var(--font-body);font-size:clamp(1.75rem,4vw,2.75rem);font-weight:600;letter-spacing:-0.025em;line-height:1.15;margin-bottom:1.25rem">クラウドセキュリティガバナンス：クラウド移行後の最も一般的な設定ミスとその修正方法</h1>
-      <p style="color:var(--silver);font-size:1.0625rem;line-height:1.7;margin-bottom:2rem">クラウドデータ侵害の80%以上は、ゼロデイ脆弱性ではなく設定ミスに起因します。このガイドでは最も一般的なクラウド設定ミスを分析し、共有責任モデルの誤解を解消し、継続的なクラウドセキュリティガバナンスの構築方法を解説します。</p>
+      <h1 style="font-family:var(--font-body);font-size:clamp(1.75rem,4vw,2.75rem);font-weight:600;letter-spacing:-0.025em;line-height:1.15;margin-bottom:1.25rem">クラウドの設定ミス：よくある 6 つの例と対策・修復方法</h1>
+      <p style="color:var(--silver);font-size:1.0625rem;line-height:1.7;margin-bottom:2rem">クラウドの情報漏洩の多くは、ゼロデイ脆弱性ではなく設定ミスから始まります。このガイドでは最も一般的なクラウド設定ミスを分析し、共有責任モデルの誤解を解消し、継続的なクラウドセキュリティガバナンスの構築方法を解説します。</p>
       <div style="display:flex;align-items:center;gap:1.5rem;color:var(--silver);font-size:0.8125rem;border-top:1px solid var(--ink-4);padding-top:1.5rem;flex-wrap:wrap">
         <span>Hexion Networks セキュリティリサーチチーム</span>
         <span>·</span>
         <span>2025-08-05</span>
         <span>·</span>
-        <span>読了 9分</span>
+        <span>読了 9分</span><span>·</span><span>更新：2026年12月25日</span>
       </div>
     </div>
   </div>
@@ -173,7 +196,7 @@
 
   <div class="reveal" style="font-size:1.0625rem;line-height:1.8;color:var(--fog)">
     <p>Gartnerは「2025年まで、クラウドセキュリティ障害の99%は顧客の責任であり、クラウドプロバイダーの責任ではない」と予測しています。この衝撃的な数字の背後には広く蔓延した誤解があります：多くの企業が「AWSやAzureに移行すれば安全だ」と考え、クラウドが共有責任モデルで運営されていることを無視しています — クラウドプロバイダーはクラウドインフラのセキュリティを担当し、顧客はクラウド上で実行するものを保護する責任を負います。</p>
-    <p style="margin-top:1rem">2024年に発生した台湾企業の大規模データ漏洩事件の多くは、同じ根本原因に行き着きました：公開アクセス設定されたS3バケット、GitHubへ流出したAPIキー、または過剰に許可されたIAMポリシー。これらはすべてゼロデイ脆弱性ではなく、防止可能な設定ミスでした。</p>
+    <p style="margin-top:1rem">クラウドの情報漏洩をたどると、原因は単純なことが少なくありません。公開設定のままの S3 バケット、GitHub に流出した API キー、広すぎる IAM ポリシーなどです。いずれもゼロデイ脆弱性ではなく、防げる設定ミスです。</p>
   </div>
 
   <div class="reveal" style="margin-top:2.5rem">
@@ -224,6 +247,17 @@
     </div>
   </div>
 
+  <div class="reveal legacy-sec">
+    <h2>設定ミスの修復方法と監視の早見表</h2>
+    <div class="article-table"><table><thead><tr><th scope="col">設定ミス</th><th scope="col">起こりうること</th><th scope="col">最初の修復</th><th scope="col">その後の監視</th></tr></thead><tbody><tr><th scope="row">ストレージの公開</th><td>誰でもデータをダウンロードできる</td><td>アカウント単位で公開アクセスをブロックし、公開が必要なファイルは CDN か署名付き URL に切り替える</td><td>公開状態が変わったら通知する</td></tr><tr><th scope="row">IAM 権限の与えすぎ</th><td>鍵が 1 つ漏れるだけでアカウント全体を乗っ取られる</td><td>ワイルドカード権限を外し、ロールと短期の認証情報を使う。管理者には MFA を必須にする</td><td>使われていない権限と鍵を四半期ごとに見直す</td></tr><tr><th scope="row">コード内の秘密情報</th><td>データベースや API に直接ログインされる</td><td>すぐに鍵を無効化して交換し、シークレット管理サービスへ移す</td><td>コミット時と CI で秘密情報を自動スキャンする</td></tr><tr><th scope="row">広すぎるセキュリティグループ</th><td>データベース、SSH、RDP がインターネットに露出する</td><td>必要な接続元だけを許可し、管理用の接続は VPN か踏み台サーバーを経由させる</td><td>0.0.0.0/0 に開いた危険なポートを検出する</td></tr><tr><th scope="row">ログの未取得</th><td>事故の経緯を再現できない</td><td>監査ログを有効にし、別アカウントに集約して保存期間を決める</td><td>ログの書き込みが止まったら通知する</td></tr><tr><th scope="row">保存データの未暗号化</th><td>ディスクやバックアップが流出すると、そのまま読まれる</td><td>暗号化を既定にし、鍵を使える人を管理する</td><td>暗号化されていないディスク、データベース、バックアップを点検する</td></tr></tbody></table></div>
+  </div>
+
+  <div class="reveal legacy-sec">
+    <h2>設定ミスを見つけたときの対応手順</h2>
+    <ol class="article-steps"><li><strong>まず露出を止める</strong><span>公開アクセスを閉じ、漏れた鍵を無効化します。当時の設定の画面とログは保存しておきます。</span></li><li><strong>影響範囲を確認する</strong><span>アクセスログから、データが読まれたか、どこから、どのくらいの期間かを調べます。</span></li><li><strong>報告の要否を判断する</strong><span>個人情報が関係する場合は、個人情報保護法などに基づく報告や本人への通知が必要かを法務と確認します。</span></li><li><strong>根本原因を突き止める</strong><span>手作業の変更か、テンプレートの誤りか、権限が広すぎて本来変更すべきでない人が変えられたのかを確認します。</span></li><li><strong>テンプレートとルールを直す</strong><span>正しい設定を IaC のテンプレートと組織のポリシーに反映し、次の環境で同じミスを繰り返さないようにします。</span></li></ol>
+    <p>対応の全体像は<a href="/ja/blog/incident-response-first-24-hours/">セキュリティ事故発生後の最初の 24 時間</a>をご覧ください。</p>
+  </div>
+
   <div class="reveal" style="margin-top:2.5rem">
     <h2 style="font-family:var(--font-body);font-size:1.5rem;font-weight:600;letter-spacing:-0.02em;margin-bottom:1rem;padding-bottom:0.75rem;border-bottom:1px solid var(--ink-4)"><span style="color:var(--c-green)">CSPM</span>：クラウド設定コンプライアンスの自動化</h2>
     <div style="font-size:1.0625rem;line-height:1.8;color:var(--fog)">
@@ -239,7 +273,7 @@
       </div>
       <div style="background:color-mix(in oklch, var(--c-green) 6%, transparent);border-left:3px solid var(--c-green);border-radius:0 8px 8px 0;padding:1rem 1.25rem;margin-top:1.25rem">
         <div style="font-family:var(--font-body);font-size:0.875rem;font-weight:600;color:var(--c-green);margin-bottom:0.5rem">始め方</div>
-        <p style="font-size:0.9375rem;color:var(--fog)">多くのクラウドプロバイダーはネイティブの無償CSPMツールを提供しています — AWS Security Hub（GuardDuty連携）、Azure Security Center、GCP Security Command Center — これらはクラウドセキュリティガバナンスの最低限のベースラインであり、インシデント発生後ではなく初日から有効化すべきです。</p>
+        <p style="font-size:0.9375rem;color:var(--fog)">主要なクラウドには CSPM 機能が標準で用意されています。AWS Security Hub（GuardDuty と連携可能）、Microsoft Defender for Cloud（旧 Azure Security Center）、Google Security Command Center などで、無料枠や試用期間があるものもあります。クラウドセキュリティ管理の最低限の基準として、事故の後ではなく初日から有効にしましょう。</p>
       </div>
     </div>
   </div>
@@ -252,7 +286,7 @@
         <li><strong style="color:var(--white)">アカウント分離戦略：</strong> 本番・ステージング・開発に別々のクラウドアカウントを使用。クロスアカウントアクセスを制限し、開発の問題が本番に影響しないようにします。</li>
         <li><strong style="color:var(--white)">サービスコントロールポリシー（SCPs）：</strong> 組織レベルでセキュリティポリシーを強制 — CloudTrailの無効化やパブリックS3バケットの作成を禁止するなど — アカウント管理者でもバイパスできません。</li>
         <li><strong style="color:var(--white)">集中ログアカウント：</strong> 専用のログアカウントを作成し、すべてのアカウントのCloudTrailログを集中保存・不変保護を有効化します。</li>
-        <li><strong style="color:var(--white)">IAM Identity Center（SSO）：</strong> AWS IAM Identity CenterまたはAzure ADを使用して人的アクセスを集中管理 — 各アカウントに散在する長期IAMキーを避けます。</li>
+        <li><strong style="color:var(--white)">IAM Identity Center（SSO）：</strong> AWS IAM Identity Center または Microsoft Entra ID（旧 Azure AD）で人のアクセスを集中管理 — 各アカウントに散在する長期IAMキーを避けます。</li>
         <li><strong style="color:var(--white)">Infrastructure as Code（IaC）：</strong> TerraformまたはCloudFormationでリソースを管理し、gitでバージョン管理、セキュリティスキャン手順をCI/CDパイプラインに統合します。</li>
       </ol>
     </div>
@@ -263,6 +297,17 @@
     <div class="article-qa"><h3>責任共有モデルとは？</h3><p>クラウド事業者は基盤インフラのセキュリティを担い、企業は自社のデータ、アカウント権限、サービス設定に責任を持ちます。多くのクラウド事故は企業側の範囲で起きています。</p></div>
     <div class="article-qa"><h3>CSPM とは？</h3><p>CSPM（クラウドセキュリティ態勢管理）は、クラウド環境の設定を継続的にスキャンし、セキュリティ基準に合わない項目を検出して修正を促します。</p></div>
     <div class="article-qa"><h3>ランディングゾーンの役割は？</h3><p>アカウント構成、ネットワーク、権限、ログなどの基本設定をあらかじめ定義し、新しいクラウド環境が最初から基準を満たすようにします。</p></div>
+    <div class="article-qa"><h3>クラウドの設定ミスはなぜ起こるのですか？</h3><p>技術的に難しいからではなく、テストのために一時的に緩めた設定を戻し忘れる、標準のテンプレートがなく複数人が手作業で変更する、どの設定が自社の責任か分からない、といった理由がほとんどです。</p></div>
+    <div class="article-qa"><h3>クラウドの設定はどのくらいの頻度で確認すべきですか？</h3><p>CSPM で常時自動チェックし、四半期ごとに権限と例外の一覧を人の目で見直すのがおすすめです。アカウントの追加や大きな変更の後は、すぐに確認しましょう。</p></div>
+  </section>
+  <section class="article-next" aria-labelledby="next">
+    <h2 id="next">関連する製品・サービス</h2>
+    <ul class="link-list">
+    <li><a href="/ja/products/cycraft/">CyCraft</a><span>XCockpit によるエンドポイント・ID・外部公開資産の管理</span></li>
+    <li><a href="/ja/products/defender-xdr/">Microsoft Defender XDR</a><span>機能、ライセンス、導入の進め方</span></li>
+    <li><a href="/ja/services/cybersecurity/">セキュリティコンサルティング</a><span>診断、ゼロトラスト、SEMI E187 対応</span></li>
+    <li><a href="/ja/services/digital/">DX コンサルティング</a><span>IT アーキテクチャ、クラウド移行、業務のデジタル化</span></li>
+    </ul>
   </section>
 
   <div class="reveal" style="margin-top:3rem;padding-top:2rem;border-top:1px solid var(--ink-4);display:flex;gap:0.5rem;flex-wrap:wrap">
@@ -285,19 +330,20 @@
 <aside class="article-related" aria-labelledby="related">
   <div class="article-related-head"><h2 id="related">関連記事</h2><a href="/ja/blog/">すべて見る</a></div>
   <div class="article-related-grid">
-    <a href="/ja/blog/ransomware-defense/" class="article-related-card"><span class="article-related-art"><svg class="cv" aria-hidden="true" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet"><rect class="cv-bg" width="400" height="200"/><g transform="translate(20.0 10.0) scale(0.9000)"><rect class="cv-card" x="58" y="64" width="44" height="60" rx="3"/><path class="cv-mu" d="M67 80h26M67 90h26M67 100h18"/><rect class="cv-card" x="118" y="64" width="44" height="60" rx="3"/><path class="cv-mu" d="M127 80h26M127 90h26M127 100h18"/><rect class="cv-card" x="178" y="64" width="44" height="60" rx="3"/><path class="cv-mu" d="M187 80h26M187 90h26M187 100h18"/><rect class="cv-acc" x="238" y="54" width="44" height="60" rx="3"/><path class="cv-wh" d="M253 90v-7a7 7 0 0 1 14 0v7M249 90h22v18h-22z"/><rect class="cv-card" x="298" y="64" width="44" height="60" rx="3"/><path class="cv-mu" d="M307 80h26M307 90h26M307 100h18"/><path class="cv-mu" d="M30 150H370"/></g></svg></span><span class="article-related-title">2026年ランサムウェア防御完全戦略：多層保護と対応計画</span></a>
-    <a href="/ja/blog/semi-e187-compliance/" class="article-related-card"><span class="article-related-art"><svg class="cv" aria-hidden="true" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet"><rect class="cv-bg" width="400" height="200"/><g transform="translate(20.0 10.0) scale(0.9000)"><path class="cv-ln" d="M152 28v18M152 154v18M118 62h-18M282 62h18"/><path class="cv-ln" d="M168 28v18M168 154v18M118 75h-18M282 75h18"/><path class="cv-ln" d="M184 28v18M184 154v18M118 88h-18M282 88h18"/><path class="cv-ln" d="M200 28v18M200 154v18M118 101h-18M282 101h18"/><path class="cv-ln" d="M216 28v18M216 154v18M118 114h-18M282 114h18"/><path class="cv-ln" d="M232 28v18M232 154v18M118 127h-18M282 127h18"/><path class="cv-ln" d="M248 28v18M248 154v18M118 140h-18M282 140h18"/><rect class="cv-card" x="136" y="46" width="128" height="108" rx="6"/><rect class="cv-soft" x="160" y="68" width="80" height="64" rx="3"/><rect class="cv-acc" x="184" y="86" width="32" height="28" rx="2"/></g></svg></span><span class="article-related-title">SEMI E187 半導体セキュリティ標準：完全実装プロセス</span></a>
-    <a href="/ja/blog/social-engineering-attacks/" class="article-related-card"><span class="article-related-art"><svg class="cv" aria-hidden="true" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet"><rect class="cv-bg" width="400" height="200"/><g transform="translate(20.0 10.0) scale(0.9000)"><rect class="cv-card" x="80" y="76" width="160" height="100" rx="4"/><path class="cv-ln" d="M80 82l80 54l80-54"/><path class="cv-accl" d="M300 22V112a30 30 0 1 1 -60 0V100"/><path class="cv-accl" d="M240 100l-10 10"/></g></svg></span><span class="article-related-title">ソーシャルエンジニアリング攻撃：フィッシングメールから AI ディープフェイクまで</span></a>
-    <a href="/ja/blog/ot-ics-security-guide/" class="article-related-card"><span class="article-related-art"><svg class="cv" aria-hidden="true" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet"><rect class="cv-bg" width="400" height="200"/><g transform="translate(20.0 10.0) scale(0.9000)"><rect class="cv-card" x="40" y="26" width="320" height="18" rx="2"/><rect class="cv-soft" x="54" y="52" width="292" height="18" rx="2"/><rect class="cv-card" x="68" y="78" width="264" height="18" rx="2"/><rect class="cv-acc" x="82" y="104" width="236" height="18" rx="2"/><rect class="cv-card" x="96" y="130" width="208" height="18" rx="2"/><rect class="cv-soft" x="110" y="156" width="180" height="18" rx="2"/></g></svg></span><span class="article-related-title">OT/ICS 産業セキュリティガイド：パデューモデルからゼロトラスト OT へ</span></a>
+    <a href="/ja/blog/zero-trust-implementation/" class="article-related-card"><span class="article-related-art"><svg class="cv" aria-hidden="true" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet"><rect class="cv-bg" width="400" height="200"/><g transform="translate(20.0 10.0) scale(0.9000)"><path class="cv-card" d="M200 22L268 44V100C268 140 238 166 200 180C162 166 132 140 132 100V44Z"/><path class="cv-ln" d="M200 44L248 60V100C248 130 228 150 200 160C172 150 152 130 152 100V60Z"/><circle class="cv-acc" cx="200" cy="96" r="12"/><path class="cv-accf" d="M194 104h12l-3 22h-6z"/></g></svg></span><span class="article-related-title">ゼロトラストアーキテクチャ導入ロードマップ：計画から展開まで</span></a>
+    <a href="/ja/blog/mfa-identity-security/" class="article-related-card"><span class="article-related-art"><svg class="cv" aria-hidden="true" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet"><rect class="cv-bg" width="400" height="200"/><g transform="translate(20.0 10.0) scale(0.9000)"><circle class="cv-ln" cx="166" cy="84" r="58"/><circle class="cv-ln" cx="234" cy="84" r="58"/><circle class="cv-ln" cx="200" cy="140" r="58"/><circle class="cv-acc" cx="200" cy="104" r="12"/></g></svg></span><span class="article-related-title">MFA・ID セキュリティ：OTP からパスワードレス認証まで</span></a>
+    <a href="/ja/blog/incident-response-first-24-hours/" class="article-related-card"><span class="article-related-art"><svg class="cv" aria-hidden="true" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet"><rect class="cv-bg" width="400" height="200"/><g transform="translate(20.0 10.0) scale(0.9000)"><circle class="cv-card" cx="200" cy="100" r="72"/><path class="cv-accs" d="M200 100V28A72 72 0 0 1 272 100Z"/><path class="cv-ln" d="M200 36v10M264 100h-10M200 164v-10M136 100h10"/><path class="cv-accl" d="M200 100V54"/><path class="cv-ln" d="M200 100L230 118"/><circle class="cv-ink" cx="200" cy="100" r="5"/></g></svg></span><span class="article-related-title">セキュリティ事故発生後24時間の対応手順とチェックリスト</span></a>
+    <a href="/ja/blog/generative-ai-usage-policy/" class="article-related-card"><span class="article-related-art"><svg class="cv" aria-hidden="true" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet"><rect class="cv-bg" width="400" height="200"/><g transform="translate(20.0 10.0) scale(0.9000)"><rect class="cv-card" x="70" y="40" width="150" height="120" rx="8"/><path class="cv-mu" d="M90 66H200M90 88H200M90 110H160"/><path class="cv-ln cv-dash" d="M236 30V170"/><circle class="cv-card" cx="300" cy="100" r="44"/><path class="cv-ln" d="M284 96V84A16 16 0 0 1 316 84V96"/><rect class="cv-acc" x="278" y="96" width="44" height="32" rx="4"/></g></svg></span><span class="article-related-title">社員のChatGPT利用で情報漏えい？生成AI利用ルールの作り方</span></a>
   </div>
 </aside>
 
 <footer>
   <div class="footer-top">
-    <div><a href="/ja/"><img src="/brand_assets/logo.webp" alt="Hexion Networks" style="height:36px;width:auto;filter:brightness(0) invert(1);opacity:0.85" width="270" height="112" loading="lazy" decoding="async" /></a><p class="footer-brand-desc">ビジネス戦略・ブランドコンサルティング・IT・サイバーセキュリティを統合したサービス企業。</p></div>
-    <div><div class="f-col-title">製品</div><a href="/ja/products/lionic/" class="f-link">LIONIC 正規販売代理店</a><a href="/ja/products/pico-utm-100/" class="f-link">Pico-UTM 100</a><a href="/ja/products/dual-ark-utm-16/" class="f-link">Ark-UTM 16</a><a href="/ja/products/tera-utm-12/" class="f-link">Tera-UTM 12</a><a href="/ja/products/lionfilter-200/" class="f-link">Lionfilter 200</a><a href="/ja/products/endblock/" class="f-link">Endblock</a><a href="/ja/products/teamt5/" class="f-link">TeamT5</a><a href="/ja/products/cycraft/" class="f-link">CyCraft AI</a><a href="/ja/products/defender-xdr/" class="f-link">Defender XDR</a></div>
-    <div><div class="f-col-title">サービス</div><a href="/ja/services/" class="f-link">ビジネス戦略</a><a href="/ja/services/" class="f-link">ブランドコンサルティング</a><a href="/ja/services/" class="f-link">セキュリティ評価</a></div>
+    <div><a href="/ja/"><img src="/brand_assets/logo.webp" alt="Hexion Networks" style="height:36px;width:auto;filter:brightness(0) invert(1);opacity:0.85" width="270" height="112" loading="lazy" decoding="async" /></a><p class="footer-brand-desc">ビジネス戦略、ブランドコンサルティング、IT、サイバーセキュリティを統合したサービス会社。</p></div>
+    <div><div class="f-col-title">製品</div><a href="/ja/products/lionic/" class="f-link">LIONIC 正規販売代理店</a><a href="/ja/products/pico-utm-100/" class="f-link">Pico-UTM 100</a><a href="/ja/products/dual-ark-utm-16/" class="f-link">Ark-UTM 16</a><a href="/ja/products/tera-utm-12/" class="f-link">Tera-UTM 12</a><a href="/ja/products/lionfilter-200/" class="f-link">Lionfilter 200</a><a href="/ja/products/edr/" class="f-link">EDR 製品の比較</a><a href="/ja/products/endblock/" class="f-link">Endblock</a><a href="/ja/products/teamt5/" class="f-link">TeamT5</a><a href="/ja/products/cycraft/" class="f-link">CyCraft AI</a><a href="/ja/products/defender-xdr/" class="f-link">Defender XDR</a><a href="/ja/products/" class="f-link">すべての製品を見る</a></div>
+    <div><div class="f-col-title">サービス</div><a href="/ja/services/strategy/" class="f-link">ビジネス戦略コンサルティング</a><a href="/ja/services/brand/" class="f-link">ブランドコンサルティング</a><a href="/ja/services/seo/" class="f-link">SEO・GEO 対策</a><a href="/ja/services/digital/" class="f-link">DX・IT アーキテクチャ</a><a href="/ja/services/cybersecurity/" class="f-link">セキュリティコンサルティング</a><a href="/ja/services/ai/" class="f-link">AI・データ活用支援</a><a href="/ja/services/integrated/" class="f-link">統合コンサルティング</a></div>
     <div><div class="f-col-title">会社情報</div><a href="/ja/about/" class="f-link">会社概要</a><a href="/ja/blog/" class="f-link">ブログ</a><a href="/ja/contact/" class="f-link">お問い合わせ</a></div>
+    <div><div class="f-col-title">お問い合わせ</div><address class="f-nap">台湾高雄市新興区復興一路89号7階<br>毎日 09:00〜18:00（GMT+8）<br><a href="mailto:support@hexionnetworks.com" class="f-link">support<wbr>@hexionnetworks.com</a></address></div>
   </div>
   <div class="footer-bottom">
     <span class="footer-copy">© 2026 Hexion Networks.</span>

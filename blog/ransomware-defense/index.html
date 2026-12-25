@@ -3,21 +3,23 @@
 <head>
 <meta charset="UTF-8" />
   <script>try{if(sessionStorage.getItem("hxl"))document.documentElement.classList.add("ld-quick")}catch(e){}</script><meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>勒索軟體防禦完整指南 | 企業防護策略 2026｜Hexion</title>
-  <meta name="description" content="全面解析勒索軟體攻擊手法，涵蓋 RaaS 演進、3-2-1-1-0 備份策略、EDR 防禦、網路分段與事件回應計畫，並附台灣製造業實際案例分析。" />
+  <title>勒索軟體怎麼防？備份、EDR 與事件回應步驟（2026）｜Hexion</title>
+  <meta name="description" content="勒索軟體怎麼防？本文解析 RaaS 攻擊手法，說明阻止初始存取、EDR 與網路分段、3-2-1-1-0 備份，以及遭受攻擊後的回應步驟，協助企業從預防做到快速恢復。" />
   <meta name="keywords" content="勒索軟體防禦,RaaS,勒索攻擊,3-2-1備份,EDR,事件回應,台灣資安,雙重勒索, Hexion Networks, 合續科技" />  <meta name="language" content="zh-TW" />
   <meta name="geo.region" content="TW-KHH" />
   <meta name="geo.placename" content="高雄市, 台灣" />
   <meta name="geo.position" content="22.627;120.302" />
   <meta name="ICBM" content="22.627, 120.302" />
-  <meta name="robots" content="index, follow" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="https://hexionnetworks.com/blog/ransomware-defense/" />
   <link rel="alternate" hreflang="zh-TW" href="https://hexionnetworks.com/blog/ransomware-defense/" />
   <link rel="alternate" hreflang="en" href="https://hexionnetworks.com/en/blog/ransomware-defense/" />
   <link rel="alternate" hreflang="ja" href="https://hexionnetworks.com/ja/blog/ransomware-defense/" />
   <link rel="alternate" hreflang="x-default" href="https://hexionnetworks.com/blog/ransomware-defense/" />
-  <meta property="og:title" content="勒索軟體防禦完整指南 | 企業防護策略 2026 — Hexion Networks" />
-  <meta property="og:description" content="全面解析勒索軟體攻擊手法，涵蓋 RaaS 演進、3-2-1-1-0 備份策略、EDR 防禦與事件回應計畫。" />
+  <link rel="alternate" type="application/rss+xml" title="Hexion 合續科技部落格" href="/feed.xml" />
+  <meta property="og:site_name" content="Hexion Networks 合續科技" />
+  <meta property="og:title" content="勒索軟體怎麼防？備份、EDR 與事件回應步驟（2026）｜Hexion" />
+  <meta property="og:description" content="勒索軟體怎麼防？本文解析 RaaS 攻擊手法，說明阻止初始存取、EDR 與網路分段、3-2-1-1-0 備份，以及遭受攻擊後的回應步驟，協助企業從預防做到快速恢復。" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="zh_TW" />
   <meta property="og:locale:alternate" content="en_US" />
@@ -27,14 +29,14 @@
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="勒索軟體防禦完整指南 | 企業防護策略 2026 — Hexion Networks" />
-  <meta name="twitter:description" content="全面解析勒索軟體攻擊手法，涵蓋 RaaS 演進、3-2-1-1-0 備份策略、EDR 防禦、網路分段與事件回應計畫，並附台灣製造業實際案例分析。" />
+  <meta name="twitter:title" content="勒索軟體怎麼防？備份、EDR 與事件回應步驟（2026）｜Hexion" />
+  <meta name="twitter:description" content="勒索軟體怎麼防？本文解析 RaaS 攻擊手法，說明阻止初始存取、EDR 與網路分段、3-2-1-1-0 備份，以及遭受攻擊後的回應步驟，協助企業從預防做到快速恢復。" />
   <meta name="twitter:image" content="https://hexionnetworks.com/brand_assets/og/ransomware-defense.png" />
   <link rel="icon" href="/brand_assets/favicon.png" />
   <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&display=swap" rel="stylesheet" />
   <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/style.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"勒索軟體防禦完整指南 | 企業防護策略 2026","description":"全面解析勒索軟體攻擊手法，涵蓋 RaaS 演進、3-2-1-1-0 備份策略、EDR 防禦、網路分段與事件回應計畫，並附台灣製造業實際案例分析。","inLanguage":"zh-TW","datePublished":"2025-11-28","dateModified":"2025-11-28","url":"https://hexionnetworks.com/blog/ransomware-defense/","mainEntityOfPage":{"@type":"WebPage","@id":"https://hexionnetworks.com/blog/ransomware-defense/"},"image":"https://hexionnetworks.com/brand_assets/og/ransomware-defense.png","author":{"@type":"Organization","name":"Hexion Networks"},"publisher":{"@type":"Organization","name":"Hexion Networks","url":"https://hexionnetworks.com","logo":{"@type":"ImageObject","url":"https://hexionnetworks.com/brand_assets/logo.png"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"勒索軟體防禦全攻略：從預防到快速恢復的完整策略","description":"勒索軟體怎麼防？本文解析 RaaS 攻擊手法，說明阻止初始存取、EDR 與網路分段、3-2-1-1-0 備份，以及遭受攻擊後的回應步驟，協助企業從預防做到快速恢復。","inLanguage":"zh-TW","datePublished":"2025-11-28","dateModified":"2025-11-28","url":"https://hexionnetworks.com/blog/ransomware-defense/","mainEntityOfPage":{"@type":"WebPage","@id":"https://hexionnetworks.com/blog/ransomware-defense/"},"image":"https://hexionnetworks.com/brand_assets/og/ransomware-defense.png","author":{"@type":"Organization","name":"Hexion Networks"},"publisher":{"@type":"Organization","name":"Hexion Networks","url":"https://hexionnetworks.com","logo":{"@type":"ImageObject","url":"https://hexionnetworks.com/brand_assets/logo.png"}}}</script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-78TQ277930"></script>
 <script>
@@ -64,15 +66,35 @@
 <div class="topbar">
   <div class="topbar-social-group"><a href="https://www.facebook.com/profile.php?id=61576794144217" target="_blank" rel="noopener noreferrer" class="topbar-social" aria-label="Facebook"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a><a href="https://www.instagram.com/tdb_lab/" target="_blank" rel="noopener noreferrer" class="topbar-social" aria-label="Instagram"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a></div><a href="/contact/">聯絡我們</a>
   <a href="/blog/" class="topbar-highlight">最新資安報告</a>
-  <a href="#" id="lang-toggle" class="lang-btn">EN</a>
-  <a href="#" id="ja-toggle" class="lang-btn">JA</a>
+  <a href="/en/blog/ransomware-defense/" id="lang-toggle" class="lang-btn" hreflang="en" lang="en">EN</a>
+  <a href="/ja/blog/ransomware-defense/" id="ja-toggle" class="lang-btn" hreflang="ja" lang="ja">JA</a>
 </div>
 <nav>
   <a href="/" class="nav-logo"><img src="/brand_assets/logo.webp" alt="Hexion Networks" width="270" height="112" /></a>
   <div class="nav-links">
-    <div class="nav-item"><a href="/services/">服務</a></div>
     <div class="nav-item">
-      <button>
+      <button type="button" aria-expanded="false">
+        服務
+        <svg aria-hidden="true" class="nav-chevron" viewBox="0 0 16 16" fill="currentColor"><path d="M8 11L3 6h10z"/></svg>
+      </button>
+      <div class="mega" style="width:480px;grid-template-columns:1fr 1fr">
+        <div class="mega-col" style="border-right:1px solid color-mix(in oklch, var(--color-ink) 10%, transparent)">
+          <a href="/services/" class="mega-label">所有顧問服務</a>
+          <a href="/services/strategy/" class="mega-link">商業策略顧問</a>
+          <a href="/services/brand/" class="mega-link">品牌顧問</a>
+          <a href="/services/seo/" class="mega-link">SEO／GEO 搜尋優化</a>
+          <a href="/services/digital/" class="mega-link">數位轉型顧問</a>
+        </div>
+        <div class="mega-col">
+          <div class="mega-label mega-label-gap" aria-hidden="true">&nbsp;</div>
+          <a href="/services/cybersecurity/" class="mega-link">企業資安顧問</a>
+          <a href="/services/ai/" class="mega-link">AI 與數據顧問</a>
+          <a href="/services/integrated/" class="mega-link">整合顧問與落地</a>
+        </div>
+      </div>
+    </div>
+    <div class="nav-item">
+      <button type="button" aria-expanded="false">
         產品
         <svg aria-hidden="true" class="nav-chevron" viewBox="0 0 16 16" fill="currentColor"><path d="M8 11L3 6h10z"/></svg>
       </button>
@@ -97,7 +119,7 @@
           </a>
         </div>
         <div class="mega-col" style="background:color-mix(in oklch, var(--c-green) 3%, transparent)">
-          <div class="mega-label" style="color:var(--c-green)">端點偵測回應</div>
+          <a href="/products/edr/" class="mega-label" style="color:var(--c-green)">EDR 端點偵測回應</a>
           <a href="/products/endblock/" class="mega-link mega-link-product">
             <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--c-green) 15%, transparent);color:var(--c-green)">EDR</span>
             Endblock
@@ -129,6 +151,7 @@
             <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--c-red) 10%, transparent);color:var(--c-red)">SOC</span>
             FortiAnalyzer
           </a>
+          <a href="/products/" class="mega-link mega-all">查看所有產品</a>
         </div>
       </div>
     </div>
@@ -137,7 +160,7 @@
     <div class="nav-item"><a href="/about/">關於</a></div>
   </div>
   <div class="nav-cta">
-    <a href="https://line.me/R/ti/p/@278zhddk" target="_blank" class="nav-line-btn">LINE 諮詢</a>
+    <a href="https://line.me/R/ti/p/@278zhddk" target="_blank" rel="noopener" class="nav-line-btn">LINE 諮詢</a>
     <a href="/contact/" class="btn btn-orange btn-sm">取得報價</a>
   </div>
 </nav>
@@ -172,7 +195,7 @@
 
 
   <div class="reveal" style="font-size:1.0625rem;line-height:1.8;color:var(--fog)">
-    <p>勒索軟體已從早期的無差別大規模攻擊，演進為高度精準、分工明確的「商業化服務」體系。RaaS（Ransomware as a Service）模式的成熟，讓即使缺乏技術能力的犯罪分子也能發動複雜的勒索攻擊。2025 年，全球勒索軟體攻擊造成的損失估計超過 300 億美元，台灣的製造業和金融業是重點攻擊目標。</p>
+    <p>勒索軟體已從早期的無差別大規模攻擊，演進為高度精準、分工明確的「商業化服務」體系。RaaS（Ransomware as a Service）模式的成熟，讓即使缺乏技術能力的犯罪分子也能發動複雜的勒索攻擊。在台灣，停工代價高的製造業與掌握大量敏感資料的金融業，都是攻擊者容易鎖定的對象。</p>
     <p style="margin-top:1rem">更令人憂慮的是，「雙重勒索」和「三重勒索」策略的普及，使得「擁有好的備份就能抵抗勒索軟體」的舊有觀念徹底失效。攻擊者在加密資料前先竊取敏感資料，威脅公開於暗網，讓受害者陷入兩難困境。</p>
   </div>
 
@@ -180,7 +203,7 @@
     <h2 style="font-family:var(--font-body);font-size:1.5rem;font-weight:600;letter-spacing:-0.02em;margin-bottom:1rem;padding-bottom:0.75rem;border-bottom:1px solid var(--ink-4)"><span style="color:var(--color-accent-ink)">RaaS 攻擊生態系</span>與台灣受害現況</h2>
     <div style="font-size:1.0625rem;line-height:1.8;color:var(--fog)">
       <p>現代 RaaS 生態系統由三個主要角色組成：RaaS 開發者負責維護勒索軟體程式碼和受害者談判介面；存取經紀人（IAB）專門入侵企業網路並販售存取權限（通常在暗網論壇以 500 至 50,000 美元不等的價格出售）；附屬成員（Affiliates）購買存取權限，在受害者網路中橫向移動、竊取資料後部署勒索軟體，可獲得贖金的 70-80%。</p>
-      <p style="margin-top:1rem">Hexion Networks 威脅情報顯示，2025 年多個 RaaS 組織針對台灣製造業採用特殊策略：攻擊時機選在重要客戶交貨期前，以最大化時間壓力；勒索信同時提供繁體中文版本；優先攻擊資安較弱的供應商，利用其對大型客戶的 VPN 或 RDP 存取權限橫向滲透。</p>
+      <p style="margin-top:1rem">製造業特別需要留意兩種手法：選在重要客戶交貨期前發動攻擊，放大時間壓力；先入侵資安較弱的供應商，再利用其 VPN 或 RDP 存取權限，滲透到大型客戶的網路。</p>
     </div>
   </div>
 
@@ -204,7 +227,7 @@
       <p style="margin-top:1rem">網路微分段能夠限制橫向移動的範圍，即使一個工作站被感染，也無法輕易擴散至伺服器區或 OT 環境。特權帳號管理（PAM）則能防止攻擊者取得域管理員（Domain Admin）權限——一旦失去 DA 權限，大規模部署勒索軟體的難度將呈指數級上升。</p>
       <div style="background:color-mix(in oklch, var(--color-accent) 6%, transparent);border-left:3px solid var(--color-accent);border-radius:0 8px 8px 0;padding:1rem 1.25rem;margin-top:1.25rem">
         <div style="font-family:var(--font-body);font-size:0.875rem;font-weight:600;color:var(--color-accent-ink);margin-bottom:0.5rem">關鍵指標</div>
-        <p style="font-size:0.9375rem;color:var(--fog)">研究顯示，勒索軟體攻擊者平均在初始存取後 4.5 天才部署加密工具。這意味著企業有足夠的時間窗口（若部署了適當的偵測工具）在加密發生前發現並遏制攻擊。EDR 的平均偵測時間（MTTD）是評估這個能力的關鍵指標。</p>
+        <p style="font-size:0.9375rem;color:var(--fog)">攻擊者取得初始存取後，通常還要花時間偵察、提升權限與竊取資料，才會開始加密。這段時間就是企業的機會：有合適的偵測工具與人員，就有可能在加密發生前發現並阻止攻擊。平均偵測時間（MTTD）是評估這項能力的關鍵指標。</p>
       </div>
     </div>
   </div>
@@ -250,6 +273,15 @@
     <div class="article-qa"><h3>遭受勒索軟體攻擊後第一步該做什麼？</h3><p>立即隔離受感染的設備與網段以阻止擴散，保留證據，再依事件回應計畫通報與評估還原方式。</p></div>
     <div class="article-qa"><h3>什麼是 RaaS？</h3><p>RaaS（勒索軟體即服務）是由開發者提供勒索工具、加盟者負責入侵的商業模式，讓缺乏技術的攻擊者也能發動攻擊。</p></div>
   </section>
+  <section class="article-next" aria-labelledby="next">
+    <h2 id="next">相關產品與服務</h2>
+    <ul class="link-list">
+    <li><a href="/products/edr/">EDR 方案比較</a><span>TeamT5、CyCraft、Endblock 差在哪裡</span></li>
+    <li><a href="/products/teamt5/">TeamT5</a><span>亞太 APT 威脅情資與勒索軟體防護</span></li>
+    <li><a href="/products/lionic/">LIONIC 防火牆</a><span>Pico、Ark、Tera、LionFilter 四款型號與報價</span></li>
+    <li><a href="/services/cybersecurity/">企業資安顧問</a><span>資安評估、零信任與 SEMI E187 合規</span></li>
+    </ul>
+  </section>
 
   <div class="reveal" style="margin-top:3rem;padding-top:2rem;border-top:1px solid var(--ink-4);display:flex;gap:0.5rem;flex-wrap:wrap">
     <span style="background:var(--ink-2);border:1px solid var(--ink-4);border-radius:4px;padding:0.25rem 0.625rem;font-size:0.75rem;color:var(--silver)">勒索軟體</span>
@@ -272,19 +304,20 @@
 <aside class="article-related" aria-labelledby="related">
   <div class="article-related-head"><h2 id="related">相關文章</h2><a href="/blog/">查看全部</a></div>
   <div class="article-related-grid">
-    <a href="/blog/semi-e187-compliance/" class="article-related-card"><span class="article-related-art"><svg class="cv" aria-hidden="true" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet"><rect class="cv-bg" width="400" height="200"/><g transform="translate(20.0 10.0) scale(0.9000)"><path class="cv-ln" d="M152 28v18M152 154v18M118 62h-18M282 62h18"/><path class="cv-ln" d="M168 28v18M168 154v18M118 75h-18M282 75h18"/><path class="cv-ln" d="M184 28v18M184 154v18M118 88h-18M282 88h18"/><path class="cv-ln" d="M200 28v18M200 154v18M118 101h-18M282 101h18"/><path class="cv-ln" d="M216 28v18M216 154v18M118 114h-18M282 114h18"/><path class="cv-ln" d="M232 28v18M232 154v18M118 127h-18M282 127h18"/><path class="cv-ln" d="M248 28v18M248 154v18M118 140h-18M282 140h18"/><rect class="cv-card" x="136" y="46" width="128" height="108" rx="6"/><rect class="cv-soft" x="160" y="68" width="80" height="64" rx="3"/><rect class="cv-acc" x="184" y="86" width="32" height="28" rx="2"/></g></svg></span><span class="article-related-title">SEMI E187 半導體資安標準完整導入流程</span></a>
+    <a href="/blog/incident-response-first-24-hours/" class="article-related-card"><span class="article-related-art"><svg class="cv" aria-hidden="true" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet"><rect class="cv-bg" width="400" height="200"/><g transform="translate(20.0 10.0) scale(0.9000)"><circle class="cv-card" cx="200" cy="100" r="72"/><path class="cv-accs" d="M200 100V28A72 72 0 0 1 272 100Z"/><path class="cv-ln" d="M200 36v10M264 100h-10M200 164v-10M136 100h10"/><path class="cv-accl" d="M200 100V54"/><path class="cv-ln" d="M200 100L230 118"/><circle class="cv-ink" cx="200" cy="100" r="5"/></g></svg></span><span class="article-related-title">資安事件發生後 24 小時內該做什麼？企業應變步驟與清單</span></a>
+    <a href="/blog/supply-chain-security/" class="article-related-card"><span class="article-related-art"><svg class="cv" aria-hidden="true" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet"><rect class="cv-bg" width="400" height="200"/><g transform="translate(20.0 10.0) scale(0.9000)"><rect class="cv-ln" x="36" y="76" width="84" height="40" rx="20"/><rect class="cv-ln" x="98" y="92" width="84" height="40" rx="20"/><rect class="cv-accl" x="160" y="76" width="84" height="40" rx="20"/><rect class="cv-ln" x="222" y="92" width="84" height="40" rx="20"/><rect class="cv-ln" x="284" y="76" width="84" height="40" rx="20"/></g></svg></span><span class="article-related-title">供應鏈資安攻擊：SolarWinds 之後的新型態威脅</span></a>
+    <a href="/blog/mfa-identity-security/" class="article-related-card"><span class="article-related-art"><svg class="cv" aria-hidden="true" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet"><rect class="cv-bg" width="400" height="200"/><g transform="translate(20.0 10.0) scale(0.9000)"><circle class="cv-ln" cx="166" cy="84" r="58"/><circle class="cv-ln" cx="234" cy="84" r="58"/><circle class="cv-ln" cx="200" cy="140" r="58"/><circle class="cv-acc" cx="200" cy="104" r="12"/></g></svg></span><span class="article-related-title">多因素驗證（MFA）全解析：從 OTP 到無密碼驗證的身分安全策略</span></a>
     <a href="/blog/social-engineering-attacks/" class="article-related-card"><span class="article-related-art"><svg class="cv" aria-hidden="true" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet"><rect class="cv-bg" width="400" height="200"/><g transform="translate(20.0 10.0) scale(0.9000)"><rect class="cv-card" x="80" y="76" width="160" height="100" rx="4"/><path class="cv-ln" d="M80 82l80 54l80-54"/><path class="cv-accl" d="M300 22V112a30 30 0 1 1 -60 0V100"/><path class="cv-accl" d="M240 100l-10 10"/></g></svg></span><span class="article-related-title">社交工程攻擊完全解析：從釣魚郵件到 AI 深偽的新型威脅</span></a>
-    <a href="/blog/ot-ics-security-guide/" class="article-related-card"><span class="article-related-art"><svg class="cv" aria-hidden="true" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet"><rect class="cv-bg" width="400" height="200"/><g transform="translate(20.0 10.0) scale(0.9000)"><rect class="cv-card" x="40" y="26" width="320" height="18" rx="2"/><rect class="cv-soft" x="54" y="52" width="292" height="18" rx="2"/><rect class="cv-card" x="68" y="78" width="264" height="18" rx="2"/><rect class="cv-acc" x="82" y="104" width="236" height="18" rx="2"/><rect class="cv-card" x="96" y="130" width="208" height="18" rx="2"/><rect class="cv-soft" x="110" y="156" width="180" height="18" rx="2"/></g></svg></span><span class="article-related-title">OT/ICS 工控資安完全指南：從 Purdue 模型到零信任 OT</span></a>
-    <a href="/blog/iot-security-challenges/" class="article-related-card"><span class="article-related-art"><svg class="cv" aria-hidden="true" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet"><rect class="cv-bg" width="400" height="200"/><g transform="translate(20.0 10.0) scale(0.9000)"><circle class="cv-dot" cx="24" cy="24" r="1.6"/><circle class="cv-dot" cx="46" cy="24" r="1.6"/><circle class="cv-dot" cx="68" cy="24" r="1.6"/><circle class="cv-dot" cx="90" cy="24" r="1.6"/><circle class="cv-dot" cx="112" cy="24" r="1.6"/><circle class="cv-dot" cx="134" cy="24" r="1.6"/><circle class="cv-dot" cx="156" cy="24" r="1.6"/><circle class="cv-dot" cx="178" cy="24" r="1.6"/><circle class="cv-dot" cx="200" cy="24" r="1.6"/><circle class="cv-dot" cx="222" cy="24" r="1.6"/><circle class="cv-dot" cx="244" cy="24" r="1.6"/><circle class="cv-dot" cx="266" cy="24" r="1.6"/><circle class="cv-dot" cx="288" cy="24" r="1.6"/><circle class="cv-dot" cx="310" cy="24" r="1.6"/><circle class="cv-dot" cx="332" cy="24" r="1.6"/><circle class="cv-dot" cx="354" cy="24" r="1.6"/><circle class="cv-dot" cx="376" cy="24" r="1.6"/><circle class="cv-dot" cx="398" cy="24" r="1.6"/><circle class="cv-dot" cx="24" cy="46" r="1.6"/><circle class="cv-dot" cx="46" cy="46" r="1.6"/><circle class="cv-dot" cx="68" cy="46" r="1.6"/><circle class="cv-dot" cx="90" cy="46" r="1.6"/><circle class="cv-dot" cx="112" cy="46" r="1.6"/><circle class="cv-dot" cx="134" cy="46" r="1.6"/><circle class="cv-dot" cx="156" cy="46" r="1.6"/><circle class="cv-dot" cx="178" cy="46" r="1.6"/><circle class="cv-dot" cx="200" cy="46" r="1.6"/><circle class="cv-dot" cx="222" cy="46" r="1.6"/><circle class="cv-dot" cx="244" cy="46" r="1.6"/><circle class="cv-dot" cx="266" cy="46" r="1.6"/><circle class="cv-dot" cx="288" cy="46" r="1.6"/><circle class="cv-dot" cx="310" cy="46" r="1.6"/><circle class="cv-dot" cx="332" cy="46" r="1.6"/><circle class="cv-dot" cx="354" cy="46" r="1.6"/><circle class="cv-dot" cx="376" cy="46" r="1.6"/><circle class="cv-dot" cx="398" cy="46" r="1.6"/><circle class="cv-dot" cx="24" cy="68" r="1.6"/><circle class="cv-dot" cx="46" cy="68" r="1.6"/><circle class="cv-dot" cx="68" cy="68" r="1.6"/><circle class="cv-dot" cx="90" cy="68" r="1.6"/><circle class="cv-dot" cx="112" cy="68" r="1.6"/><circle class="cv-dot" cx="134" cy="68" r="1.6"/><circle class="cv-dot" cx="156" cy="68" r="1.6"/><circle class="cv-dot" cx="178" cy="68" r="1.6"/><circle class="cv-dot" cx="200" cy="68" r="1.6"/><circle class="cv-dot" cx="222" cy="68" r="1.6"/><circle class="cv-dot" cx="244" cy="68" r="1.6"/><circle class="cv-dot" cx="266" cy="68" r="1.6"/><circle class="cv-dot" cx="288" cy="68" r="1.6"/><circle class="cv-dot" cx="310" cy="68" r="1.6"/><circle class="cv-dot" cx="332" cy="68" r="1.6"/><circle class="cv-dot" cx="354" cy="68" r="1.6"/><circle class="cv-dot" cx="376" cy="68" r="1.6"/><circle class="cv-dot" cx="398" cy="68" r="1.6"/><circle class="cv-dot" cx="24" cy="90" r="1.6"/><circle class="cv-dot" cx="46" cy="90" r="1.6"/><circle class="cv-dot" cx="68" cy="90" r="1.6"/><circle class="cv-dot" cx="90" cy="90" r="1.6"/><circle class="cv-dot" cx="112" cy="90" r="1.6"/><circle class="cv-dot" cx="134" cy="90" r="1.6"/><circle class="cv-dot" cx="156" cy="90" r="1.6"/><circle class="cv-dot" cx="178" cy="90" r="1.6"/><circle class="cv-dot" cx="200" cy="90" r="1.6"/><circle class="cv-dot" cx="222" cy="90" r="1.6"/><circle class="cv-dot" cx="244" cy="90" r="1.6"/><circle class="cv-dot" cx="266" cy="90" r="1.6"/><circle class="cv-dot" cx="288" cy="90" r="1.6"/><circle class="cv-dot" cx="310" cy="90" r="1.6"/><circle class="cv-dot" cx="332" cy="90" r="1.6"/><circle class="cv-dot" cx="354" cy="90" r="1.6"/><circle class="cv-dot" cx="376" cy="90" r="1.6"/><circle class="cv-dot" cx="398" cy="90" r="1.6"/><circle class="cv-dot" cx="24" cy="112" r="1.6"/><circle class="cv-dot" cx="46" cy="112" r="1.6"/><circle class="cv-dot" cx="68" cy="112" r="1.6"/><circle class="cv-dot" cx="90" cy="112" r="1.6"/><circle class="cv-dot" cx="112" cy="112" r="1.6"/><circle class="cv-dot" cx="134" cy="112" r="1.6"/><circle class="cv-dot" cx="156" cy="112" r="1.6"/><circle class="cv-dot" cx="178" cy="112" r="1.6"/><circle class="cv-dot" cx="200" cy="112" r="1.6"/><circle class="cv-dot" cx="222" cy="112" r="1.6"/><circle class="cv-dot" cx="244" cy="112" r="1.6"/><circle class="cv-dot" cx="266" cy="112" r="1.6"/><circle class="cv-dot" cx="288" cy="112" r="1.6"/><circle class="cv-dot" cx="310" cy="112" r="1.6"/><circle class="cv-dot" cx="332" cy="112" r="1.6"/><circle class="cv-dot" cx="354" cy="112" r="1.6"/><circle class="cv-dot" cx="376" cy="112" r="1.6"/><circle class="cv-dot" cx="398" cy="112" r="1.6"/><circle class="cv-dot" cx="24" cy="134" r="1.6"/><circle class="cv-dot" cx="46" cy="134" r="1.6"/><circle class="cv-dot" cx="68" cy="134" r="1.6"/><circle class="cv-dot" cx="90" cy="134" r="1.6"/><circle class="cv-dot" cx="112" cy="134" r="1.6"/><circle class="cv-dot" cx="134" cy="134" r="1.6"/><circle class="cv-dot" cx="156" cy="134" r="1.6"/><circle class="cv-dot" cx="178" cy="134" r="1.6"/><circle class="cv-dot" cx="200" cy="134" r="1.6"/><circle class="cv-dot" cx="222" cy="134" r="1.6"/><circle class="cv-dot" cx="244" cy="134" r="1.6"/><circle class="cv-dot" cx="266" cy="134" r="1.6"/><circle class="cv-dot" cx="288" cy="134" r="1.6"/><circle class="cv-dot" cx="310" cy="134" r="1.6"/><circle class="cv-dot" cx="332" cy="134" r="1.6"/><circle class="cv-dot" cx="354" cy="134" r="1.6"/><circle class="cv-dot" cx="376" cy="134" r="1.6"/><circle class="cv-dot" cx="398" cy="134" r="1.6"/><circle class="cv-dot" cx="24" cy="156" r="1.6"/><circle class="cv-dot" cx="46" cy="156" r="1.6"/><circle class="cv-dot" cx="68" cy="156" r="1.6"/><circle class="cv-dot" cx="90" cy="156" r="1.6"/><circle class="cv-dot" cx="112" cy="156" r="1.6"/><circle class="cv-dot" cx="134" cy="156" r="1.6"/><circle class="cv-dot" cx="156" cy="156" r="1.6"/><circle class="cv-dot" cx="178" cy="156" r="1.6"/><circle class="cv-dot" cx="200" cy="156" r="1.6"/><circle class="cv-dot" cx="222" cy="156" r="1.6"/><circle class="cv-dot" cx="244" cy="156" r="1.6"/><circle class="cv-dot" cx="266" cy="156" r="1.6"/><circle class="cv-dot" cx="288" cy="156" r="1.6"/><circle class="cv-dot" cx="310" cy="156" r="1.6"/><circle class="cv-dot" cx="332" cy="156" r="1.6"/><circle class="cv-dot" cx="354" cy="156" r="1.6"/><circle class="cv-dot" cx="376" cy="156" r="1.6"/><circle class="cv-dot" cx="398" cy="156" r="1.6"/><circle class="cv-dot" cx="24" cy="178" r="1.6"/><circle class="cv-dot" cx="46" cy="178" r="1.6"/><circle class="cv-dot" cx="68" cy="178" r="1.6"/><circle class="cv-dot" cx="90" cy="178" r="1.6"/><circle class="cv-dot" cx="112" cy="178" r="1.6"/><circle class="cv-dot" cx="134" cy="178" r="1.6"/><circle class="cv-dot" cx="156" cy="178" r="1.6"/><circle class="cv-dot" cx="178" cy="178" r="1.6"/><circle class="cv-dot" cx="200" cy="178" r="1.6"/><circle class="cv-dot" cx="222" cy="178" r="1.6"/><circle class="cv-dot" cx="244" cy="178" r="1.6"/><circle class="cv-dot" cx="266" cy="178" r="1.6"/><circle class="cv-dot" cx="288" cy="178" r="1.6"/><circle class="cv-dot" cx="310" cy="178" r="1.6"/><circle class="cv-dot" cx="332" cy="178" r="1.6"/><circle class="cv-dot" cx="354" cy="178" r="1.6"/><circle class="cv-dot" cx="376" cy="178" r="1.6"/><circle class="cv-dot" cx="398" cy="178" r="1.6"/><path class="cv-ln" d="M112 68L178 134L244 68L310 112"/><rect class="cv-card" x="99" y="55" width="26" height="26" rx="5"/><rect class="cv-card" x="165" y="121" width="26" height="26" rx="5"/><rect class="cv-acc" x="231" y="55" width="26" height="26" rx="5"/><rect class="cv-card" x="297" y="99" width="26" height="26" rx="5"/></g></svg></span><span class="article-related-title">IoT 裝置資安挑戰：為什麼 IoT 是企業網路最薄弱的一環？</span></a>
   </div>
 </aside>
 
 <footer>
   <div class="footer-top">
     <div><a href="/"><img src="/brand_assets/logo.webp" alt="Hexion Networks" style="height:36px;width:auto;filter:brightness(0) invert(1);opacity:0.85" width="270" height="112" loading="lazy" decoding="async" /></a><p class="footer-brand-desc">結合商業策略、品牌顧問、資訊科技與資安的整合型服務公司。</p></div>
-    <div><div class="f-col-title">產品</div><a href="/products/lionic/" class="f-link">LIONIC 授權經銷</a><a href="/products/pico-utm-100/" class="f-link">Pico-UTM 100</a><a href="/products/dual-ark-utm-16/" class="f-link">Ark-UTM 16</a><a href="/products/tera-utm-12/" class="f-link">Tera-UTM 12</a><a href="/products/lionfilter-200/" class="f-link">Lionfilter 200</a><a href="/products/endblock/" class="f-link">Endblock</a><a href="/products/teamt5/" class="f-link">TeamT5</a><a href="/products/cycraft/" class="f-link">奧義智慧 CyCraft</a><a href="/products/defender-xdr/" class="f-link">Defender XDR</a></div>
-    <div><div class="f-col-title">服務</div><a href="/services/" class="f-link">商業策略</a><a href="/services/" class="f-link">品牌顧問</a><a href="/services/" class="f-link">資安評估</a></div>
+    <div><div class="f-col-title">產品</div><a href="/products/lionic/" class="f-link">LIONIC 授權經銷</a><a href="/products/pico-utm-100/" class="f-link">Pico-UTM 100</a><a href="/products/dual-ark-utm-16/" class="f-link">Ark-UTM 16</a><a href="/products/tera-utm-12/" class="f-link">Tera-UTM 12</a><a href="/products/lionfilter-200/" class="f-link">Lionfilter 200</a><a href="/products/edr/" class="f-link">EDR 方案比較</a><a href="/products/endblock/" class="f-link">Endblock</a><a href="/products/teamt5/" class="f-link">TeamT5</a><a href="/products/cycraft/" class="f-link">奧義智慧 CyCraft</a><a href="/products/defender-xdr/" class="f-link">Defender XDR</a><a href="/products/" class="f-link">查看所有產品</a></div>
+    <div><div class="f-col-title">服務</div><a href="/services/strategy/" class="f-link">商業策略顧問</a><a href="/services/brand/" class="f-link">品牌顧問</a><a href="/services/seo/" class="f-link">SEO／GEO 搜尋優化</a><a href="/services/digital/" class="f-link">數位轉型顧問</a><a href="/services/cybersecurity/" class="f-link">企業資安顧問</a><a href="/services/ai/" class="f-link">AI 與數據顧問</a><a href="/services/integrated/" class="f-link">整合顧問與落地</a></div>
     <div><div class="f-col-title">公司</div><a href="/about/" class="f-link">關於我們</a><a href="/blog/" class="f-link">部落格</a><a href="/contact/" class="f-link">聯絡我們</a></div>
+    <div><div class="f-col-title">聯絡</div><address class="f-nap">高雄市新興區復興一路89號7樓<br>每天 09:00–18:00<br><a href="mailto:support@hexionnetworks.com" class="f-link">support<wbr>@hexionnetworks.com</a></address></div>
   </div>
   <div class="footer-bottom">
     <span class="footer-copy">© 2026 Hexion Networks.</span>

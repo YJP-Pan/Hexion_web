@@ -3,22 +3,24 @@
 <head>
 <meta charset="UTF-8" />
   <script>try{if(sessionStorage.getItem("hxl"))document.documentElement.classList.add("ld-quick")}catch(e){}</script><meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cloud Security Misconfigurations: Enterprise Cloud Security Guide | Hexion</title>
-  <meta name="description" content="Analyze the most common cloud security misconfigurations: from public S3 buckets and overprivileged IAM to secrets in repos — with a complete guide to CSPM…" />
+  <title>Cloud Security Misconfigurations: Causes and Fixes | Hexion</title>
+  <meta name="description" content="The six most common cloud misconfigurations, from public S3 buckets and over-privileged IAM to leaked secrets, with fixes and how CSPM monitors for them." />
   <meta name="keywords" content="cloud security, misconfiguration, CSPM, AWS, Azure, IAM, S3, shared responsibility model, Landing Zone, Hexion Networks" />
   <meta name="language" content="en" />
   <meta name="geo.region" content="TW-KHH" />
   <meta name="geo.placename" content="Kaohsiung, Taiwan" />
   <meta name="geo.position" content="22.627;120.302" />
   <meta name="ICBM" content="22.627, 120.302" />
-  <meta name="robots" content="index, follow" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="https://hexionnetworks.com/en/blog/cloud-security-misconfigurations/" />
   <link rel="alternate" hreflang="zh-TW" href="https://hexionnetworks.com/blog/cloud-security-misconfigurations/" />
   <link rel="alternate" hreflang="en" href="https://hexionnetworks.com/en/blog/cloud-security-misconfigurations/" />
   <link rel="alternate" hreflang="ja" href="https://hexionnetworks.com/ja/blog/cloud-security-misconfigurations/" />
   <link rel="alternate" hreflang="x-default" href="https://hexionnetworks.com/blog/cloud-security-misconfigurations/" />
-  <meta property="og:title" content="Cloud Security Misconfigurations: Enterprise Cloud Security Guide — Hexion Networks" />
-  <meta property="og:description" content="Analyze the most common cloud security misconfigurations and provide a complete strategy for CSPM tools and cloud security governance." />
+  <link rel="alternate" type="application/rss+xml" title="Hexion Networks Blog" href="/en/feed.xml" />
+  <meta property="og:site_name" content="Hexion Networks" />
+  <meta property="og:title" content="Cloud Security Misconfigurations: Causes and Fixes | Hexion" />
+  <meta property="og:description" content="The six most common cloud misconfigurations, from public S3 buckets and over-privileged IAM to leaked secrets, with fixes and how CSPM monitors for them." />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="en_US" />
   <meta property="og:locale:alternate" content="zh_TW" />
@@ -28,14 +30,14 @@
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Cloud Security Misconfigurations: Enterprise Cloud Security Guide — Hexion Networks" />
-  <meta name="twitter:description" content="Analyze the most common cloud misconfigurations: from public S3 buckets to overprivileged IAM — with a complete guide to CSPM and cloud governance." />
+  <meta name="twitter:title" content="Cloud Security Misconfigurations: Causes and Fixes | Hexion" />
+  <meta name="twitter:description" content="The six most common cloud misconfigurations, from public S3 buckets and over-privileged IAM to leaked secrets, with fixes and how CSPM monitors for them." />
   <meta name="twitter:image" content="https://hexionnetworks.com/brand_assets/og/cloud-security-misconfigurations.png" />
   <link rel="icon" href="/brand_assets/favicon.png" />
   <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&display=swap" rel="stylesheet" />
   <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/style.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Cloud Security Misconfigurations: Enterprise Cloud Security Guide","description":"Analyze the most common cloud security misconfigurations: from public S3 buckets and overprivileged IAM to secrets in repos — with a complete guide to CSPM tools and cloud security governance.","inLanguage":"en","datePublished":"2025-08-05","dateModified":"2025-08-05","url":"https://hexionnetworks.com/en/blog/cloud-security-misconfigurations/","mainEntityOfPage":{"@type":"WebPage","@id":"https://hexionnetworks.com/en/blog/cloud-security-misconfigurations/"},"image":"https://hexionnetworks.com/brand_assets/og/cloud-security-misconfigurations.png","author":{"@type":"Organization","name":"Hexion Networks"},"publisher":{"@type":"Organization","name":"Hexion Networks","url":"https://hexionnetworks.com","logo":{"@type":"ImageObject","url":"https://hexionnetworks.com/brand_assets/logo.png"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Cloud Security Governance: The Most Common Misconfigurations After Moving to the Cloud and How to Fix Them","description":"The six most common cloud misconfigurations, from public S3 buckets and over-privileged IAM to leaked secrets, with fixes and how CSPM monitors for them.","inLanguage":"en","datePublished":"2025-08-05","dateModified":"2026-12-25","url":"https://hexionnetworks.com/en/blog/cloud-security-misconfigurations/","mainEntityOfPage":{"@type":"WebPage","@id":"https://hexionnetworks.com/en/blog/cloud-security-misconfigurations/"},"image":"https://hexionnetworks.com/brand_assets/og/cloud-security-misconfigurations.png","author":{"@type":"Organization","name":"Hexion Networks"},"publisher":{"@type":"Organization","name":"Hexion Networks","url":"https://hexionnetworks.com","logo":{"@type":"ImageObject","url":"https://hexionnetworks.com/brand_assets/logo.png"}}}</script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-78TQ277930"></script>
 <script>
@@ -58,22 +60,42 @@
   ]
 }
 </script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the shared responsibility model?","acceptedAnswer":{"@type":"Answer","text":"The cloud provider secures the underlying infrastructure; the customer is responsible for its own data, account permissions and service settings. Most cloud incidents happen on the customer's side."}},{"@type":"Question","name":"What is CSPM?","acceptedAnswer":{"@type":"Answer","text":"Cloud security posture management continuously scans cloud settings, flags anything that breaks your security baseline and suggests fixes."}},{"@type":"Question","name":"What does a landing zone do?","acceptedAnswer":{"@type":"Answer","text":"A landing zone predefines baseline settings for accounts, networking, permissions and logging, so every new cloud environment starts compliant."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the shared responsibility model?","acceptedAnswer":{"@type":"Answer","text":"The cloud provider secures the underlying infrastructure; the customer is responsible for its own data, account permissions and service settings. Most cloud incidents happen on the customer's side."}},{"@type":"Question","name":"What is CSPM?","acceptedAnswer":{"@type":"Answer","text":"Cloud security posture management continuously scans cloud settings, flags anything that breaks your security baseline and suggests fixes."}},{"@type":"Question","name":"What does a landing zone do?","acceptedAnswer":{"@type":"Answer","text":"A landing zone predefines baseline settings for accounts, networking, permissions and logging, so every new cloud environment starts compliant."}},{"@type":"Question","name":"What causes cloud misconfigurations?","acceptedAnswer":{"@type":"Answer","text":"Usually not difficult technology. Settings are loosened for a test and never tightened, several people change things by hand without a standard template, or nobody is sure which settings are the customer's responsibility."}},{"@type":"Question","name":"How often should cloud settings be checked?","acceptedAnswer":{"@type":"Answer","text":"Use CSPM for continuous automated checks and add a manual review of permissions and exceptions every quarter. Check right away after adding an account or making a major change."}}]}</script>
 </head>
 <body>
 <div id="page-loader" aria-hidden="true"><div class="ld-core"><svg viewBox="0 0 140 140" aria-hidden="true"><path class="ld-corner" d="M1 15V1H15M125 1H139V15M139 125V139H125M15 139H1V125"/><circle class="ld-orbit" cx="70" cy="70" r="60"/><circle class="ld-arc" cx="70" cy="70" r="54"/><polygon class="ld-hex" points="70,24 109.8,47 109.8,93 70,116 30.2,93 30.2,47"/><polygon class="ld-hex-in" points="70,40 96,55 96,85 70,100 44,85 44,55"/><circle class="ld-node" cx="70" cy="24" r="3.5"/><circle class="ld-node" cx="109.8" cy="47" r="3.5"/><circle class="ld-node" cx="109.8" cy="93" r="3.5"/><circle class="ld-node" cx="70" cy="116" r="3.5"/><circle class="ld-node" cx="30.2" cy="93" r="3.5"/><circle class="ld-node" cx="30.2" cy="47" r="3.5"/><circle class="ld-dot" cx="70" cy="70" r="5"/></svg></div><img src="/brand_assets/logo.webp" alt="" class="loader-logo" width="270" height="112" /><div class="ld-meta"><span class="ld-state"><span>Handshake</span><span>Verified</span></span><span class="ld-pct"></span></div><div class="loader-ring-wrap"></div></div>
 <div class="topbar">
   <div class="topbar-social-group"><a href="https://www.facebook.com/profile.php?id=61576794144217" target="_blank" rel="noopener noreferrer" class="topbar-social" aria-label="Facebook"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a><a href="https://www.instagram.com/tdb_lab/" target="_blank" rel="noopener noreferrer" class="topbar-social" aria-label="Instagram"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a></div><a href="/en/contact/">Contact Us</a>
   <a href="/en/blog/" class="topbar-highlight">Latest Security Reports</a>
-  <a href="/blog/cloud-security-misconfigurations/" id="lang-toggle" class="lang-btn">中文</a>
-  <a href="#" id="ja-toggle" class="lang-btn">JA</a>
+  <a href="/blog/cloud-security-misconfigurations/" id="lang-toggle" class="lang-btn" hreflang="zh-TW" lang="zh-TW">中文</a>
+  <a href="/ja/blog/cloud-security-misconfigurations/" id="ja-toggle" class="lang-btn" hreflang="ja" lang="ja">JA</a>
 </div>
 <nav>
   <a href="/en/" class="nav-logo"><img src="/brand_assets/logo.webp" alt="Hexion Networks" width="270" height="112" /></a>
   <div class="nav-links">
-    <div class="nav-item"><a href="/en/services/">Services</a></div>
     <div class="nav-item">
-      <button>
+      <button type="button" aria-expanded="false">
+        Services
+        <svg aria-hidden="true" class="nav-chevron" viewBox="0 0 16 16" fill="currentColor"><path d="M8 11L3 6h10z"/></svg>
+      </button>
+      <div class="mega" style="width:480px;grid-template-columns:1fr 1fr">
+        <div class="mega-col" style="border-right:1px solid color-mix(in oklch, var(--color-ink) 10%, transparent)">
+          <a href="/en/services/" class="mega-label">All Consulting Services</a>
+          <a href="/en/services/strategy/" class="mega-link">Business Strategy</a>
+          <a href="/en/services/brand/" class="mega-link">Brand Consulting</a>
+          <a href="/en/services/seo/" class="mega-link">SEO &amp; GEO</a>
+          <a href="/en/services/digital/" class="mega-link">Digital Transformation</a>
+        </div>
+        <div class="mega-col">
+          <div class="mega-label mega-label-gap" aria-hidden="true">&nbsp;</div>
+          <a href="/en/services/cybersecurity/" class="mega-link">Cybersecurity Consulting</a>
+          <a href="/en/services/ai/" class="mega-link">AI &amp; Data Consulting</a>
+          <a href="/en/services/integrated/" class="mega-link">Integrated Consulting</a>
+        </div>
+      </div>
+    </div>
+    <div class="nav-item">
+      <button type="button" aria-expanded="false">
         Products
         <svg aria-hidden="true" class="nav-chevron" viewBox="0 0 16 16" fill="currentColor"><path d="M8 11L3 6h10z"/></svg>
       </button>
@@ -98,7 +120,7 @@
           </a>
         </div>
         <div class="mega-col" style="background:color-mix(in oklch, var(--c-green) 3%, transparent)">
-          <div class="mega-label" style="color:var(--c-green)">EDR Endpoint Detection & Response</div>
+          <a href="/en/products/edr/" class="mega-label" style="color:var(--c-green)">EDR Endpoint Detection &amp; Response</a>
           <a href="/en/products/endblock/" class="mega-link mega-link-product">
             <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--c-green) 15%, transparent);color:var(--c-green)">EDR</span>
             Endblock
@@ -130,6 +152,7 @@
             <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--c-red) 10%, transparent);color:var(--c-red)">SOC</span>
             FortiAnalyzer
           </a>
+          <a href="/en/products/" class="mega-link mega-all">View all products</a>
         </div>
       </div>
     </div>
@@ -137,7 +160,7 @@
     <div class="nav-item"><a href="/en/about/">About</a></div>
   </div>
   <div class="nav-cta">
-    <a href="https://line.me/R/ti/p/@278zhddk" target="_blank" class="nav-line-btn">LINE Chat</a>
+    <a href="https://line.me/R/ti/p/@278zhddk" target="_blank" rel="noopener" class="nav-line-btn">LINE Chat</a>
     <a href="/en/contact/" class="btn btn-orange btn-sm">Get a Quote</a>
   </div>
 </nav>
@@ -152,13 +175,13 @@
     <div class="reveal">
       <div style="display:inline-flex;align-items:center;gap:0.5rem;background:color-mix(in oklch, var(--color-ink) 6%, transparent);border:1px solid color-mix(in oklch, var(--color-ink) 30%, transparent);border-radius:4px;padding:0.25rem 0.75rem;font-family:var(--font-body);font-size:0.65rem;color:var(--color-ink-2);letter-spacing:0;margin-bottom:1.25rem">TECHNICAL GUIDE</div>
       <h1 style="font-family:var(--font-body);font-size:clamp(1.75rem,4vw,2.75rem);font-weight:600;letter-spacing:-0.025em;line-height:1.15;margin-bottom:1.25rem">Cloud Security Governance: The Most Common Misconfigurations After Moving to the Cloud and How to Fix Them</h1>
-      <p style="color:var(--silver);font-size:1.0625rem;line-height:1.7;margin-bottom:2rem">Over 80% of cloud data breaches stem from misconfigurations, not zero-day vulnerabilities. This guide analyzes the most common cloud misconfigurations, clears up misunderstandings of the shared responsibility model, and explains how to build continuous cloud security governance.</p>
+      <p style="color:var(--silver);font-size:1.0625rem;line-height:1.7;margin-bottom:2rem">Many cloud data breaches start with a misconfiguration, not a zero-day vulnerability. This guide analyzes the most common cloud misconfigurations, clears up misunderstandings of the shared responsibility model, and explains how to build continuous cloud security governance.</p>
       <div style="display:flex;align-items:center;gap:1.5rem;color:var(--silver);font-size:0.8125rem;border-top:1px solid var(--ink-4);padding-top:1.5rem;flex-wrap:wrap">
         <span>Hexion Networks Security Research Team</span>
         <span>·</span>
         <span>2025-08-05</span>
         <span>·</span>
-        <span>9 min read</span>
+        <span>9 min read</span><span>·</span><span>Updated December 25, 2026</span>
       </div>
     </div>
   </div>
@@ -173,7 +196,7 @@
 
   <div class="reveal" style="font-size:1.0625rem;line-height:1.8;color:var(--fog)">
     <p>Gartner predicts that through 2025, 99% of cloud security failures will be the customer's fault — not the cloud provider's. Behind this striking number lies a widespread misunderstanding: many enterprises believe "moving to AWS or Azure means we're secure," ignoring that cloud operates under a Shared Responsibility Model — cloud providers are responsible for securing the cloud infrastructure; customers are responsible for securing what they run in the cloud.</p>
-    <p style="margin-top:1rem">Several high-profile Taiwanese enterprise data breaches in 2024 ultimately traced back to the same root cause: S3 buckets configured for public access, API keys leaked to GitHub, or overly permissive IAM policies. None of these were zero-day vulnerabilities — they were all preventable misconfigurations.</p>
+    <p style="margin-top:1rem">When cloud data leaks are traced back, the cause is often simple: an S3 bucket set to public, an API key leaked to GitHub, or an IAM policy that is far too broad. None of these are zero-day vulnerabilities. They are preventable misconfigurations.</p>
   </div>
 
   <div class="reveal" style="margin-top:2.5rem">
@@ -224,6 +247,17 @@
     </div>
   </div>
 
+  <div class="reveal legacy-sec">
+    <h2>Misconfiguration, Fix and Monitoring at a Glance</h2>
+    <div class="article-table"><table><thead><tr><th scope="col">Misconfiguration</th><th scope="col">What can happen</th><th scope="col">First fix</th><th scope="col">How to monitor</th></tr></thead><tbody><tr><th scope="row">Public storage</th><td>Anyone can download the data</td><td>Turn on account-level public access blocking; serve public files through a CDN or signed URLs</td><td>Alert whenever public status changes</td></tr><tr><th scope="row">Over-privileged IAM</th><td>One leaked key takes over the whole account</td><td>Remove wildcard permissions, use roles and short-lived credentials, require MFA for admins</td><td>Review unused permissions and keys every quarter</td></tr><tr><th scope="row">Secrets in code</th><td>Databases or APIs are logged into directly</td><td>Revoke and rotate the key at once, then move it to a secrets manager</td><td>Scan for secrets on commit and in CI</td></tr><tr><th scope="row">Open security groups</th><td>Databases, SSH and RDP are exposed to the internet</td><td>Allow only the sources you need; put admin access behind a VPN or bastion host</td><td>Detect high-risk ports open to 0.0.0.0/0</td></tr><tr><th scope="row">No logging</th><td>You cannot reconstruct what happened</td><td>Enable audit logs, send them to a separate account and set retention</td><td>Alert when logs stop arriving</td></tr><tr><th scope="row">Unencrypted data at rest</th><td>A leaked disk or backup can be read as is</td><td>Make encryption the default and control who can use the keys</td><td>Check for unencrypted disks, databases and backups</td></tr></tbody></table></div>
+  </div>
+
+  <div class="reveal legacy-sec">
+    <h2>What to Do When You Find a Misconfiguration</h2>
+    <ol class="article-steps"><li><strong>Stop the exposure</strong><span>Close public access, disable leaked keys, and keep screenshots of the settings and the logs.</span></li><li><strong>Establish the impact</strong><span>Use access logs to see whether data was read, from where and for how long.</span></li><li><strong>Check notification duties</strong><span>If personal data is involved, have legal counsel confirm what the applicable law requires, such as Taiwan's Personal Data Protection Act.</span></li><li><strong>Find the root cause</strong><span>Was it a manual change, a faulty template, or permissions so broad that the wrong person could change it?</span></li><li><strong>Fix the template and the rules</strong><span>Write the correct setting into your IaC templates and organization policies so the next environment does not repeat it.</span></li></ol>
+    <p>For the full sequence, see <a href="/en/blog/incident-response-first-24-hours/">the first 24 hours after a security incident</a>.</p>
+  </div>
+
   <div class="reveal" style="margin-top:2.5rem">
     <h2 style="font-family:var(--font-body);font-size:1.5rem;font-weight:600;letter-spacing:-0.02em;margin-bottom:1rem;padding-bottom:0.75rem;border-bottom:1px solid var(--ink-4)"><span style="color:var(--c-green)">CSPM</span>: Automating Cloud Configuration Compliance</h2>
     <div style="font-size:1.0625rem;line-height:1.8;color:var(--fog)">
@@ -239,7 +273,7 @@
       </div>
       <div style="background:color-mix(in oklch, var(--c-green) 6%, transparent);border-left:3px solid var(--c-green);border-radius:0 8px 8px 0;padding:1rem 1.25rem;margin-top:1.25rem">
         <div style="font-family:var(--font-body);font-size:0.875rem;font-weight:600;color:var(--c-green);margin-bottom:0.5rem">Where to Start</div>
-        <p style="font-size:0.9375rem;color:var(--fog)">Many cloud providers offer native free CSPM capabilities — AWS Security Hub (with GuardDuty integration), Azure Security Center, and GCP Security Command Center — these are the minimum baseline for cloud security governance and should be enabled from day one, not after an incident occurs.</p>
+        <p style="font-size:0.9375rem;color:var(--fog)">The major cloud providers have native CSPM features, such as AWS Security Hub (which can integrate GuardDuty), Microsoft Defender for Cloud (formerly Azure Security Center) and Google Security Command Center, some with a free tier or trial. Treat them as the minimum baseline for cloud security governance and enable them from day one, not after an incident.</p>
       </div>
     </div>
   </div>
@@ -252,7 +286,7 @@
         <li><strong style="color:var(--white)">Account Isolation Strategy:</strong> Use separate cloud accounts for production, staging, and development. Restrict cross-account access to prevent development issues from affecting production.</li>
         <li><strong style="color:var(--white)">Service Control Policies (SCPs):</strong> Enforce security policies at the organization level — such as prohibiting CloudTrail from being disabled or public S3 buckets from being created — even account administrators cannot bypass these.</li>
         <li><strong style="color:var(--white)">Centralized Log Account:</strong> Create a dedicated logging account where all accounts' CloudTrail logs are centrally stored with immutable protection enabled.</li>
-        <li><strong style="color:var(--white)">IAM Identity Center (SSO):</strong> Use AWS IAM Identity Center or Azure AD to centrally manage human access — avoid long-lived IAM keys scattered across accounts.</li>
+        <li><strong style="color:var(--white)">IAM Identity Center (SSO):</strong> Use AWS IAM Identity Center or Microsoft Entra ID (formerly Azure AD) to centrally manage human access — avoid long-lived IAM keys scattered across accounts.</li>
         <li><strong style="color:var(--white)">Infrastructure as Code (IaC):</strong> Manage all resources with Terraform or CloudFormation, version-controlled in git, with security scanning steps integrated into the CI/CD pipeline.</li>
       </ol>
     </div>
@@ -263,6 +297,17 @@
     <div class="article-qa"><h3>What is the shared responsibility model?</h3><p>The cloud provider secures the underlying infrastructure; the customer is responsible for its own data, account permissions and service settings. Most cloud incidents happen on the customer's side.</p></div>
     <div class="article-qa"><h3>What is CSPM?</h3><p>Cloud security posture management continuously scans cloud settings, flags anything that breaks your security baseline and suggests fixes.</p></div>
     <div class="article-qa"><h3>What does a landing zone do?</h3><p>A landing zone predefines baseline settings for accounts, networking, permissions and logging, so every new cloud environment starts compliant.</p></div>
+    <div class="article-qa"><h3>What causes cloud misconfigurations?</h3><p>Usually not difficult technology. Settings are loosened for a test and never tightened, several people change things by hand without a standard template, or nobody is sure which settings are the customer's responsibility.</p></div>
+    <div class="article-qa"><h3>How often should cloud settings be checked?</h3><p>Use CSPM for continuous automated checks and add a manual review of permissions and exceptions every quarter. Check right away after adding an account or making a major change.</p></div>
+  </section>
+  <section class="article-next" aria-labelledby="next">
+    <h2 id="next">Related products and services</h2>
+    <ul class="link-list">
+    <li><a href="/en/products/cycraft/">CyCraft</a><span>XCockpit for endpoint, identity and external attack surface</span></li>
+    <li><a href="/en/products/defender-xdr/">Microsoft Defender XDR</a><span>Features, licensing and rollout steps</span></li>
+    <li><a href="/en/services/cybersecurity/">Cybersecurity consulting</a><span>Assessments, zero trust and SEMI E187</span></li>
+    <li><a href="/en/services/digital/">Digital transformation consulting</a><span>IT architecture, cloud migration and process digitization</span></li>
+    </ul>
   </section>
 
   <div class="reveal" style="margin-top:3rem;padding-top:2rem;border-top:1px solid var(--ink-4);display:flex;gap:0.5rem;flex-wrap:wrap">
@@ -285,19 +330,20 @@
 <aside class="article-related" aria-labelledby="related">
   <div class="article-related-head"><h2 id="related">Related articles</h2><a href="/en/blog/">View all</a></div>
   <div class="article-related-grid">
-    <a href="/en/blog/ransomware-defense/" class="article-related-card"><span class="article-related-art"><svg class="cv" aria-hidden="true" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet"><rect class="cv-bg" width="400" height="200"/><g transform="translate(20.0 10.0) scale(0.9000)"><rect class="cv-card" x="58" y="64" width="44" height="60" rx="3"/><path class="cv-mu" d="M67 80h26M67 90h26M67 100h18"/><rect class="cv-card" x="118" y="64" width="44" height="60" rx="3"/><path class="cv-mu" d="M127 80h26M127 90h26M127 100h18"/><rect class="cv-card" x="178" y="64" width="44" height="60" rx="3"/><path class="cv-mu" d="M187 80h26M187 90h26M187 100h18"/><rect class="cv-acc" x="238" y="54" width="44" height="60" rx="3"/><path class="cv-wh" d="M253 90v-7a7 7 0 0 1 14 0v7M249 90h22v18h-22z"/><rect class="cv-card" x="298" y="64" width="44" height="60" rx="3"/><path class="cv-mu" d="M307 80h26M307 90h26M307 100h18"/><path class="cv-mu" d="M30 150H370"/></g></svg></span><span class="article-related-title">2026 Ransomware Defense Complete Strategy: Layered Protection &amp; Response Plan</span></a>
-    <a href="/en/blog/semi-e187-compliance/" class="article-related-card"><span class="article-related-art"><svg class="cv" aria-hidden="true" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet"><rect class="cv-bg" width="400" height="200"/><g transform="translate(20.0 10.0) scale(0.9000)"><path class="cv-ln" d="M152 28v18M152 154v18M118 62h-18M282 62h18"/><path class="cv-ln" d="M168 28v18M168 154v18M118 75h-18M282 75h18"/><path class="cv-ln" d="M184 28v18M184 154v18M118 88h-18M282 88h18"/><path class="cv-ln" d="M200 28v18M200 154v18M118 101h-18M282 101h18"/><path class="cv-ln" d="M216 28v18M216 154v18M118 114h-18M282 114h18"/><path class="cv-ln" d="M232 28v18M232 154v18M118 127h-18M282 127h18"/><path class="cv-ln" d="M248 28v18M248 154v18M118 140h-18M282 140h18"/><rect class="cv-card" x="136" y="46" width="128" height="108" rx="6"/><rect class="cv-soft" x="160" y="68" width="80" height="64" rx="3"/><rect class="cv-acc" x="184" y="86" width="32" height="28" rx="2"/></g></svg></span><span class="article-related-title">SEMI E187 Semiconductor Security Standard: Complete Implementation Process</span></a>
-    <a href="/en/blog/social-engineering-attacks/" class="article-related-card"><span class="article-related-art"><svg class="cv" aria-hidden="true" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet"><rect class="cv-bg" width="400" height="200"/><g transform="translate(20.0 10.0) scale(0.9000)"><rect class="cv-card" x="80" y="76" width="160" height="100" rx="4"/><path class="cv-ln" d="M80 82l80 54l80-54"/><path class="cv-accl" d="M300 22V112a30 30 0 1 1 -60 0V100"/><path class="cv-accl" d="M240 100l-10 10"/></g></svg></span><span class="article-related-title">Social Engineering Attacks: From Phishing Emails to AI Deepfakes</span></a>
-    <a href="/en/blog/ot-ics-security-guide/" class="article-related-card"><span class="article-related-art"><svg class="cv" aria-hidden="true" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet"><rect class="cv-bg" width="400" height="200"/><g transform="translate(20.0 10.0) scale(0.9000)"><rect class="cv-card" x="40" y="26" width="320" height="18" rx="2"/><rect class="cv-soft" x="54" y="52" width="292" height="18" rx="2"/><rect class="cv-card" x="68" y="78" width="264" height="18" rx="2"/><rect class="cv-acc" x="82" y="104" width="236" height="18" rx="2"/><rect class="cv-card" x="96" y="130" width="208" height="18" rx="2"/><rect class="cv-soft" x="110" y="156" width="180" height="18" rx="2"/></g></svg></span><span class="article-related-title">OT/ICS Industrial Security Guide: From the Purdue Model to Zero Trust OT</span></a>
+    <a href="/en/blog/zero-trust-implementation/" class="article-related-card"><span class="article-related-art"><svg class="cv" aria-hidden="true" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet"><rect class="cv-bg" width="400" height="200"/><g transform="translate(20.0 10.0) scale(0.9000)"><path class="cv-card" d="M200 22L268 44V100C268 140 238 166 200 180C162 166 132 140 132 100V44Z"/><path class="cv-ln" d="M200 44L248 60V100C248 130 228 150 200 160C172 150 152 130 152 100V60Z"/><circle class="cv-acc" cx="200" cy="96" r="12"/><path class="cv-accf" d="M194 104h12l-3 22h-6z"/></g></svg></span><span class="article-related-title">Zero Trust Architecture Implementation Roadmap: From Planning to Deployment</span></a>
+    <a href="/en/blog/mfa-identity-security/" class="article-related-card"><span class="article-related-art"><svg class="cv" aria-hidden="true" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet"><rect class="cv-bg" width="400" height="200"/><g transform="translate(20.0 10.0) scale(0.9000)"><circle class="cv-ln" cx="166" cy="84" r="58"/><circle class="cv-ln" cx="234" cy="84" r="58"/><circle class="cv-ln" cx="200" cy="140" r="58"/><circle class="cv-acc" cx="200" cy="104" r="12"/></g></svg></span><span class="article-related-title">MFA &amp; Identity Security: From OTP to Passwordless Authentication</span></a>
+    <a href="/en/blog/incident-response-first-24-hours/" class="article-related-card"><span class="article-related-art"><svg class="cv" aria-hidden="true" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet"><rect class="cv-bg" width="400" height="200"/><g transform="translate(20.0 10.0) scale(0.9000)"><circle class="cv-card" cx="200" cy="100" r="72"/><path class="cv-accs" d="M200 100V28A72 72 0 0 1 272 100Z"/><path class="cv-ln" d="M200 36v10M264 100h-10M200 164v-10M136 100h10"/><path class="cv-accl" d="M200 100V54"/><path class="cv-ln" d="M200 100L230 118"/><circle class="cv-ink" cx="200" cy="100" r="5"/></g></svg></span><span class="article-related-title">First 24 Hours After a Security Incident: Checklist</span></a>
+    <a href="/en/blog/generative-ai-usage-policy/" class="article-related-card"><span class="article-related-art"><svg class="cv" aria-hidden="true" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet"><rect class="cv-bg" width="400" height="200"/><g transform="translate(20.0 10.0) scale(0.9000)"><rect class="cv-card" x="70" y="40" width="150" height="120" rx="8"/><path class="cv-mu" d="M90 66H200M90 88H200M90 110H160"/><path class="cv-ln cv-dash" d="M236 30V170"/><circle class="cv-card" cx="300" cy="100" r="44"/><path class="cv-ln" d="M284 96V84A16 16 0 0 1 316 84V96"/><rect class="cv-acc" x="278" y="96" width="44" height="32" rx="4"/></g></svg></span><span class="article-related-title">Generative AI Policy: Stop Staff Data Leaks</span></a>
   </div>
 </aside>
 
 <footer>
   <div class="footer-top">
     <div><a href="/en/"><img src="/brand_assets/logo.webp" alt="Hexion Networks" style="height:36px;width:auto;filter:brightness(0) invert(1);opacity:0.85" width="270" height="112" loading="lazy" decoding="async" /></a><p class="footer-brand-desc">An integrated services company combining business strategy, brand consulting, IT, and cybersecurity.</p></div>
-    <div><div class="f-col-title">Products</div><a href="/en/products/lionic/" class="f-link">LIONIC Reseller</a><a href="/en/products/pico-utm-100/" class="f-link">Pico-UTM 100</a><a href="/en/products/dual-ark-utm-16/" class="f-link">Ark-UTM 16</a><a href="/en/products/tera-utm-12/" class="f-link">Tera-UTM 12</a><a href="/en/products/lionfilter-200/" class="f-link">Lionfilter 200</a><a href="/en/products/endblock/" class="f-link">Endblock</a><a href="/en/products/teamt5/" class="f-link">TeamT5</a><a href="/en/products/cycraft/" class="f-link">CyCraft AI</a><a href="/en/products/defender-xdr/" class="f-link">Defender XDR</a></div>
-    <div><div class="f-col-title">Services</div><a href="/en/services/" class="f-link">Business Strategy</a><a href="/en/services/" class="f-link">Brand Consulting</a><a href="/en/services/" class="f-link">Security Assessment</a></div>
-    <div><div class="f-col-title">Company</div><a href="/en/about/" class="f-link">About Us</a><a href="/en/blog/" class="f-link">Blog</a><a href="/en/contact/" class="f-link">Contact</a></div>
+    <div><div class="f-col-title">Products</div><a href="/en/products/lionic/" class="f-link">LIONIC Reseller</a><a href="/en/products/pico-utm-100/" class="f-link">Pico-UTM 100</a><a href="/en/products/dual-ark-utm-16/" class="f-link">Ark-UTM 16</a><a href="/en/products/tera-utm-12/" class="f-link">Tera-UTM 12</a><a href="/en/products/lionfilter-200/" class="f-link">Lionfilter 200</a><a href="/en/products/edr/" class="f-link">Compare EDR Options</a><a href="/en/products/endblock/" class="f-link">Endblock</a><a href="/en/products/teamt5/" class="f-link">TeamT5</a><a href="/en/products/cycraft/" class="f-link">CyCraft AI</a><a href="/en/products/defender-xdr/" class="f-link">Defender XDR</a><a href="/en/products/" class="f-link">View all products</a></div>
+    <div><div class="f-col-title">Services</div><a href="/en/services/strategy/" class="f-link">Business Strategy</a><a href="/en/services/brand/" class="f-link">Brand Consulting</a><a href="/en/services/seo/" class="f-link">SEO &amp; GEO</a><a href="/en/services/digital/" class="f-link">Digital Transformation</a><a href="/en/services/cybersecurity/" class="f-link">Cybersecurity Consulting</a><a href="/en/services/ai/" class="f-link">AI &amp; Data Consulting</a><a href="/en/services/integrated/" class="f-link">Integrated Consulting</a></div>
+    <div><div class="f-col-title">Company</div><a href="/en/about/" class="f-link">About Us</a><a href="/en/blog/" class="f-link">Blog</a><a href="/en/contact/" class="f-link">Contact Us</a></div>
+    <div><div class="f-col-title">Contact</div><address class="f-nap">7F, No. 89, Fuxing 1st Rd., Xinxing Dist., Kaohsiung City, Taiwan<br>Every day 09:00–18:00 (GMT+8)<br><a href="mailto:support@hexionnetworks.com" class="f-link">support<wbr>@hexionnetworks.com</a></address></div>
   </div>
   <div class="footer-bottom">
     <span class="footer-copy">© 2026 Hexion Networks.</span>

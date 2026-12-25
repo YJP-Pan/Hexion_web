@@ -1,6 +1,6 @@
 # Hexion Networks（合續科技）
 
-> Hexion Networks is an authorized LIONIC reseller in Taiwan, based in Kaohsiung, offering LIONIC next-generation firewalls (Pico-UTM 100, Ark-UTM 16, Tera-UTM 12, Lionfilter 200), EDR solutions (TeamT5, CyCraft, Endblock, Microsoft Defender XDR, Fortinet), and consulting in business strategy, branding, digital transformation and cybersecurity. The site is published in Traditional Chinese (/), English (/en/) and Japanese (/ja/).
+> Hexion Networks is an authorized LIONIC reseller in Taiwan, based in Kaohsiung, offering LIONIC next-generation firewalls (Pico-UTM 100, Ark-UTM 16, Tera-UTM 12, Lionfilter 200), EDR solutions (TeamT5, CyCraft, Endblock, Microsoft Defender XDR, Fortinet), and consulting in business strategy, branding, SEO/GEO, digital transformation and cybersecurity. The site is published in Traditional Chinese (/), English (/en/) and Japanese (/ja/).
 
 Contact: support@hexionnetworks.com · Address: 7F, No. 89, Fuxing 1st Rd., Xinxing Dist., Kaohsiung, Taiwan（高雄市新興區復興一路89號7樓） · Hours: every day 09:00–18:00 (GMT+8); security emergencies via LINE 24/7 · LINE: @278zhddk
 
@@ -14,13 +14,19 @@ Contact: support@hexionnetworks.com · Address: 7F, No. 89, Fuxing 1st Rd., Xinx
 
 ## Other products
 
-- [EDR overview](https://hexionnetworks.com/products/edr/): TeamT5 ThreatVision, CyCraft AIR, Endblock EDR
-- [Microsoft Defender XDR](https://hexionnetworks.com/products/defender-xdr/)
+- [EDR overview](https://hexionnetworks.com/products/edr/): antivirus vs EDR vs MDR vs XDR, and a comparison of TeamT5 ThreatSonar, CyCraft XCockpit Endpoint and Endblock
+- [CyCraft](https://hexionnetworks.com/products/cycraft/): XCockpit platform (Endpoint, IASM, EASM), CyberTotal and ThreatWall explained
+- [TeamT5](https://hexionnetworks.com/products/teamt5/): ThreatVision threat intelligence and ThreatSonar Anti-Ransomware (EDR) compared
+- [Endblock](https://hexionnetworks.com/products/endblock/): lightweight endpoint protection for companies with limited IT staff
+- [Microsoft Defender XDR](https://hexionnetworks.com/products/defender-xdr/): what it includes, which Microsoft licenses cover it, rollout steps
 - [FortiGate](https://hexionnetworks.com/products/fortigate/), [FortiEDR](https://hexionnetworks.com/products/fortiedr/), [FortiAnalyzer](https://hexionnetworks.com/products/fortianalyzer/)
 
 ## Services
 
-- [Consulting services overview](https://hexionnetworks.com/services/): business strategy, brand consulting, digital transformation and IT architecture, cybersecurity strategy, AI and data, integrated delivery
+- [Consulting services overview](https://hexionnetworks.com/services/)
+- [SEO and GEO](https://hexionnetworks.com/services/seo/): site audits, keyword and content planning, structured data, multilingual set-up, AI visibility checks
+- [Brand consulting](https://hexionnetworks.com/services/brand/): positioning, messaging, visual identity, rebranding
+- [Business strategy](https://hexionnetworks.com/services/strategy/) · [Digital transformation and IT architecture](https://hexionnetworks.com/services/digital/) · [Cybersecurity](https://hexionnetworks.com/services/cybersecurity/) · [AI and data](https://hexionnetworks.com/services/ai/) · [Integrated delivery](https://hexionnetworks.com/services/integrated/)
 
 ## Knowledge base
 

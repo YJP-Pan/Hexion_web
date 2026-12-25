@@ -3,21 +3,23 @@
 <head>
 <meta charset="UTF-8" />
   <script>try{if(sessionStorage.getItem("hxl"))document.documentElement.classList.add("ld-quick")}catch(e){}</script><meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OT/ICS 資安完整指南 | 工業控制系統防護｜Hexion</title>
-  <meta name="description" content="隨著工廠 IT/OT 融合加速，工業控制系統面臨前所未有的資安威脅。本指南從 Purdue 模型到 IEC 62443，提供台灣製造業完整 OT 資安路線圖。" />
+  <title>工控資安（OT/ICS）防護指南：安全控制、分層與標準｜Hexion</title>
+  <meta name="description" content="工控資安怎麼做？本文說明工業控制系統與 IT 資安的差別、常用安全控制措施、Purdue 模型分層、Modbus 等協議風險、IEC 62443 與 SEMI E187，以及三階段導入步驟。" />
   <meta name="keywords" content="OT安全,ICS資安,工業控制系統,Purdue模型,IEC 62443,SEMI E187,IT/OT融合,製造業資安, Hexion Networks, 合續科技" />  <meta name="language" content="zh-TW" />
   <meta name="geo.region" content="TW-KHH" />
   <meta name="geo.placename" content="高雄市, 台灣" />
   <meta name="geo.position" content="22.627;120.302" />
   <meta name="ICBM" content="22.627, 120.302" />
-  <meta name="robots" content="index, follow" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="https://hexionnetworks.com/blog/ot-ics-security-guide/" />
   <link rel="alternate" hreflang="zh-TW" href="https://hexionnetworks.com/blog/ot-ics-security-guide/" />
   <link rel="alternate" hreflang="en" href="https://hexionnetworks.com/en/blog/ot-ics-security-guide/" />
   <link rel="alternate" hreflang="ja" href="https://hexionnetworks.com/ja/blog/ot-ics-security-guide/" />
   <link rel="alternate" hreflang="x-default" href="https://hexionnetworks.com/blog/ot-ics-security-guide/" />
-  <meta property="og:title" content="OT/ICS 資安完整指南 | 工業控制系統防護 — Hexion Networks" />
-  <meta property="og:description" content="隨著工廠 IT/OT 融合加速，工業控制系統面臨前所未有的資安威脅。本指南提供台灣製造業完整 OT 資安路線圖。" />
+  <link rel="alternate" type="application/rss+xml" title="Hexion 合續科技部落格" href="/feed.xml" />
+  <meta property="og:site_name" content="Hexion Networks 合續科技" />
+  <meta property="og:title" content="工控資安（OT/ICS）防護指南：安全控制、分層與標準｜Hexion" />
+  <meta property="og:description" content="工控資安怎麼做？本文說明工業控制系統與 IT 資安的差別、常用安全控制措施、Purdue 模型分層、Modbus 等協議風險、IEC 62443 與 SEMI E187，以及三階段導入步驟。" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="zh_TW" />
   <meta property="og:locale:alternate" content="en_US" />
@@ -27,14 +29,14 @@
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="OT/ICS 資安完整指南 | 工業控制系統防護 — Hexion Networks" />
-  <meta name="twitter:description" content="隨著工廠 IT/OT 融合加速，工業控制系統面臨前所未有的資安威脅。本指南從 Purdue 模型到 IEC 62443，提供台灣製造業完整 OT 資安路線圖。" />
+  <meta name="twitter:title" content="工控資安（OT/ICS）防護指南：安全控制、分層與標準｜Hexion" />
+  <meta name="twitter:description" content="工控資安怎麼做？本文說明工業控制系統與 IT 資安的差別、常用安全控制措施、Purdue 模型分層、Modbus 等協議風險、IEC 62443 與 SEMI E187，以及三階段導入步驟。" />
   <meta name="twitter:image" content="https://hexionnetworks.com/brand_assets/og/ot-ics-security-guide.png" />
   <link rel="icon" href="/brand_assets/favicon.png" />
   <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&display=swap" rel="stylesheet" />
   <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/style.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"OT/ICS 資安完整指南 | 工業控制系統防護","description":"隨著工廠 IT/OT 融合加速，工業控制系統面臨前所未有的資安威脅。本指南從 Purdue 模型到 IEC 62443，提供台灣製造業完整 OT 資安路線圖。","inLanguage":"zh-TW","datePublished":"2025-10-08","dateModified":"2025-10-08","url":"https://hexionnetworks.com/blog/ot-ics-security-guide/","mainEntityOfPage":{"@type":"WebPage","@id":"https://hexionnetworks.com/blog/ot-ics-security-guide/"},"image":"https://hexionnetworks.com/brand_assets/og/ot-ics-security-guide.png","author":{"@type":"Organization","name":"Hexion Networks"},"publisher":{"@type":"Organization","name":"Hexion Networks","url":"https://hexionnetworks.com","logo":{"@type":"ImageObject","url":"https://hexionnetworks.com/brand_assets/logo.png"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"工控資安（OT/ICS）防護指南：工業控制系統的風險、安全控制與導入步驟","description":"工控資安怎麼做？本文說明工業控制系統與 IT 資安的差別、常用安全控制措施、Purdue 模型分層、Modbus 等協議風險、IEC 62443 與 SEMI E187，以及三階段導入步驟。","inLanguage":"zh-TW","datePublished":"2025-10-08","dateModified":"2026-12-25","url":"https://hexionnetworks.com/blog/ot-ics-security-guide/","mainEntityOfPage":{"@type":"WebPage","@id":"https://hexionnetworks.com/blog/ot-ics-security-guide/"},"image":"https://hexionnetworks.com/brand_assets/og/ot-ics-security-guide.png","author":{"@type":"Organization","name":"Hexion Networks"},"publisher":{"@type":"Organization","name":"Hexion Networks","url":"https://hexionnetworks.com","logo":{"@type":"ImageObject","url":"https://hexionnetworks.com/brand_assets/logo.png"}}}</script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-78TQ277930"></script>
 <script>
@@ -57,22 +59,42 @@
   ]
 }
 </script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"OT 資安和 IT 資安有什麼不同？","acceptedAnswer":{"@type":"Answer","text":"OT 以可用性與安全運轉為最優先，設備生命週期長、難以停機更新；IT 則較重視資料機密性，更新頻率也較高。"}},{"@type":"Question","name":"Purdue 模型是什麼？","acceptedAnswer":{"@type":"Answer","text":"Purdue 模型把工控環境分成從現場設備到企業網路的多個層級，用來規劃各層之間的隔離與存取控制。"}},{"@type":"Question","name":"IEC 62443 和 SEMI E187 有什麼關係？","acceptedAnswer":{"@type":"Answer","text":"IEC 62443 是工業自動化與控制系統的通用資安標準；SEMI E187 則是半導體產業針對晶圓廠設備的資安規範。"}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"OT 資安和 IT 資安有什麼不同？","acceptedAnswer":{"@type":"Answer","text":"OT 以可用性與安全運轉為最優先，設備生命週期長、難以停機更新；IT 則較重視資料機密性，更新頻率也較高。"}},{"@type":"Question","name":"Purdue 模型是什麼？","acceptedAnswer":{"@type":"Answer","text":"Purdue 模型把工控環境分成從現場設備到企業網路的多個層級，用來規劃各層之間的隔離與存取控制。"}},{"@type":"Question","name":"IEC 62443 和 SEMI E187 有什麼關係？","acceptedAnswer":{"@type":"Answer","text":"IEC 62443 是工業自動化與控制系統的通用資安標準；SEMI E187 則是半導體產業針對晶圓廠設備的資安規範。"}},{"@type":"Question","name":"工控資安要從哪裡開始？","acceptedAnswer":{"@type":"Answer","text":"從資產盤點開始。先用被動方式列出設備與連線，再依風險做網路分段與遠端存取控管。不知道有哪些設備，就無法決定要保護什麼。"}},{"@type":"Question","name":"PLC 不能安裝防毒軟體怎麼辦？","acceptedAnswer":{"@type":"Answer","text":"改在網路上保護它：把 PLC 放進獨立區段，用工業防火牆限制誰可以連線、可以下哪些指令，並監控異常流量。"}}]}</script>
 </head>
 <body>
 <div id="page-loader" aria-hidden="true"><div class="ld-core"><svg viewBox="0 0 140 140" aria-hidden="true"><path class="ld-corner" d="M1 15V1H15M125 1H139V15M139 125V139H125M15 139H1V125"/><circle class="ld-orbit" cx="70" cy="70" r="60"/><circle class="ld-arc" cx="70" cy="70" r="54"/><polygon class="ld-hex" points="70,24 109.8,47 109.8,93 70,116 30.2,93 30.2,47"/><polygon class="ld-hex-in" points="70,40 96,55 96,85 70,100 44,85 44,55"/><circle class="ld-node" cx="70" cy="24" r="3.5"/><circle class="ld-node" cx="109.8" cy="47" r="3.5"/><circle class="ld-node" cx="109.8" cy="93" r="3.5"/><circle class="ld-node" cx="70" cy="116" r="3.5"/><circle class="ld-node" cx="30.2" cy="93" r="3.5"/><circle class="ld-node" cx="30.2" cy="47" r="3.5"/><circle class="ld-dot" cx="70" cy="70" r="5"/></svg></div><img src="/brand_assets/logo.webp" alt="" class="loader-logo" width="270" height="112" /><div class="ld-meta"><span class="ld-state"><span>Handshake</span><span>Verified</span></span><span class="ld-pct"></span></div><div class="loader-ring-wrap"></div></div>
 <div class="topbar">
   <div class="topbar-social-group"><a href="https://www.facebook.com/profile.php?id=61576794144217" target="_blank" rel="noopener noreferrer" class="topbar-social" aria-label="Facebook"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a><a href="https://www.instagram.com/tdb_lab/" target="_blank" rel="noopener noreferrer" class="topbar-social" aria-label="Instagram"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a></div><a href="/contact/">聯絡我們</a>
   <a href="/blog/" class="topbar-highlight">最新資安報告</a>
-  <a href="#" id="lang-toggle" class="lang-btn">EN</a>
-  <a href="#" id="ja-toggle" class="lang-btn">JA</a>
+  <a href="/en/blog/ot-ics-security-guide/" id="lang-toggle" class="lang-btn" hreflang="en" lang="en">EN</a>
+  <a href="/ja/blog/ot-ics-security-guide/" id="ja-toggle" class="lang-btn" hreflang="ja" lang="ja">JA</a>
 </div>
 <nav>
   <a href="/" class="nav-logo"><img src="/brand_assets/logo.webp" alt="Hexion Networks" width="270" height="112" /></a>
   <div class="nav-links">
-    <div class="nav-item"><a href="/services/">服務</a></div>
     <div class="nav-item">
-      <button>
+      <button type="button" aria-expanded="false">
+        服務
+        <svg aria-hidden="true" class="nav-chevron" viewBox="0 0 16 16" fill="currentColor"><path d="M8 11L3 6h10z"/></svg>
+      </button>
+      <div class="mega" style="width:480px;grid-template-columns:1fr 1fr">
+        <div class="mega-col" style="border-right:1px solid color-mix(in oklch, var(--color-ink) 10%, transparent)">
+          <a href="/services/" class="mega-label">所有顧問服務</a>
+          <a href="/services/strategy/" class="mega-link">商業策略顧問</a>
+          <a href="/services/brand/" class="mega-link">品牌顧問</a>
+          <a href="/services/seo/" class="mega-link">SEO／GEO 搜尋優化</a>
+          <a href="/services/digital/" class="mega-link">數位轉型顧問</a>
+        </div>
+        <div class="mega-col">
+          <div class="mega-label mega-label-gap" aria-hidden="true">&nbsp;</div>
+          <a href="/services/cybersecurity/" class="mega-link">企業資安顧問</a>
+          <a href="/services/ai/" class="mega-link">AI 與數據顧問</a>
+          <a href="/services/integrated/" class="mega-link">整合顧問與落地</a>
+        </div>
+      </div>
+    </div>
+    <div class="nav-item">
+      <button type="button" aria-expanded="false">
         產品
         <svg aria-hidden="true" class="nav-chevron" viewBox="0 0 16 16" fill="currentColor"><path d="M8 11L3 6h10z"/></svg>
       </button>
@@ -97,7 +119,7 @@
           </a>
         </div>
         <div class="mega-col" style="background:color-mix(in oklch, var(--c-green) 3%, transparent)">
-          <div class="mega-label" style="color:var(--c-green)">端點偵測回應</div>
+          <a href="/products/edr/" class="mega-label" style="color:var(--c-green)">EDR 端點偵測回應</a>
           <a href="/products/endblock/" class="mega-link mega-link-product">
             <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--c-green) 15%, transparent);color:var(--c-green)">EDR</span>
             Endblock
@@ -129,6 +151,7 @@
             <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--c-red) 10%, transparent);color:var(--c-red)">SOC</span>
             FortiAnalyzer
           </a>
+          <a href="/products/" class="mega-link mega-all">查看所有產品</a>
         </div>
       </div>
     </div>
@@ -137,7 +160,7 @@
     <div class="nav-item"><a href="/about/">關於</a></div>
   </div>
   <div class="nav-cta">
-    <a href="https://line.me/R/ti/p/@278zhddk" target="_blank" class="nav-line-btn">LINE 諮詢</a>
+    <a href="https://line.me/R/ti/p/@278zhddk" target="_blank" rel="noopener" class="nav-line-btn">LINE 諮詢</a>
     <a href="/contact/" class="btn btn-orange btn-sm">取得報價</a>
   </div>
 </nav>
@@ -151,10 +174,10 @@
     </div>
     <div class="reveal">
       <div style="display:inline-flex;align-items:center;gap:0.5rem;background:color-mix(in oklch, var(--color-accent) 10%, transparent);border:1px solid color-mix(in oklch, var(--color-accent) 30%, transparent);border-radius:4px;padding:0.25rem 0.75rem;font-family:var(--font-body);font-size:0.65rem;color:var(--color-accent-ink);letter-spacing:0;margin-bottom:1.25rem">技術指南</div>
-      <h1 style="font-family:var(--font-body);font-size:clamp(1.75rem,4vw,2.75rem);font-weight:600;letter-spacing:-0.025em;line-height:1.15;margin-bottom:1.25rem">OT/ICS 資安防護指南：工廠自動化時代的資安挑戰與對策</h1>
+      <h1 style="font-family:var(--font-body);font-size:clamp(1.75rem,4vw,2.75rem);font-weight:600;letter-spacing:-0.025em;line-height:1.15;margin-bottom:1.25rem">工控資安（OT/ICS）防護指南：工業控制系統的風險、安全控制與導入步驟</h1>
       <p style="color:var(--silver);font-size:1.0625rem;line-height:1.7;margin-bottom:2rem">隨著工廠 IT/OT 融合加速，工業控制系統面臨前所未有的資安威脅。本指南從 Purdue 模型到 IEC 62443，提供台灣製造業完整 OT 資安路線圖。</p>
       <div style="display:flex;align-items:center;gap:1.5rem;color:var(--silver);font-size:0.8125rem;border-top:1px solid var(--ink-4);padding-top:1.5rem">
-        <span>Hexion Networks 資安研究團隊</span><span>·</span><span>2025 年 10 月 8 日</span><span>·</span><span>9 分鐘閱讀</span>
+        <span>Hexion Networks 資安研究團隊</span><span>·</span><span>2025 年 10 月 8 日</span><span>·</span><span>9 分鐘閱讀</span><span>·</span><span>更新：2026-12-25</span>
       </div>
     </div>
   </div>
@@ -168,6 +191,12 @@
   </div>
   <section class="article-summary legacy-geo-summary reveal" aria-label="重點摘要"><h2>重點摘要</h2><p>OT/ICS 資安的重點是在不影響生產的前提下保護工控系統。做法是用 Purdue 模型劃分網路層級並在 IT 與 OT 之間建立隔離區，監控 Modbus、DNP3、OPC-UA 等工業協議，並參考 IEC 62443 與半導體業的 SEMI E187 標準，分階段完成盤點、分段與持續監控。</p></section>
 
+
+  <div class="reveal legacy-sec">
+    <h2>工控資安是什麼？和 IT 資安差在哪裡？</h2>
+    <p>工控資安是保護工業控制系統（ICS）與操作技術（OT）的資安工作，對象包括 PLC、HMI、SCADA、工程師工作站，以及它們之間的網路。目標不只是防止資料外洩，更是讓產線安全、穩定地持續運轉。</p>
+    <div class="article-table"><table><thead><tr><th scope="col">比較項目</th><th scope="col">IT 資安</th><th scope="col">工控（OT）資安</th></tr></thead><tbody><tr><th scope="row">第一優先</th><td>資料的機密性</td><td>可用性與人員安全</td></tr><tr><th scope="row">設備壽命</th><td>約 3–5 年更換</td><td>常使用 15–30 年</td></tr><tr><th scope="row">更新方式</th><td>定期自動更新</td><td>等停機或歲修時段，並先經設備商確認</td></tr><tr><th scope="row">常見通訊</th><td>HTTPS、SMTP</td><td>Modbus、DNP3、PROFINET、OPC UA</td></tr><tr><th scope="row">停機代價</th><td>工作受影響</td><td>產線停擺，甚至影響工安</td></tr></tbody></table></div>
+  </div>
 
   <!-- Section 1 -->
   <div class="reveal" style="margin-bottom:2.5rem">
@@ -188,7 +217,7 @@
       <li style="margin-bottom:0.75rem"><strong style="color:var(--white)">工程師工作站：</strong>Windows-based 的 HMI 和工程師工作站，既需要連網，又往往無法安裝更新或防毒軟體</li>
       <li style="margin-bottom:0.75rem"><strong style="color:var(--white)">雲端 SCADA：</strong>採用雲端架構的監控系統增加了攻擊面</li>
     </ul>
-    <p style="color:var(--silver);line-height:1.8">2021 年的殖民地管線（Colonial Pipeline）勒索攻擊事件，正是攻擊者從 IT 側入侵，迫使企業主動關閉 OT 管線的典型案例。台灣在 2022-2023 年間，也有數起針對半導體廠商 OT 網路的攻擊事件，部分被列為機密，未公開報告。</p>
+    <p style="color:var(--silver);line-height:1.8">2021 年的殖民地管線（Colonial Pipeline）勒索攻擊事件，正是攻擊者從 IT 側入侵，迫使企業主動關閉 OT 管線的典型案例。台灣也有例子：台積電 2018 年 8 月曾公告，新機台安裝軟體時的操作失誤讓病毒擴散，造成部分機台停機，說明設備進廠前的檢查同樣重要。</p>
   </div>
 
   <!-- Section 3 -->
@@ -266,6 +295,13 @@
     <p style="color:var(--silver);line-height:1.8">台灣半導體廠（包括晶圓代工廠及其供應鏈）正積極推動設備廠商達成 SEMI E187 合規。企業可委託專業資安顧問進行 SEMI E187 合規評估，協助識別差距並提出具體改善建議。</p>
   </div>
 
+  <div class="reveal legacy-sec">
+    <h2>工業控制系統常用的 8 項安全控制</h2>
+    <div class="article-table"><table><thead><tr><th scope="col">安全控制</th><th scope="col">做什麼</th><th scope="col">對產線的影響</th><th scope="col">建議順序</th></tr></thead><tbody><tr><th scope="row">資產盤點</th><td>列出設備、韌體版本、連線對象與負責人</td><td>被動監聽，幾乎沒有影響</td><td>先做</td></tr><tr><th scope="row">網路分段</th><td>把 IT、OT 與不同產線分開，只開必要的連線</td><td>需要安排切換，從非關鍵產線開始</td><td>先做</td></tr><tr><th scope="row">工業防火牆</th><td>檢查並限制 Modbus、DNP3 等協議的指令</td><td>先用監控模式觀察，再改為阻擋</td><td>先做</td></tr><tr><th scope="row">遠端存取控管</th><td>廠商連線走跳板機與 MFA，限時開放並留下紀錄</td><td>設備商要配合新流程</td><td>先做</td></tr><tr><th scope="row">可攜式媒體管理</th><td>USB 使用前先掃描，停用不需要的連接埠</td><td>現場人員需要訓練</td><td>第二階段</td></tr><tr><th scope="row">帳號與權限</th><td>取消共用帳號，換掉預設密碼</td><td>操作員的登入方式會改變</td><td>第二階段</td></tr><tr><th scope="row">備份與還原</th><td>備份 PLC 程式、HMI 專案與設定，並實際演練還原</td><td>演練安排在停機時段</td><td>第二階段</td></tr><tr><th scope="row">監控與應變</th><td>偵測異常連線與指令，事先訂好停機決策流程</td><td>被動監控，影響小</td><td>持續進行</td></tr></tbody></table></div>
+    <p>選擇控制項時，可以對照 NIST SP 800-82（OT 資安指南）與 IEC 62443-3-3 的系統安全要求。先做到「看得見」與「隔得開」，再處理端點與帳號，通常阻力最小。</p>
+    <p>工業防火牆可以參考 <a href="/products/tera-utm-12/">LIONIC Tera-UTM 12</a>：支援 Modbus、DNP3 等 ICS 協議檢測，並具備 Hardware Bypass。</p>
+  </div>
+
   <!-- Section 7 -->
   <div class="reveal" style="margin-bottom:2.5rem">
     <h2 style="font-family:var(--font-body);font-size:1.5rem;font-weight:600;margin-bottom:1rem;color:var(--white)">三階段 OT 資安實施路徑</h2>
@@ -299,6 +335,17 @@
     <div class="article-qa"><h3>OT 資安和 IT 資安有什麼不同？</h3><p>OT 以可用性與安全運轉為最優先，設備生命週期長、難以停機更新；IT 則較重視資料機密性，更新頻率也較高。</p></div>
     <div class="article-qa"><h3>Purdue 模型是什麼？</h3><p>Purdue 模型把工控環境分成從現場設備到企業網路的多個層級，用來規劃各層之間的隔離與存取控制。</p></div>
     <div class="article-qa"><h3>IEC 62443 和 SEMI E187 有什麼關係？</h3><p>IEC 62443 是工業自動化與控制系統的通用資安標準；SEMI E187 則是半導體產業針對晶圓廠設備的資安規範。</p></div>
+    <div class="article-qa"><h3>工控資安要從哪裡開始？</h3><p>從資產盤點開始。先用被動方式列出設備與連線，再依風險做網路分段與遠端存取控管。不知道有哪些設備，就無法決定要保護什麼。</p></div>
+    <div class="article-qa"><h3>PLC 不能安裝防毒軟體怎麼辦？</h3><p>改在網路上保護它：把 PLC 放進獨立區段，用工業防火牆限制誰可以連線、可以下哪些指令，並監控異常流量。</p></div>
+  </section>
+  <section class="article-next" aria-labelledby="next">
+    <h2 id="next">相關產品與服務</h2>
+    <ul class="link-list">
+    <li><a href="/products/tera-utm-12/">Tera-UTM 12</a><span>檢測 Modbus、DNP3 的工業防火牆</span></li>
+    <li><a href="/products/lionic/">LIONIC 防火牆</a><span>Pico、Ark、Tera、LionFilter 四款型號與報價</span></li>
+    <li><a href="/products/edr/">EDR 方案比較</a><span>TeamT5、CyCraft、Endblock 差在哪裡</span></li>
+    <li><a href="/services/cybersecurity/">企業資安顧問</a><span>資安評估、零信任與 SEMI E187 合規</span></li>
+    </ul>
   </section>
 
   <!-- Tags -->
@@ -325,19 +372,20 @@
 <aside class="article-related" aria-labelledby="related">
   <div class="article-related-head"><h2 id="related">相關文章</h2><a href="/blog/">查看全部</a></div>
   <div class="article-related-grid">
-    <a href="/blog/ransomware-defense/" class="article-related-card"><span class="article-related-art"><svg class="cv" aria-hidden="true" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet"><rect class="cv-bg" width="400" height="200"/><g transform="translate(20.0 10.0) scale(0.9000)"><rect class="cv-card" x="58" y="64" width="44" height="60" rx="3"/><path class="cv-mu" d="M67 80h26M67 90h26M67 100h18"/><rect class="cv-card" x="118" y="64" width="44" height="60" rx="3"/><path class="cv-mu" d="M127 80h26M127 90h26M127 100h18"/><rect class="cv-card" x="178" y="64" width="44" height="60" rx="3"/><path class="cv-mu" d="M187 80h26M187 90h26M187 100h18"/><rect class="cv-acc" x="238" y="54" width="44" height="60" rx="3"/><path class="cv-wh" d="M253 90v-7a7 7 0 0 1 14 0v7M249 90h22v18h-22z"/><rect class="cv-card" x="298" y="64" width="44" height="60" rx="3"/><path class="cv-mu" d="M307 80h26M307 90h26M307 100h18"/><path class="cv-mu" d="M30 150H370"/></g></svg></span><span class="article-related-title">2026 年勒索軟體防禦完整策略：分層防護與應變計畫</span></a>
     <a href="/blog/semi-e187-compliance/" class="article-related-card"><span class="article-related-art"><svg class="cv" aria-hidden="true" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet"><rect class="cv-bg" width="400" height="200"/><g transform="translate(20.0 10.0) scale(0.9000)"><path class="cv-ln" d="M152 28v18M152 154v18M118 62h-18M282 62h18"/><path class="cv-ln" d="M168 28v18M168 154v18M118 75h-18M282 75h18"/><path class="cv-ln" d="M184 28v18M184 154v18M118 88h-18M282 88h18"/><path class="cv-ln" d="M200 28v18M200 154v18M118 101h-18M282 101h18"/><path class="cv-ln" d="M216 28v18M216 154v18M118 114h-18M282 114h18"/><path class="cv-ln" d="M232 28v18M232 154v18M118 127h-18M282 127h18"/><path class="cv-ln" d="M248 28v18M248 154v18M118 140h-18M282 140h18"/><rect class="cv-card" x="136" y="46" width="128" height="108" rx="6"/><rect class="cv-soft" x="160" y="68" width="80" height="64" rx="3"/><rect class="cv-acc" x="184" y="86" width="32" height="28" rx="2"/></g></svg></span><span class="article-related-title">SEMI E187 半導體資安標準完整導入流程</span></a>
-    <a href="/blog/social-engineering-attacks/" class="article-related-card"><span class="article-related-art"><svg class="cv" aria-hidden="true" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet"><rect class="cv-bg" width="400" height="200"/><g transform="translate(20.0 10.0) scale(0.9000)"><rect class="cv-card" x="80" y="76" width="160" height="100" rx="4"/><path class="cv-ln" d="M80 82l80 54l80-54"/><path class="cv-accl" d="M300 22V112a30 30 0 1 1 -60 0V100"/><path class="cv-accl" d="M240 100l-10 10"/></g></svg></span><span class="article-related-title">社交工程攻擊完全解析：從釣魚郵件到 AI 深偽的新型威脅</span></a>
     <a href="/blog/iot-security-challenges/" class="article-related-card"><span class="article-related-art"><svg class="cv" aria-hidden="true" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet"><rect class="cv-bg" width="400" height="200"/><g transform="translate(20.0 10.0) scale(0.9000)"><circle class="cv-dot" cx="24" cy="24" r="1.6"/><circle class="cv-dot" cx="46" cy="24" r="1.6"/><circle class="cv-dot" cx="68" cy="24" r="1.6"/><circle class="cv-dot" cx="90" cy="24" r="1.6"/><circle class="cv-dot" cx="112" cy="24" r="1.6"/><circle class="cv-dot" cx="134" cy="24" r="1.6"/><circle class="cv-dot" cx="156" cy="24" r="1.6"/><circle class="cv-dot" cx="178" cy="24" r="1.6"/><circle class="cv-dot" cx="200" cy="24" r="1.6"/><circle class="cv-dot" cx="222" cy="24" r="1.6"/><circle class="cv-dot" cx="244" cy="24" r="1.6"/><circle class="cv-dot" cx="266" cy="24" r="1.6"/><circle class="cv-dot" cx="288" cy="24" r="1.6"/><circle class="cv-dot" cx="310" cy="24" r="1.6"/><circle class="cv-dot" cx="332" cy="24" r="1.6"/><circle class="cv-dot" cx="354" cy="24" r="1.6"/><circle class="cv-dot" cx="376" cy="24" r="1.6"/><circle class="cv-dot" cx="398" cy="24" r="1.6"/><circle class="cv-dot" cx="24" cy="46" r="1.6"/><circle class="cv-dot" cx="46" cy="46" r="1.6"/><circle class="cv-dot" cx="68" cy="46" r="1.6"/><circle class="cv-dot" cx="90" cy="46" r="1.6"/><circle class="cv-dot" cx="112" cy="46" r="1.6"/><circle class="cv-dot" cx="134" cy="46" r="1.6"/><circle class="cv-dot" cx="156" cy="46" r="1.6"/><circle class="cv-dot" cx="178" cy="46" r="1.6"/><circle class="cv-dot" cx="200" cy="46" r="1.6"/><circle class="cv-dot" cx="222" cy="46" r="1.6"/><circle class="cv-dot" cx="244" cy="46" r="1.6"/><circle class="cv-dot" cx="266" cy="46" r="1.6"/><circle class="cv-dot" cx="288" cy="46" r="1.6"/><circle class="cv-dot" cx="310" cy="46" r="1.6"/><circle class="cv-dot" cx="332" cy="46" r="1.6"/><circle class="cv-dot" cx="354" cy="46" r="1.6"/><circle class="cv-dot" cx="376" cy="46" r="1.6"/><circle class="cv-dot" cx="398" cy="46" r="1.6"/><circle class="cv-dot" cx="24" cy="68" r="1.6"/><circle class="cv-dot" cx="46" cy="68" r="1.6"/><circle class="cv-dot" cx="68" cy="68" r="1.6"/><circle class="cv-dot" cx="90" cy="68" r="1.6"/><circle class="cv-dot" cx="112" cy="68" r="1.6"/><circle class="cv-dot" cx="134" cy="68" r="1.6"/><circle class="cv-dot" cx="156" cy="68" r="1.6"/><circle class="cv-dot" cx="178" cy="68" r="1.6"/><circle class="cv-dot" cx="200" cy="68" r="1.6"/><circle class="cv-dot" cx="222" cy="68" r="1.6"/><circle class="cv-dot" cx="244" cy="68" r="1.6"/><circle class="cv-dot" cx="266" cy="68" r="1.6"/><circle class="cv-dot" cx="288" cy="68" r="1.6"/><circle class="cv-dot" cx="310" cy="68" r="1.6"/><circle class="cv-dot" cx="332" cy="68" r="1.6"/><circle class="cv-dot" cx="354" cy="68" r="1.6"/><circle class="cv-dot" cx="376" cy="68" r="1.6"/><circle class="cv-dot" cx="398" cy="68" r="1.6"/><circle class="cv-dot" cx="24" cy="90" r="1.6"/><circle class="cv-dot" cx="46" cy="90" r="1.6"/><circle class="cv-dot" cx="68" cy="90" r="1.6"/><circle class="cv-dot" cx="90" cy="90" r="1.6"/><circle class="cv-dot" cx="112" cy="90" r="1.6"/><circle class="cv-dot" cx="134" cy="90" r="1.6"/><circle class="cv-dot" cx="156" cy="90" r="1.6"/><circle class="cv-dot" cx="178" cy="90" r="1.6"/><circle class="cv-dot" cx="200" cy="90" r="1.6"/><circle class="cv-dot" cx="222" cy="90" r="1.6"/><circle class="cv-dot" cx="244" cy="90" r="1.6"/><circle class="cv-dot" cx="266" cy="90" r="1.6"/><circle class="cv-dot" cx="288" cy="90" r="1.6"/><circle class="cv-dot" cx="310" cy="90" r="1.6"/><circle class="cv-dot" cx="332" cy="90" r="1.6"/><circle class="cv-dot" cx="354" cy="90" r="1.6"/><circle class="cv-dot" cx="376" cy="90" r="1.6"/><circle class="cv-dot" cx="398" cy="90" r="1.6"/><circle class="cv-dot" cx="24" cy="112" r="1.6"/><circle class="cv-dot" cx="46" cy="112" r="1.6"/><circle class="cv-dot" cx="68" cy="112" r="1.6"/><circle class="cv-dot" cx="90" cy="112" r="1.6"/><circle class="cv-dot" cx="112" cy="112" r="1.6"/><circle class="cv-dot" cx="134" cy="112" r="1.6"/><circle class="cv-dot" cx="156" cy="112" r="1.6"/><circle class="cv-dot" cx="178" cy="112" r="1.6"/><circle class="cv-dot" cx="200" cy="112" r="1.6"/><circle class="cv-dot" cx="222" cy="112" r="1.6"/><circle class="cv-dot" cx="244" cy="112" r="1.6"/><circle class="cv-dot" cx="266" cy="112" r="1.6"/><circle class="cv-dot" cx="288" cy="112" r="1.6"/><circle class="cv-dot" cx="310" cy="112" r="1.6"/><circle class="cv-dot" cx="332" cy="112" r="1.6"/><circle class="cv-dot" cx="354" cy="112" r="1.6"/><circle class="cv-dot" cx="376" cy="112" r="1.6"/><circle class="cv-dot" cx="398" cy="112" r="1.6"/><circle class="cv-dot" cx="24" cy="134" r="1.6"/><circle class="cv-dot" cx="46" cy="134" r="1.6"/><circle class="cv-dot" cx="68" cy="134" r="1.6"/><circle class="cv-dot" cx="90" cy="134" r="1.6"/><circle class="cv-dot" cx="112" cy="134" r="1.6"/><circle class="cv-dot" cx="134" cy="134" r="1.6"/><circle class="cv-dot" cx="156" cy="134" r="1.6"/><circle class="cv-dot" cx="178" cy="134" r="1.6"/><circle class="cv-dot" cx="200" cy="134" r="1.6"/><circle class="cv-dot" cx="222" cy="134" r="1.6"/><circle class="cv-dot" cx="244" cy="134" r="1.6"/><circle class="cv-dot" cx="266" cy="134" r="1.6"/><circle class="cv-dot" cx="288" cy="134" r="1.6"/><circle class="cv-dot" cx="310" cy="134" r="1.6"/><circle class="cv-dot" cx="332" cy="134" r="1.6"/><circle class="cv-dot" cx="354" cy="134" r="1.6"/><circle class="cv-dot" cx="376" cy="134" r="1.6"/><circle class="cv-dot" cx="398" cy="134" r="1.6"/><circle class="cv-dot" cx="24" cy="156" r="1.6"/><circle class="cv-dot" cx="46" cy="156" r="1.6"/><circle class="cv-dot" cx="68" cy="156" r="1.6"/><circle class="cv-dot" cx="90" cy="156" r="1.6"/><circle class="cv-dot" cx="112" cy="156" r="1.6"/><circle class="cv-dot" cx="134" cy="156" r="1.6"/><circle class="cv-dot" cx="156" cy="156" r="1.6"/><circle class="cv-dot" cx="178" cy="156" r="1.6"/><circle class="cv-dot" cx="200" cy="156" r="1.6"/><circle class="cv-dot" cx="222" cy="156" r="1.6"/><circle class="cv-dot" cx="244" cy="156" r="1.6"/><circle class="cv-dot" cx="266" cy="156" r="1.6"/><circle class="cv-dot" cx="288" cy="156" r="1.6"/><circle class="cv-dot" cx="310" cy="156" r="1.6"/><circle class="cv-dot" cx="332" cy="156" r="1.6"/><circle class="cv-dot" cx="354" cy="156" r="1.6"/><circle class="cv-dot" cx="376" cy="156" r="1.6"/><circle class="cv-dot" cx="398" cy="156" r="1.6"/><circle class="cv-dot" cx="24" cy="178" r="1.6"/><circle class="cv-dot" cx="46" cy="178" r="1.6"/><circle class="cv-dot" cx="68" cy="178" r="1.6"/><circle class="cv-dot" cx="90" cy="178" r="1.6"/><circle class="cv-dot" cx="112" cy="178" r="1.6"/><circle class="cv-dot" cx="134" cy="178" r="1.6"/><circle class="cv-dot" cx="156" cy="178" r="1.6"/><circle class="cv-dot" cx="178" cy="178" r="1.6"/><circle class="cv-dot" cx="200" cy="178" r="1.6"/><circle class="cv-dot" cx="222" cy="178" r="1.6"/><circle class="cv-dot" cx="244" cy="178" r="1.6"/><circle class="cv-dot" cx="266" cy="178" r="1.6"/><circle class="cv-dot" cx="288" cy="178" r="1.6"/><circle class="cv-dot" cx="310" cy="178" r="1.6"/><circle class="cv-dot" cx="332" cy="178" r="1.6"/><circle class="cv-dot" cx="354" cy="178" r="1.6"/><circle class="cv-dot" cx="376" cy="178" r="1.6"/><circle class="cv-dot" cx="398" cy="178" r="1.6"/><path class="cv-ln" d="M112 68L178 134L244 68L310 112"/><rect class="cv-card" x="99" y="55" width="26" height="26" rx="5"/><rect class="cv-card" x="165" y="121" width="26" height="26" rx="5"/><rect class="cv-acc" x="231" y="55" width="26" height="26" rx="5"/><rect class="cv-card" x="297" y="99" width="26" height="26" rx="5"/></g></svg></span><span class="article-related-title">IoT 裝置資安挑戰：為什麼 IoT 是企業網路最薄弱的一環？</span></a>
+    <a href="/blog/supply-chain-security/" class="article-related-card"><span class="article-related-art"><svg class="cv" aria-hidden="true" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet"><rect class="cv-bg" width="400" height="200"/><g transform="translate(20.0 10.0) scale(0.9000)"><rect class="cv-ln" x="36" y="76" width="84" height="40" rx="20"/><rect class="cv-ln" x="98" y="92" width="84" height="40" rx="20"/><rect class="cv-accl" x="160" y="76" width="84" height="40" rx="20"/><rect class="cv-ln" x="222" y="92" width="84" height="40" rx="20"/><rect class="cv-ln" x="284" y="76" width="84" height="40" rx="20"/></g></svg></span><span class="article-related-title">供應鏈資安攻擊：SolarWinds 之後的新型態威脅</span></a>
+    <a href="/blog/ransomware-defense/" class="article-related-card"><span class="article-related-art"><svg class="cv" aria-hidden="true" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet"><rect class="cv-bg" width="400" height="200"/><g transform="translate(20.0 10.0) scale(0.9000)"><rect class="cv-card" x="58" y="64" width="44" height="60" rx="3"/><path class="cv-mu" d="M67 80h26M67 90h26M67 100h18"/><rect class="cv-card" x="118" y="64" width="44" height="60" rx="3"/><path class="cv-mu" d="M127 80h26M127 90h26M127 100h18"/><rect class="cv-card" x="178" y="64" width="44" height="60" rx="3"/><path class="cv-mu" d="M187 80h26M187 90h26M187 100h18"/><rect class="cv-acc" x="238" y="54" width="44" height="60" rx="3"/><path class="cv-wh" d="M253 90v-7a7 7 0 0 1 14 0v7M249 90h22v18h-22z"/><rect class="cv-card" x="298" y="64" width="44" height="60" rx="3"/><path class="cv-mu" d="M307 80h26M307 90h26M307 100h18"/><path class="cv-mu" d="M30 150H370"/></g></svg></span><span class="article-related-title">2026 年勒索軟體防禦完整策略：分層防護與應變計畫</span></a>
   </div>
 </aside>
 
 <footer>
   <div class="footer-top">
     <div><a href="/"><img src="/brand_assets/logo.webp" alt="Hexion Networks" style="height:36px;width:auto;filter:brightness(0) invert(1);opacity:0.85" width="270" height="112" loading="lazy" decoding="async" /></a><p class="footer-brand-desc">結合商業策略、品牌顧問、資訊科技與資安的整合型服務公司。</p></div>
-    <div><div class="f-col-title">產品</div><a href="/products/lionic/" class="f-link">LIONIC 授權經銷</a><a href="/products/pico-utm-100/" class="f-link">Pico-UTM 100</a><a href="/products/dual-ark-utm-16/" class="f-link">Ark-UTM 16</a><a href="/products/tera-utm-12/" class="f-link">Tera-UTM 12</a><a href="/products/lionfilter-200/" class="f-link">Lionfilter 200</a><a href="/products/endblock/" class="f-link">Endblock</a><a href="/products/teamt5/" class="f-link">TeamT5</a><a href="/products/cycraft/" class="f-link">奧義智慧 CyCraft</a><a href="/products/defender-xdr/" class="f-link">Defender XDR</a></div>
-    <div><div class="f-col-title">服務</div><a href="/services/" class="f-link">商業策略</a><a href="/services/" class="f-link">品牌顧問</a><a href="/services/" class="f-link">資安評估</a></div>
+    <div><div class="f-col-title">產品</div><a href="/products/lionic/" class="f-link">LIONIC 授權經銷</a><a href="/products/pico-utm-100/" class="f-link">Pico-UTM 100</a><a href="/products/dual-ark-utm-16/" class="f-link">Ark-UTM 16</a><a href="/products/tera-utm-12/" class="f-link">Tera-UTM 12</a><a href="/products/lionfilter-200/" class="f-link">Lionfilter 200</a><a href="/products/edr/" class="f-link">EDR 方案比較</a><a href="/products/endblock/" class="f-link">Endblock</a><a href="/products/teamt5/" class="f-link">TeamT5</a><a href="/products/cycraft/" class="f-link">奧義智慧 CyCraft</a><a href="/products/defender-xdr/" class="f-link">Defender XDR</a><a href="/products/" class="f-link">查看所有產品</a></div>
+    <div><div class="f-col-title">服務</div><a href="/services/strategy/" class="f-link">商業策略顧問</a><a href="/services/brand/" class="f-link">品牌顧問</a><a href="/services/seo/" class="f-link">SEO／GEO 搜尋優化</a><a href="/services/digital/" class="f-link">數位轉型顧問</a><a href="/services/cybersecurity/" class="f-link">企業資安顧問</a><a href="/services/ai/" class="f-link">AI 與數據顧問</a><a href="/services/integrated/" class="f-link">整合顧問與落地</a></div>
     <div><div class="f-col-title">公司</div><a href="/about/" class="f-link">關於我們</a><a href="/blog/" class="f-link">部落格</a><a href="/contact/" class="f-link">聯絡我們</a></div>
+    <div><div class="f-col-title">聯絡</div><address class="f-nap">高雄市新興區復興一路89號7樓<br>每天 09:00–18:00<br><a href="mailto:support@hexionnetworks.com" class="f-link">support<wbr>@hexionnetworks.com</a></address></div>
   </div>
   <div class="footer-bottom">
     <span class="footer-copy">© 2026 Hexion Networks.</span>

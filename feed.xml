@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Hexion 合續科技部落格</title>
+    <link>https://hexionnetworks.com/blog/</link>
+    <description>企業資安、品牌行銷、SEO 與 GEO 的實作指南</description>
+    <language>zh-TW</language>
+    <lastBuildDate>Thu, 24 Dec 2026 23:00:00 GMT</lastBuildDate>
+    <atom:link href="https://hexionnetworks.com/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>品牌命名怎麼做？B2B 公司與產品取名的 7 個步驟</title>
+      <link>https://hexionnetworks.com/blog/b2b-brand-naming-guide/</link>
+      <guid isPermaLink="true">https://hexionnetworks.com/blog/b2b-brand-naming-guide/</guid>
+      <pubDate>Thu, 24 Dec 2026 23:00:00 GMT</pubDate>
+      <category>品牌顧問</category>
+      <description>取名不是票選最好聽的。本文說明命名類型、篩選標準、商標與網域檢查、中英日文注意事項，並提供可以直接使用的評分表。</description>
+    </item>
+    <item>
+      <title>B2B 客戶案例怎麼寫？訪談問題、文章架構與授權流程</title>
+      <link>https://hexionnetworks.com/blog/b2b-customer-case-study-writing/</link>
+      <guid isPermaLink="true">https://hexionnetworks.com/blog/b2b-customer-case-study-writing/</guid>
+      <pubDate>Thu, 24 Dec 2026 23:00:00 GMT</pubDate>
+      <category>品牌顧問</category>
+      <description>好的客戶案例能回答買方最在意的問題。本文提供選客戶的標準、訪談問題、文章架構、授權流程，以及客戶不願具名時的替代做法。</description>
+    </item>
+    <item>
+      <title>員工用 ChatGPT 會外洩公司資料嗎？生成式 AI 使用規範怎麼訂</title>
+      <link>https://hexionnetworks.com/blog/generative-ai-usage-policy/</link>
+      <guid isPermaLink="true">https://hexionnetworks.com/blog/generative-ai-usage-policy/</guid>
+      <pubDate>Thu, 24 Dec 2026 23:00:00 GMT</pubDate>
+      <category>資安</category>
+      <description>員工把合約、程式碼貼進 AI 工具，風險在哪裡？本文整理資料分級、工具核准、帳號管理與規範內容，並附上線前檢查清單。</description>
+    </item>
+    <item>
+      <title>品牌在 AI 回答中被提到嗎？ChatGPT、Gemini 能見度自我檢查</title>
+      <link>https://hexionnetworks.com/blog/ai-visibility-self-check/</link>
+      <guid isPermaLink="true">https://hexionnetworks.com/blog/ai-visibility-self-check/</guid>
+      <pubDate>Fri, 18 Dec 2026 23:00:00 GMT</pubDate>
+      <category>數位轉型</category>
+      <description>不用買工具，也能檢查品牌在 ChatGPT、Gemini、Perplexity 的能見度。本文提供問題清單、檢查步驟、結果判讀方式與修正順序。</description>
+    </item>
+    <item>
+      <title>B2B 關鍵字研究怎麼做？找出會帶來詢價的搜尋字詞</title>
+      <link>https://hexionnetworks.com/blog/b2b-keyword-research-guide/</link>
+      <guid isPermaLink="true">https://hexionnetworks.com/blog/b2b-keyword-research-guide/</guid>
+      <pubDate>Fri, 18 Dec 2026 23:00:00 GMT</pubDate>
+      <category>數位轉型</category>
+      <description>B2B 網站流量不大，選錯關鍵字就白寫。本文說明關鍵字從哪裡找、怎麼判斷值不值得做、如何對應到頁面，並附追蹤檢查清單。</description>
+    </item>
+    <item>
+      <title>Google Search Console 怎麼用？B2B 網站每週檢查清單</title>
+      <link>https://hexionnetworks.com/blog/google-search-console-b2b-checklist/</link>
+      <guid isPermaLink="true">https://hexionnetworks.com/blog/google-search-console-b2b-checklist/</guid>
+      <pubDate>Mon, 14 Dec 2026 23:00:00 GMT</pubDate>
+      <category>數位轉型</category>
+      <description>Search Console 報表很多，B2B 網站每週只需看幾個重點。本文整理設定步驟、核心報表的判讀方式，以及每週與每月檢查清單。</description>
+    </item>
+    <item>
+      <title>資安事件發生後 24 小時內該做什麼？企業應變步驟與清單</title>
+      <link>https://hexionnetworks.com/blog/incident-response-first-24-hours/</link>
+      <guid isPermaLink="true">https://hexionnetworks.com/blog/incident-response-first-24-hours/</guid>
+      <pubDate>Mon, 14 Dec 2026 23:00:00 GMT</pubDate>
+      <category>資安</category>
+      <description>懷疑中毒或帳號被盜時，先做什麼很關鍵。本文依時間順序整理隔離、保存證據、通報與復原的步驟，並附事前準備清單。</description>
+    </item>
+    <item>
+      <title>中小企業數位轉型怎麼開始？從流程盤點到 90 天試行</title>
+      <link>https://hexionnetworks.com/blog/sme-digital-transformation-plan/</link>
+      <guid isPermaLink="true">https://hexionnetworks.com/blog/sme-digital-transformation-plan/</guid>
+      <pubDate>Mon, 14 Dec 2026 23:00:00 GMT</pubDate>
+      <category>商業策略</category>
+      <description>數位轉型不必一次到位。本文說明如何盤點流程、排出優先順序，再用 90 天試行驗證成效，並附上選系統前的檢查清單。</description>
+    </item>
+    <item>
+      <title>B2B 行銷預算怎麼規劃？分配方式、優先順序與成效衡量</title>
+      <link>https://hexionnetworks.com/blog/b2b-marketing-budget/</link>
+      <guid isPermaLink="true">https://hexionnetworks.com/blog/b2b-marketing-budget/</guid>
+      <pubDate>Fri, 04 Dec 2026 23:00:00 GMT</pubDate>
+      <description>B2B 行銷預算要抓多少、怎麼分配？本文說明三種預算規劃方法、用營收目標回推預算的步驟、不同階段的投入順序、預算項目清單，以及用詢價與商機衡量成效的方式。</description>
+    </item>
+    <item>
+      <title>品牌顧問公司怎麼選？8 個評估重點、評選表與合作流程</title>
+      <link>https://hexionnetworks.com/blog/how-to-choose-brand-consultant/</link>
+      <guid isPermaLink="true">https://hexionnetworks.com/blog/how-to-choose-brand-consultant/</guid>
+      <pubDate>Fri, 04 Dec 2026 23:00:00 GMT</pubDate>
+      <description>想找品牌顧問公司卻不知道怎麼比較？本文整理品牌顧問的服務範圍、與設計公司和廣告代理商的差別、8 個評估重點、評選表、合作流程，以及交付物與驗收標準。</description>
+    </item>
+    <item>
+      <title>行銷外包怎麼選？內部團隊、代理商與顧問的比較</title>
+      <link>https://hexionnetworks.com/blog/marketing-outsourcing-guide/</link>
+      <guid isPermaLink="true">https://hexionnetworks.com/blog/marketing-outsourcing-guide/</guid>
+      <pubDate>Fri, 04 Dec 2026 23:00:00 GMT</pubDate>
+      <description>行銷要自己做還是外包？本文說明行銷外包是什麼、哪些工作適合外包、何時該自己聘人、常見計價方式，以及挑選代理商與顧問的 6 個重點。</description>
+    </item>
+    <item>
+      <title>企業官網改版指南：改版前的 10 項檢查與不掉排名的做法</title>
+      <link>https://hexionnetworks.com/blog/website-redesign-checklist/</link>
+      <guid isPermaLink="true">https://hexionnetworks.com/blog/website-redesign-checklist/</guid>
+      <pubDate>Fri, 04 Dec 2026 23:00:00 GMT</pubDate>
+      <description>官網要改版，擔心排名下滑、詢價變少？本文整理企業官網改版前的 10 項檢查、網址轉址與 SEO 保護、上線當天與上線後的檢查重點，協助企業把改版變成業績與搜尋表現的機會。</description>
+    </item>
+    <item>
+      <title>B2B 官網轉換率優化：讓訪客變成詢價的 7 個關鍵</title>
+      <link>https://hexionnetworks.com/blog/b2b-website-conversion/</link>
+      <guid isPermaLink="true">https://hexionnetworks.com/blog/b2b-website-conversion/</guid>
+      <pubDate>Mon, 30 Nov 2026 23:00:00 GMT</pubDate>
+      <category>品牌顧問</category>
+      <description>B2B 官網有流量卻沒有詢價？本文說明 B2B 網站轉換率的定義、追蹤方式，以及從首屏訊息、行動呼籲、表單設計到信任證據的 7 個優化重點，協助台灣企業把網站變成業務入口。</description>
+    </item>
+    <item>
+      <title>B2B 電子報行銷：從名單經營到成交的完整流程</title>
+      <link>https://hexionnetworks.com/blog/b2b-email-marketing/</link>
+      <guid isPermaLink="true">https://hexionnetworks.com/blog/b2b-email-marketing/</guid>
+      <pubDate>Sun, 29 Nov 2026 23:00:00 GMT</pubDate>
+      <category>品牌顧問</category>
+      <description>B2B 電子報該怎麼做？本文說明合法取得名單、名單分眾、內容規劃、自動化培育流程與成效指標，協助台灣 B2B 企業用電子報維持關係、推動成交。</description>
+    </item>
+    <item>
+      <title>ABM 是什麼？B2B 企業如何用帳戶型行銷鎖定高價值客戶</title>
+      <link>https://hexionnetworks.com/blog/account-based-marketing-b2b/</link>
+      <guid isPermaLink="true">https://hexionnetworks.com/blog/account-based-marketing-b2b/</guid>
+      <pubDate>Sat, 28 Nov 2026 23:00:00 GMT</pubDate>
+      <category>品牌顧問</category>
+      <description>ABM（帳戶型行銷）是什麼？本文說明 ABM 與傳統行銷的差異、目標客戶清單的建立方式、行銷與業務的分工，以及適合中小型 B2B 企業的實作步驟。</description>
+    </item>
+    <item>
+      <title>GEO 生成式引擎優化：讓 ChatGPT 與 AI 搜尋推薦你的品牌</title>
+      <link>https://hexionnetworks.com/blog/generative-engine-optimization-brand/</link>
+      <guid isPermaLink="true">https://hexionnetworks.com/blog/generative-engine-optimization-brand/</guid>
+      <pubDate>Fri, 27 Nov 2026 23:00:00 GMT</pubDate>
+      <category>品牌顧問</category>
+      <description>GEO（生成式引擎優化）是什麼？與 SEO 有何不同？本文說明 ChatGPT、Gemini、Perplexity 與 Google AI 摘要如何引用內容，以及 B2B 品牌可以立即執行的六個 GEO 做法。</description>
+    </item>
+    <item>
+      <title>在地 SEO 與 Google 商家檔案：讓附近的企業客戶找到你</title>
+      <link>https://hexionnetworks.com/blog/local-seo-google-business-profile/</link>
+      <guid isPermaLink="true">https://hexionnetworks.com/blog/local-seo-google-business-profile/</guid>
+      <pubDate>Thu, 26 Nov 2026 23:00:00 GMT</pubDate>
+      <category>品牌顧問</category>
+      <description>在地 SEO 是什麼？本文說明 Google 商家檔案的設定重點、公司名稱地址電話一致性、評論經營與在地內容，協助台灣 B2B 企業在「地區＋服務」的搜尋中被看見。</description>
+    </item>
+    <item>
+      <title>B2B 品牌定位策略：如何找到對手無法複製的差異化位置</title>
+      <link>https://hexionnetworks.com/blog/brand-positioning-strategy/</link>
+      <guid isPermaLink="true">https://hexionnetworks.com/blog/brand-positioning-strategy/</guid>
+      <pubDate>Wed, 25 Nov 2026 23:00:00 GMT</pubDate>
+      <category>品牌顧問</category>
+      <description>品牌定位是什麼？本文用定位地圖、四步驟流程與定位聲明範本，說明台灣 B2B 企業如何找到差異化品牌定位，並讓 Google 與 AI 搜尋引擎正確理解你的品牌。</description>
+    </item>
+    <item>
+      <title>B2B 展會行銷：展前、展中、展後的完整流程</title>
+      <link>https://hexionnetworks.com/blog/b2b-trade-show-marketing/</link>
+      <guid isPermaLink="true">https://hexionnetworks.com/blog/b2b-trade-show-marketing/</guid>
+      <pubDate>Tue, 24 Nov 2026 23:00:00 GMT</pubDate>
+      <category>品牌顧問</category>
+      <description>B2B 參展如何帶來商機？本文整理展前目標設定與邀約、展中攤位動線與名單蒐集、展後分級跟進與成效評估的完整流程，協助台灣 B2B 企業讓每一次參展都有回報。</description>
+    </item>
+    <item>
+      <title>B2B 品牌故事行銷：把技術規格寫成客戶記得住的故事</title>
+      <link>https://hexionnetworks.com/blog/brand-storytelling-b2b/</link>
+      <guid isPermaLink="true">https://hexionnetworks.com/blog/brand-storytelling-b2b/</guid>
+      <pubDate>Mon, 23 Nov 2026 23:00:00 GMT</pubDate>
+      <category>品牌顧問</category>
+      <description>B2B 品牌故事該怎麼寫？本文說明品牌故事的四個核心元素、五段式故事框架、各通路的應用方式與常見錯誤，協助台灣 B2B 企業把技術優勢轉化為客戶記得住的品牌敘事。</description>
+    </item>
+    <item>
+      <title>B2B 社群品牌經營：LinkedIn 與 Facebook 的分工與內容策略</title>
+      <link>https://hexionnetworks.com/blog/b2b-linkedin-brand-building/</link>
+      <guid isPermaLink="true">https://hexionnetworks.com/blog/b2b-linkedin-brand-building/</guid>
+      <pubDate>Fri, 20 Nov 2026 23:00:00 GMT</pubDate>
+      <category>品牌顧問</category>
+      <description>B2B 企業該如何經營社群？本文比較 LinkedIn、Facebook 與 Instagram 的適用情境，說明公司頁與主管個人品牌的雙軌策略、內容支柱設計、發文節奏與成效衡量方法。</description>
+    </item>
+    <item>
+      <title>品牌資產怎麼衡量？B2B 企業的品牌健康度指標與追蹤方法</title>
+      <link>https://hexionnetworks.com/blog/brand-equity-measurement/</link>
+      <guid isPermaLink="true">https://hexionnetworks.com/blog/brand-equity-measurement/</guid>
+      <pubDate>Wed, 18 Nov 2026 23:00:00 GMT</pubDate>
+      <category>品牌顧問</category>
+      <description>品牌資產是什麼？如何衡量？本文整理品牌資產的四個衡量層面、B2B 企業不花大錢也能追蹤的品牌指標，以及建立季度品牌健康度儀表板的四個步驟。</description>
+    </item>
+    <item>
+      <title>台灣企業品牌數位轉型指南：傳統產業如何在數位時代重建品牌聲量</title>
+      <link>https://hexionnetworks.com/blog/taiwan-brand-digital-transformation/</link>
+      <guid isPermaLink="true">https://hexionnetworks.com/blog/taiwan-brand-digital-transformation/</guid>
+      <pubDate>Thu, 04 Jun 2026 23:00:00 GMT</pubDate>
+      <description>傳統產業與製造業怎麼做品牌數位轉型？本文說明品牌定位梳理、官網重建、LinkedIn B2B 社群經營與關鍵成功因素，協助台灣中小企業建立品牌聲量。</description>
+    </item>
+    <item>
+      <title>B2B 品牌內容行銷策略：如何讓企業內容成為 24 小時不停歇的業務員</title>
+      <link>https://hexionnetworks.com/blog/b2b-content-marketing-strategy/</link>
+      <guid isPermaLink="true">https://hexionnetworks.com/blog/b2b-content-marketing-strategy/</guid>
+      <pubDate>Sun, 17 May 2026 23:00:00 GMT</pubDate>
+      <description>B2B 內容行銷怎麼做？本文說明買家旅程的內容規劃、部落格 SEO 寫作架構、白皮書與案例研究的製作流程，以及內容分發與成效衡量方式。</description>
+    </item>
+    <item>
+      <title>2026 年 SEO 技術優化完整指南：Core Web Vitals、Schema 結構化資料與 AI 搜尋時代策略</title>
+      <link>https://hexionnetworks.com/blog/seo-technical-guide-2026/</link>
+      <guid isPermaLink="true">https://hexionnetworks.com/blog/seo-technical-guide-2026/</guid>
+      <pubDate>Mon, 04 May 2026 23:00:00 GMT</pubDate>
+      <description>技術 SEO 要做哪些事？本文說明 Core Web Vitals 三項指標（LCP、INP、CLS）的優化、Schema 結構化資料實作、AI 搜尋時代的策略調整，並附網站技術檢查清單。</description>
+    </item>
+    <item>
+      <title>台灣企業跨國 Geo SEO 完整策略：如何同時在台灣、日本、東南亞贏得搜尋排名</title>
+      <link>https://hexionnetworks.com/blog/geo-seo-cross-border-strategy/</link>
+      <guid isPermaLink="true">https://hexionnetworks.com/blog/geo-seo-cross-border-strategy/</guid>
+      <pubDate>Sun, 19 Apr 2026 23:00:00 GMT</pubDate>
+      <description>深度解析台灣企業進軍日本、新加坡、東南亞市場的 Geo SEO 地理定向策略，涵蓋 hreflang 標籤設定、跨國 URL 結構規劃、地區化關鍵字研究與多語系網站 SEO 技術要點。</description>
+    </item>
+    <item>
+      <title>CIS 企業識別系統是什麼？品牌識別設計流程、Logo 原則與品牌手冊</title>
+      <link>https://hexionnetworks.com/blog/brand-identity-design-guide/</link>
+      <guid isPermaLink="true">https://hexionnetworks.com/blog/brand-identity-design-guide/</guid>
+      <pubDate>Thu, 09 Apr 2026 23:00:00 GMT</pubDate>
+      <description>CIS 企業識別系統由理念（MI）、行為（BI）與視覺識別（VI）組成。本文說明三者差別、設計流程、Logo 與配色原則、應用項目清單，以及品牌手冊該寫什麼。</description>
+    </item>
+    <item>
+      <title>2026 年台灣資安趨勢：AI 驅動威脅與防禦技術全面解析</title>
+      <link>https://hexionnetworks.com/blog/cybersecurity-trends-2026/</link>
+      <guid isPermaLink="true">https://hexionnetworks.com/blog/cybersecurity-trends-2026/</guid>
+      <pubDate>Wed, 14 Jan 2026 23:00:00 GMT</pubDate>
+      <description>深入解析 2026 年台灣資安威脅趨勢，涵蓋 AI 生成式釣魚攻擊、量子加密挑戰、供應鏈攻擊及兩岸情勢下的特有威脅，幫助台灣企業超前部署。</description>
+    </item>
+    <item>
+      <title>SEMI E187 半導體資安標準 完整導入流程</title>
+      <link>https://hexionnetworks.com/blog/semi-e187-compliance/</link>
+      <guid isPermaLink="true">https://hexionnetworks.com/blog/semi-e187-compliance/</guid>
+      <pubDate>Wed, 31 Dec 2025 23:00:00 GMT</pubDate>
+      <description>SEMI E187 半導體設備資安標準要求什麼？本文說明作業系統、網路、端點保護與安全監控四大面向、台灣廠商常見缺口，以及 12 個月的導入路線圖。</description>
+    </item>
+    <item>
+      <title>零信任架構實作指南：台灣企業如何分階段導入 Zero Trust</title>
+      <link>https://hexionnetworks.com/blog/zero-trust-implementation/</link>
+      <guid isPermaLink="true">https://hexionnetworks.com/blog/zero-trust-implementation/</guid>
+      <pubDate>Tue, 09 Dec 2025 23:00:00 GMT</pubDate>
+      <description>完整零信任架構實作指南，涵蓋身份驗證、網路微分段、最小權限原則與持續監控，協助台灣企業循序漸進導入 Zero Trust，降低 APT 與內部威脅風險。</description>
+    </item>
+  </channel>
+</rss>

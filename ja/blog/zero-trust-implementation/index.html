@@ -3,16 +3,18 @@
 <head>
 <meta charset="UTF-8" />
   <script>try{if(sessionStorage.getItem("hxl"))document.documentElement.classList.add("ld-quick")}catch(e){}</script><meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ゼロトラストアーキテクチャ導入ガイド | エンタープライズ向けゼロトラスト採用｜Hexion</title>
+  <title>ゼロトラスト導入ガイド：段階的に進めるアーキテクチャ設計｜Hexion</title>
   <meta name="description" content="ID 検証・ネットワークマイクロセグメンテーション・最小権限・継続的監視を網羅した完全なゼロトラストアーキテクチャ導入ガイド。企業が段階的にゼロトラストを採用し、APT・内部脅威リスクを低減できるよう支援します。" />
   <meta name="keywords" content="Zero Trust Architecture, Zero Trust, ZTA, ZTNA, MFA, microsegmentation, least privilege, enterprise cybersecurity, NIST 800-207, Hexion Networks" />
-  <meta name="robots" content="index, follow" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="https://hexionnetworks.com/ja/blog/zero-trust-implementation/" />
   <link rel="alternate" hreflang="zh-TW" href="https://hexionnetworks.com/blog/zero-trust-implementation/" />
   <link rel="alternate" hreflang="en" href="https://hexionnetworks.com/en/blog/zero-trust-implementation/" />
   <link rel="alternate" hreflang="ja" href="https://hexionnetworks.com/ja/blog/zero-trust-implementation/" />
   <link rel="alternate" hreflang="x-default" href="https://hexionnetworks.com/blog/zero-trust-implementation/" />
-  <meta property="og:title" content="ゼロトラストアーキテクチャ導入ガイド | エンタープライズ向けゼロトラスト採用 — Hexion Networks" />
+  <link rel="alternate" type="application/rss+xml" title="Hexion Networks ブログ" href="/ja/feed.xml" />
+  <meta property="og:site_name" content="Hexion Networks" />
+  <meta property="og:title" content="ゼロトラスト導入ガイド：段階的に進めるアーキテクチャ設計｜Hexion" />
   <meta property="og:description" content="ID 検証・ネットワークマイクロセグメンテーション・最小権限・継続的監視を網羅した完全なゼロトラストアーキテクチャ導入ガイド。" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="ja_JP" />
@@ -24,11 +26,13 @@
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:description" content="ID 検証・ネットワークマイクロセグメンテーション・最小権限・継続的監視を網羅した完全なゼロトラストアーキテクチャ導入ガイド。" />
+  <meta name="twitter:title" content="ゼロトラスト導入ガイド：段階的に進めるアーキテクチャ設計｜Hexion" />
   <link rel="icon" href="/brand_assets/favicon.png" />
   <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&display=swap" rel="stylesheet" />
   <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/style.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Zero Trust Architecture Implementation Guide | Enterprise Zero Trust Adoption","description":"ID 検証・ネットワークマイクロセグメンテーション・最小権限・継続的監視を網羅した完全なゼロトラストアーキテクチャ導入ガイド。企業が段階的にゼロトラストを採用し、APT・内部脅威リスクを低減できるよう支援します。","inLanguage":"ja","datePublished":"2025-12-10","dateModified":"2025-12-10","url":"https://hexionnetworks.com/ja/blog/zero-trust-implementation/","mainEntityOfPage":{"@type":"WebPage","@id":"https://hexionnetworks.com/ja/blog/zero-trust-implementation/"},"image":"https://hexionnetworks.com/brand_assets/og/zero-trust-implementation.png","author":{"@type":"Organization","name":"Hexion Networks"},"publisher":{"@type":"Organization","name":"Hexion Networks","url":"https://hexionnetworks.com","logo":{"@type":"ImageObject","url":"https://hexionnetworks.com/brand_assets/logo.png"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"ゼロトラストアーキテクチャガイド：企業が段階的にゼロトラストを採用する方法","description":"ID 検証・ネットワークマイクロセグメンテーション・最小権限・継続的監視を網羅した完全なゼロトラストアーキテクチャ導入ガイド。企業が段階的にゼロトラストを採用し、APT・内部脅威リスクを低減できるよう支援します。","inLanguage":"ja","datePublished":"2025-12-10","dateModified":"2025-12-10","url":"https://hexionnetworks.com/ja/blog/zero-trust-implementation/","mainEntityOfPage":{"@type":"WebPage","@id":"https://hexionnetworks.com/ja/blog/zero-trust-implementation/"},"image":"https://hexionnetworks.com/brand_assets/og/zero-trust-implementation.png","author":{"@type":"Organization","name":"Hexion Networks"},"publisher":{"@type":"Organization","name":"Hexion Networks","url":"https://hexionnetworks.com","logo":{"@type":"ImageObject","url":"https://hexionnetworks.com/brand_assets/logo.png"}}}</script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-78TQ277930"></script>
 <script>
@@ -63,15 +67,35 @@
 <div class="topbar">
   <div class="topbar-social-group"><a href="https://www.facebook.com/profile.php?id=61576794144217" target="_blank" rel="noopener noreferrer" class="topbar-social" aria-label="Facebook"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a><a href="https://www.instagram.com/tdb_lab/" target="_blank" rel="noopener noreferrer" class="topbar-social" aria-label="Instagram"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a></div><a href="/ja/contact/">お問い合わせ</a>
   <a href="/ja/blog/" class="topbar-highlight">最新セキュリティレポート</a>
-  <a href="#" id="zh-toggle" class="lang-btn">中文</a>
-  <a href="#" id="en-toggle" class="lang-btn">EN</a>
+  <a href="/blog/zero-trust-implementation/" id="zh-toggle" class="lang-btn" hreflang="zh-TW" lang="zh-TW">中文</a>
+  <a href="/en/blog/zero-trust-implementation/" id="en-toggle" class="lang-btn" hreflang="en" lang="en">EN</a>
 </div>
 <nav>
   <a href="/ja/" class="nav-logo"><img src="/brand_assets/logo.webp" alt="Hexion Networks" width="270" height="112" /></a>
   <div class="nav-links">
-    <div class="nav-item"><a href="/ja/services/">サービス</a></div>
     <div class="nav-item">
-      <button>
+      <button type="button" aria-expanded="false">
+        サービス
+        <svg aria-hidden="true" class="nav-chevron" viewBox="0 0 16 16" fill="currentColor"><path d="M8 11L3 6h10z"/></svg>
+      </button>
+      <div class="mega" style="width:480px;grid-template-columns:1fr 1fr">
+        <div class="mega-col" style="border-right:1px solid color-mix(in oklch, var(--color-ink) 10%, transparent)">
+          <a href="/ja/services/" class="mega-label">すべてのコンサルティング</a>
+          <a href="/ja/services/strategy/" class="mega-link">ビジネス戦略コンサルティング</a>
+          <a href="/ja/services/brand/" class="mega-link">ブランドコンサルティング</a>
+          <a href="/ja/services/seo/" class="mega-link">SEO・GEO 対策</a>
+          <a href="/ja/services/digital/" class="mega-link">DX・IT アーキテクチャ</a>
+        </div>
+        <div class="mega-col">
+          <div class="mega-label mega-label-gap" aria-hidden="true">&nbsp;</div>
+          <a href="/ja/services/cybersecurity/" class="mega-link">セキュリティコンサルティング</a>
+          <a href="/ja/services/ai/" class="mega-link">AI・データ活用支援</a>
+          <a href="/ja/services/integrated/" class="mega-link">統合コンサルティング</a>
+        </div>
+      </div>
+    </div>
+    <div class="nav-item">
+      <button type="button" aria-expanded="false">
         製品
         <svg aria-hidden="true" class="nav-chevron" viewBox="0 0 16 16" fill="currentColor"><path d="M8 11L3 6h10z"/></svg>
       </button>
@@ -96,7 +120,7 @@
           </a>
         </div>
         <div class="mega-col" style="background:color-mix(in oklch, var(--c-green) 3%, transparent)">
-          <div class="mega-label" style="color:var(--c-green)">EDR Endpoint Detection</div>
+          <a href="/ja/products/edr/" class="mega-label" style="color:var(--c-green)">EDR エンドポイント検知・対応</a>
           <a href="/ja/products/endblock/" class="mega-link mega-link-product">
             <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--c-green) 15%, transparent);color:var(--c-green)">EDR</span>
             Endblock
@@ -128,6 +152,7 @@
             <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--c-red) 10%, transparent);color:var(--c-red)">SOC</span>
             FortiAnalyzer
           </a>
+          <a href="/ja/products/" class="mega-link mega-all">すべての製品を見る</a>
         </div>
       </div>
     </div>
@@ -135,7 +160,7 @@
     <div class="nav-item"><a href="/ja/about/">会社概要</a></div>
   </div>
   <div class="nav-cta">
-    <a href="https://line.me/R/ti/p/@278zhddk" target="_blank" class="nav-line-btn">LINE チャット</a>
+    <a href="https://line.me/R/ti/p/@278zhddk" target="_blank" rel="noopener" class="nav-line-btn">LINE チャット</a>
     <a href="/ja/contact/" class="btn btn-orange btn-sm">お見積り</a>
   </div>
 </nav>
@@ -268,6 +293,15 @@
     <div class="article-qa"><h3>ゼロトラストの導入にはどのくらいかかる？</h3><p>規模や現状によりますが、ID 認証から始めて 1 年以上かけて段階的に広げる進め方が一般的です。</p></div>
     <div class="article-qa"><h3>ZTNA と VPN の違いは？</h3><p>VPN は接続すると社内ネットワーク全体にアクセスできることが多いのに対し、ZTNA は利用者の ID とデバイスの状態に応じて特定のアプリケーションへのアクセスだけを許可します。</p></div>
   </section>
+  <section class="article-next" aria-labelledby="next">
+    <h2 id="next">関連する製品・サービス</h2>
+    <ul class="link-list">
+    <li><a href="/ja/products/lionic/">LIONIC ファイアウォール</a><span>Pico、Ark、Tera、LionFilter の 4 機種を比較</span></li>
+    <li><a href="/ja/products/defender-xdr/">Microsoft Defender XDR</a><span>機能、ライセンス、導入の進め方</span></li>
+    <li><a href="/ja/products/cycraft/">CyCraft</a><span>XCockpit によるエンドポイント・ID・外部公開資産の管理</span></li>
+    <li><a href="/ja/services/cybersecurity/">セキュリティコンサルティング</a><span>診断、ゼロトラスト、SEMI E187 対応</span></li>
+    </ul>
+  </section>
 
   <div class="reveal" style="margin-top:3rem;padding-top:2rem;border-top:1px solid var(--ink-4);display:flex;gap:0.5rem;flex-wrap:wrap">
     <span style="background:var(--ink-2);border:1px solid var(--ink-4);border-radius:4px;padding:0.25rem 0.625rem;font-size:0.75rem;color:var(--silver)">ゼロトラストアーキテクチャ</span>
@@ -289,19 +323,20 @@
 <aside class="article-related" aria-labelledby="related">
   <div class="article-related-head"><h2 id="related">関連記事</h2><a href="/ja/blog/">すべて見る</a></div>
   <div class="article-related-grid">
-    <a href="/ja/blog/ransomware-defense/" class="article-related-card"><span class="article-related-art"><svg class="cv" aria-hidden="true" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet"><rect class="cv-bg" width="400" height="200"/><g transform="translate(20.0 10.0) scale(0.9000)"><rect class="cv-card" x="58" y="64" width="44" height="60" rx="3"/><path class="cv-mu" d="M67 80h26M67 90h26M67 100h18"/><rect class="cv-card" x="118" y="64" width="44" height="60" rx="3"/><path class="cv-mu" d="M127 80h26M127 90h26M127 100h18"/><rect class="cv-card" x="178" y="64" width="44" height="60" rx="3"/><path class="cv-mu" d="M187 80h26M187 90h26M187 100h18"/><rect class="cv-acc" x="238" y="54" width="44" height="60" rx="3"/><path class="cv-wh" d="M253 90v-7a7 7 0 0 1 14 0v7M249 90h22v18h-22z"/><rect class="cv-card" x="298" y="64" width="44" height="60" rx="3"/><path class="cv-mu" d="M307 80h26M307 90h26M307 100h18"/><path class="cv-mu" d="M30 150H370"/></g></svg></span><span class="article-related-title">2026年ランサムウェア防御完全戦略：多層保護と対応計画</span></a>
-    <a href="/ja/blog/semi-e187-compliance/" class="article-related-card"><span class="article-related-art"><svg class="cv" aria-hidden="true" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet"><rect class="cv-bg" width="400" height="200"/><g transform="translate(20.0 10.0) scale(0.9000)"><path class="cv-ln" d="M152 28v18M152 154v18M118 62h-18M282 62h18"/><path class="cv-ln" d="M168 28v18M168 154v18M118 75h-18M282 75h18"/><path class="cv-ln" d="M184 28v18M184 154v18M118 88h-18M282 88h18"/><path class="cv-ln" d="M200 28v18M200 154v18M118 101h-18M282 101h18"/><path class="cv-ln" d="M216 28v18M216 154v18M118 114h-18M282 114h18"/><path class="cv-ln" d="M232 28v18M232 154v18M118 127h-18M282 127h18"/><path class="cv-ln" d="M248 28v18M248 154v18M118 140h-18M282 140h18"/><rect class="cv-card" x="136" y="46" width="128" height="108" rx="6"/><rect class="cv-soft" x="160" y="68" width="80" height="64" rx="3"/><rect class="cv-acc" x="184" y="86" width="32" height="28" rx="2"/></g></svg></span><span class="article-related-title">SEMI E187 半導体セキュリティ標準：完全実装プロセス</span></a>
-    <a href="/ja/blog/social-engineering-attacks/" class="article-related-card"><span class="article-related-art"><svg class="cv" aria-hidden="true" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet"><rect class="cv-bg" width="400" height="200"/><g transform="translate(20.0 10.0) scale(0.9000)"><rect class="cv-card" x="80" y="76" width="160" height="100" rx="4"/><path class="cv-ln" d="M80 82l80 54l80-54"/><path class="cv-accl" d="M300 22V112a30 30 0 1 1 -60 0V100"/><path class="cv-accl" d="M240 100l-10 10"/></g></svg></span><span class="article-related-title">ソーシャルエンジニアリング攻撃：フィッシングメールから AI ディープフェイクまで</span></a>
-    <a href="/ja/blog/ot-ics-security-guide/" class="article-related-card"><span class="article-related-art"><svg class="cv" aria-hidden="true" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet"><rect class="cv-bg" width="400" height="200"/><g transform="translate(20.0 10.0) scale(0.9000)"><rect class="cv-card" x="40" y="26" width="320" height="18" rx="2"/><rect class="cv-soft" x="54" y="52" width="292" height="18" rx="2"/><rect class="cv-card" x="68" y="78" width="264" height="18" rx="2"/><rect class="cv-acc" x="82" y="104" width="236" height="18" rx="2"/><rect class="cv-card" x="96" y="130" width="208" height="18" rx="2"/><rect class="cv-soft" x="110" y="156" width="180" height="18" rx="2"/></g></svg></span><span class="article-related-title">OT/ICS 産業セキュリティガイド：パデューモデルからゼロトラスト OT へ</span></a>
+    <a href="/ja/blog/mfa-identity-security/" class="article-related-card"><span class="article-related-art"><svg class="cv" aria-hidden="true" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet"><rect class="cv-bg" width="400" height="200"/><g transform="translate(20.0 10.0) scale(0.9000)"><circle class="cv-ln" cx="166" cy="84" r="58"/><circle class="cv-ln" cx="234" cy="84" r="58"/><circle class="cv-ln" cx="200" cy="140" r="58"/><circle class="cv-acc" cx="200" cy="104" r="12"/></g></svg></span><span class="article-related-title">MFA・ID セキュリティ：OTP からパスワードレス認証まで</span></a>
+    <a href="/ja/blog/cloud-security-misconfigurations/" class="article-related-card"><span class="article-related-art"><svg class="cv" aria-hidden="true" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet"><rect class="cv-bg" width="400" height="200"/><g transform="translate(20.0 10.0) scale(0.9000)"><g transform="translate(200 86) scale(0.72) translate(-196 -70)"><path class="cv-card" d="M110 120a46 46 0 0 1 8-90a64 64 0 0 1 118-14a52 52 0 0 1 52 104Z"/></g><path class="cv-mu" d="M150 122V140M200 122V140M250 122V140"/><rect class="cv-card" x="132" y="140" width="36" height="24" rx="3"/><rect class="cv-card" x="182" y="140" width="36" height="24" rx="3"/><rect class="cv-acc" x="232" y="140" width="36" height="24" rx="3"/></g></svg></span><span class="article-related-title">クラウドの設定ミス：よくある 6 つの例と対策・修復方法</span></a>
+    <a href="/ja/blog/supply-chain-security/" class="article-related-card"><span class="article-related-art"><svg class="cv" aria-hidden="true" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet"><rect class="cv-bg" width="400" height="200"/><g transform="translate(20.0 10.0) scale(0.9000)"><rect class="cv-ln" x="36" y="76" width="84" height="40" rx="20"/><rect class="cv-ln" x="98" y="92" width="84" height="40" rx="20"/><rect class="cv-accl" x="160" y="76" width="84" height="40" rx="20"/><rect class="cv-ln" x="222" y="92" width="84" height="40" rx="20"/><rect class="cv-ln" x="284" y="76" width="84" height="40" rx="20"/></g></svg></span><span class="article-related-title">サプライチェーン攻撃とは？種類・事例・対策をわかりやすく解説</span></a>
+    <a href="/ja/blog/iot-security-challenges/" class="article-related-card"><span class="article-related-art"><svg class="cv" aria-hidden="true" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet"><rect class="cv-bg" width="400" height="200"/><g transform="translate(20.0 10.0) scale(0.9000)"><circle class="cv-dot" cx="24" cy="24" r="1.6"/><circle class="cv-dot" cx="46" cy="24" r="1.6"/><circle class="cv-dot" cx="68" cy="24" r="1.6"/><circle class="cv-dot" cx="90" cy="24" r="1.6"/><circle class="cv-dot" cx="112" cy="24" r="1.6"/><circle class="cv-dot" cx="134" cy="24" r="1.6"/><circle class="cv-dot" cx="156" cy="24" r="1.6"/><circle class="cv-dot" cx="178" cy="24" r="1.6"/><circle class="cv-dot" cx="200" cy="24" r="1.6"/><circle class="cv-dot" cx="222" cy="24" r="1.6"/><circle class="cv-dot" cx="244" cy="24" r="1.6"/><circle class="cv-dot" cx="266" cy="24" r="1.6"/><circle class="cv-dot" cx="288" cy="24" r="1.6"/><circle class="cv-dot" cx="310" cy="24" r="1.6"/><circle class="cv-dot" cx="332" cy="24" r="1.6"/><circle class="cv-dot" cx="354" cy="24" r="1.6"/><circle class="cv-dot" cx="376" cy="24" r="1.6"/><circle class="cv-dot" cx="398" cy="24" r="1.6"/><circle class="cv-dot" cx="24" cy="46" r="1.6"/><circle class="cv-dot" cx="46" cy="46" r="1.6"/><circle class="cv-dot" cx="68" cy="46" r="1.6"/><circle class="cv-dot" cx="90" cy="46" r="1.6"/><circle class="cv-dot" cx="112" cy="46" r="1.6"/><circle class="cv-dot" cx="134" cy="46" r="1.6"/><circle class="cv-dot" cx="156" cy="46" r="1.6"/><circle class="cv-dot" cx="178" cy="46" r="1.6"/><circle class="cv-dot" cx="200" cy="46" r="1.6"/><circle class="cv-dot" cx="222" cy="46" r="1.6"/><circle class="cv-dot" cx="244" cy="46" r="1.6"/><circle class="cv-dot" cx="266" cy="46" r="1.6"/><circle class="cv-dot" cx="288" cy="46" r="1.6"/><circle class="cv-dot" cx="310" cy="46" r="1.6"/><circle class="cv-dot" cx="332" cy="46" r="1.6"/><circle class="cv-dot" cx="354" cy="46" r="1.6"/><circle class="cv-dot" cx="376" cy="46" r="1.6"/><circle class="cv-dot" cx="398" cy="46" r="1.6"/><circle class="cv-dot" cx="24" cy="68" r="1.6"/><circle class="cv-dot" cx="46" cy="68" r="1.6"/><circle class="cv-dot" cx="68" cy="68" r="1.6"/><circle class="cv-dot" cx="90" cy="68" r="1.6"/><circle class="cv-dot" cx="112" cy="68" r="1.6"/><circle class="cv-dot" cx="134" cy="68" r="1.6"/><circle class="cv-dot" cx="156" cy="68" r="1.6"/><circle class="cv-dot" cx="178" cy="68" r="1.6"/><circle class="cv-dot" cx="200" cy="68" r="1.6"/><circle class="cv-dot" cx="222" cy="68" r="1.6"/><circle class="cv-dot" cx="244" cy="68" r="1.6"/><circle class="cv-dot" cx="266" cy="68" r="1.6"/><circle class="cv-dot" cx="288" cy="68" r="1.6"/><circle class="cv-dot" cx="310" cy="68" r="1.6"/><circle class="cv-dot" cx="332" cy="68" r="1.6"/><circle class="cv-dot" cx="354" cy="68" r="1.6"/><circle class="cv-dot" cx="376" cy="68" r="1.6"/><circle class="cv-dot" cx="398" cy="68" r="1.6"/><circle class="cv-dot" cx="24" cy="90" r="1.6"/><circle class="cv-dot" cx="46" cy="90" r="1.6"/><circle class="cv-dot" cx="68" cy="90" r="1.6"/><circle class="cv-dot" cx="90" cy="90" r="1.6"/><circle class="cv-dot" cx="112" cy="90" r="1.6"/><circle class="cv-dot" cx="134" cy="90" r="1.6"/><circle class="cv-dot" cx="156" cy="90" r="1.6"/><circle class="cv-dot" cx="178" cy="90" r="1.6"/><circle class="cv-dot" cx="200" cy="90" r="1.6"/><circle class="cv-dot" cx="222" cy="90" r="1.6"/><circle class="cv-dot" cx="244" cy="90" r="1.6"/><circle class="cv-dot" cx="266" cy="90" r="1.6"/><circle class="cv-dot" cx="288" cy="90" r="1.6"/><circle class="cv-dot" cx="310" cy="90" r="1.6"/><circle class="cv-dot" cx="332" cy="90" r="1.6"/><circle class="cv-dot" cx="354" cy="90" r="1.6"/><circle class="cv-dot" cx="376" cy="90" r="1.6"/><circle class="cv-dot" cx="398" cy="90" r="1.6"/><circle class="cv-dot" cx="24" cy="112" r="1.6"/><circle class="cv-dot" cx="46" cy="112" r="1.6"/><circle class="cv-dot" cx="68" cy="112" r="1.6"/><circle class="cv-dot" cx="90" cy="112" r="1.6"/><circle class="cv-dot" cx="112" cy="112" r="1.6"/><circle class="cv-dot" cx="134" cy="112" r="1.6"/><circle class="cv-dot" cx="156" cy="112" r="1.6"/><circle class="cv-dot" cx="178" cy="112" r="1.6"/><circle class="cv-dot" cx="200" cy="112" r="1.6"/><circle class="cv-dot" cx="222" cy="112" r="1.6"/><circle class="cv-dot" cx="244" cy="112" r="1.6"/><circle class="cv-dot" cx="266" cy="112" r="1.6"/><circle class="cv-dot" cx="288" cy="112" r="1.6"/><circle class="cv-dot" cx="310" cy="112" r="1.6"/><circle class="cv-dot" cx="332" cy="112" r="1.6"/><circle class="cv-dot" cx="354" cy="112" r="1.6"/><circle class="cv-dot" cx="376" cy="112" r="1.6"/><circle class="cv-dot" cx="398" cy="112" r="1.6"/><circle class="cv-dot" cx="24" cy="134" r="1.6"/><circle class="cv-dot" cx="46" cy="134" r="1.6"/><circle class="cv-dot" cx="68" cy="134" r="1.6"/><circle class="cv-dot" cx="90" cy="134" r="1.6"/><circle class="cv-dot" cx="112" cy="134" r="1.6"/><circle class="cv-dot" cx="134" cy="134" r="1.6"/><circle class="cv-dot" cx="156" cy="134" r="1.6"/><circle class="cv-dot" cx="178" cy="134" r="1.6"/><circle class="cv-dot" cx="200" cy="134" r="1.6"/><circle class="cv-dot" cx="222" cy="134" r="1.6"/><circle class="cv-dot" cx="244" cy="134" r="1.6"/><circle class="cv-dot" cx="266" cy="134" r="1.6"/><circle class="cv-dot" cx="288" cy="134" r="1.6"/><circle class="cv-dot" cx="310" cy="134" r="1.6"/><circle class="cv-dot" cx="332" cy="134" r="1.6"/><circle class="cv-dot" cx="354" cy="134" r="1.6"/><circle class="cv-dot" cx="376" cy="134" r="1.6"/><circle class="cv-dot" cx="398" cy="134" r="1.6"/><circle class="cv-dot" cx="24" cy="156" r="1.6"/><circle class="cv-dot" cx="46" cy="156" r="1.6"/><circle class="cv-dot" cx="68" cy="156" r="1.6"/><circle class="cv-dot" cx="90" cy="156" r="1.6"/><circle class="cv-dot" cx="112" cy="156" r="1.6"/><circle class="cv-dot" cx="134" cy="156" r="1.6"/><circle class="cv-dot" cx="156" cy="156" r="1.6"/><circle class="cv-dot" cx="178" cy="156" r="1.6"/><circle class="cv-dot" cx="200" cy="156" r="1.6"/><circle class="cv-dot" cx="222" cy="156" r="1.6"/><circle class="cv-dot" cx="244" cy="156" r="1.6"/><circle class="cv-dot" cx="266" cy="156" r="1.6"/><circle class="cv-dot" cx="288" cy="156" r="1.6"/><circle class="cv-dot" cx="310" cy="156" r="1.6"/><circle class="cv-dot" cx="332" cy="156" r="1.6"/><circle class="cv-dot" cx="354" cy="156" r="1.6"/><circle class="cv-dot" cx="376" cy="156" r="1.6"/><circle class="cv-dot" cx="398" cy="156" r="1.6"/><circle class="cv-dot" cx="24" cy="178" r="1.6"/><circle class="cv-dot" cx="46" cy="178" r="1.6"/><circle class="cv-dot" cx="68" cy="178" r="1.6"/><circle class="cv-dot" cx="90" cy="178" r="1.6"/><circle class="cv-dot" cx="112" cy="178" r="1.6"/><circle class="cv-dot" cx="134" cy="178" r="1.6"/><circle class="cv-dot" cx="156" cy="178" r="1.6"/><circle class="cv-dot" cx="178" cy="178" r="1.6"/><circle class="cv-dot" cx="200" cy="178" r="1.6"/><circle class="cv-dot" cx="222" cy="178" r="1.6"/><circle class="cv-dot" cx="244" cy="178" r="1.6"/><circle class="cv-dot" cx="266" cy="178" r="1.6"/><circle class="cv-dot" cx="288" cy="178" r="1.6"/><circle class="cv-dot" cx="310" cy="178" r="1.6"/><circle class="cv-dot" cx="332" cy="178" r="1.6"/><circle class="cv-dot" cx="354" cy="178" r="1.6"/><circle class="cv-dot" cx="376" cy="178" r="1.6"/><circle class="cv-dot" cx="398" cy="178" r="1.6"/><path class="cv-ln" d="M112 68L178 134L244 68L310 112"/><rect class="cv-card" x="99" y="55" width="26" height="26" rx="5"/><rect class="cv-card" x="165" y="121" width="26" height="26" rx="5"/><rect class="cv-acc" x="231" y="55" width="26" height="26" rx="5"/><rect class="cv-card" x="297" y="99" width="26" height="26" rx="5"/></g></svg></span><span class="article-related-title">IoT セキュリティの課題と対策：企業の IoT 機器を守る方法</span></a>
   </div>
 </aside>
 
 <footer>
   <div class="footer-top">
-    <div><a href="/ja/"><img src="/brand_assets/logo.webp" alt="Hexion Networks" style="height:36px;width:auto;filter:brightness(0) invert(1);opacity:0.85" width="270" height="112" loading="lazy" decoding="async" /></a><p class="footer-brand-desc">統合コンサルティング：ビジネス戦略、ブランドアドバイザリー、IT インフラ、サイバーセキュリティ。</p></div>
-    <div><div class="f-col-title">製品</div><a href="/ja/products/lionic/" class="f-link">LIONIC 正規販売代理店</a><a href="/ja/products/pico-utm-100/" class="f-link">Pico-UTM 100</a><a href="/ja/products/dual-ark-utm-16/" class="f-link">Ark-UTM 16</a><a href="/ja/products/tera-utm-12/" class="f-link">Tera-UTM 12</a><a href="/ja/products/lionfilter-200/" class="f-link">Lionfilter 200</a><a href="/ja/products/endblock/" class="f-link">Endblock</a><a href="/ja/products/teamt5/" class="f-link">TeamT5</a><a href="/ja/products/cycraft/" class="f-link">CyCraft AI</a><a href="/ja/products/defender-xdr/" class="f-link">Defender XDR</a></div>
-    <div><div class="f-col-title">サービス</div><a href="/ja/services/" class="f-link">ビジネス戦略</a><a href="/ja/services/" class="f-link">ブランドコンサルティング</a><a href="/ja/services/" class="f-link">セキュリティ評価</a></div>
+    <div><a href="/ja/"><img src="/brand_assets/logo.webp" alt="Hexion Networks" style="height:36px;width:auto;filter:brightness(0) invert(1);opacity:0.85" width="270" height="112" loading="lazy" decoding="async" /></a><p class="footer-brand-desc">ビジネス戦略、ブランドコンサルティング、IT、サイバーセキュリティを統合したサービス会社。</p></div>
+    <div><div class="f-col-title">製品</div><a href="/ja/products/lionic/" class="f-link">LIONIC 正規販売代理店</a><a href="/ja/products/pico-utm-100/" class="f-link">Pico-UTM 100</a><a href="/ja/products/dual-ark-utm-16/" class="f-link">Ark-UTM 16</a><a href="/ja/products/tera-utm-12/" class="f-link">Tera-UTM 12</a><a href="/ja/products/lionfilter-200/" class="f-link">Lionfilter 200</a><a href="/ja/products/edr/" class="f-link">EDR 製品の比較</a><a href="/ja/products/endblock/" class="f-link">Endblock</a><a href="/ja/products/teamt5/" class="f-link">TeamT5</a><a href="/ja/products/cycraft/" class="f-link">CyCraft AI</a><a href="/ja/products/defender-xdr/" class="f-link">Defender XDR</a><a href="/ja/products/" class="f-link">すべての製品を見る</a></div>
+    <div><div class="f-col-title">サービス</div><a href="/ja/services/strategy/" class="f-link">ビジネス戦略コンサルティング</a><a href="/ja/services/brand/" class="f-link">ブランドコンサルティング</a><a href="/ja/services/seo/" class="f-link">SEO・GEO 対策</a><a href="/ja/services/digital/" class="f-link">DX・IT アーキテクチャ</a><a href="/ja/services/cybersecurity/" class="f-link">セキュリティコンサルティング</a><a href="/ja/services/ai/" class="f-link">AI・データ活用支援</a><a href="/ja/services/integrated/" class="f-link">統合コンサルティング</a></div>
     <div><div class="f-col-title">会社情報</div><a href="/ja/about/" class="f-link">会社概要</a><a href="/ja/blog/" class="f-link">ブログ</a><a href="/ja/contact/" class="f-link">お問い合わせ</a></div>
+    <div><div class="f-col-title">お問い合わせ</div><address class="f-nap">台湾高雄市新興区復興一路89号7階<br>毎日 09:00〜18:00（GMT+8）<br><a href="mailto:support@hexionnetworks.com" class="f-link">support<wbr>@hexionnetworks.com</a></address></div>
   </div>
   <div class="footer-bottom">
     <span class="footer-copy">© 2026 Hexion Networks.</span>

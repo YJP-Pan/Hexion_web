@@ -27,6 +27,9 @@ User-agent: Applebot-Extended
 Allow: /
 
 Sitemap: https://hexionnetworks.com/sitemap.xml
+Sitemap: https://hexionnetworks.com/feed.xml
+Sitemap: https://hexionnetworks.com/en/feed.xml
+Sitemap: https://hexionnetworks.com/ja/feed.xml
 
 # Hexion Networks
 # https://hexionnetworks.com

@@ -1,13 +1,16 @@
 // Build blog articles (zh / en / ja) from a batch file onto the site's own article template.
 //   node tools/articles/build.mjs tools/articles/batches/2026-12-11.json
 // Writes the three article pages per entry, list cards, sitemap entries with hreflang,
-// llms.txt lines, the cover art, a share image (when a Chrome binary is available) and log.json.
+// llms.txt lines, RSS feeds, the cover art, a share image (when a Chrome binary is available), log.json,
+// and a card for each new article on the related panels of the articles it names.
 // Rules for the content itself: tools/articles/AUTHORING.md
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { cover, COVERS, EXTRA, saveExtra, COVER_CSS } from './covers.mjs';
 import { updateHomeLatest } from './home-latest.mjs';
+import { updateFeeds } from './feeds.mjs';
+import { nextBlock, backlink } from './links.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const R = path.resolve(HERE, '../..') + '/';
@@ -22,12 +25,12 @@ const CAT = {
   security: { zh: ['資安', 'Hexion Networks 資安研究團隊'], en: ['Cybersecurity', 'Hexion Networks Security Research Team'], ja: ['サイバーセキュリティ', 'Hexion Networks セキュリティ研究チーム'], topic: 'security', svc: '/services/cybersecurity/' },
   strategy: { zh: ['商業策略', 'Hexion Networks 商業策略團隊'], en: ['Business Strategy', 'Hexion Networks Strategy Team'], ja: ['ビジネス戦略', 'Hexion Networks ビジネス戦略チーム'], topic: 'strategy', svc: '/services/strategy/' },
   brand: { zh: ['品牌顧問', 'Hexion Networks 品牌行銷研究團隊'], en: ['Brand Consulting', 'Hexion Networks Brand Marketing Research Team'], ja: ['ブランドコンサルティング', 'Hexion Networks ブランドマーケティング研究チーム'], topic: 'marketing', svc: '/services/brand/' },
-  digital: { zh: ['數位轉型', 'Hexion Networks 數位行銷團隊'], en: ['Digital Transformation', 'Hexion Networks Digital Marketing Team'], ja: ['デジタルトランスフォーメーション', 'Hexion Networks デジタルマーケティングチーム'], topic: 'seo', svc: '/services/digital/' },
+  digital: { zh: ['數位轉型', 'Hexion Networks 數位行銷團隊'], en: ['Digital Transformation', 'Hexion Networks Digital Marketing Team'], ja: ['デジタルトランスフォーメーション', 'Hexion Networks デジタルマーケティングチーム'], topic: 'seo', svc: '/services/seo/' },
 };
 const CTA = {
   zh: { security: ['想確認公司的資安防護夠不夠？', '告訴 Hexion Networks 你的環境，我們會建議從哪裡開始補強。'], strategy: ['正在規劃下一步的成長策略？', '告訴 Hexion Networks 你的目標，我們會協助你排出優先順序。'], brand: ['正在找品牌或行銷的合作夥伴？', '告訴 Hexion Networks 你的目標，我們會建議從哪裡開始。'], digital: ['想讓更多客戶在搜尋與 AI 回答中找到你？', '告訴 Hexion Networks 你的網站與目標，我們會建議從哪裡開始優化。'], a: '免費諮詢', b: '了解相關服務' },
-  en: { security: ['Want to know whether your defences are enough?', 'Tell Hexion Networks about your environment and we will suggest where to start.'], strategy: ['Planning your next stage of growth?', 'Tell Hexion Networks about your goals and we will help you set priorities.'], brand: ['Looking for a brand or marketing partner?', 'Tell Hexion Networks about your goals and we will suggest where to start.'], digital: ['Want more customers to find you in search and AI answers?', 'Tell Hexion Networks about your site and goals and we will suggest where to start.'], a: 'Free Consultation', b: 'Our Services' },
-  ja: { security: ['自社のセキュリティ対策は十分ですか？', '環境をお聞かせください。Hexion Networks がどこから強化すべきかをご提案します。'], strategy: ['次の成長戦略を検討中ですか？', '目標をお聞かせください。Hexion Networks が優先順位づけをお手伝いします。'], brand: ['ブランド・マーケティングのパートナーをお探しですか？', '目標をお聞かせください。Hexion Networks がどこから始めるべきかをご提案します。'], digital: ['検索や AI の回答で見つけてもらいたいですか？', 'サイトと目標をお聞かせください。Hexion Networks が改善の出発点をご提案します。'], a: '無料相談', b: 'サービス一覧' },
+  en: { security: ['Want to know whether your defences are enough?', 'Tell Hexion Networks about your environment and we will suggest where to start.'], strategy: ['Planning your next stage of growth?', 'Tell Hexion Networks about your goals and we will help you set priorities.'], brand: ['Looking for a brand or marketing partner?', 'Tell Hexion Networks about your goals and we will suggest where to start.'], digital: ['Want more customers to find you in search and AI answers?', 'Tell Hexion Networks about your site and goals and we will suggest where to start.'], a: 'Free Consultation', b: 'See the related service' },
+  ja: { security: ['自社のセキュリティ対策は十分ですか？', '環境をお聞かせください。Hexion Networks がどこから強化すべきかをご提案します。'], strategy: ['次の成長戦略を検討中ですか？', '目標をお聞かせください。Hexion Networks が優先順位づけをお手伝いします。'], brand: ['ブランド・マーケティングのパートナーをお探しですか？', '目標をお聞かせください。Hexion Networks がどこから始めるべきかをご提案します。'], digital: ['検索や AI の回答で見つけてもらいたいですか？', 'サイトと目標をお聞かせください。Hexion Networks が改善の出発点をご提案します。'], a: '無料相談', b: '関連サービスを見る' },
 };
 const LANG = {
   zh: { pre: '', inLang: 'zh-TW', hreflang: 'zh-TW', home: '首頁', blog: '部落格', tldr: '重點摘要', faq: '常見問題', related: '相關文章', all: '查看全部', toc: '本文目錄',
@@ -140,7 +143,7 @@ function page(code, a, titles, ogImage) {
 
   const ids = t.sections.map((_, i) => `s${i + 1}`);
   const [ctaH, ctaP] = CTA[code][a.cat];
-  const svc = code === 'zh' ? C.svc : `${pre}/services/`;
+  const svc = pre + C.svc;
   const body = `<div class="page-hero article-hero">
   <div class="article-head">
     <div class="article-crumb" role="navigation" aria-label="Breadcrumb"><a href="${pre}/blog/">${L.blog}</a><span aria-hidden="true">/</span><span>${catLabel}</span></div>
@@ -168,6 +171,7 @@ ${t.sections.map((s, i) => `  <section aria-labelledby="${ids[i]}">
     <h2 id="faq">${L.faq}</h2>
 ${t.faq.map(([q, ans]) => `    <div class="article-qa"><h3>${esc(q)}</h3><p>${inline(ans, pre)}</p></div>`).join('\n')}
   </section>
+  ${nextBlock(code, a.slug, a.cat)}
   <ul class="article-tags">${t.tags.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
   <div class="article-cta">
     <h2>${ctaH}</h2>
@@ -184,7 +188,9 @@ ${a.related.map((s) => { if (!titles[s]) throw new Error(`[${a.slug}] related sl
 </aside>
 
 `;
-  const out = head + '</head>' + tpl.slice(tpl.indexOf('</head>') + 7, bodyStart) + body + tpl.slice(footerAt);
+  // the language links in the top bar carry the template's own address
+  const chrome = tpl.slice(tpl.indexOf('</head>') + 7, bodyStart).split(TEMPLATE_SLUG).join(a.slug);
+  const out = head + '</head>' + chrome + body + tpl.slice(footerAt);
   fs.mkdirSync(`${R}${dirOf(code)}${a.slug}`, { recursive: true });
   fs.writeFileSync(`${R}${dirOf(code)}${a.slug}/index.html`, out, 'utf8');
 }
@@ -270,16 +276,17 @@ async function shareImages() {
 }
 
 const og = await shareImages();
-let pages = 0, cards = 0;
+let pages = 0, cards = 0, backlinks = 0;
 for (const code of Object.keys(LANG)) {
   const titles = titlesFor(code);
   for (const a of arts) { page(code, a, titles, og[a.slug + code]); pages++; }
   cards += listCards(code);
+  for (const a of arts) backlinks += backlink(code, a.slug, a.related, esc(a[code].short));
 }
 const sm = sitemap(), ll = llms();
-const homepages = updateHomeLatest();
+const homepages = updateHomeLatest(), feeds = updateFeeds();
 const logPath = path.join(HERE, 'log.json');
 const log = fs.existsSync(logPath) ? JSON.parse(fs.readFileSync(logPath, 'utf8')) : [];
 for (const a of arts) if (!log.some((e) => e.slug === a.slug)) log.push({ date, slug: a.slug, cat: a.cat, topic: a.topic || null, title: a.zh.title, keywords: a.zh.keywords });
 fs.writeFileSync(logPath, JSON.stringify(log, null, 2) + '\n');
-console.log({ pages, cards, homepages, sitemap: sm, llms: ll, shareImages: Object.values(og).some((u) => !u.includes('/site-')) ? 'rendered' : 'site card' });
+console.log({ pages, cards, backlinks, homepages, feeds, sitemap: sm, llms: ll, shareImages: Object.values(og).some((u) => !u.includes('/site-')) ? 'rendered' : 'site card' });

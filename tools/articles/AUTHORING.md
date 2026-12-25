@@ -43,7 +43,8 @@ The five topics rotate: **SEO, GEO, marketing, security, business**.
 - `sections`: 5–7 sections, each `{ "h": "...", "blocks": [...] }`. Headings phrased as the sub-questions a reader has. zh body 2,500–4,000 characters in total.
 - At least one `table` or `ol` (steps) per article, and at least one checklist (`ul`).
 - `faq`: 4–5 `[question, answer]` pairs, answers 1–3 sentences, self-contained.
-- 2–4 internal links written as `[text](/path/)` (no language prefix; the builder adds `/en` or `/ja`). Only link pages that exist: `/blog/<slug>/` from the log, `/products/lionic/`, `/products/pico-utm-100/`, `/products/dual-ark-utm-16/`, `/products/tera-utm-12/`, `/products/lionfilter-200/`, `/products/edr/`, `/services/`, `/contact/`. Service sub-pages (`/services/brand/` etc.) exist only in zh, so do not link them in body text.
+- 2–4 internal links written as `[text](/path/)` (no language prefix; the builder adds `/en` or `/ja`). Only link pages that exist: `/blog/<slug>/` from the log, `/products/lionic/`, `/products/pico-utm-100/`, `/products/dual-ark-utm-16/`, `/products/tera-utm-12/`, `/products/lionfilter-200/`, `/products/edr/`, `/products/teamt5/`, `/products/cycraft/`, `/products/defender-xdr/`, `/services/`, `/services/seo/`, `/services/brand/`, `/services/strategy/`, `/services/digital/`, `/services/cybersecurity/`, `/services/ai/`, `/services/integrated/`, `/contact/`. All of them exist in zh, en and ja.
+- The "related products and services" block under the FAQ is added by the builder from `tools/articles/links.mjs` (by category, or by slug in `BY_SLUG`). Do not write it in the batch.
 
 Block types: `["p", "text"]`, `["ul", ["item", ...]]`, `["ol", [["step title", "step text"], ...]]`,
 `["table", ["head", ...], [["row head", "cell", ...], ...]]`, `["note", "title", "text"]`.
@@ -82,10 +83,10 @@ node tools/articles/build.mjs tools/articles/batches/<date>.json
 node tools/articles/check.mjs
 ```
 
-- `build.mjs` validates the batch first; fix the batch and run it again until it passes. It writes the article pages, blog list cards, the three newest-article cards on each homepage (`index.html`, `en/index.html`, `ja/index.html`, via `home-latest.mjs`), sitemap entries, llms.txt lines, covers and `log.json`.
+- `build.mjs` validates the batch first; fix the batch and run it again until it passes. It writes the article pages, blog list cards, the three newest-article cards on each homepage (`index.html`, `en/index.html`, `ja/index.html`, via `home-latest.mjs`), sitemap entries, llms.txt lines, covers, the RSS feeds (`feed.xml`, `en/feed.xml`, `ja/feed.xml`) and `log.json`. It also puts a card for each new article on the related panel of the three articles it names, so older article pages change too.
 - `check.mjs` must report **0 errors**. Read every warning: each listed figure must have a named source in its sentence or be removed.
 - If a build half-ran and you need to start over: `git checkout -- . && git clean -fd blog en/blog ja/blog brand_assets/og`.
-- Then commit everything (pages, list pages, homepages, sitemap.xml, llms.txt, tools/articles/*, brand_assets/og/*) in one commit and push to `main`:
+- Then commit everything (pages, older articles that now link to the new ones, list pages, homepages, sitemap.xml, feeds, llms.txt, tools/articles/*, brand_assets/og/*) in one commit and push to `main`:
 
 ```bash
 git add -A

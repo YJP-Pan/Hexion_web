@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Hexion Networks ブログ</title>
+    <link>https://hexionnetworks.com/ja/blog/</link>
+    <description>企業セキュリティ、BtoB マーケティング、SEO・GEO の実践ガイド</description>
+    <language>ja</language>
+    <lastBuildDate>Thu, 24 Dec 2026 23:00:00 GMT</lastBuildDate>
+    <atom:link href="https://hexionnetworks.com/ja/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>ブランドネーミングの進め方：BtoB企業・製品名の7ステップ</title>
+      <link>https://hexionnetworks.com/ja/blog/b2b-brand-naming-guide/</link>
+      <guid isPermaLink="true">https://hexionnetworks.com/ja/blog/b2b-brand-naming-guide/</guid>
+      <pubDate>Thu, 24 Dec 2026 23:00:00 GMT</pubDate>
+      <category>ブランドコンサルティング</category>
+      <description>名前は人気投票で決めるものではありません。種類、選考基準、商標とドメインの確認、多言語での注意点を、使える評価表とともに解説します。</description>
+    </item>
+    <item>
+      <title>BtoB導入事例の書き方：取材の質問、構成、掲載許可の取り方</title>
+      <link>https://hexionnetworks.com/ja/blog/b2b-customer-case-study-writing/</link>
+      <guid isPermaLink="true">https://hexionnetworks.com/ja/blog/b2b-customer-case-study-writing/</guid>
+      <pubDate>Thu, 24 Dec 2026 23:00:00 GMT</pubDate>
+      <category>ブランドコンサルティング</category>
+      <description>買い手の疑問に答える導入事例の作り方を解説。顧客の選び方、取材の質問、記事の構成、掲載許可、社名を出せない場合の方法まで紹介します。</description>
+    </item>
+    <item>
+      <title>社員のChatGPT利用で情報漏えい？生成AI利用ルールの作り方</title>
+      <link>https://hexionnetworks.com/ja/blog/generative-ai-usage-policy/</link>
+      <guid isPermaLink="true">https://hexionnetworks.com/ja/blog/generative-ai-usage-policy/</guid>
+      <pubDate>Thu, 24 Dec 2026 23:00:00 GMT</pubDate>
+      <category>サイバーセキュリティ</category>
+      <description>契約書やコードをAIに貼り付けると何が危険なのか。データの3段階分類、ツールの承認、アカウント管理、規程の中身を公開前チェックリスト付きで解説します。</description>
+    </item>
+    <item>
+      <title>AIの回答に自社ブランドは出ている？ChatGPT・Geminiでの可視性セルフチェック</title>
+      <link>https://hexionnetworks.com/ja/blog/ai-visibility-self-check/</link>
+      <guid isPermaLink="true">https://hexionnetworks.com/ja/blog/ai-visibility-self-check/</guid>
+      <pubDate>Fri, 18 Dec 2026 23:00:00 GMT</pubDate>
+      <category>デジタルトランスフォーメーション</category>
+      <description>ツールを買わずに、ChatGPT・Gemini・Perplexityでの自社の見え方を確認する方法。質問リスト、手順、結果の読み方、直す順番を解説します。</description>
+    </item>
+    <item>
+      <title>B2Bのキーワード調査：問い合わせにつながる検索語の見つけ方</title>
+      <link>https://hexionnetworks.com/ja/blog/b2b-keyword-research-guide/</link>
+      <guid isPermaLink="true">https://hexionnetworks.com/ja/blog/b2b-keyword-research-guide/</guid>
+      <pubDate>Fri, 18 Dec 2026 23:00:00 GMT</pubDate>
+      <category>デジタルトランスフォーメーション</category>
+      <description>B2Bサイトのキーワードをどこで集め、どう選び、どのページに割り当てるかを解説。成果を追うためのチェックリスト付きです。</description>
+    </item>
+    <item>
+      <title>Google Search Consoleの使い方：B2Bサイト週次チェック</title>
+      <link>https://hexionnetworks.com/ja/blog/google-search-console-b2b-checklist/</link>
+      <guid isPermaLink="true">https://hexionnetworks.com/ja/blog/google-search-console-b2b-checklist/</guid>
+      <pubDate>Mon, 14 Dec 2026 23:00:00 GMT</pubDate>
+      <category>デジタルトランスフォーメーション</category>
+      <description>B2Bサイトで見るべきSearch Consoleのレポートは限られます。初期設定、主要指標の読み方、週次・月次のチェックリストを解説します。</description>
+    </item>
+    <item>
+      <title>セキュリティ事故発生後24時間の対応手順とチェックリスト</title>
+      <link>https://hexionnetworks.com/ja/blog/incident-response-first-24-hours/</link>
+      <guid isPermaLink="true">https://hexionnetworks.com/ja/blog/incident-response-first-24-hours/</guid>
+      <pubDate>Mon, 14 Dec 2026 23:00:00 GMT</pubDate>
+      <category>サイバーセキュリティ</category>
+      <description>感染や不正ログインが疑われるとき、最初の行動が重要です。隔離、証拠保全、報告、復旧の手順を時系列で整理し、事前準備の一覧も紹介します。</description>
+    </item>
+    <item>
+      <title>中小企業のDXは何から始める？業務の棚卸しと90日試行</title>
+      <link>https://hexionnetworks.com/ja/blog/sme-digital-transformation-plan/</link>
+      <guid isPermaLink="true">https://hexionnetworks.com/ja/blog/sme-digital-transformation-plan/</guid>
+      <pubDate>Mon, 14 Dec 2026 23:00:00 GMT</pubDate>
+      <category>ビジネス戦略</category>
+      <description>DXは一度に完成させる必要はありません。業務の棚卸し、優先順位の決め方、90日間の試行、システム選定前の確認項目を解説します。</description>
+    </item>
+    <item>
+      <title>BtoB マーケティング予算の立て方：配分・優先順位・効果測定</title>
+      <link>https://hexionnetworks.com/ja/blog/b2b-marketing-budget/</link>
+      <guid isPermaLink="true">https://hexionnetworks.com/ja/blog/b2b-marketing-budget/</guid>
+      <pubDate>Fri, 04 Dec 2026 23:00:00 GMT</pubDate>
+      <description>BtoB のマーケティング予算はいくらにし、どう配分すべきか。予算を決める3つの方法、売上目標から逆算する手順、段階ごとの投資の優先順位、予算項目の一覧、問い合わせと商談による効果測定を解説します。</description>
+    </item>
+    <item>
+      <title>ブランドコンサルティング会社の選び方：8つの比較ポイントと評価シート</title>
+      <link>https://hexionnetworks.com/ja/blog/how-to-choose-brand-consultant/</link>
+      <guid isPermaLink="true">https://hexionnetworks.com/ja/blog/how-to-choose-brand-consultant/</guid>
+      <pubDate>Fri, 04 Dec 2026 23:00:00 GMT</pubDate>
+      <description>ブランドコンサルティング会社をどう比較すればよいか。仕事内容、デザイン会社・広告代理店との違い、8 つの選定ポイント、評価シート、成果物と検収の基準、プロジェクトの流れをまとめました。</description>
+    </item>
+    <item>
+      <title>マーケティング外注の選び方：社内チーム・代理店・コンサルの比較</title>
+      <link>https://hexionnetworks.com/ja/blog/marketing-outsourcing-guide/</link>
+      <guid isPermaLink="true">https://hexionnetworks.com/ja/blog/marketing-outsourcing-guide/</guid>
+      <pubDate>Fri, 04 Dec 2026 23:00:00 GMT</pubDate>
+      <description>マーケティングは内製か外注か。外注とは何か、外注に向く業務、採用との使い分け、費用の決まり方、代理店・コンサル・フリーランスを選ぶ 6 つのポイントを解説します。</description>
+    </item>
+    <item>
+      <title>サイトリニューアルのチェックリスト：検索順位を落とさない 10 項目</title>
+      <link>https://hexionnetworks.com/ja/blog/website-redesign-checklist/</link>
+      <guid isPermaLink="true">https://hexionnetworks.com/ja/blog/website-redesign-checklist/</guid>
+      <pubDate>Fri, 04 Dec 2026 23:00:00 GMT</pubDate>
+      <description>サイトリニューアルのチェックリスト。検索順位や問い合わせを落とさないために、着手前の 10 項目、リダイレクトによる SEO の守り方、公開当日と公開後の確認事項をまとめました。</description>
+    </item>
+    <item>
+      <title>B2B サイトのコンバージョン改善：訪問者を問い合わせに変える 7 つのポイント</title>
+      <link>https://hexionnetworks.com/ja/blog/b2b-website-conversion/</link>
+      <guid isPermaLink="true">https://hexionnetworks.com/ja/blog/b2b-website-conversion/</guid>
+      <pubDate>Mon, 30 Nov 2026 23:00:00 GMT</pubDate>
+      <category>ブランドコンサルティング</category>
+      <description>アクセスはあるのに問い合わせが来ない B2B サイトへ。コンバージョン率の定義と計測方法、ファーストビュー、CTA、フォーム、信頼の根拠まで 7 つの改善ポイントを解説します。</description>
+    </item>
+    <item>
+      <title>B2B メールマーケティング：リスト作りから成約までの流れ</title>
+      <link>https://hexionnetworks.com/ja/blog/b2b-email-marketing/</link>
+      <guid isPermaLink="true">https://hexionnetworks.com/ja/blog/b2b-email-marketing/</guid>
+      <pubDate>Sun, 29 Nov 2026 23:00:00 GMT</pubDate>
+      <category>ブランドコンサルティング</category>
+      <description>B2B のメールマーケティングはどう進めるべきか。同意に基づくリストの集め方、セグメント分け、コンテンツ計画、自動化によるリード育成、見るべき指標を解説します。</description>
+    </item>
+    <item>
+      <title>ABM（アカウントベースドマーケティング）：B2B 企業が少数の重要顧客に集中する方法</title>
+      <link>https://hexionnetworks.com/ja/blog/account-based-marketing-b2b/</link>
+      <guid isPermaLink="true">https://hexionnetworks.com/ja/blog/account-based-marketing-b2b/</guid>
+      <pubDate>Sat, 28 Nov 2026 23:00:00 GMT</pubDate>
+      <category>ブランドコンサルティング</category>
+      <description>ABM とは何か。従来のマーケティングとの違い、ターゲット企業リストの作り方、マーケティングと営業の役割分担、中小規模の B2B 企業でも実践できる ABM の手順を解説します。</description>
+    </item>
+    <item>
+      <title>GEO（生成エンジン最適化）とは？ChatGPT や AI 検索にブランドを推薦してもらう方法</title>
+      <link>https://hexionnetworks.com/ja/blog/generative-engine-optimization-brand/</link>
+      <guid isPermaLink="true">https://hexionnetworks.com/ja/blog/generative-engine-optimization-brand/</guid>
+      <pubDate>Fri, 27 Nov 2026 23:00:00 GMT</pubDate>
+      <category>ブランドコンサルティング</category>
+      <description>GEO（生成エンジン最適化）とは何か、SEO とどう違うのか。ChatGPT、Gemini、Perplexity、Google の AI による概要がコンテンツを引用する仕組みと、BtoB 企業がすぐできる 6 つの施策を解説します。</description>
+    </item>
+    <item>
+      <title>ローカル SEO と Google ビジネスプロフィール：近くの法人顧客に見つけてもらう方法</title>
+      <link>https://hexionnetworks.com/ja/blog/local-seo-google-business-profile/</link>
+      <guid isPermaLink="true">https://hexionnetworks.com/ja/blog/local-seo-google-business-profile/</guid>
+      <pubDate>Thu, 26 Nov 2026 23:00:00 GMT</pubDate>
+      <category>ブランドコンサルティング</category>
+      <description>ローカル SEO とは何か。Google ビジネスプロフィールの設定、会社名・住所・電話番号の統一、口コミの運用、地域に根ざしたコンテンツで「地域名＋サービス」の検索に表示される方法を解説します。</description>
+    </item>
+    <item>
+      <title>B2B ブランドポジショニング戦略：競合に真似できない差別化ポジションの見つけ方</title>
+      <link>https://hexionnetworks.com/ja/blog/brand-positioning-strategy/</link>
+      <guid isPermaLink="true">https://hexionnetworks.com/ja/blog/brand-positioning-strategy/</guid>
+      <pubDate>Wed, 25 Nov 2026 23:00:00 GMT</pubDate>
+      <category>ブランドコンサルティング</category>
+      <description>ブランドポジショニングとは何か。ポジショニングマップ、4 つのステップ、ポジショニングステートメントの型を使い、BtoB 企業が差別化の軸を見つける方法を解説します。</description>
+    </item>
+    <item>
+      <title>B2B 展示会マーケティング：開催前・会期中・終了後の進め方</title>
+      <link>https://hexionnetworks.com/ja/blog/b2b-trade-show-marketing/</link>
+      <guid isPermaLink="true">https://hexionnetworks.com/ja/blog/b2b-trade-show-marketing/</guid>
+      <pubDate>Tue, 24 Nov 2026 23:00:00 GMT</pubDate>
+      <category>ブランドコンサルティング</category>
+      <description>展示会を商談につなげるには？開催前の目標設定と来場招待、会期中のブース動線とリード獲得、終了後のリードの分類とフォロー、費用対効果の評価までを解説します。</description>
+    </item>
+    <item>
+      <title>B2B ブランドストーリーテリング：技術仕様を顧客の記憶に残る物語に変える</title>
+      <link>https://hexionnetworks.com/ja/blog/brand-storytelling-b2b/</link>
+      <guid isPermaLink="true">https://hexionnetworks.com/ja/blog/brand-storytelling-b2b/</guid>
+      <pubDate>Mon, 23 Nov 2026 23:00:00 GMT</pubDate>
+      <category>ブランドコンサルティング</category>
+      <description>B2B のブランドストーリーはどう書くべきか。ブランドストーリーの 4 つの要素、5 段階のストーリー構成、チャネル別の活用方法、よくある失敗を解説します。</description>
+    </item>
+    <item>
+      <title>B2B の SNS ブランド運用：LinkedIn と Facebook の役割分担とコンテンツ戦略</title>
+      <link>https://hexionnetworks.com/ja/blog/b2b-linkedin-brand-building/</link>
+      <guid isPermaLink="true">https://hexionnetworks.com/ja/blog/b2b-linkedin-brand-building/</guid>
+      <pubDate>Fri, 20 Nov 2026 23:00:00 GMT</pubDate>
+      <category>ブランドコンサルティング</category>
+      <description>B2B 企業は SNS をどう運用すべきか。LinkedIn、Facebook、Instagram の使い分け、企業ページと経営者個人アカウントの二軸戦略、コンテンツの柱、投稿ペース、効果測定の方法を解説します。</description>
+    </item>
+    <item>
+      <title>ブランドエクイティの測定方法：B2B 企業のブランド健全性指標と追跡の仕方</title>
+      <link>https://hexionnetworks.com/ja/blog/brand-equity-measurement/</link>
+      <guid isPermaLink="true">https://hexionnetworks.com/ja/blog/brand-equity-measurement/</guid>
+      <pubDate>Wed, 18 Nov 2026 23:00:00 GMT</pubDate>
+      <category>ブランドコンサルティング</category>
+      <description>ブランドエクイティとは何か、どう測るのか。ブランドエクイティの 4 つの側面、B2B 企業が低コストで追跡できるブランド指標、四半期ごとのブランド健全性ダッシュボードを作る 4 つのステップを解説します。</description>
+    </item>
+    <item>
+      <title>台湾企業ブランドデジタルトランスフォーメーションガイド：伝統産業がデジタル時代にブランド認知を再構築する方法</title>
+      <link>https://hexionnetworks.com/ja/blog/taiwan-brand-digital-transformation/</link>
+      <guid isPermaLink="true">https://hexionnetworks.com/ja/blog/taiwan-brand-digital-transformation/</guid>
+      <pubDate>Thu, 04 Jun 2026 23:00:00 GMT</pubDate>
+      <description>台湾伝統産業・製造業のブランドデジタルトランスフォーメーション完全ガイド。ブランドポジショニング再構築・公式サイト最適化戦略・LinkedIn B2Bソーシャルマーケティング・成功事例分析を網羅。</description>
+    </item>
+    <item>
+      <title>B2Bブランドコンテンツマーケティング戦略：企業コンテンツを24時間働くセールスパーソンに変える方法</title>
+      <link>https://hexionnetworks.com/ja/blog/b2b-content-marketing-strategy/</link>
+      <guid isPermaLink="true">https://hexionnetworks.com/ja/blog/b2b-content-marketing-strategy/</guid>
+      <pubDate>Sun, 17 May 2026 23:00:00 GMT</pubDate>
+      <description>BtoB のコンテンツマーケティングをどう進めるか。購買段階ごとのコンテンツ設計、SEO 記事、ホワイトペーパー、導入事例の作り方と効果測定を解説します。</description>
+    </item>
+    <item>
+      <title>2026年SEO技術最適化完全ガイド：Core Web Vitals・構造化データ・AI検索対応で検索ランキングを制する</title>
+      <link>https://hexionnetworks.com/ja/blog/seo-technical-guide-2026/</link>
+      <guid isPermaLink="true">https://hexionnetworks.com/ja/blog/seo-technical-guide-2026/</guid>
+      <pubDate>Mon, 04 May 2026 23:00:00 GMT</pubDate>
+      <description>2026年の3大SEO変化・Core Web Vitals最適化（LCP/INP/CLS）・Schema構造化データ実装・AIオーバービュー対応戦略・SEO監査チェックリストを網羅した最新版テクニカルSEOガイド。</description>
+    </item>
+    <item>
+      <title>台湾 SEO 対策と海外 SEO：繁体字サイト・hreflang・多言語 URL の設計ガイド</title>
+      <link>https://hexionnetworks.com/ja/blog/geo-seo-cross-border-strategy/</link>
+      <guid isPermaLink="true">https://hexionnetworks.com/ja/blog/geo-seo-cross-border-strategy/</guid>
+      <pubDate>Sun, 19 Apr 2026 23:00:00 GMT</pubDate>
+      <description>台湾・日本・東南アジアで検索されるための海外 SEO ガイド。台湾市場の SEO で押さえる点、hreflang の設定、多言語サイトの URL 構造、現地キーワード調査とチェックリストを解説します。</description>
+    </item>
+    <item>
+      <title>企業ブランドアイデンティティ（CI）設計ガイド：MI・BI・VI の違いと進め方</title>
+      <link>https://hexionnetworks.com/ja/blog/brand-identity-design-guide/</link>
+      <guid isPermaLink="true">https://hexionnetworks.com/ja/blog/brand-identity-design-guide/</guid>
+      <pubDate>Thu, 09 Apr 2026 23:00:00 GMT</pubDate>
+      <description>企業のブランドアイデンティティ（CI）の作り方を解説。MI・BI・VI の違い、設計の手順、ロゴと配色の原則、展開アイテム、ブランドガイドラインに書く内容をまとめました。</description>
+    </item>
+    <item>
+      <title>台湾サイバーセキュリティトレンド 2026：AI 駆動型脅威と防御技術の完全分析</title>
+      <link>https://hexionnetworks.com/ja/blog/cybersecurity-trends-2026/</link>
+      <guid isPermaLink="true">https://hexionnetworks.com/ja/blog/cybersecurity-trends-2026/</guid>
+      <pubDate>Wed, 14 Jan 2026 23:00:00 GMT</pubDate>
+      <description>2026年の台湾サイバーセキュリティ脅威環境を深掘り分析。AI 生成フィッシング攻撃・量子暗号の課題・サプライチェーン攻撃・両岸情勢固有の脅威を網羅し、企業が先手を打てるよう支援します。</description>
+    </item>
+    <item>
+      <title>SEMI E187 半導体セキュリティ標準 完全導入プロセス</title>
+      <link>https://hexionnetworks.com/ja/blog/semi-e187-compliance/</link>
+      <guid isPermaLink="true">https://hexionnetworks.com/ja/blog/semi-e187-compliance/</guid>
+      <pubDate>Wed, 31 Dec 2025 23:00:00 GMT</pubDate>
+      <description>SEMI E187 半導体製造装置サイバーセキュリティ標準の完全導入ガイド：4 ドメインのコンプライアンス要件、ギャップ分析、および体系的な導入ロードマップを網羅。</description>
+    </item>
+    <item>
+      <title>ゼロトラストアーキテクチャガイド：企業が段階的にゼロトラストを採用する方法</title>
+      <link>https://hexionnetworks.com/ja/blog/zero-trust-implementation/</link>
+      <guid isPermaLink="true">https://hexionnetworks.com/ja/blog/zero-trust-implementation/</guid>
+      <pubDate>Tue, 09 Dec 2025 23:00:00 GMT</pubDate>
+      <description>ID 検証・ネットワークマイクロセグメンテーション・最小権限・継続的監視を網羅した完全なゼロトラストアーキテクチャ導入ガイド。企業が段階的にゼロトラストを採用し、APT・内部脅威リスクを低減できるよう支援します。</description>
+    </item>
+  </channel>
+</rss>
