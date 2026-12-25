@@ -1,0 +1,2537 @@
+{
+  "date": "2026-12-25",
+  "articles": [
+    {
+      "slug": "generative-ai-usage-policy",
+      "cat": "security",
+      "topic": "security",
+      "related": [
+        "social-engineering-attacks",
+        "cloud-security-misconfigurations",
+        "mfa-identity-security"
+      ],
+      "cover": "<rect class=\"cv-card\" x=\"70\" y=\"40\" width=\"150\" height=\"120\" rx=\"8\"/><path class=\"cv-mu\" d=\"M90 66H200M90 88H200M90 110H160\"/><path class=\"cv-ln cv-dash\" d=\"M236 30V170\"/><circle class=\"cv-card\" cx=\"300\" cy=\"100\" r=\"44\"/><path class=\"cv-ln\" d=\"M284 96V84A16 16 0 0 1 316 84V96\"/><rect class=\"cv-acc\" x=\"278\" y=\"96\" width=\"44\" height=\"32\" rx=\"4\"/>",
+      "zh": {
+        "title": "員工用 ChatGPT 會外洩公司資料嗎？生成式 AI 使用規範怎麼訂",
+        "short": "生成式 AI 使用規範",
+        "desc": "員工把合約、程式碼貼進 AI 工具，風險在哪裡？本文整理資料分級、工具核准、帳號管理與規範內容，並附上線前檢查清單。",
+        "keywords": "生成式 AI 使用規範,ChatGPT 資料外洩,企業 AI 政策,AI 資安,資料分級,AI 工具管理,中小企業資安",
+        "tags": [
+          "AI 資安",
+          "使用規範",
+          "資料分級",
+          "ChatGPT",
+          "中小企業資安"
+        ],
+        "tldr": "會有風險，但問題多半不在 AI 本身，而在員工用個人帳號輸入了不該輸入的資料。先把資料分成可輸入、去識別後可輸入、禁止輸入三級，再指定核准的工具與公司帳號，寫成一頁規範並定期檢查，比全面禁止更實際。",
+        "read": 8,
+        "sections": [
+          {
+            "h": "把資料貼進 AI 工具，風險在哪裡？",
+            "blocks": [
+              [
+                "p",
+                "員工使用生成式 AI 的情境通常很普通：請它潤飾報價信、摘要會議紀錄、檢查一段程式碼，或翻譯合約條款。這些工作本身沒有問題，但貼上去的內容已經離開公司的控制範圍，存放在外部服務的伺服器上。"
+              ],
+              [
+                "p",
+                "實際的風險大致有四種，處理方式也不同。"
+              ],
+              [
+                "ul",
+                [
+                  "**資料被保存或用於改善模型**：是否如此，取決於服務條款、方案與帳號設定。個人版與企業版的條款常常不同，不能只憑印象判斷。",
+                  "**帳號被盜**：對話紀錄會留在帳號裡。如果員工用個人信箱註冊又沒有開多因素驗證，帳號失守時，過去貼過的內容也會一起曝光。",
+                  "**違反合約或法規**：客戶的保密條款可能禁止把資料交給第三方；涉及個人資料時，還要考慮個人資料保護法的要求。",
+                  "**輸出內容有錯**：AI 可能給出看似合理但錯誤的答案。未經檢查就用在報價、合約或系統設定，也會造成損失。"
+                ]
+              ],
+              [
+                "p",
+                "前三種是資料問題，第四種是品質問題。規範需要兩者都涵蓋，只寫「不得輸入機密」是不夠的。"
+              ]
+            ]
+          },
+          {
+            "h": "全面禁止可行嗎？",
+            "blocks": [
+              [
+                "p",
+                "有些公司的第一個反應是封鎖網站。對於處理高度敏感資料的部門，這可能是合理的選擇；但對多數企業來說，全面禁止有兩個副作用：員工改用手機或家裡的電腦，公司反而完全看不到；而且主管很難要求大家遵守一項明顯妨礙工作的規定。"
+              ],
+              [
+                "table",
+                [
+                  "做法",
+                  "好處",
+                  "代價",
+                  "適合的情況"
+                ],
+                [
+                  [
+                    "全面禁止",
+                    "規則簡單",
+                    "員工可能私下使用，難以察覺",
+                    "高度敏感的部門或專案"
+                  ],
+                  [
+                    "完全開放",
+                    "上手快",
+                    "資料流向不明，出事時難以追查",
+                    "不建議"
+                  ],
+                  [
+                    "核准工具加資料分級",
+                    "兼顧效率與控管",
+                    "需要花時間訂規則與教育",
+                    "多數中小企業"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "本文後面的步驟以第三種做法為主。重點是給員工一條「可以走的路」，讓合規的方式比繞過規定更方便。"
+              ]
+            ]
+          },
+          {
+            "h": "哪些資料可以輸入？先做三級分類",
+            "blocks": [
+              [
+                "p",
+                "資料分級不需要很複雜。如果分成七、八級，員工在打字的當下不會去查表。三級就足以應付日常工作，而且每一級都要附上員工看得懂的例子。"
+              ],
+              [
+                "table",
+                [
+                  "等級",
+                  "例子",
+                  "規則"
+                ],
+                [
+                  [
+                    "可以輸入",
+                    "已公開的產品說明、官網文案、一般知識問題",
+                    "使用核准的工具即可"
+                  ],
+                  [
+                    "去識別後可以輸入",
+                    "客訴信、會議紀錄、報價說明、錯誤訊息",
+                    "先移除姓名、公司名、電話、金額、IP 位址等可辨識的資訊"
+                  ],
+                  [
+                    "禁止輸入",
+                    "個人資料、密碼與金鑰、未公開財務資料、客戶機密文件、受保密條款約束的內容",
+                    "不論使用哪種工具都不得輸入，例外須經書面核准"
+                  ]
+                ]
+              ],
+              [
+                "note",
+                "去識別不只是刪掉名字",
+                "如果保留了職稱、地區、案件日期與特殊規格，熟悉產業的人仍可能認出是哪家客戶。比較安全的做法是改寫成一般化的情境，再請 AI 協助。"
+              ],
+              [
+                "p",
+                "程式碼要特別留意。工程人員貼上錯誤訊息或設定檔時，裡面常夾帶連線字串、API 金鑰或內部主機名稱。建議在規範裡直接寫明：貼上前先搜尋並移除這些字串；如果已經貼出去，就當成金鑰外洩處理，立刻更換。"
+              ]
+            ]
+          },
+          {
+            "h": "怎麼選擇與核准 AI 工具？",
+            "blocks": [
+              [
+                "p",
+                "核准工具時，不必追求功能最強，先確認資料處理方式。請向供應商索取書面資料或查閱正式條款，不要只看行銷頁面。條款會更新，所以也要記下查閱日期，並排定每年重新確認。"
+              ],
+              [
+                "ul",
+                [
+                  "輸入的內容是否會用於訓練模型？能否關閉？預設值是什麼？",
+                  "對話紀錄保存多久？管理員能否刪除？",
+                  "資料存放在哪些國家或地區？是否有再委託的廠商？",
+                  "是否支援單一登入、多因素驗證與集中管理帳號？",
+                  "是否提供使用紀錄，讓公司在事件發生時可以追查？",
+                  "終止合約後，資料如何匯出與刪除？"
+                ]
+              ],
+              [
+                "p",
+                "除了獨立的聊天工具，也要盤點內建在其他軟體裡的 AI 功能，例如會議紀錄、瀏覽器外掛、文書軟體與客服系統。這類功能常隨更新自動出現，不會經過採購流程，卻可能讀取整份文件或整場會議。"
+              ],
+              [
+                "p",
+                "確定之後，由公司統一開立帳號，並啟用多因素驗證。員工離職時才能收回存取權，也不會把對話紀錄帶走。驗證方式的差異可以參考[多因素驗證全解析](/blog/mfa-identity-security/)。"
+              ]
+            ]
+          },
+          {
+            "h": "使用規範要寫哪些內容？",
+            "blocks": [
+              [
+                "p",
+                "規範的目標是讓員工在一分鐘內找到答案。建議正文控制在一到兩頁，細節放在附件。以下是一份可以直接套用的制定順序。"
+              ],
+              [
+                "ol",
+                [
+                  [
+                    "盤點現況",
+                    "用匿名問卷了解大家正在用哪些工具、做哪些工作。先說明目的是訂規則而不是追究，才會得到真實答案。"
+                  ],
+                  [
+                    "訂出資料三級",
+                    "找業務、工程、財務與人資各一位代表，用自己部門的真實文件舉例。"
+                  ],
+                  [
+                    "公布核准清單",
+                    "列出可用的工具、適用的部門，以及申請新工具的窗口與回覆時間。"
+                  ],
+                  [
+                    "寫明檢查責任",
+                    "AI 產出的內容由使用者負責。對外文件、合約、程式碼與系統設定，必須經人員確認才能使用。"
+                  ],
+                  [
+                    "訂出回報方式",
+                    "誤貼資料時要找誰、多久內回報。主動回報應以協助處理為主，否則大家會選擇隱瞞。"
+                  ],
+                  [
+                    "簽署與教育訓練",
+                    "新進人員報到時說明，全體每年複習一次，並用實際案例練習分級。"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "如果想找外部參考，行政院公布過所屬機關使用生成式 AI 的參考指引，ISO/IEC 42001 則是人工智慧管理系統的國際標準，美國 NIST 也有 AI 風險管理框架。中小企業不需要完整導入，但可以借用它們的項目來檢查自己有沒有遺漏。"
+              ]
+            ]
+          },
+          {
+            "h": "技術上可以做哪些控管？",
+            "blocks": [
+              [
+                "p",
+                "規範靠人遵守，技術則用來減少失誤與提早發現問題。控管不必一次到位，可以依照風險逐步增加。"
+              ],
+              [
+                "ul",
+                [
+                  "在防火牆或 DNS 層檢視 AI 服務的連線情況，先了解使用量，再決定是否限制未核准的服務",
+                  "限制安裝瀏覽器外掛，只允許清單內的項目",
+                  "檔案伺服器與雲端硬碟依職務設定權限，避免 AI 功能讀到使用者本來就不該看到的文件",
+                  "對重要系統的金鑰設定有效期限，並定期更換",
+                  "保留帳號登入與使用紀錄，事件發生時才有線索"
+                ]
+              ],
+              [
+                "p",
+                "其中權限最常被忽略。會搜尋公司內部文件的 AI 助理，通常依照使用者既有的權限取用資料；如果共用資料夾長年對所有人開放，AI 只是讓這個問題更容易被發現。導入前先整理權限，可以參考[雲端設定錯誤與防範指南](/blog/cloud-security-misconfigurations/)。"
+              ]
+            ]
+          },
+          {
+            "h": "上線前檢查清單",
+            "blocks": [
+              [
+                "p",
+                "規範公布之前，請逐項確認。做不到的項目，先寫下負責人與預計完成日。"
+              ],
+              [
+                "ul",
+                [
+                  "資料三級都有員工看得懂的例子",
+                  "核准工具的條款已經查閱，並記錄日期",
+                  "公司帳號已開立，並啟用多因素驗證",
+                  "員工知道誤貼資料時要找誰",
+                  "對外文件與程式碼有人工確認的步驟",
+                  "已檢查客戶合約是否限制使用 AI 或第三方服務",
+                  "排定下一次檢討日期，建議至少每半年一次"
+                ]
+              ],
+              [
+                "p",
+                "AI 工具變化很快，規範不可能一次寫到完整。先從一頁開始，遇到新情境再補充，會比等到完美才公布更有用。如果不確定從哪裡著手，可以[和我們聯絡](/contact/)，先從盤點現況與資料分級開始。"
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "員工用個人帳號使用 ChatGPT 處理公事可以嗎？",
+            "不建議。公司無法管理個人帳號的設定、保存期限與離職後的存取權。應由公司提供核准的工具與帳號。"
+          ],
+          [
+            "使用企業版 AI 就不會有資料外洩問題嗎？",
+            "不一定。企業方案通常提供較多的資料控管選項，但仍要確認條款與設定，也要防範帳號被盜、權限過寬與員工輸入禁止的資料。"
+          ],
+          [
+            "員工已經把機密貼進 AI 工具，該怎麼辦？",
+            "先記錄時間、工具、帳號與內容，再刪除對話並確認服務的資料保存規則。如果含有密碼或金鑰，立刻更換；涉及個資或客戶機密時，請法務評估是否需要通知。"
+          ],
+          [
+            "小公司也需要訂 AI 使用規範嗎？",
+            "需要，但可以很簡單。一頁說明哪些資料不能輸入、可以用哪些工具、出問題找誰，就能處理大部分的日常風險。"
+          ]
+        ]
+      },
+      "en": {
+        "title": "Generative AI Policy: Stop Staff Data Leaks",
+        "short": "Generative AI usage policy",
+        "desc": "Can staff leak company data through ChatGPT? How to classify data, approve tools, manage accounts and write a short AI policy, with a launch checklist.",
+        "keywords": "generative AI policy,ChatGPT data leak,company AI policy,AI security,data classification,AI tool approval,SME cybersecurity",
+        "tags": [
+          "AI security",
+          "Usage policy",
+          "Data classification",
+          "ChatGPT",
+          "SME security"
+        ],
+        "tldr": "Yes, there is a risk, but it usually comes from staff putting the wrong data into personal accounts rather than from AI itself. Sort data into three levels, approve specific tools with company accounts, and put the rules on one page. That works better than a blanket ban.",
+        "read": 8,
+        "sections": [
+          {
+            "h": "What is the risk of pasting data into an AI tool?",
+            "blocks": [
+              [
+                "p",
+                "Most use is ordinary: polishing a quote, summarising a meeting, checking a piece of code or translating a clause. The task is harmless, but the text has left your control and now sits on an outside provider's servers."
+              ],
+              [
+                "p",
+                "There are four main risks, and each needs a different response."
+              ],
+              [
+                "ul",
+                [
+                  "**Retention or model training:** whether this happens depends on the terms, the plan and the account settings. Personal and business plans often differ, so check rather than assume.",
+                  "**Account takeover:** chat history stays in the account. If someone signed up with a personal address and no multi-factor authentication, a stolen account exposes everything pasted before.",
+                  "**Breach of contract or law:** a client's confidentiality clause may forbid sharing with third parties, and personal data brings in Taiwan's Personal Data Protection Act.",
+                  "**Wrong output:** AI can produce answers that sound right and are not. Used unchecked in a quote, contract or system setting, they cause real losses."
+                ]
+              ],
+              [
+                "p",
+                "The first three concern data and the fourth concerns quality. A policy has to cover both. \"Do not enter confidential information\" is not enough."
+              ]
+            ]
+          },
+          {
+            "h": "Would a complete ban work?",
+            "blocks": [
+              [
+                "p",
+                "Blocking the sites can be sensible for teams that handle highly sensitive data. For most companies it has two side effects: people switch to their phones or home computers, where you see nothing, and managers struggle to enforce a rule that plainly gets in the way of work."
+              ],
+              [
+                "table",
+                [
+                  "Approach",
+                  "Benefit",
+                  "Cost",
+                  "Best for"
+                ],
+                [
+                  [
+                    "Complete ban",
+                    "Simple rule",
+                    "Hidden use that is hard to detect",
+                    "Highly sensitive teams or projects"
+                  ],
+                  [
+                    "No restrictions",
+                    "Fast to start",
+                    "Unknown data flows, hard to investigate",
+                    "Not recommended"
+                  ],
+                  [
+                    "Approved tools plus data levels",
+                    "Balances speed and control",
+                    "Takes time to define and teach",
+                    "Most small and mid-sized companies"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "The rest of this guide follows the third approach. Give people a permitted route that is easier than working around the rules."
+              ]
+            ]
+          },
+          {
+            "h": "Which data can staff enter? Use three levels",
+            "blocks": [
+              [
+                "p",
+                "Keep it simple. Nobody consults an eight-level table while typing. Three levels cover daily work, provided each comes with examples that staff recognise."
+              ],
+              [
+                "table",
+                [
+                  "Level",
+                  "Examples",
+                  "Rule"
+                ],
+                [
+                  [
+                    "Allowed",
+                    "Published product pages, website copy, general questions",
+                    "Use an approved tool"
+                  ],
+                  [
+                    "Allowed once anonymised",
+                    "Complaints, meeting notes, quote wording, error messages",
+                    "Remove names, companies, phone numbers, amounts and IP addresses first"
+                  ],
+                  [
+                    "Never",
+                    "Personal data, passwords and keys, unpublished financials, client documents, anything under an NDA",
+                    "Not in any tool; exceptions need written approval"
+                  ]
+                ]
+              ],
+              [
+                "note",
+                "Anonymising is more than deleting names",
+                "A job title, region, case date and unusual specification can still identify a client to someone in the industry. Rewriting the case as a general scenario is safer."
+              ],
+              [
+                "p",
+                "Take care with code. Error messages and configuration files often contain connection strings, API keys or internal host names. Tell engineers to search for and remove them first. If a key has already been pasted, treat it as leaked and replace it."
+              ]
+            ]
+          },
+          {
+            "h": "How do you choose and approve AI tools?",
+            "blocks": [
+              [
+                "p",
+                "Start with how a tool handles data, not with which has the most features. Ask for written information or read the formal terms rather than the marketing page. Terms change, so note the date you checked and review them every year."
+              ],
+              [
+                "ul",
+                [
+                  "Is input used to train models? Can that be switched off, and what is the default?",
+                  "How long is chat history kept, and can an administrator delete it?",
+                  "In which countries is data stored, and are subcontractors involved?",
+                  "Does it support single sign-on, multi-factor authentication and central account management?",
+                  "Are usage records available if you need to investigate?",
+                  "How is data exported and deleted when the contract ends?"
+                ]
+              ],
+              [
+                "p",
+                "Look beyond chat tools. Meeting recorders, browser extensions, office software and support systems now include AI features. These often arrive with an update, skip purchasing altogether and may read a whole document or meeting."
+              ],
+              [
+                "p",
+                "Then issue company accounts with multi-factor authentication, so that access and history stay with the company when someone leaves. Our [MFA guide](/blog/mfa-identity-security/) compares the options."
+              ]
+            ]
+          },
+          {
+            "h": "What should the policy say?",
+            "blocks": [
+              [
+                "p",
+                "Staff should find their answer within a minute. Keep the main text to one or two pages and move details to an appendix. This order works well."
+              ],
+              [
+                "ol",
+                [
+                  [
+                    "Find out what is happening now",
+                    "Use an anonymous survey about tools and tasks. Say clearly that the aim is to set rules, not to punish, or the answers will not be honest."
+                  ],
+                  [
+                    "Define the three levels",
+                    "Ask one person each from sales, engineering, finance and HR to supply examples from their own documents."
+                  ],
+                  [
+                    "Publish the approved list",
+                    "Name the tools, who may use them, whom to ask about a new one and how soon they will hear back."
+                  ],
+                  [
+                    "Assign responsibility for checking",
+                    "The user is responsible for AI output. A person must review external documents, contracts, code and system settings."
+                  ],
+                  [
+                    "Explain how to report a mistake",
+                    "Say whom to contact and how quickly. Focus on helping, or people will hide errors."
+                  ],
+                  [
+                    "Sign and train",
+                    "Cover it at onboarding and refresh it every year with real sorting exercises."
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "For outside references, Taiwan's Executive Yuan has published guidelines on generative AI for its agencies, ISO/IEC 42001 is the international standard for AI management systems, and NIST offers an AI Risk Management Framework. A smaller company need not adopt them in full, but they are useful for spotting gaps."
+              ]
+            ]
+          },
+          {
+            "h": "Which technical controls help?",
+            "blocks": [
+              [
+                "p",
+                "A policy relies on people. Technology reduces mistakes and reveals problems sooner. Add controls in order of risk."
+              ],
+              [
+                "ul",
+                [
+                  "Review connections to AI services at the firewall or DNS level, then decide whether to limit unapproved ones",
+                  "Allow only listed browser extensions",
+                  "Set file and cloud storage permissions by role, so AI features cannot read what a user should not see",
+                  "Give important keys an expiry date and rotate them",
+                  "Keep sign-in and usage records for investigations"
+                ]
+              ],
+              [
+                "p",
+                "Permissions are the item most often missed. An assistant that searches internal files generally works within the user's existing access. If a shared folder has been open to everyone for years, AI simply makes that easier to notice. Our guide to [cloud misconfigurations](/blog/cloud-security-misconfigurations/) covers the clean-up."
+              ]
+            ]
+          },
+          {
+            "h": "Checklist before launch",
+            "blocks": [
+              [
+                "p",
+                "Confirm each item before publishing. For anything unfinished, write down an owner and a date."
+              ],
+              [
+                "ul",
+                [
+                  "Each data level has examples staff understand",
+                  "Terms of approved tools have been read and dated",
+                  "Company accounts exist, with multi-factor authentication on",
+                  "Staff know whom to tell after a mistake",
+                  "External documents and code get a human review",
+                  "Client contracts have been checked for limits on AI or third-party services",
+                  "The next review is booked, at least every six months"
+                ]
+              ],
+              [
+                "p",
+                "AI tools change quickly, so no policy will be complete. One page now, extended as new cases appear, is more useful than a perfect version later. If you are unsure where to begin, [contact us](/contact/) and start with a review of current use and data levels."
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "Can staff use a personal ChatGPT account for work?",
+            "It is not advisable. The company cannot manage settings, retention or access after someone leaves. Provide approved tools and company accounts instead."
+          ],
+          [
+            "Does a business AI plan remove the risk of data leaks?",
+            "Not entirely. Business plans usually offer more data controls, but you still need to check terms and settings and guard against stolen accounts, broad permissions and prohibited input."
+          ],
+          [
+            "What if someone has already pasted confidential data?",
+            "Record the time, tool, account and content, then delete the chat and check the provider's retention rules. Replace any password or key at once, and ask legal counsel whether personal or client data requires notification."
+          ],
+          [
+            "Does a small company need an AI policy?",
+            "Yes, but it can be short. One page on what not to enter, which tools to use and whom to contact covers most everyday risk."
+          ]
+        ]
+      },
+      "ja": {
+        "title": "社員のChatGPT利用で情報漏えい？生成AI利用ルールの作り方",
+        "short": "生成AI利用ルール",
+        "desc": "契約書やコードをAIに貼り付けると何が危険なのか。データの3段階分類、ツールの承認、アカウント管理、規程の中身を公開前チェックリスト付きで解説します。",
+        "keywords": "生成AI 利用ルール,ChatGPT 情報漏えい,AI ガイドライン 企業,AIセキュリティ,データ分類,AIツール管理,中小企業 セキュリティ",
+        "tags": [
+          "AIセキュリティ",
+          "利用ルール",
+          "データ分類",
+          "ChatGPT",
+          "中小企業"
+        ],
+        "tldr": "リスクはありますが、多くはAIそのものではなく、社員が個人アカウントに入力すべきでない情報を入れることから生じます。データを3段階に分け、承認したツールと会社アカウントを用意し、1ページのルールにまとめる方が、全面禁止より現実的です。",
+        "read": 8,
+        "sections": [
+          {
+            "h": "AIツールにデータを貼り付けると何が危険なのか",
+            "blocks": [
+              [
+                "p",
+                "生成AIの使い方の多くは、見積メールの推敲、議事録の要約、コードの確認、契約条項の翻訳といった日常業務です。作業自体に問題はありませんが、貼り付けた内容は会社の管理を離れ、外部サービスのサーバーに置かれます。"
+              ],
+              [
+                "p",
+                "主なリスクは4つあり、対処法もそれぞれ異なります。"
+              ],
+              [
+                "ul",
+                [
+                  "**保存や学習への利用**：利用規約、プラン、設定によって異なります。個人向けと法人向けでは条件が違うことが多いため、必ず確認してください。",
+                  "**アカウントの乗っ取り**：会話履歴はアカウントに残ります。個人のメールで登録し多要素認証もない場合、乗っ取られると過去の入力内容まで見られてしまいます。",
+                  "**契約や法令への違反**：顧客との秘密保持条項が第三者への提供を禁じている場合があります。個人情報であれば、適用される個人情報保護法令への対応も必要です。",
+                  "**誤った出力**：もっともらしい誤答が出ることがあります。確認せずに見積、契約、システム設定に使えば損失につながります。"
+                ]
+              ],
+              [
+                "p",
+                "前の3つはデータの問題、4つ目は品質の問題です。「機密を入力しないこと」と書くだけでは足りません。"
+              ]
+            ]
+          },
+          {
+            "h": "全面禁止は有効か",
+            "blocks": [
+              [
+                "p",
+                "機密性の高い情報を扱う部門では、サイトの遮断が妥当な場合もあります。しかし多くの企業では、社員が私用のスマートフォンや自宅のパソコンを使い始め、会社から見えなくなります。業務の妨げになる規則は、管理職も守らせにくいものです。"
+              ],
+              [
+                "table",
+                [
+                  "方法",
+                  "利点",
+                  "代償",
+                  "向いている場面"
+                ],
+                [
+                  [
+                    "全面禁止",
+                    "規則が単純",
+                    "隠れた利用に気づきにくい",
+                    "機密性の高い部門や案件"
+                  ],
+                  [
+                    "制限なし",
+                    "すぐに使える",
+                    "データの流れが不明で調査が難しい",
+                    "推奨しない"
+                  ],
+                  [
+                    "承認ツールとデータ分類",
+                    "効率と管理を両立",
+                    "ルール作りと教育に時間がかかる",
+                    "多くの中小企業"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "以下では3つ目の方法を説明します。ルールを避けるより、守る方が楽な状態を作ることが要点です。"
+              ]
+            ]
+          },
+          {
+            "h": "何を入力してよいか：3段階で分類する",
+            "blocks": [
+              [
+                "p",
+                "分類は簡単にします。入力のたびに8段階の表を調べる人はいません。社員に伝わる例を添えれば、3段階で日常業務に対応できます。"
+              ],
+              [
+                "table",
+                [
+                  "区分",
+                  "例",
+                  "ルール"
+                ],
+                [
+                  [
+                    "入力可",
+                    "公開済みの製品説明、サイトの文章、一般的な質問",
+                    "承認済みツールを使う"
+                  ],
+                  [
+                    "匿名化すれば可",
+                    "問い合わせ文、議事録、見積の説明文、エラーメッセージ",
+                    "氏名、社名、電話番号、金額、IPアドレスなどを先に削除する"
+                  ],
+                  [
+                    "入力禁止",
+                    "個人情報、パスワードや鍵、未公開の財務情報、顧客の機密文書、秘密保持の対象",
+                    "どのツールでも不可。例外は書面での承認が必要"
+                  ]
+                ]
+              ],
+              [
+                "note",
+                "匿名化は名前を消すだけではない",
+                "役職、地域、案件の日付、特殊な仕様が残っていれば、業界の人には顧客が分かることがあります。一般的な状況に書き換えてから相談する方が安全です。"
+              ],
+              [
+                "p",
+                "コードには特に注意が必要です。エラーメッセージや設定ファイルには、接続文字列、APIキー、内部のホスト名が含まれがちです。貼り付ける前に検索して削除し、すでに貼り付けた鍵は漏えいしたものとして直ちに交換します。"
+              ]
+            ]
+          },
+          {
+            "h": "AIツールをどう選び、承認するか",
+            "blocks": [
+              [
+                "p",
+                "機能の多さより、まずデータの扱いを確認します。宣伝ページではなく、書面の資料や正式な規約を読んでください。規約は変わるため、確認日を記録し、毎年見直します。"
+              ],
+              [
+                "ul",
+                [
+                  "入力内容はモデルの学習に使われるか。停止できるか。初期設定はどうなっているか",
+                  "会話履歴の保存期間はどれくらいか。管理者が削除できるか",
+                  "データはどの国や地域に保存されるか。再委託先はあるか",
+                  "シングルサインオン、多要素認証、アカウントの一元管理に対応しているか",
+                  "調査に使える利用記録が残るか",
+                  "契約終了後のデータの書き出しと削除はどう行うか"
+                ]
+              ],
+              [
+                "p",
+                "チャットツール以外も確認しましょう。議事録作成、ブラウザー拡張機能、文書作成ソフト、サポートシステムにもAI機能が組み込まれています。更新で自動的に追加され、購買手続きを通らないまま文書や会議の全体を読み取ることがあります。"
+              ],
+              [
+                "p",
+                "承認後は会社がアカウントを発行し、多要素認証を有効にします。そうすれば退職時に利用権と履歴を会社側に残せます。認証方式の違いは[多要素認証の解説](/blog/mfa-identity-security/)をご覧ください。"
+              ]
+            ]
+          },
+          {
+            "h": "利用ルールに書くべき内容",
+            "blocks": [
+              [
+                "p",
+                "社員が1分で答えを見つけられることが目標です。本文は1〜2ページに収め、詳細は別紙にします。次の順序で進めると作りやすくなります。"
+              ],
+              [
+                "ol",
+                [
+                  [
+                    "現状を把握する",
+                    "使っているツールと用途を匿名で調査します。処罰ではなくルール作りが目的だと先に伝えます。"
+                  ],
+                  [
+                    "3段階を決める",
+                    "営業、技術、財務、人事から1名ずつ集め、自部門の文書を例として挙げてもらいます。"
+                  ],
+                  [
+                    "承認リストを公開する",
+                    "使えるツール、対象部門、新規申請の窓口と回答までの期間を示します。"
+                  ],
+                  [
+                    "確認の責任を明記する",
+                    "AIの出力には利用者が責任を持ちます。社外文書、契約、コード、システム設定は必ず人が確認します。"
+                  ],
+                  [
+                    "報告方法を決める",
+                    "誤入力時の連絡先と期限を定めます。支援を優先しないと、ミスは隠されます。"
+                  ],
+                  [
+                    "同意と教育を行う",
+                    "入社時に説明し、毎年、実例を使った分類の練習を行います。"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "外部の参考資料としては、台湾の行政院が所属機関向けに公表した生成AIの利用指針、AIマネジメントシステムの国際規格であるISO/IEC 42001、米国NISTのAIリスクマネジメントフレームワークがあります。中小企業が全面的に導入する必要はありませんが、抜けの確認に役立ちます。"
+              ]
+            ]
+          },
+          {
+            "h": "技術面でできる対策",
+            "blocks": [
+              [
+                "p",
+                "ルールは人が守るものです。技術はミスを減らし、問題の早期発見を助けます。リスクの高い順に加えていきましょう。"
+              ],
+              [
+                "ul",
+                [
+                  "ファイアウォールやDNSでAIサービスへの接続状況を確認し、未承認サービスを制限するか判断する",
+                  "ブラウザー拡張機能は許可リストのものに限定する",
+                  "ファイルサーバーやクラウドの権限を職務に合わせ、本来見られない文書をAIが読まないようにする",
+                  "重要な鍵に有効期限を設け、定期的に交換する",
+                  "調査に備えてログインと利用の記録を残す"
+                ]
+              ],
+              [
+                "p",
+                "見落とされやすいのは権限です。社内文書を検索するAIは、通常、利用者の既存の権限に従います。共有フォルダーが長年全員に公開されていれば、AIによってその問題が表に出やすくなります。整理の進め方は[クラウドの設定ミス対策](/blog/cloud-security-misconfigurations/)で紹介しています。"
+              ]
+            ]
+          },
+          {
+            "h": "公開前のチェックリスト",
+            "blocks": [
+              [
+                "p",
+                "公開前に一つずつ確認します。未完了の項目には担当者と期日を決めてください。"
+              ],
+              [
+                "ul",
+                [
+                  "3段階それぞれに社員が理解できる例がある",
+                  "承認ツールの規約を読み、確認日を記録した",
+                  "会社アカウントを発行し、多要素認証を有効にした",
+                  "誤入力時の連絡先が周知されている",
+                  "社外文書とコードを人が確認する手順がある",
+                  "顧客との契約にAIや第三者サービスの制限がないか確認した",
+                  "次回の見直し日を決めた（少なくとも半年に1回）"
+                ]
+              ],
+              [
+                "p",
+                "AIツールは変化が速く、最初から完全な規程は作れません。まず1ページで始め、新しい事例が出るたびに補う方が役に立ちます。始め方に迷ったら[お問い合わせ](/contact/)ください。現状の把握とデータ分類からご相談いただけます。"
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "個人のChatGPTアカウントを仕事に使ってもよいですか？",
+            "お勧めしません。設定、保存期間、退職後の利用を会社が管理できないためです。承認したツールと会社アカウントを用意してください。"
+          ],
+          [
+            "法人向けプランなら情報漏えいの心配はありませんか？",
+            "完全にはなくなりません。データ管理の選択肢は増えますが、規約と設定の確認に加え、アカウントの乗っ取り、広すぎる権限、禁止情報の入力への対策が必要です。"
+          ],
+          [
+            "すでに機密情報を貼り付けてしまった場合は？",
+            "日時、ツール、アカウント、内容を記録し、会話を削除して保存規則を確認します。パスワードや鍵は直ちに交換し、個人情報や顧客情報が含まれる場合は通知の要否を法務に相談してください。"
+          ],
+          [
+            "小さな会社にもルールは必要ですか？",
+            "必要ですが、簡単なもので構いません。入力禁止の情報、使えるツール、連絡先を1ページにまとめれば、日常のリスクの多くに対応できます。"
+          ]
+        ]
+      }
+    },
+    {
+      "slug": "b2b-customer-case-study-writing",
+      "cat": "brand",
+      "topic": "marketing",
+      "related": [
+        "b2b-content-marketing-strategy",
+        "brand-storytelling-b2b",
+        "b2b-website-conversion"
+      ],
+      "cover": "<rect class=\"cv-card\" x=\"60\" y=\"44\" width=\"110\" height=\"112\" rx=\"6\"/><path class=\"cv-mu\" d=\"M78 70H152M78 90H152M78 110H130\"/><path class=\"cv-ln\" d=\"M184 100H216M206 90L216 100L206 110\"/><rect class=\"cv-card\" x=\"230\" y=\"44\" width=\"110\" height=\"112\" rx=\"6\"/><path class=\"cv-ln\" d=\"M248 136H322\"/><rect class=\"cv-soft\" x=\"254\" y=\"112\" width=\"14\" height=\"24\"/><rect class=\"cv-soft\" x=\"278\" y=\"94\" width=\"14\" height=\"42\"/><rect class=\"cv-acc\" x=\"302\" y=\"70\" width=\"14\" height=\"66\"/>",
+      "zh": {
+        "title": "B2B 客戶案例怎麼寫？訪談問題、文章架構與授權流程",
+        "short": "B2B 客戶案例撰寫",
+        "desc": "好的客戶案例能回答買方最在意的問題。本文提供選客戶的標準、訪談問題、文章架構、授權流程，以及客戶不願具名時的替代做法。",
+        "keywords": "客戶案例,客戶案例撰寫,B2B 案例,成功案例,客戶訪談,案例行銷,B2B 內容行銷",
+        "tags": [
+          "客戶案例",
+          "客戶訪談",
+          "B2B 行銷",
+          "內容行銷",
+          "業務工具"
+        ],
+        "tldr": "客戶案例的主角是客戶，不是你的產品。先選和目標客群相似的客戶，用訪談問出當初的困難、比較過程與導入阻礙，再依「背景、問題、選擇、執行、結果」寫成文章。所有數據與引述都要有來源，並在公開前取得客戶書面同意。",
+        "read": 8,
+        "sections": [
+          {
+            "h": "為什麼 B2B 買方特別看重客戶案例？",
+            "blocks": [
+              [
+                "p",
+                "企業採購很少由一個人決定。使用單位在意好不好用，資訊部門在意能不能整合，財務在意成本，主管在意風險。產品頁說明的是功能，客戶案例說明的則是「和我類似的公司，實際做起來是什麼樣子」。"
+              ],
+              [
+                "p",
+                "好的案例在銷售過程中有三種用途：讓潛在客戶判斷你是否了解他的產業；讓窗口拿去說服內部其他人；讓業務在客戶提出疑慮時，有一個具體的例子可以說明。"
+              ],
+              [
+                "p",
+                "許多公司的案例沒有發揮作用，原因通常是寫成了自我介紹。整篇都在說「我們提供完整的解決方案，獲得客戶高度肯定」，讀者看完仍然不知道問題是什麼、怎麼解決，也無法判斷是否適用於自己。"
+              ]
+            ]
+          },
+          {
+            "h": "應該挑哪些客戶來寫？",
+            "blocks": [
+              [
+                "p",
+                "最知名的客戶不一定是最好的案例。如果你的主要客群是五十人的製造業，一篇大型集團的案例反而可能讓讀者覺得「那是大公司才做得到的」。請先想清楚希望吸引誰，再回頭找相似的客戶。"
+              ],
+              [
+                "table",
+                [
+                  "評估項目",
+                  "適合",
+                  "先緩一緩"
+                ],
+                [
+                  [
+                    "與目標客群的相似度",
+                    "產業、規模或問題接近",
+                    "情況非常特殊，難以類比"
+                  ],
+                  [
+                    "問題是否清楚",
+                    "導入前有明確的困擾",
+                    "只是例行汰換"
+                  ],
+                  [
+                    "結果是否可以說明",
+                    "有前後差異，或有可觀察的改變",
+                    "剛上線，還看不出效果"
+                  ],
+                  [
+                    "合作關係",
+                    "窗口願意受訪並協助審稿",
+                    "仍有未解決的客訴"
+                  ],
+                  [
+                    "是否可以公開",
+                    "客戶同意，且沒有保密限制",
+                    "合約禁止對外揭露"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "業務與客服同事最清楚哪些客戶滿意，可以請他們每季各提名兩位。不要只等到需要內容時才開始找，因為從邀請、訪談到審稿，往往需要好幾週。"
+              ]
+            ]
+          },
+          {
+            "h": "怎麼邀請客戶，對方比較願意答應？",
+            "blocks": [
+              [
+                "p",
+                "客戶猶豫的理由通常不是不滿意，而是怕花時間、怕說錯話，或不確定公司是否允許。邀請時先把這三件事講清楚，成功率會高很多。"
+              ],
+              [
+                "ul",
+                [
+                  "說明需要的時間，例如一次線上訪談加一次審稿",
+                  "說明用途與刊登位置，例如官網、簡報或社群",
+                  "說明對方可以修改或刪除任何內容，未經同意不會公開",
+                  "說明可以選擇具名、只寫產業，或只寫職稱",
+                  "先提供一篇範例與訪談題目，讓對方知道成品的樣子"
+                ]
+              ],
+              [
+                "note",
+                "不要用優惠換取好評",
+                "如果提供折扣或贈品作為交換，讀者應該要知道這層關係。比較好的做法是讓案例對客戶也有價值，例如介紹他們的專業，並附上他們的網站連結。"
+              ]
+            ]
+          },
+          {
+            "h": "訪談要問哪些問題？",
+            "blocks": [
+              [
+                "p",
+                "訪談決定了案例的品質。避免問「您對我們的服務滿意嗎」這種只能回答滿意的問題，改問過程與細節。以下題目依時間順序排列，四十分鐘左右可以問完。"
+              ],
+              [
+                "ol",
+                [
+                  [
+                    "當時發生什麼事？",
+                    "是什麼情況讓你們決定要處理？在那之前用什麼方式應付？"
+                  ],
+                  [
+                    "不處理會怎樣？",
+                    "影響了哪些人、哪些工作？主管最擔心的是什麼？"
+                  ],
+                  [
+                    "考慮過哪些選項？",
+                    "比較時最在意什麼條件？內部有沒有不同的意見？"
+                  ],
+                  [
+                    "為什麼最後這樣選？",
+                    "哪一點讓你們做出決定？有什麼疑慮是後來才化解的？"
+                  ],
+                  [
+                    "導入時遇到什麼困難？",
+                    "哪個階段比預期久？雙方怎麼處理？"
+                  ],
+                  [
+                    "現在有什麼不同？",
+                    "哪些工作變快、變少或不再發生？你們用什麼方式確認？"
+                  ],
+                  [
+                    "會給同業什麼建議？",
+                    "如果重來一次，會提早做什麼？"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "受訪者說「效率提升很多」時，要接著問「以前要花多久，現在呢」。如果對方沒有紀錄，就請他描述具體的情境，例如「以前月底要加班對帳，現在當天就能完成」，不要替他估算數字。訪談前記得徵求錄音同意，引述時才能忠於原意。"
+              ]
+            ]
+          },
+          {
+            "h": "文章架構怎麼安排？",
+            "blocks": [
+              [
+                "p",
+                "讀者大多先掃過標題與摘要，再決定要不要往下讀。把結論放前面，細節放後面，並讓每個段落都能單獨看懂。"
+              ],
+              [
+                "table",
+                [
+                  "段落",
+                  "要回答的問題",
+                  "寫作提醒"
+                ],
+                [
+                  [
+                    "標題",
+                    "誰，解決了什麼問題",
+                    "寫出產業與問題，不要只寫「某某公司成功案例」"
+                  ],
+                  [
+                    "摘要",
+                    "三句話說完整件事",
+                    "放上最重要的一項改變"
+                  ],
+                  [
+                    "背景",
+                    "這是一家什麼樣的公司",
+                    "只寫和問題有關的資訊"
+                  ],
+                  [
+                    "問題",
+                    "原本卡在哪裡",
+                    "用客戶的說法，不要用你的產品術語"
+                  ],
+                  [
+                    "選擇過程",
+                    "為什麼選這個做法",
+                    "誠實寫出曾有的疑慮"
+                  ],
+                  [
+                    "執行",
+                    "分成哪些階段，誰負責什麼",
+                    "保留遇到的困難與處理方式"
+                  ],
+                  [
+                    "結果",
+                    "現在有什麼不同",
+                    "註明數據的來源與期間"
+                  ],
+                  [
+                    "下一步",
+                    "讀者可以做什麼",
+                    "一個明確的行動即可"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "其中「困難」最值得保留。一篇完全順利的案例很難讓人相信，而且買方真正想知道的，正是遇到問題時你會怎麼處理。關於如何把規格轉換成故事，可以參考[B2B 品牌故事行銷](/blog/brand-storytelling-b2b/)。"
+              ]
+            ]
+          },
+          {
+            "h": "數據、授權與審稿要注意什麼？",
+            "blocks": [
+              [
+                "p",
+                "案例一旦公開，就會被客戶的同事、競爭對手與未來的買方看到。請在刊登前確認以下項目。"
+              ],
+              [
+                "ul",
+                [
+                  "每一個數字都有來源，並寫明統計期間與比較基準",
+                  "引述文字經過本人確認，沒有改變原意",
+                  "取得書面同意，範圍包含公司名稱、商標、照片、姓名與職稱",
+                  "寫明可以使用的管道與期限，以及對方要求撤下時的處理方式",
+                  "沒有透露系統架構、資安設備配置、價格或合約內容",
+                  "同意書與最終版本一起保存，方便日後查詢"
+                ]
+              ],
+              [
+                "p",
+                "資安類的案例要更謹慎。公開客戶使用哪一款設備、部署在哪裡，等於替攻擊者整理情報。可以寫問題類型與處理流程，但省略型號、版本與網路架構。"
+              ]
+            ]
+          },
+          {
+            "h": "客戶不願意具名怎麼辦？",
+            "blocks": [
+              [
+                "p",
+                "匿名案例的說服力較弱，但仍然有用，前提是內容真實而且夠具體。不要為了讓故事好看而虛構公司或拼湊出不存在的客戶，一旦被發現，損失的是所有內容的可信度。"
+              ],
+              [
+                "ul",
+                [
+                  "用產業、規模與地區描述，例如「中部一家金屬加工廠」，並確認不會讓人猜出是誰",
+                  "改寫成流程說明：這類問題通常怎麼診斷、分成幾個步驟處理",
+                  "請客戶擔任私下的推薦人，只在洽談後期由業務安排聯繫",
+                  "先寫成內部版本，提供業務在會議中口頭說明"
+                ]
+              ],
+              [
+                "p",
+                "案例完成後，不要只放在一個案例頁面。相關的產品頁、提案簡報、電子報與業務的跟進信都可以引用。每半年檢查一次，確認客戶仍在使用、內容沒有過時。整體的內容規劃可以參考[B2B 品牌內容行銷策略](/blog/b2b-content-marketing-strategy/)；如果需要協助規劃訪談與撰寫，歡迎[和我們聯絡](/contact/)。"
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "B2B 客戶案例要寫多長？",
+            "以能完整說明問題、選擇、執行與結果為準，多數情況一千到兩千字就足夠。另外準備一頁摘要版本，方便業務寄送。"
+          ],
+          [
+            "客戶沒有提供數據，還能寫案例嗎？",
+            "可以。用具體的前後情境描述改變，例如原本需要幾個人處理、現在由誰完成。不要自行估算數字。"
+          ],
+          [
+            "客戶案例一定要取得書面同意嗎？",
+            "建議一律取得。書面同意應涵蓋公司名稱、商標、引述與使用管道，可以避免日後爭議，也能在窗口換人時有所依據。"
+          ],
+          [
+            "新公司還沒有客戶，可以寫什麼？",
+            "可以寫試行專案、內部使用經驗或清楚標示為示範的情境說明，但不能假裝成真實客戶。累積第一批客戶後再補上正式案例。"
+          ]
+        ]
+      },
+      "en": {
+        "title": "How to Write a B2B Customer Case Study",
+        "short": "Writing B2B case studies",
+        "desc": "Choose the right customer, ask better interview questions, structure the story and get approval, plus what to do when a customer will not be named.",
+        "keywords": "B2B case study,how to write a case study,customer success story,case study interview questions,case study template,B2B content marketing",
+        "tags": [
+          "Case studies",
+          "Customer interviews",
+          "B2B marketing",
+          "Content marketing",
+          "Sales enablement"
+        ],
+        "tldr": "The customer is the subject of a case study, not your product. Pick a customer who resembles the buyers you want, interview them about the problem, the options and the obstacles, then write it as background, problem, choice, delivery and result. Source every figure and quote, and get written approval first.",
+        "read": 8,
+        "sections": [
+          {
+            "h": "Why do B2B buyers value case studies?",
+            "blocks": [
+              [
+                "p",
+                "Business purchases are rarely made by one person. Users care about ease, IT about integration, finance about cost and managers about risk. A product page explains features. A case study shows what it was like for a company similar to theirs."
+              ],
+              [
+                "p",
+                "A good one does three jobs in a sale. It shows that you understand the buyer's industry, gives your contact something to share internally, and gives sales a concrete example when a doubt comes up."
+              ],
+              [
+                "p",
+                "Many fall flat because they are really company profiles. If the page only says that a complete solution was highly praised, readers still do not know what was wrong, how it was fixed or whether it applies to them."
+              ]
+            ]
+          },
+          {
+            "h": "Which customers should you choose?",
+            "blocks": [
+              [
+                "p",
+                "The most famous customer is not always the best choice. If you mainly sell to fifty-person manufacturers, a story about a large group may suggest that only big companies can manage it. Decide whom you want to attract, then look for a match."
+              ],
+              [
+                "table",
+                [
+                  "Criterion",
+                  "Good candidate",
+                  "Wait for now"
+                ],
+                [
+                  [
+                    "Similarity to target buyers",
+                    "Close in industry, size or problem",
+                    "Unusual case that is hard to compare"
+                  ],
+                  [
+                    "Clarity of problem",
+                    "A specific difficulty beforehand",
+                    "Routine replacement"
+                  ],
+                  [
+                    "Explainable result",
+                    "A before and after, or visible change",
+                    "Only just launched"
+                  ],
+                  [
+                    "Relationship",
+                    "Contact will be interviewed and review drafts",
+                    "Open complaints remain"
+                  ],
+                  [
+                    "Permission",
+                    "Customer agrees and no NDA applies",
+                    "Contract forbids disclosure"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "Sales and support know who is happy. Ask each team to nominate two customers a quarter. Start before you need the content, since inviting, interviewing and reviewing often take several weeks."
+              ]
+            ]
+          },
+          {
+            "h": "How do you invite a customer?",
+            "blocks": [
+              [
+                "p",
+                "Hesitation rarely means dissatisfaction. People worry about time, about saying the wrong thing and about whether they are allowed. Address all three in the invitation."
+              ],
+              [
+                "ul",
+                [
+                  "State the time needed, for example one online interview and one review",
+                  "Say where it will appear: website, slides or social media",
+                  "Promise that they can change or remove anything, and that nothing is published without consent",
+                  "Offer a choice of full name, industry only or job title only",
+                  "Send a sample and the questions so they can picture the result"
+                ]
+              ],
+              [
+                "note",
+                "Do not trade discounts for praise",
+                "If you give a discount or gift in return, readers should be told. A better approach is to make the piece useful to the customer as well, by describing their expertise and linking to their site."
+              ]
+            ]
+          },
+          {
+            "h": "What should you ask in the interview?",
+            "blocks": [
+              [
+                "p",
+                "The interview decides the quality. \"Are you satisfied with our service?\" invites only one answer. Ask about events and details. These questions follow the timeline and take about forty minutes."
+              ],
+              [
+                "ol",
+                [
+                  [
+                    "What was happening?",
+                    "What made you decide to act, and how were you coping before?"
+                  ],
+                  [
+                    "What if you had done nothing?",
+                    "Who and what was affected? What worried management most?"
+                  ],
+                  [
+                    "What options did you consider?",
+                    "Which criteria mattered most? Did colleagues disagree?"
+                  ],
+                  [
+                    "Why this choice?",
+                    "What settled it? Which doubts were resolved only later?"
+                  ],
+                  [
+                    "What was difficult?",
+                    "Which stage took longer than expected, and how did both sides handle it?"
+                  ],
+                  [
+                    "What is different now?",
+                    "What is faster, rarer or gone? How do you know?"
+                  ],
+                  [
+                    "What would you tell others in your industry?",
+                    "What would you do earlier next time?"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "When someone says things are much more efficient, ask how long the task took before and how long it takes now. If there is no record, ask for a concrete picture, such as reconciling accounts late at month end compared with finishing the same day. Do not estimate figures for them. Ask permission to record so that quotes stay accurate."
+              ]
+            ]
+          },
+          {
+            "h": "How should the story be structured?",
+            "blocks": [
+              [
+                "p",
+                "Most readers scan the title and summary before deciding to go on. Put the outcome first and make each part understandable by itself."
+              ],
+              [
+                "table",
+                [
+                  "Part",
+                  "Question it answers",
+                  "Writing note"
+                ],
+                [
+                  [
+                    "Title",
+                    "Who solved what?",
+                    "Name the industry and problem, not just \"success story\""
+                  ],
+                  [
+                    "Summary",
+                    "The whole story in three sentences",
+                    "Include the most important change"
+                  ],
+                  [
+                    "Background",
+                    "What kind of company is it?",
+                    "Only details that relate to the problem"
+                  ],
+                  [
+                    "Problem",
+                    "Where were they stuck?",
+                    "Use the customer's words, not product jargon"
+                  ],
+                  [
+                    "Choice",
+                    "Why this approach?",
+                    "Be honest about doubts"
+                  ],
+                  [
+                    "Delivery",
+                    "Which stages, and who did what?",
+                    "Keep the difficulties in"
+                  ],
+                  [
+                    "Result",
+                    "What is different?",
+                    "Give the source and period of any figure"
+                  ],
+                  [
+                    "Next step",
+                    "What can the reader do?",
+                    "One clear action"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "Keep the difficulties. A story in which everything went smoothly is hard to believe, and buyers want to know how you behave when something goes wrong. For turning specifications into a story, see our guide to [B2B brand storytelling](/blog/brand-storytelling-b2b/)."
+              ]
+            ]
+          },
+          {
+            "h": "What about figures, consent and review?",
+            "blocks": [
+              [
+                "p",
+                "Once published, the piece will be read by the customer's colleagues, your competitors and future buyers. Check these points first."
+              ],
+              [
+                "ul",
+                [
+                  "Every figure has a source, a period and a basis for comparison",
+                  "The person quoted has confirmed the wording",
+                  "Written consent covers company name, logo, photos, personal names and titles",
+                  "Channels, duration and what happens on a withdrawal request are agreed",
+                  "System architecture, security equipment, prices and contract terms are left out",
+                  "Consent and the final version are stored together"
+                ]
+              ],
+              [
+                "p",
+                "Be stricter with security projects. Naming the device a customer uses and where it sits does an attacker's research for them. Describe the type of problem and the process, and leave out models, versions and network layout."
+              ]
+            ]
+          },
+          {
+            "h": "What if the customer will not be named?",
+            "blocks": [
+              [
+                "p",
+                "Anonymous stories persuade less but still help, provided they are true and specific. Never invent a company or combine several into one that does not exist. If that comes out, everything you publish loses credibility."
+              ],
+              [
+                "ul",
+                [
+                  "Describe industry, size and region, and check that nobody could guess the name",
+                  "Turn it into a process guide: how this problem is usually diagnosed and handled",
+                  "Ask the customer to act as a private reference late in the sales process",
+                  "Keep an internal version for sales to talk through in meetings"
+                ]
+              ],
+              [
+                "p",
+                "Do not leave the finished piece on a single page. Use it on product pages, in proposals, newsletters and follow-up emails, and check every six months that it is still accurate. Our [B2B content strategy guide](/blog/b2b-content-marketing-strategy/) covers the wider plan. If you would like help with interviews and writing, [contact us](/contact/)."
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "How long should a B2B case study be?",
+            "Long enough to explain the problem, choice, delivery and result, which is usually 600 to 1,200 words in English. Prepare a one-page summary for sales as well."
+          ],
+          [
+            "Can I write one without figures?",
+            "Yes. Describe the change through concrete before and after situations, such as who used to do the work and who does it now. Do not estimate numbers yourself."
+          ],
+          [
+            "Is written consent necessary?",
+            "It is strongly advisable. It should cover the company name, logo, quotes and channels, which prevents disputes and still helps if your contact leaves."
+          ],
+          [
+            "What can a new company with no customers publish?",
+            "Pilot projects, internal use or scenarios clearly labelled as examples. Never present them as real customers."
+          ]
+        ]
+      },
+      "ja": {
+        "title": "BtoB導入事例の書き方：取材の質問、構成、掲載許可の取り方",
+        "short": "BtoB導入事例の書き方",
+        "desc": "買い手の疑問に答える導入事例の作り方を解説。顧客の選び方、取材の質問、記事の構成、掲載許可、社名を出せない場合の方法まで紹介します。",
+        "keywords": "導入事例 書き方,BtoB 導入事例,事例取材 質問,顧客インタビュー,事例記事 構成,BtoB コンテンツマーケティング",
+        "tags": [
+          "導入事例",
+          "顧客取材",
+          "BtoBマーケティング",
+          "コンテンツ",
+          "営業資料"
+        ],
+        "tldr": "導入事例の主役は製品ではなく顧客です。狙う顧客層に近い会社を選び、課題、比較の過程、導入時の苦労を取材し、「背景・課題・選定・実行・結果」の順にまとめます。数値と発言は必ず出典を確認し、公開前に書面で許可を得ます。",
+        "read": 8,
+        "sections": [
+          {
+            "h": "BtoBの買い手が導入事例を重視する理由",
+            "blocks": [
+              [
+                "p",
+                "企業の購買を一人で決めることはまれです。利用部門は使いやすさ、情報システム部門は連携、財務は費用、経営層はリスクを気にします。製品ページが機能を説明するのに対し、導入事例は「自社に似た会社で実際どうだったか」を伝えます。"
+              ],
+              [
+                "p",
+                "よい事例は商談で3つの役割を果たします。業界への理解を示すこと、担当者が社内を説得する材料になること、不安が出たときに具体例を示せることです。"
+              ],
+              [
+                "p",
+                "役に立たない事例の多くは、会社紹介になっています。「総合的なソリューションを提供し高い評価を得ました」とあるだけでは、何が問題で、どう解決し、自社に当てはまるのかが分かりません。"
+              ]
+            ]
+          },
+          {
+            "h": "どの顧客を選ぶべきか",
+            "blocks": [
+              [
+                "p",
+                "最も有名な顧客が最適とは限りません。主な顧客が従業員50名ほどの製造業なら、大企業の事例は「大手だからできた」と受け取られかねません。誰に読んでほしいかを決めてから、近い顧客を探します。"
+              ],
+              [
+                "table",
+                [
+                  "評価項目",
+                  "向いている",
+                  "見送る"
+                ],
+                [
+                  [
+                    "狙う顧客層との近さ",
+                    "業種、規模、課題が近い",
+                    "特殊で参考にしにくい"
+                  ],
+                  [
+                    "課題の明確さ",
+                    "導入前に具体的な困りごとがあった",
+                    "定期的な入れ替えだけ"
+                  ],
+                  [
+                    "結果の説明しやすさ",
+                    "前後の違いや目に見える変化がある",
+                    "稼働直後で効果が不明"
+                  ],
+                  [
+                    "関係性",
+                    "取材と原稿確認に協力的",
+                    "未解決の苦情がある"
+                  ],
+                  [
+                    "公開の可否",
+                    "同意があり守秘義務に触れない",
+                    "契約で開示が禁止されている"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "満足している顧客は営業とサポートがよく知っています。四半期ごとに2社ずつ推薦してもらいましょう。依頼から原稿確認まで数週間かかることも多いため、必要になる前に始めます。"
+              ]
+            ]
+          },
+          {
+            "h": "引き受けてもらいやすい依頼の仕方",
+            "blocks": [
+              [
+                "p",
+                "ためらいの理由は不満ではなく、時間、発言への不安、社内の許可であることがほとんどです。依頼の時点でこの3点に答えておきます。"
+              ],
+              [
+                "ul",
+                [
+                  "必要な時間を示す（例：オンライン取材1回と原稿確認1回）",
+                  "用途と掲載場所を示す（サイト、提案資料、SNSなど）",
+                  "内容は自由に修正や削除ができ、同意なしに公開しないと伝える",
+                  "社名を出す、業種のみ、役職のみから選べるようにする",
+                  "見本と質問項目を先に送り、完成形を想像してもらう"
+                ]
+              ],
+              [
+                "note",
+                "値引きと引き換えに好評価を求めない",
+                "対価を提供した場合は、読者にもその関係を伝えるべきです。相手の専門性を紹介し、サイトへのリンクを載せるなど、顧客にも価値のある記事にする方が望ましいでしょう。"
+              ]
+            ]
+          },
+          {
+            "h": "取材で聞くべき質問",
+            "blocks": [
+              [
+                "p",
+                "事例の質は取材で決まります。「満足していますか」では「はい」しか返ってきません。経緯と細部を聞きましょう。次の質問は時系列に沿っており、40分ほどで終わります。"
+              ],
+              [
+                "ol",
+                [
+                  [
+                    "当時、何が起きていましたか？",
+                    "対応を決めたきっかけと、それまでのしのぎ方を聞きます。"
+                  ],
+                  [
+                    "放置するとどうなりましたか？",
+                    "影響を受けた人や業務、経営層の懸念を確認します。"
+                  ],
+                  [
+                    "どの選択肢を検討しましたか？",
+                    "重視した条件や社内の異論を聞きます。"
+                  ],
+                  [
+                    "決め手は何でしたか？",
+                    "後から解消した不安も尋ねます。"
+                  ],
+                  [
+                    "導入で苦労した点は？",
+                    "予想より長引いた段階と、双方の対応を聞きます。"
+                  ],
+                  [
+                    "今は何が変わりましたか？",
+                    "速くなったこと、減ったこと、その確認方法を聞きます。"
+                  ],
+                  [
+                    "同業者への助言は？",
+                    "やり直すなら何を早めに行うかを聞きます。"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "「とても効率的になった」と言われたら、以前と今の所要時間を尋ねます。記録がなければ「月末に残業していた照合作業が当日中に終わる」のような具体的な場面を聞き、こちらで数値を推測しないでください。発言を正確に載せるため、録音の許可も得ておきます。"
+              ]
+            ]
+          },
+          {
+            "h": "記事の構成",
+            "blocks": [
+              [
+                "p",
+                "読者の多くは、見出しと要約を見てから読み進めるかを決めます。結論を先に置き、各段落だけでも意味が通るようにします。"
+              ],
+              [
+                "table",
+                [
+                  "項目",
+                  "答える問い",
+                  "書き方の注意"
+                ],
+                [
+                  [
+                    "見出し",
+                    "誰が何を解決したか",
+                    "「成功事例」だけでなく業種と課題を書く"
+                  ],
+                  [
+                    "要約",
+                    "全体を3文で",
+                    "最も重要な変化を入れる"
+                  ],
+                  [
+                    "背景",
+                    "どのような会社か",
+                    "課題に関係する情報だけにする"
+                  ],
+                  [
+                    "課題",
+                    "どこで困っていたか",
+                    "製品用語ではなく顧客の言葉で書く"
+                  ],
+                  [
+                    "選定",
+                    "なぜこの方法か",
+                    "迷った点も正直に書く"
+                  ],
+                  [
+                    "実行",
+                    "どの段階で誰が何をしたか",
+                    "苦労と対処を残す"
+                  ],
+                  [
+                    "結果",
+                    "何が変わったか",
+                    "数値の出典と期間を示す"
+                  ],
+                  [
+                    "次の一歩",
+                    "読者は何をすればよいか",
+                    "行動は一つに絞る"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "苦労した点は残しましょう。すべて順調な話は信じにくく、買い手が知りたいのは問題が起きたときの対応だからです。仕様を物語に変える方法は[BtoBブランドストーリー](/blog/brand-storytelling-b2b/)をご覧ください。"
+              ]
+            ]
+          },
+          {
+            "h": "数値、掲載許可、原稿確認の注意点",
+            "blocks": [
+              [
+                "p",
+                "公開した事例は、顧客の同僚、競合、将来の買い手の目に触れます。掲載前に次の点を確認してください。"
+              ],
+              [
+                "ul",
+                [
+                  "すべての数値に出典、期間、比較の基準がある",
+                  "発言は本人が確認し、意味が変わっていない",
+                  "社名、ロゴ、写真、氏名、役職の使用について書面の同意がある",
+                  "使用媒体、期間、取り下げ依頼への対応を決めている",
+                  "システム構成、セキュリティ機器の配置、価格、契約内容を載せていない",
+                  "同意書と最終版を一緒に保管している"
+                ]
+              ],
+              [
+                "p",
+                "セキュリティ関連の事例はさらに慎重に扱います。機器名や設置場所を公開すると、攻撃者に情報を渡すことになります。課題の種類と進め方にとどめ、型番、バージョン、ネットワーク構成は省きましょう。"
+              ]
+            ]
+          },
+          {
+            "h": "社名を出せない場合の方法",
+            "blocks": [
+              [
+                "p",
+                "匿名の事例は説得力が下がりますが、事実に基づき具体的であれば役に立ちます。架空の会社を作ったり、複数の顧客を混ぜて実在するように見せたりしてはいけません。発覚すれば、すべての発信が信用を失います。"
+              ],
+              [
+                "ul",
+                [
+                  "業種、規模、地域で表し、特定されないことを確認する",
+                  "この種の課題をどう診断し、どの手順で進めるかという解説に書き換える",
+                  "商談の終盤に限り、非公開の紹介先になってもらう",
+                  "社内版を作り、営業が会議で口頭で説明する"
+                ]
+              ],
+              [
+                "p",
+                "完成した事例は、製品ページ、提案書、メールマガジン、営業のフォローメールにも活用し、半年ごとに内容が古くないか確認します。全体の計画は[BtoBコンテンツマーケティング戦略](/blog/b2b-content-marketing-strategy/)を参考にしてください。取材や執筆のご相談は[お問い合わせ](/contact/)から承ります。"
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "導入事例はどのくらいの長さがよいですか？",
+            "課題、選定、実行、結果が伝わる長さが目安で、多くは2,000〜3,000字で足ります。営業用に1ページの要約版も用意しましょう。"
+          ],
+          [
+            "数値がなくても書けますか？",
+            "書けます。以前は誰が担当し、今はどう終わるのかなど、具体的な前後の場面で示します。自分で数値を推測してはいけません。"
+          ],
+          [
+            "書面の許可は必要ですか？",
+            "必ず取ることをお勧めします。社名、ロゴ、発言、使用媒体を含めておけば争いを防げ、担当者が変わったときの根拠にもなります。"
+          ],
+          [
+            "まだ顧客がいない会社は何を書けますか？",
+            "試行プロジェクト、社内での利用経験、例であると明示したシナリオなどです。実在の顧客のように見せてはいけません。"
+          ]
+        ]
+      }
+    },
+    {
+      "slug": "b2b-brand-naming-guide",
+      "cat": "brand",
+      "topic": "marketing",
+      "related": [
+        "brand-positioning-strategy",
+        "brand-identity-design-guide",
+        "how-to-choose-brand-consultant"
+      ],
+      "cover": "<path class=\"cv-card\" d=\"M90 60H250L310 100L250 140H90Z\"/><circle class=\"cv-ln\" cx=\"282\" cy=\"100\" r=\"7\"/><path class=\"cv-mu\" d=\"M112 86H190M112 114H170\"/><circle class=\"cv-acc\" cx=\"224\" cy=\"100\" r=\"13\"/><path class=\"cv-ln\" d=\"M289 100C320 100 330 70 350 60\"/>",
+      "zh": {
+        "title": "品牌命名怎麼做？B2B 公司與產品取名的 7 個步驟",
+        "short": "B2B 品牌命名",
+        "desc": "取名不是票選最好聽的。本文說明命名類型、篩選標準、商標與網域檢查、中英日文注意事項，並提供可以直接使用的評分表。",
+        "keywords": "品牌命名,公司取名,產品命名,品牌名稱,商標檢索,命名策略,B2B 品牌",
+        "tags": [
+          "品牌命名",
+          "商標",
+          "品牌策略",
+          "產品命名",
+          "B2B 品牌"
+        ],
+        "tldr": "好的品牌名稱要能被記住、唸得出來、可以註冊，而且未來擴張時不會卡住。先寫清楚定位與限制，再大量發想，用固定標準篩到三至五個，完成商標、網域與語言檢查後才做決定。不要用內部票選取代評估。",
+        "read": 8,
+        "sections": [
+          {
+            "h": "什麼樣的名稱才算好？",
+            "blocks": [
+              [
+                "p",
+                "很多公司花幾個月爭論哪個名字好聽，最後由老闆拍板。問題在於「好聽」因人而異，也無法回答真正重要的事：客戶聽過一次之後，能不能正確地打出來、找到你、介紹給別人？"
+              ],
+              [
+                "p",
+                "對 B2B 公司來說，名稱會出現在報價單、合約、展場背板、業務的電話開場，以及客戶內部的簽呈裡。它不需要讓人驚豔，但必須在這些場合都用得順手。可以用五個條件來檢查。"
+              ],
+              [
+                "ul",
+                [
+                  "**容易記**：長度短，有一個可以抓住的重點",
+                  "**唸得出來**：在電話裡講一次，對方就能寫對",
+                  "**有區別**：不會和同業或常見詞彙混淆",
+                  "**可以保護**：能申請商標，而且沒有和別人衝突",
+                  "**有延展性**：增加產品線或進入新市場時仍然適用"
+                ]
+              ],
+              [
+                "p",
+                "很少有名稱能在五項都拿滿分。命名是取捨的過程，重點是知道自己放棄了什麼，以及打算用什麼方式補足。"
+              ]
+            ]
+          },
+          {
+            "h": "命名有哪些類型？各有什麼優缺點？",
+            "blocks": [
+              [
+                "p",
+                "動手發想之前，先了解常見的類型，團隊才有共同的語言，也能避免所有人都往同一個方向想。"
+              ],
+              [
+                "table",
+                [
+                  "類型",
+                  "說明",
+                  "優點",
+                  "要注意的地方"
+                ],
+                [
+                  [
+                    "描述型",
+                    "直接說出做什麼",
+                    "一看就懂，溝通成本低",
+                    "區別性弱，較難取得商標保護"
+                  ],
+                  [
+                    "暗示型",
+                    "用意象帶出特色",
+                    "有聯想空間，也較容易保護",
+                    "需要搭配說明"
+                  ],
+                  [
+                    "創造型",
+                    "自創的新詞",
+                    "獨特，網域與商標機會較大",
+                    "初期需要較多溝通"
+                  ],
+                  [
+                    "人名或地名",
+                    "來自創辦人或發源地",
+                    "有故事與信任感",
+                    "轉手或擴張時可能受限"
+                  ],
+                  [
+                    "縮寫",
+                    "由全名的字首組成",
+                    "簡短",
+                    "不容易記，也容易撞名"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "預算有限的 B2B 公司，常見的平衡做法是採用暗示型或創造型的品牌名稱，再加上一句清楚的說明，例如「品牌名稱｜工廠網路防護」。名稱負責區別，說明負責讓人看懂。"
+              ]
+            ]
+          },
+          {
+            "h": "命名的 7 個步驟",
+            "blocks": [
+              [
+                "p",
+                "完整流程大約需要數週，其中商標檢查與內部溝通通常最花時間。請把這些時間排進計畫，不要等到展覽前兩週才開始。"
+              ],
+              [
+                "ol",
+                [
+                  [
+                    "寫一頁命名簡報",
+                    "寫下服務對象、定位、希望傳達的感覺、要避開的字眼，以及未來三到五年可能的擴張方向。"
+                  ],
+                  [
+                    "確認決策者",
+                    "指定一位最終決定的人，其他人提供意見。參與決策的人越多，結果越容易流於平淡。"
+                  ],
+                  [
+                    "大量發想",
+                    "先求數量，至少五十個。分成客戶的問題、使用後的狀態、產業意象、外語字根等方向，不在這個階段批評。"
+                  ],
+                  [
+                    "第一輪篩選",
+                    "用是否唸得出來、是否太像同業、是否有負面聯想，縮小到十個左右。"
+                  ],
+                  [
+                    "初步檢索",
+                    "查商標、公司名稱、網域與搜尋結果，淘汰明顯衝突的選項。"
+                  ],
+                  [
+                    "情境測試",
+                    "把剩下的三到五個名稱放進報價單、簽名檔與電話開場，實際使用看看。"
+                  ],
+                  [
+                    "正式確認與申請",
+                    "請商標專業人員做完整檢索，決定後儘快提出申請並註冊網域。"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "如果第一步寫不出來，表示問題不在名稱，而在定位。建議先完成[品牌定位策略](/blog/brand-positioning-strategy/)，再回來命名。"
+              ]
+            ]
+          },
+          {
+            "h": "商標與網域要怎麼檢查？",
+            "blocks": [
+              [
+                "p",
+                "台灣的商標採註冊保護原則，在多數情況下，先申請的人較有優勢。已經印好名片、做好招牌才發現不能用，代價會遠高於事前檢查。你可以先自行初查，再交由專業人員確認。"
+              ],
+              [
+                "ul",
+                [
+                  "到經濟部智慧財產局的商標檢索系統，查詢相同與近似的名稱，包含讀音相近的",
+                  "確認相關的商品與服務類別，不要只查一類",
+                  "到經濟部的公司登記查詢服務，看是否已有相同或相近的公司名稱",
+                  "查詢主要網域是否可以註冊，並想好退而求其次的組合",
+                  "在搜尋引擎與社群平台搜尋，確認第一頁不是同業或負面新聞",
+                  "預計進入的國家也要分別查詢，因為商標權原則上依各國法律分別取得"
+                ]
+              ],
+              [
+                "note",
+                "公司登記不等於取得商標",
+                "公司名稱完成登記，不代表可以把它當成品牌使用，也不代表能阻止別人使用近似的商標。兩者是不同的制度，請分開處理。"
+              ],
+              [
+                "p",
+                "初步檢索只能排除明顯的衝突。是否近似、能否註冊，需要由商標專業人員判斷，本文內容不能取代法律意見。"
+              ]
+            ]
+          },
+          {
+            "h": "要跨到英文、日文市場，名稱要注意什麼？",
+            "blocks": [
+              [
+                "p",
+                "中文名稱與外文名稱不必逐字對應，但應該讓人感覺是同一個品牌。常見的做法有三種：音譯、意譯，或直接使用同一個英文名稱。選擇哪一種，取決於客戶平常用哪種語言搜尋與溝通。"
+              ],
+              [
+                "ul",
+                [
+                  "請母語人士唸出來，確認發音是否自然，有沒有不雅或負面的諧音",
+                  "中文名稱同時用國語與台語唸一次",
+                  "日文要確認片假名的寫法，並固定使用一種，避免官網、型錄與名片各寫各的",
+                  "英文避免刻意的錯字與連續子音，否則每次都要解釋怎麼拼",
+                  "確認名稱在當地不是常見的一般詞彙，否則搜尋時很難找到你"
+                ]
+              ],
+              [
+                "p",
+                "如果公司本來就有英文名稱，先檢查它在搜尋結果中是否被更知名的同名公司蓋過。若是如此，可以在對外文件中固定搭配產業說明，例如公司名稱加上主要業務，幫助搜尋引擎、AI 工具與客戶分辨。"
+              ]
+            ]
+          },
+          {
+            "h": "怎麼評分，避免變成票選？",
+            "blocks": [
+              [
+                "p",
+                "票選容易選出大家都不討厭的名稱，而不是最適合的名稱。比較好的方式是讓每位評估者依照相同的標準打分，再討論差異最大的項目。下表的權重只是示範，請依自己的情況調整。"
+              ],
+              [
+                "table",
+                [
+                  "項目",
+                  "評估問題",
+                  "示範權重"
+                ],
+                [
+                  [
+                    "記憶度",
+                    "隔天還想得起來嗎？",
+                    "高"
+                  ],
+                  [
+                    "發音與拼寫",
+                    "聽一次能寫對嗎？",
+                    "高"
+                  ],
+                  [
+                    "區別性",
+                    "和前三大競爭者放在一起，會搞混嗎？",
+                    "高"
+                  ],
+                  [
+                    "定位符合度",
+                    "符合命名簡報的描述嗎？",
+                    "中"
+                  ],
+                  [
+                    "延展性",
+                    "增加產品線後還適用嗎？",
+                    "中"
+                  ],
+                  [
+                    "可保護性",
+                    "商標初查有沒有明顯衝突？",
+                    "必要條件"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "測試時，找五到十位符合目標客群的人，不要只問同事與家人。不要問「你喜歡哪一個」，改問「你覺得這家公司是做什麼的」，並在隔天請他們寫下還記得的名稱。這樣得到的回答，比喜好更有參考價值。"
+              ]
+            ]
+          },
+          {
+            "h": "決定之後要做什麼？",
+            "blocks": [
+              [
+                "p",
+                "名稱確定只是開始。使用方式不一致，會讓再好的名稱也失去作用。請在對外公布前完成下列項目。"
+              ],
+              [
+                "ul",
+                [
+                  "提出商標申請，並註冊主要網域與社群帳號",
+                  "寫下標準寫法：大小寫、空格、中英文並列順序與縮寫",
+                  "準備一句話的品牌說明，讓所有同事介紹時說法一致",
+                  "更新官網、Google 商家檔案、報價單、合約範本與簽名檔",
+                  "如果是改名，保留舊名稱的說明頁與網址轉址，並主動通知客戶與供應商"
+                ]
+              ],
+              [
+                "p",
+                "接下來就可以進入視覺設計的階段，可以參考[企業品牌識別系統設計指南](/blog/brand-identity-design-guide/)。如果團隊在定位或命名上卡住，也歡迎[和我們聯絡](/contact/)，一起從命名簡報開始整理。"
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "品牌名稱一定要和產品有關嗎？",
+            "不一定。描述型名稱容易理解，但區別性較弱；沒有直接關聯的名稱則較獨特，需要搭配一句清楚的說明。關鍵是客戶能否記住並找到你。"
+          ],
+          [
+            "公司名稱和品牌名稱要一樣嗎？",
+            "不需要。公司名稱用於登記與合約，品牌名稱用於和市場溝通。兩者不同時，請在官網與文件中清楚標示關係。"
+          ],
+          [
+            "可以用 AI 工具幫忙取名嗎？",
+            "可以用來擴大發想，但不能取代商標檢索與語言確認。AI 提出的名稱可能已有人使用，也可能不適合當地市場。"
+          ],
+          [
+            "想要的 .com 網域已經被註冊怎麼辦？",
+            "可以加上產業或地區字詞，或使用 .com.tw 等網域。也要確認原網域的使用者是不是同業，避免客戶找錯對象。"
+          ]
+        ]
+      },
+      "en": {
+        "title": "B2B Brand Naming: A 7-Step Process",
+        "short": "B2B brand naming",
+        "desc": "A practical way to name a B2B company or product: name types, seven steps, trademark and domain checks, language pitfalls and a scoring table.",
+        "keywords": "brand naming,B2B brand name,how to name a company,product naming,trademark search,naming process,brand strategy",
+        "tags": [
+          "Brand naming",
+          "Trademarks",
+          "Brand strategy",
+          "Product naming",
+          "B2B branding"
+        ],
+        "tldr": "A good brand name can be remembered, pronounced, protected and stretched as the business grows. Write down your positioning and limits, generate many ideas, cut them to three to five with fixed criteria, then check trademarks, domains and languages before deciding. Do not settle it with an office vote.",
+        "read": 8,
+        "sections": [
+          {
+            "h": "What makes a name good?",
+            "blocks": [
+              [
+                "p",
+                "Companies can argue for months about which name sounds best before the owner picks one. But taste varies, and it does not answer the useful question: after hearing the name once, can a customer type it, find you and mention you to someone else?"
+              ],
+              [
+                "p",
+                "A B2B name appears on quotes, contracts, trade show walls, sales calls and customers' internal approval forms. It need not dazzle, but it has to work in all of those places. Check five qualities."
+              ],
+              [
+                "ul",
+                [
+                  "**Memorable:** short, with one thing to hold on to",
+                  "**Pronounceable:** heard once by phone, written correctly",
+                  "**Distinct:** not confused with competitors or everyday words",
+                  "**Protectable:** can be registered and does not conflict with others",
+                  "**Flexible:** still fits after new products or markets"
+                ]
+              ],
+              [
+                "p",
+                "Few names score full marks on all five. Naming is a trade-off, so know what you are giving up and how you will make up for it."
+              ]
+            ]
+          },
+          {
+            "h": "What types of names are there?",
+            "blocks": [
+              [
+                "p",
+                "Learn the common types before brainstorming. It gives the team a shared vocabulary and keeps everyone from heading in the same direction."
+              ],
+              [
+                "table",
+                [
+                  "Type",
+                  "What it is",
+                  "Strength",
+                  "Watch out for"
+                ],
+                [
+                  [
+                    "Descriptive",
+                    "Says what you do",
+                    "Understood at once",
+                    "Less distinct and harder to protect"
+                  ],
+                  [
+                    "Suggestive",
+                    "Hints through an image",
+                    "Evocative, easier to protect",
+                    "Needs a short explanation"
+                  ],
+                  [
+                    "Invented",
+                    "A new word",
+                    "Unique, better odds on domain and trademark",
+                    "More effort at first"
+                  ],
+                  [
+                    "Person or place",
+                    "From a founder or origin",
+                    "Story and trust",
+                    "Can limit a sale or expansion"
+                  ],
+                  [
+                    "Initials",
+                    "Letters from a full name",
+                    "Short",
+                    "Hard to remember, often shared"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "With a limited budget, a common balance is a suggestive or invented name plus a plain descriptor, such as \"Brand | factory network protection\". The name sets you apart and the descriptor explains you."
+              ]
+            ]
+          },
+          {
+            "h": "The seven steps",
+            "blocks": [
+              [
+                "p",
+                "Allow several weeks. Trademark checks and internal discussion usually take longest, so do not start two weeks before a trade show."
+              ],
+              [
+                "ol",
+                [
+                  [
+                    "Write a one-page brief",
+                    "Cover audience, positioning, the feeling you want, words to avoid and likely expansion over three to five years."
+                  ],
+                  [
+                    "Name the decision maker",
+                    "One person decides and others advise. The more people who decide, the blander the result."
+                  ],
+                  [
+                    "Generate many ideas",
+                    "Aim for at least fifty. Explore customer problems, the state after using you, industry images and foreign roots. No criticism yet."
+                  ],
+                  [
+                    "First cut",
+                    "Remove names that are hard to say, too close to competitors or have bad associations. Keep about ten."
+                  ],
+                  [
+                    "Preliminary search",
+                    "Check trademarks, company names, domains and search results, and drop clear conflicts."
+                  ],
+                  [
+                    "Test in context",
+                    "Put the remaining three to five on a quote, in an email signature and in a phone greeting."
+                  ],
+                  [
+                    "Confirm and file",
+                    "Have a trademark professional run a full search, then apply and register domains promptly."
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "If you cannot write the brief, the problem is positioning rather than naming. Work through our [brand positioning guide](/blog/brand-positioning-strategy/) first."
+              ]
+            ]
+          },
+          {
+            "h": "How do you check trademarks and domains?",
+            "blocks": [
+              [
+                "p",
+                "Taiwan protects trademarks through registration, and in most cases the earlier applicant has the advantage. Finding a conflict after the cards and signs are printed costs far more than checking first. Do a first pass yourself, then have it confirmed."
+              ],
+              [
+                "ul",
+                [
+                  "Search the Taiwan Intellectual Property Office database for identical and similar names, including similar sounds",
+                  "Check every relevant class of goods and services, not just one",
+                  "Look for the same or similar names in the Ministry of Economic Affairs company registry",
+                  "See whether the main domain is available and prepare alternatives",
+                  "Search the web and social platforms to see who already occupies the first page",
+                  "Repeat for each country you plan to enter, since trademark rights are generally granted country by country"
+                ]
+              ],
+              [
+                "note",
+                "Company registration is not a trademark",
+                "Registering a company name does not mean you may use it as a brand or stop others from using something similar. They are separate systems."
+              ],
+              [
+                "p",
+                "A first search only removes obvious conflicts. Whether two marks are too similar is a matter for a trademark professional, and this article is not legal advice."
+              ]
+            ]
+          },
+          {
+            "h": "What changes across languages?",
+            "blocks": [
+              [
+                "p",
+                "Chinese and foreign names need not match word for word, but they should feel like one brand. You can transliterate, translate the meaning or use one English name everywhere. The choice depends on the language your customers search and speak in."
+              ],
+              [
+                "ul",
+                [
+                  "Ask native speakers to say it aloud and listen for awkward or negative sounds",
+                  "Say a Chinese name in both Mandarin and Taiwanese",
+                  "For Japanese, fix one katakana spelling and use it on the website, brochures and cards",
+                  "In English, avoid deliberate misspellings and consonant clusters you would have to spell out every time",
+                  "Check that it is not an everyday word locally, or you will be hard to find"
+                ]
+              ],
+              [
+                "p",
+                "If you already have an English name, see whether a better-known company with the same name dominates the results. If so, always pair yours with a business descriptor so that search engines, AI tools and customers can tell you apart."
+              ]
+            ]
+          },
+          {
+            "h": "How do you score names without a popularity vote?",
+            "blocks": [
+              [
+                "p",
+                "Votes favour the name nobody dislikes, not the one that fits. Have each evaluator score against the same criteria, then discuss the items with the widest gaps. The weights below are only an example."
+              ],
+              [
+                "table",
+                [
+                  "Criterion",
+                  "Question",
+                  "Example weight"
+                ],
+                [
+                  [
+                    "Recall",
+                    "Can people remember it the next day?",
+                    "High"
+                  ],
+                  [
+                    "Sound and spelling",
+                    "Can they write it after hearing it once?",
+                    "High"
+                  ],
+                  [
+                    "Distinctiveness",
+                    "Is it confusing beside your top three competitors?",
+                    "High"
+                  ],
+                  [
+                    "Fit",
+                    "Does it match the brief?",
+                    "Medium"
+                  ],
+                  [
+                    "Flexibility",
+                    "Does it survive a new product line?",
+                    "Medium"
+                  ],
+                  [
+                    "Protection",
+                    "Any clear conflict in the first search?",
+                    "Must pass"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "Test with five to ten people from your target market, not only colleagues and family. Instead of \"Which do you like?\", ask \"What do you think this company does?\" The next day, ask which names they remember. That tells you more than preference does."
+              ]
+            ]
+          },
+          {
+            "h": "What happens after the decision?",
+            "blocks": [
+              [
+                "p",
+                "Even a good name loses its effect if it is used inconsistently. Finish these before announcing it."
+              ],
+              [
+                "ul",
+                [
+                  "File the trademark and register the main domains and social accounts",
+                  "Set the standard form: capitals, spacing, order of languages and abbreviations",
+                  "Agree on a one-sentence description everyone will use",
+                  "Update the website, Google Business Profile, quotes, contract templates and signatures",
+                  "If you are renaming, keep a page explaining the old name, redirect old URLs and tell customers and suppliers"
+                ]
+              ],
+              [
+                "p",
+                "Visual design comes next, and our [brand identity guide](/blog/brand-identity-design-guide/) covers it. If your team is stuck on positioning or naming, [contact us](/contact/) and we can start with the brief."
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "Does a brand name have to describe the product?",
+            "No. Descriptive names are easy to understand but less distinct. Unrelated names stand out more and need a clear descriptor. What matters is that customers remember and find you."
+          ],
+          [
+            "Should the company name and brand name be the same?",
+            "Not necessarily. One is for registration and contracts, the other for the market. If they differ, explain the link on your website and documents."
+          ],
+          [
+            "Can I use AI to come up with names?",
+            "Yes, to widen the list. It does not replace trademark searches or native-speaker checks, because suggested names may already be in use."
+          ],
+          [
+            "What if the .com domain is taken?",
+            "Add an industry or location word, or use a local domain such as .com.tw. Check whether the current owner is a competitor, so customers do not end up in the wrong place."
+          ]
+        ]
+      },
+      "ja": {
+        "title": "ブランドネーミングの進め方：BtoB企業・製品名の7ステップ",
+        "short": "BtoBブランドネーミング",
+        "desc": "名前は人気投票で決めるものではありません。種類、選考基準、商標とドメインの確認、多言語での注意点を、使える評価表とともに解説します。",
+        "keywords": "ブランドネーミング,会社名 決め方,製品名 ネーミング,商標調査,ネーミング 手順,BtoBブランド",
+        "tags": [
+          "ネーミング",
+          "商標",
+          "ブランド戦略",
+          "製品名",
+          "BtoBブランド"
+        ],
+        "tldr": "よいブランド名とは、覚えやすく、発音しやすく、登録でき、事業が広がっても使える名前です。位置づけと条件を書き出し、多くの案を出して基準に沿って3〜5案に絞り、商標、ドメイン、言語を確認してから決めます。社内投票だけで決めるのは避けましょう。",
+        "read": 8,
+        "sections": [
+          {
+            "h": "よい名前の条件",
+            "blocks": [
+              [
+                "p",
+                "何か月も響きの良さを議論し、最後は社長が決めるという会社は少なくありません。しかし好みは人それぞれです。本当に重要なのは、一度聞いた顧客が正しく入力し、見つけ、人に紹介できるかどうかです。"
+              ],
+              [
+                "p",
+                "BtoBの名前は、見積書、契約書、展示会のブース、営業電話、顧客の稟議書に登場します。華やかである必要はありませんが、どの場面でも使いやすくなければなりません。次の5点で確認します。"
+              ],
+              [
+                "ul",
+                [
+                  "**覚えやすい**：短く、印象に残る点が一つある",
+                  "**発音しやすい**：電話で一度聞けば正しく書ける",
+                  "**区別できる**：同業他社や一般的な言葉と混同しない",
+                  "**保護できる**：商標登録が可能で、他者と衝突しない",
+                  "**広げられる**：製品や市場が増えても使える"
+                ]
+              ],
+              [
+                "p",
+                "5つすべてで満点の名前はほとんどありません。何を諦め、それをどう補うかを理解して選ぶことが大切です。"
+              ]
+            ]
+          },
+          {
+            "h": "名前の種類と長所・短所",
+            "blocks": [
+              [
+                "p",
+                "案を出す前に代表的な種類を知っておくと、チームで共通の言葉を使え、発想の偏りも防げます。"
+              ],
+              [
+                "table",
+                [
+                  "種類",
+                  "内容",
+                  "長所",
+                  "注意点"
+                ],
+                [
+                  [
+                    "説明型",
+                    "事業内容をそのまま表す",
+                    "すぐに伝わる",
+                    "区別しにくく保護が難しい"
+                  ],
+                  [
+                    "暗示型",
+                    "イメージで特徴を伝える",
+                    "連想が広がり保護しやすい",
+                    "補足の説明が必要"
+                  ],
+                  [
+                    "造語型",
+                    "新しい言葉を作る",
+                    "独自性があり、ドメインや商標を取りやすい",
+                    "初期の浸透に手間がかかる"
+                  ],
+                  [
+                    "人名・地名型",
+                    "創業者や発祥の地に由来",
+                    "物語と信頼感がある",
+                    "譲渡や拡大の制約になり得る"
+                  ],
+                  [
+                    "略称型",
+                    "正式名称の頭文字",
+                    "短い",
+                    "覚えにくく重複しやすい"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "予算が限られる場合は、暗示型か造語型の名前に「ブランド名｜工場ネットワークの保護」のような説明を添える方法が現実的です。名前で区別し、説明で理解してもらいます。"
+              ]
+            ]
+          },
+          {
+            "h": "ネーミングの7ステップ",
+            "blocks": [
+              [
+                "p",
+                "全体で数週間を見込みます。商標の確認と社内調整に時間がかかるため、展示会の2週間前に始めるのでは間に合いません。"
+              ],
+              [
+                "ol",
+                [
+                  [
+                    "1ページの要件書を作る",
+                    "対象顧客、位置づけ、伝えたい印象、避けたい言葉、3〜5年の展開を書きます。"
+                  ],
+                  [
+                    "決定者を決める",
+                    "最終決定は一人が行い、他の人は意見を出します。決定者が多いほど無難な名前になります。"
+                  ],
+                  [
+                    "案を大量に出す",
+                    "最低50案を目標に、顧客の課題、利用後の状態、業界のイメージ、外国語の語根などから考えます。この段階では批判しません。"
+                  ],
+                  [
+                    "一次選考",
+                    "発音しにくい、同業に似ている、悪い連想がある案を外し、10案ほどに絞ります。"
+                  ],
+                  [
+                    "簡易調査",
+                    "商標、会社名、ドメイン、検索結果を調べ、明らかな衝突を除きます。"
+                  ],
+                  [
+                    "使用場面で試す",
+                    "残った3〜5案を見積書、メール署名、電話の挨拶に入れてみます。"
+                  ],
+                  [
+                    "正式確認と出願",
+                    "商標の専門家に詳しい調査を依頼し、決定後は速やかに出願とドメイン登録を行います。"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "要件書が書けないなら、問題は名前ではなく位置づけにあります。先に[ブランドポジショニング戦略](/blog/brand-positioning-strategy/)を整理しましょう。"
+              ]
+            ]
+          },
+          {
+            "h": "商標とドメインの確認方法",
+            "blocks": [
+              [
+                "p",
+                "台湾の商標は登録によって保護され、多くの場合、先に出願した人が有利です。名刺や看板を作った後に使えないと分かれば、事前の確認よりはるかに高くつきます。まず自分で調べ、専門家に確認してもらいます。"
+              ],
+              [
+                "ul",
+                [
+                  "台湾の経済部智慧財産局の商標検索で、読みが似たものも含めて調べる",
+                  "関連する商品・役務の区分をすべて確認する",
+                  "経済部の会社登記の検索で同じ名前や似た名前がないか見る",
+                  "主要ドメインの空きを調べ、代案も用意する",
+                  "検索エンジンとSNSで、上位に同業他社や悪い話題がないか見る",
+                  "進出予定の国ごとに調べる（商標権は原則として国ごとに発生するため）"
+                ]
+              ],
+              [
+                "note",
+                "会社の登記と商標は別の制度",
+                "会社名を登記しても、ブランドとして使えるとは限らず、他者の似た商標を止められるわけでもありません。それぞれ手続きが必要です。"
+              ],
+              [
+                "p",
+                "簡易調査で分かるのは明らかな衝突だけです。類似や登録の可否は専門家の判断が必要であり、本記事は法的助言に代わるものではありません。"
+              ]
+            ]
+          },
+          {
+            "h": "中国語・英語・日本語で使うときの注意",
+            "blocks": [
+              [
+                "p",
+                "各言語の名前を逐語的に一致させる必要はありませんが、同じブランドだと感じられるようにします。音訳、意訳、共通の英語名という方法があり、顧客が検索や会話で使う言語によって選びます。"
+              ],
+              [
+                "ul",
+                [
+                  "母語話者に声に出して読んでもらい、不自然さや悪い語呂がないか確認する",
+                  "中国語名は北京語と台湾語の両方で読んでみる",
+                  "日本語はカタカナ表記を一つに決め、サイト、カタログ、名刺で統一する",
+                  "英語では意図的な誤字や子音の連続を避ける",
+                  "現地の一般的な言葉と同じでないか確認する（検索で見つかりにくくなるため）"
+                ]
+              ],
+              [
+                "p",
+                "すでに英語名がある場合は、同名の有名企業に検索結果を占められていないか調べます。その場合は、社名に事業内容を常に添えると、検索エンジン、AIツール、顧客が区別しやすくなります。"
+              ]
+            ]
+          },
+          {
+            "h": "人気投票にしない評価方法",
+            "blocks": [
+              [
+                "p",
+                "投票では、最適な名前より誰も嫌わない名前が残りがちです。全員が同じ基準で採点し、差が大きい項目を話し合いましょう。次の重みは一例です。"
+              ],
+              [
+                "table",
+                [
+                  "項目",
+                  "問い",
+                  "重みの例"
+                ],
+                [
+                  [
+                    "記憶",
+                    "翌日も思い出せるか",
+                    "高"
+                  ],
+                  [
+                    "発音と表記",
+                    "一度聞いて正しく書けるか",
+                    "高"
+                  ],
+                  [
+                    "区別",
+                    "上位3社の競合と並べて混同しないか",
+                    "高"
+                  ],
+                  [
+                    "適合",
+                    "要件書に合っているか",
+                    "中"
+                  ],
+                  [
+                    "拡張性",
+                    "製品が増えても使えるか",
+                    "中"
+                  ],
+                  [
+                    "保護",
+                    "簡易調査で明らかな衝突がないか",
+                    "必須条件"
+                  ]
+                ]
+              ],
+              [
+                "p",
+                "同僚や家族だけでなく、対象顧客に近い5〜10人に試してもらいます。「どれが好きですか」ではなく「何の会社だと思いますか」と聞き、翌日に覚えている名前を書いてもらうと、好みよりも役立つ答えが得られます。"
+              ]
+            ]
+          },
+          {
+            "h": "決定後にすること",
+            "blocks": [
+              [
+                "p",
+                "使い方がばらばらでは、よい名前も力を発揮できません。発表前に次の項目を終えましょう。"
+              ],
+              [
+                "ul",
+                [
+                  "商標を出願し、主要ドメインとSNSアカウントを取得する",
+                  "大文字小文字、空白、言語の並び順、略称など正式な表記を決める",
+                  "全員が同じように話せる一文の説明を用意する",
+                  "サイト、Googleビジネスプロフィール、見積書、契約書のひな形、署名を更新する",
+                  "改名の場合は旧名の説明ページと転送を残し、顧客と仕入先に知らせる"
+                ]
+              ],
+              [
+                "p",
+                "次は視覚デザインの段階です。[ブランドアイデンティティ設計ガイド](/blog/brand-identity-design-guide/)を参考にしてください。位置づけや名前で行き詰まったら[お問い合わせ](/contact/)ください。要件書の作成からお手伝いします。"
+              ]
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "ブランド名は製品に関係する言葉でなければいけませんか？",
+            "その必要はありません。説明型は分かりやすい一方で区別しにくく、関係のない名前は独自性がありますが説明が必要です。覚えて見つけてもらえるかが重要です。"
+          ],
+          [
+            "会社名とブランド名は同じにすべきですか？",
+            "必須ではありません。会社名は登記と契約、ブランド名は市場との対話に使います。異なる場合は、サイトや資料で関係を示しましょう。"
+          ],
+          [
+            "AIに名前を考えてもらってもよいですか？",
+            "案を広げる用途には役立ちます。ただし既に使われている名前が出ることもあるため、商標調査と母語話者の確認は欠かせません。"
+          ],
+          [
+            "希望する.comドメインが取られていたら？",
+            "業種や地域の言葉を加えるか、.com.twなどを検討します。現在の所有者が同業者でないかも確認してください。"
+          ]
+        ]
+      }
+    }
+  ]
+}

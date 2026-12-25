@@ -270,5 +270,29 @@
     "topic": "GEO",
     "title": "品牌在 AI 回答中被提到嗎？ChatGPT、Gemini 能見度自我檢查",
     "keywords": "AI 能見度,AI 搜尋能見度,GEO 檢查,ChatGPT 品牌,Gemini,Perplexity,生成式引擎優化,品牌監測"
+  },
+  {
+    "date": "2026-12-25",
+    "slug": "generative-ai-usage-policy",
+    "cat": "security",
+    "topic": "security",
+    "title": "員工用 ChatGPT 會外洩公司資料嗎？生成式 AI 使用規範怎麼訂",
+    "keywords": "生成式 AI 使用規範,ChatGPT 資料外洩,企業 AI 政策,AI 資安,資料分級,AI 工具管理,中小企業資安"
+  },
+  {
+    "date": "2026-12-25",
+    "slug": "b2b-customer-case-study-writing",
+    "cat": "brand",
+    "topic": "marketing",
+    "title": "B2B 客戶案例怎麼寫？訪談問題、文章架構與授權流程",
+    "keywords": "客戶案例,客戶案例撰寫,B2B 案例,成功案例,客戶訪談,案例行銷,B2B 內容行銷"
+  },
+  {
+    "date": "2026-12-25",
+    "slug": "b2b-brand-naming-guide",
+    "cat": "brand",
+    "topic": "marketing",
+    "title": "品牌命名怎麼做？B2B 公司與產品取名的 7 個步驟",
+    "keywords": "品牌命名,公司取名,產品命名,品牌名稱,商標檢索,命名策略,B2B 品牌"
   }
 ]

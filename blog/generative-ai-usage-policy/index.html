@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8" />
+  <script>try{if(sessionStorage.getItem("hxl"))document.documentElement.classList.add("ld-quick")}catch(e){}</script><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>員工用 ChatGPT 會外洩公司資料嗎？生成式 AI 使用規範怎麼訂 | Hexion</title>
+  <meta name="description" content="員工把合約、程式碼貼進 AI 工具，風險在哪裡？本文整理資料分級、工具核准、帳號管理與規範內容，並附上線前檢查清單。" />
+  <meta name="keywords" content="生成式 AI 使用規範,ChatGPT 資料外洩,企業 AI 政策,AI 資安,資料分級,AI 工具管理,中小企業資安" />
+  <meta name="language" content="zh-TW" />
+  <meta name="geo.region" content="TW-KHH" />
+  <meta name="geo.placename" content="高雄市, 台灣" />
+  <meta name="geo.position" content="22.627;120.302" />
+  <meta name="ICBM" content="22.627, 120.302" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://hexionnetworks.com/blog/generative-ai-usage-policy/" />
+  <link rel="alternate" hreflang="zh-TW" href="https://hexionnetworks.com/blog/generative-ai-usage-policy/" />
+  <link rel="alternate" hreflang="en" href="https://hexionnetworks.com/en/blog/generative-ai-usage-policy/" />
+  <link rel="alternate" hreflang="ja" href="https://hexionnetworks.com/ja/blog/generative-ai-usage-policy/" />
+  <link rel="alternate" hreflang="x-default" href="https://hexionnetworks.com/blog/generative-ai-usage-policy/" />
+  <meta property="og:title" content="員工用 ChatGPT 會外洩公司資料嗎？生成式 AI 使用規範怎麼訂 | Hexion" />
+  <meta property="og:description" content="員工把合約、程式碼貼進 AI 工具，風險在哪裡？本文整理資料分級、工具核准、帳號管理與規範內容，並附上線前檢查清單。" />
+  <meta property="og:type" content="article" />
+  <meta property="article:published_time" content="2026-12-25" />
+  <meta property="article:modified_time" content="2026-12-25" />
+  <meta property="article:section" content="資安" />
+  <meta property="og:locale" content="zh_TW" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:locale:alternate" content="ja_JP" />
+  <meta property="og:url" content="https://hexionnetworks.com/blog/generative-ai-usage-policy/" />
+  <meta property="og:image" content="https://hexionnetworks.com/brand_assets/og/generative-ai-usage-policy.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="員工用 ChatGPT 會外洩公司資料嗎？生成式 AI 使用規範怎麼訂 | Hexion" />
+  <meta name="twitter:description" content="員工把合約、程式碼貼進 AI 工具，風險在哪裡？本文整理資料分級、工具核准、帳號管理與規範內容，並附上線前檢查清單。" />
+  <meta name="twitter:image" content="https://hexionnetworks.com/brand_assets/og/generative-ai-usage-policy.png" />
+  <link rel="icon" href="/brand_assets/favicon.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&display=swap" rel="stylesheet" />
+  <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-78TQ277930"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  if(/(^|.)hexionnetworks.com$/.test(location.hostname)){gtag('config','G-78TQ277930');document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'',m=/line.me|lin.ee/.test(h)?'line':/^mailto:/.test(h)?'email':/^tel:/.test(h)?'phone':'';if(m)gtag('event','contact_click',{method:m});},true);}
+</script>
+<script src="/lang.js"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"員工用 ChatGPT 會外洩公司資料嗎？生成式 AI 使用規範怎麼訂","description":"員工把合約、程式碼貼進 AI 工具，風險在哪裡？本文整理資料分級、工具核准、帳號管理與規範內容，並附上線前檢查清單。","inLanguage":"zh-TW","datePublished":"2026-12-25","dateModified":"2026-12-25","url":"https://hexionnetworks.com/blog/generative-ai-usage-policy/","mainEntityOfPage":{"@type":"WebPage","@id":"https://hexionnetworks.com/blog/generative-ai-usage-policy/"},"image":"https://hexionnetworks.com/brand_assets/og/generative-ai-usage-policy.png","articleSection":"資安","keywords":"生成式 AI 使用規範,ChatGPT 資料外洩,企業 AI 政策,AI 資安,資料分級,AI 工具管理,中小企業資安","about":["AI 資安","使用規範","資料分級","ChatGPT","中小企業資安"],"author":{"@type":"Organization","name":"Hexion Networks","url":"https://hexionnetworks.com"},"publisher":{"@type":"Organization","name":"Hexion Networks","url":"https://hexionnetworks.com","logo":{"@type":"ImageObject","url":"https://hexionnetworks.com/brand_assets/logo.png"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"員工用個人帳號使用 ChatGPT 處理公事可以嗎？","acceptedAnswer":{"@type":"Answer","text":"不建議。公司無法管理個人帳號的設定、保存期限與離職後的存取權。應由公司提供核准的工具與帳號。"}},{"@type":"Question","name":"使用企業版 AI 就不會有資料外洩問題嗎？","acceptedAnswer":{"@type":"Answer","text":"不一定。企業方案通常提供較多的資料控管選項，但仍要確認條款與設定，也要防範帳號被盜、權限過寬與員工輸入禁止的資料。"}},{"@type":"Question","name":"員工已經把機密貼進 AI 工具，該怎麼辦？","acceptedAnswer":{"@type":"Answer","text":"先記錄時間、工具、帳號與內容，再刪除對話並確認服務的資料保存規則。如果含有密碼或金鑰，立刻更換；涉及個資或客戶機密時，請法務評估是否需要通知。"}},{"@type":"Question","name":"小公司也需要訂 AI 使用規範嗎？","acceptedAnswer":{"@type":"Answer","text":"需要，但可以很簡單。一頁說明哪些資料不能輸入、可以用哪些工具、出問題找誰，就能處理大部分的日常風險。"}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://hexionnetworks.com/"},{"@type":"ListItem","position":2,"name":"部落格","item":"https://hexionnetworks.com/blog/"},{"@type":"ListItem","position":3,"name":"生成式 AI 使用規範","item":"https://hexionnetworks.com/blog/generative-ai-usage-policy/"}]}</script>
+</head>
+<body>
+<div id="page-loader" aria-hidden="true"><div class="ld-core"><svg viewBox="0 0 140 140" aria-hidden="true"><path class="ld-corner" d="M1 15V1H15M125 1H139V15M139 125V139H125M15 139H1V125"/><circle class="ld-orbit" cx="70" cy="70" r="60"/><circle class="ld-arc" cx="70" cy="70" r="54"/><polygon class="ld-hex" points="70,24 109.8,47 109.8,93 70,116 30.2,93 30.2,47"/><polygon class="ld-hex-in" points="70,40 96,55 96,85 70,100 44,85 44,55"/><circle class="ld-node" cx="70" cy="24" r="3.5"/><circle class="ld-node" cx="109.8" cy="47" r="3.5"/><circle class="ld-node" cx="109.8" cy="93" r="3.5"/><circle class="ld-node" cx="70" cy="116" r="3.5"/><circle class="ld-node" cx="30.2" cy="93" r="3.5"/><circle class="ld-node" cx="30.2" cy="47" r="3.5"/><circle class="ld-dot" cx="70" cy="70" r="5"/></svg></div><img src="/brand_assets/logo.webp" alt="" class="loader-logo" width="270" height="112" /><div class="ld-meta"><span class="ld-state"><span>Handshake</span><span>Verified</span></span><span class="ld-pct"></span></div><div class="loader-ring-wrap"></div></div>
+<div class="topbar">
+  <div class="topbar-social-group"><a href="https://www.facebook.com/profile.php?id=61576794144217" target="_blank" rel="noopener noreferrer" class="topbar-social" aria-label="Facebook"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a><a href="https://www.instagram.com/tdb_lab/" target="_blank" rel="noopener noreferrer" class="topbar-social" aria-label="Instagram"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a></div><a href="/contact/">聯絡我們</a>
+  <a href="/blog/" class="topbar-highlight">最新資安報告</a>
+  <a href="#" id="lang-toggle" class="lang-btn">EN</a>
+  <a href="#" id="ja-toggle" class="lang-btn">JA</a>
+</div>
+<nav>
+  <a href="/" class="nav-logo"><img src="/brand_assets/logo.webp" alt="Hexion Networks" width="270" height="112" /></a>
+  <div class="nav-links">
+    <div class="nav-item"><a href="/services/">服務</a></div>
+    <div class="nav-item">
+      <button>
+        產品
+        <svg aria-hidden="true" class="nav-chevron" viewBox="0 0 16 16" fill="currentColor"><path d="M8 11L3 6h10z"/></svg>
+      </button>
+      <div class="mega" style="width:840px;grid-template-columns:1fr 1fr 1fr">
+        <div class="mega-col" style="border-right:1px solid color-mix(in oklch, var(--color-ink) 10%, transparent)">
+          <a href="/products/lionic/" class="mega-label" style="color:var(--color-ink-2)">LIONIC NGFW 系列</a>
+          <a href="/products/pico-utm-100/" class="mega-link mega-link-product">
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--color-accent) 15%, transparent);color:var(--color-accent-ink)">IT</span>
+            Pico-UTM 100
+          </a>
+          <a href="/products/dual-ark-utm-16/" class="mega-link mega-link-product">
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--color-ink) 7%, transparent);color:var(--color-ink-2)">IoT</span>
+            Ark-UTM 16
+          </a>
+          <a href="/products/tera-utm-12/" class="mega-link mega-link-product">
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--color-accent) 12%, transparent);color:var(--color-accent-ink)">OT</span>
+            Tera-UTM 12
+          </a>
+          <a href="/products/lionfilter-200/" class="mega-link mega-link-product">
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--c-violet) 12%, transparent);color:var(--c-violet)">NET</span>
+            Lionfilter 200
+          </a>
+        </div>
+        <div class="mega-col" style="background:color-mix(in oklch, var(--c-green) 3%, transparent)">
+          <div class="mega-label" style="color:var(--c-green)">端點偵測回應</div>
+          <a href="/products/endblock/" class="mega-link mega-link-product">
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--c-green) 15%, transparent);color:var(--c-green)">EDR</span>
+            Endblock
+          </a>
+          <a href="/products/teamt5/" class="mega-link mega-link-product">
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--c-green) 12%, transparent);color:var(--c-green)">TI</span>
+            TeamT5
+          </a>
+          <a href="/products/cycraft/" class="mega-link mega-link-product">
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--c-green) 10%, transparent);color:var(--c-green)">AI</span>
+            奧義智慧 CyCraft
+          </a>
+          <a href="/products/defender-xdr/" class="mega-link mega-link-product">
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--c-blue) 15%, transparent);color:var(--c-blue)">XDR</span>
+            Microsoft Defender XDR
+          </a>
+        </div>
+        <div class="mega-col" style="background:color-mix(in oklch, var(--c-red) 3%, transparent)">
+          <div class="mega-label" style="color:var(--c-red)">Fortinet 整合方案</div>
+          <a href="/products/fortigate/" class="mega-link mega-link-product">
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--c-red) 15%, transparent);color:var(--c-red)">FW</span>
+            FortiGate NGFW
+          </a>
+          <a href="/products/fortiedr/" class="mega-link mega-link-product">
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--c-red) 12%, transparent);color:var(--c-red)">EDR</span>
+            FortiEDR
+          </a>
+          <a href="/products/fortianalyzer/" class="mega-link mega-link-product">
+            <span class="mega-prod-badge" style="background:color-mix(in oklch, var(--c-red) 10%, transparent);color:var(--c-red)">SOC</span>
+            FortiAnalyzer
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="nav-item" style="display:none"><a href="/research/">研究</a></div>
+    <div class="nav-item active"><a href="/blog/">部落格</a></div>
+    <div class="nav-item"><a href="/about/">關於</a></div>
+  </div>
+  <div class="nav-cta">
+    <a href="https://line.me/R/ti/p/@278zhddk" target="_blank" class="nav-line-btn">LINE 諮詢</a>
+    <a href="/contact/" class="btn btn-orange btn-sm">取得報價</a>
+  </div>
+</nav>
+
+<div class="page-hero article-hero">
+  <div class="article-head">
+    <div class="article-crumb" role="navigation" aria-label="Breadcrumb"><a href="/blog/">部落格</a><span aria-hidden="true">/</span><span>資安</span></div>
+    <h1>員工用 ChatGPT 會外洩公司資料嗎？生成式 AI 使用規範怎麼訂</h1>
+    <p class="article-lead">員工把合約、程式碼貼進 AI 工具，風險在哪裡？本文整理資料分級、工具核准、帳號管理與規範內容，並附上線前檢查清單。</p>
+    <div class="article-byline"><span>Hexion Networks 資安研究團隊</span><time datetime="2026-12-25">2026-12-25</time><span>8 分鐘閱讀</span></div>
+  </div>
+</div>
+
+<article class="article-body article-geo">
+  <div class="article-cover"><svg class="cv" aria-hidden="true" viewBox="0 0 800 350" preserveAspectRatio="xMidYMid meet"><rect class="cv-bg" width="800" height="350"/><g transform="translate(85.0 17.5) scale(1.5750)"><rect class="cv-card" x="70" y="40" width="150" height="120" rx="8"/><path class="cv-mu" d="M90 66H200M90 88H200M90 110H160"/><path class="cv-ln cv-dash" d="M236 30V170"/><circle class="cv-card" cx="300" cy="100" r="44"/><path class="cv-ln" d="M284 96V84A16 16 0 0 1 316 84V96"/><rect class="cv-acc" x="278" y="96" width="44" height="32" rx="4"/></g></svg></div>
+  <section class="article-summary" aria-labelledby="tldr">
+    <h2 id="tldr">重點摘要</h2>
+    <p>會有風險，但問題多半不在 AI 本身，而在員工用個人帳號輸入了不該輸入的資料。先把資料分成可輸入、去識別後可輸入、禁止輸入三級，再指定核准的工具與公司帳號，寫成一頁規範並定期檢查，比全面禁止更實際。</p>
+  </section>
+  <div class="article-toc" role="navigation" aria-label="本文目錄">
+    <strong>本文目錄</strong>
+    <ol><li><a href="#s1">把資料貼進 AI 工具，風險在哪裡？</a></li><li><a href="#s2">全面禁止可行嗎？</a></li><li><a href="#s3">哪些資料可以輸入？先做三級分類</a></li><li><a href="#s4">怎麼選擇與核准 AI 工具？</a></li><li><a href="#s5">使用規範要寫哪些內容？</a></li><li><a href="#s6">技術上可以做哪些控管？</a></li><li><a href="#s7">上線前檢查清單</a></li><li><a href="#faq">常見問題</a></li></ol>
+  </div>
+  <section aria-labelledby="s1">
+    <h2 id="s1">把資料貼進 AI 工具，風險在哪裡？</h2>
+    <p>員工使用生成式 AI 的情境通常很普通：請它潤飾報價信、摘要會議紀錄、檢查一段程式碼，或翻譯合約條款。這些工作本身沒有問題，但貼上去的內容已經離開公司的控制範圍，存放在外部服務的伺服器上。</p>
+    <p>實際的風險大致有四種，處理方式也不同。</p>
+    <ul><li><strong>資料被保存或用於改善模型</strong>：是否如此，取決於服務條款、方案與帳號設定。個人版與企業版的條款常常不同，不能只憑印象判斷。</li><li><strong>帳號被盜</strong>：對話紀錄會留在帳號裡。如果員工用個人信箱註冊又沒有開多因素驗證，帳號失守時，過去貼過的內容也會一起曝光。</li><li><strong>違反合約或法規</strong>：客戶的保密條款可能禁止把資料交給第三方；涉及個人資料時，還要考慮個人資料保護法的要求。</li><li><strong>輸出內容有錯</strong>：AI 可能給出看似合理但錯誤的答案。未經檢查就用在報價、合約或系統設定，也會造成損失。</li></ul>
+    <p>前三種是資料問題，第四種是品質問題。規範需要兩者都涵蓋，只寫「不得輸入機密」是不夠的。</p>
+  </section>
+  <section aria-labelledby="s2">
+    <h2 id="s2">全面禁止可行嗎？</h2>
+    <p>有些公司的第一個反應是封鎖網站。對於處理高度敏感資料的部門，這可能是合理的選擇；但對多數企業來說，全面禁止有兩個副作用：員工改用手機或家裡的電腦，公司反而完全看不到；而且主管很難要求大家遵守一項明顯妨礙工作的規定。</p>
+    <div class="article-table"><table><thead><tr><th scope="col">做法</th><th scope="col">好處</th><th scope="col">代價</th><th scope="col">適合的情況</th></tr></thead><tbody><tr><th scope="row">全面禁止</th><td>規則簡單</td><td>員工可能私下使用，難以察覺</td><td>高度敏感的部門或專案</td></tr><tr><th scope="row">完全開放</th><td>上手快</td><td>資料流向不明，出事時難以追查</td><td>不建議</td></tr><tr><th scope="row">核准工具加資料分級</th><td>兼顧效率與控管</td><td>需要花時間訂規則與教育</td><td>多數中小企業</td></tr></tbody></table></div>
+    <p>本文後面的步驟以第三種做法為主。重點是給員工一條「可以走的路」，讓合規的方式比繞過規定更方便。</p>
+  </section>
+  <section aria-labelledby="s3">
+    <h2 id="s3">哪些資料可以輸入？先做三級分類</h2>
+    <p>資料分級不需要很複雜。如果分成七、八級，員工在打字的當下不會去查表。三級就足以應付日常工作，而且每一級都要附上員工看得懂的例子。</p>
+    <div class="article-table"><table><thead><tr><th scope="col">等級</th><th scope="col">例子</th><th scope="col">規則</th></tr></thead><tbody><tr><th scope="row">可以輸入</th><td>已公開的產品說明、官網文案、一般知識問題</td><td>使用核准的工具即可</td></tr><tr><th scope="row">去識別後可以輸入</th><td>客訴信、會議紀錄、報價說明、錯誤訊息</td><td>先移除姓名、公司名、電話、金額、IP 位址等可辨識的資訊</td></tr><tr><th scope="row">禁止輸入</th><td>個人資料、密碼與金鑰、未公開財務資料、客戶機密文件、受保密條款約束的內容</td><td>不論使用哪種工具都不得輸入，例外須經書面核准</td></tr></tbody></table></div>
+    <aside class="article-note"><strong>去識別不只是刪掉名字</strong><p>如果保留了職稱、地區、案件日期與特殊規格，熟悉產業的人仍可能認出是哪家客戶。比較安全的做法是改寫成一般化的情境，再請 AI 協助。</p></aside>
+    <p>程式碼要特別留意。工程人員貼上錯誤訊息或設定檔時，裡面常夾帶連線字串、API 金鑰或內部主機名稱。建議在規範裡直接寫明：貼上前先搜尋並移除這些字串；如果已經貼出去，就當成金鑰外洩處理，立刻更換。</p>
+  </section>
+  <section aria-labelledby="s4">
+    <h2 id="s4">怎麼選擇與核准 AI 工具？</h2>
+    <p>核准工具時，不必追求功能最強，先確認資料處理方式。請向供應商索取書面資料或查閱正式條款，不要只看行銷頁面。條款會更新，所以也要記下查閱日期，並排定每年重新確認。</p>
+    <ul><li>輸入的內容是否會用於訓練模型？能否關閉？預設值是什麼？</li><li>對話紀錄保存多久？管理員能否刪除？</li><li>資料存放在哪些國家或地區？是否有再委託的廠商？</li><li>是否支援單一登入、多因素驗證與集中管理帳號？</li><li>是否提供使用紀錄，讓公司在事件發生時可以追查？</li><li>終止合約後，資料如何匯出與刪除？</li></ul>
+    <p>除了獨立的聊天工具，也要盤點內建在其他軟體裡的 AI 功能，例如會議紀錄、瀏覽器外掛、文書軟體與客服系統。這類功能常隨更新自動出現，不會經過採購流程，卻可能讀取整份文件或整場會議。</p>
+    <p>確定之後，由公司統一開立帳號，並啟用多因素驗證。員工離職時才能收回存取權，也不會把對話紀錄帶走。驗證方式的差異可以參考<a href="/blog/mfa-identity-security/">多因素驗證全解析</a>。</p>
+  </section>
+  <section aria-labelledby="s5">
+    <h2 id="s5">使用規範要寫哪些內容？</h2>
+    <p>規範的目標是讓員工在一分鐘內找到答案。建議正文控制在一到兩頁，細節放在附件。以下是一份可以直接套用的制定順序。</p>
+    <ol class="article-steps"><li><strong>盤點現況</strong><span>用匿名問卷了解大家正在用哪些工具、做哪些工作。先說明目的是訂規則而不是追究，才會得到真實答案。</span></li><li><strong>訂出資料三級</strong><span>找業務、工程、財務與人資各一位代表，用自己部門的真實文件舉例。</span></li><li><strong>公布核准清單</strong><span>列出可用的工具、適用的部門，以及申請新工具的窗口與回覆時間。</span></li><li><strong>寫明檢查責任</strong><span>AI 產出的內容由使用者負責。對外文件、合約、程式碼與系統設定，必須經人員確認才能使用。</span></li><li><strong>訂出回報方式</strong><span>誤貼資料時要找誰、多久內回報。主動回報應以協助處理為主，否則大家會選擇隱瞞。</span></li><li><strong>簽署與教育訓練</strong><span>新進人員報到時說明，全體每年複習一次，並用實際案例練習分級。</span></li></ol>
+    <p>如果想找外部參考，行政院公布過所屬機關使用生成式 AI 的參考指引，ISO/IEC 42001 則是人工智慧管理系統的國際標準，美國 NIST 也有 AI 風險管理框架。中小企業不需要完整導入，但可以借用它們的項目來檢查自己有沒有遺漏。</p>
+  </section>
+  <section aria-labelledby="s6">
+    <h2 id="s6">技術上可以做哪些控管？</h2>
+    <p>規範靠人遵守，技術則用來減少失誤與提早發現問題。控管不必一次到位，可以依照風險逐步增加。</p>
+    <ul><li>在防火牆或 DNS 層檢視 AI 服務的連線情況，先了解使用量，再決定是否限制未核准的服務</li><li>限制安裝瀏覽器外掛，只允許清單內的項目</li><li>檔案伺服器與雲端硬碟依職務設定權限，避免 AI 功能讀到使用者本來就不該看到的文件</li><li>對重要系統的金鑰設定有效期限，並定期更換</li><li>保留帳號登入與使用紀錄，事件發生時才有線索</li></ul>
+    <p>其中權限最常被忽略。會搜尋公司內部文件的 AI 助理，通常依照使用者既有的權限取用資料；如果共用資料夾長年對所有人開放，AI 只是讓這個問題更容易被發現。導入前先整理權限，可以參考<a href="/blog/cloud-security-misconfigurations/">雲端設定錯誤與防範指南</a>。</p>
+  </section>
+  <section aria-labelledby="s7">
+    <h2 id="s7">上線前檢查清單</h2>
+    <p>規範公布之前，請逐項確認。做不到的項目，先寫下負責人與預計完成日。</p>
+    <ul><li>資料三級都有員工看得懂的例子</li><li>核准工具的條款已經查閱，並記錄日期</li><li>公司帳號已開立，並啟用多因素驗證</li><li>員工知道誤貼資料時要找誰</li><li>對外文件與程式碼有人工確認的步驟</li><li>已檢查客戶合約是否限制使用 AI 或第三方服務</li><li>排定下一次檢討日期，建議至少每半年一次</li></ul>
+    <p>AI 工具變化很快，規範不可能一次寫到完整。先從一頁開始，遇到新情境再補充，會比等到完美才公布更有用。如果不確定從哪裡著手，可以<a href="/contact/">和我們聯絡</a>，先從盤點現況與資料分級開始。</p>
+  </section>
+  <section class="article-faq" aria-labelledby="faq">
+    <h2 id="faq">常見問題</h2>
+    <div class="article-qa"><h3>員工用個人帳號使用 ChatGPT 處理公事可以嗎？</h3><p>不建議。公司無法管理個人帳號的設定、保存期限與離職後的存取權。應由公司提供核准的工具與帳號。</p></div>
+    <div class="article-qa"><h3>使用企業版 AI 就不會有資料外洩問題嗎？</h3><p>不一定。企業方案通常提供較多的資料控管選項，但仍要確認條款與設定，也要防範帳號被盜、權限過寬與員工輸入禁止的資料。</p></div>
+    <div class="article-qa"><h3>員工已經把機密貼進 AI 工具，該怎麼辦？</h3><p>先記錄時間、工具、帳號與內容，再刪除對話並確認服務的資料保存規則。如果含有密碼或金鑰，立刻更換；涉及個資或客戶機密時，請法務評估是否需要通知。</p></div>
+    <div class="article-qa"><h3>小公司也需要訂 AI 使用規範嗎？</h3><p>需要，但可以很簡單。一頁說明哪些資料不能輸入、可以用哪些工具、出問題找誰，就能處理大部分的日常風險。</p></div>
+  </section>
+  <ul class="article-tags"><li>AI 資安</li><li>使用規範</li><li>資料分級</li><li>ChatGPT</li><li>中小企業資安</li></ul>
+  <div class="article-cta">
+    <h2>想確認公司的資安防護夠不夠？</h2>
+    <p>告訴 Hexion Networks 你的環境，我們會建議從哪裡開始補強。</p>
+    <div class="article-cta-actions"><a href="/contact/?topic=security" class="btn btn-orange">免費諮詢</a><a href="/services/cybersecurity/" class="btn btn-ghost">了解相關服務</a></div>
+  </div>
+</article>
+
+<aside class="article-related" aria-labelledby="related">
+  <div class="article-related-head"><h2 id="related">相關文章</h2><a href="/blog/">查看全部</a></div>
+  <div class="article-related-grid">
+    <a href="/blog/social-engineering-attacks/" class="article-related-card"><span class="article-related-art"><svg class="cv" aria-hidden="true" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet"><rect class="cv-bg" width="400" height="200"/><g transform="translate(20.0 10.0) scale(0.9000)"><rect class="cv-card" x="80" y="76" width="160" height="100" rx="4"/><path class="cv-ln" d="M80 82l80 54l80-54"/><path class="cv-accl" d="M300 22V112a30 30 0 1 1 -60 0V100"/><path class="cv-accl" d="M240 100l-10 10"/></g></svg></span><span class="article-related-title">社交工程攻擊完全解析：從釣魚郵件到 AI 深偽的新型威脅</span></a>
+    <a href="/blog/cloud-security-misconfigurations/" class="article-related-card"><span class="article-related-art"><svg class="cv" aria-hidden="true" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet"><rect class="cv-bg" width="400" height="200"/><g transform="translate(20.0 10.0) scale(0.9000)"><g transform="translate(200 86) scale(0.72) translate(-196 -70)"><path class="cv-card" d="M110 120a46 46 0 0 1 8-90a64 64 0 0 1 118-14a52 52 0 0 1 52 104Z"/></g><path class="cv-mu" d="M150 122V140M200 122V140M250 122V140"/><rect class="cv-card" x="132" y="140" width="36" height="24" rx="3"/><rect class="cv-card" x="182" y="140" width="36" height="24" rx="3"/><rect class="cv-acc" x="232" y="140" width="36" height="24" rx="3"/></g></svg></span><span class="article-related-title">雲端資安治理：企業上雲後最常見的設定錯誤與防範指南</span></a>
+    <a href="/blog/mfa-identity-security/" class="article-related-card"><span class="article-related-art"><svg class="cv" aria-hidden="true" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet"><rect class="cv-bg" width="400" height="200"/><g transform="translate(20.0 10.0) scale(0.9000)"><circle class="cv-ln" cx="166" cy="84" r="58"/><circle class="cv-ln" cx="234" cy="84" r="58"/><circle class="cv-ln" cx="200" cy="140" r="58"/><circle class="cv-acc" cx="200" cy="104" r="12"/></g></svg></span><span class="article-related-title">多因素驗證（MFA）全解析：從 OTP 到無密碼驗證的身分安全策略</span></a>
+  </div>
+</aside>
+
+<footer>
+  <div class="footer-top">
+    <div><a href="/"><img src="/brand_assets/logo.webp" alt="Hexion Networks" style="height:36px;width:auto;filter:brightness(0) invert(1);opacity:0.85" width="270" height="112" loading="lazy" decoding="async" /></a><p class="footer-brand-desc">結合商業策略、品牌顧問、資訊科技與資安的整合型服務公司。</p></div>
+    <div><div class="f-col-title">產品</div><a href="/products/lionic/" class="f-link">LIONIC 授權經銷</a><a href="/products/pico-utm-100/" class="f-link">Pico-UTM 100</a><a href="/products/dual-ark-utm-16/" class="f-link">Ark-UTM 16</a><a href="/products/tera-utm-12/" class="f-link">Tera-UTM 12</a><a href="/products/lionfilter-200/" class="f-link">Lionfilter 200</a><a href="/products/endblock/" class="f-link">Endblock</a><a href="/products/teamt5/" class="f-link">TeamT5</a><a href="/products/cycraft/" class="f-link">奧義智慧 CyCraft</a><a href="/products/defender-xdr/" class="f-link">Defender XDR</a></div>
+    <div><div class="f-col-title">服務</div><a href="/services/" class="f-link">商業策略</a><a href="/services/" class="f-link">品牌顧問</a><a href="/services/" class="f-link">資安評估</a></div>
+    <div><div class="f-col-title">公司</div><a href="/about/" class="f-link">關於我們</a><a href="/blog/" class="f-link">部落格</a><a href="/contact/" class="f-link">聯絡我們</a></div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2026 Hexion Networks.</span>
+    <div class="footer-legal"><a href="/privacy/">隱私政策</a><a href="/terms/">服務條款</a></div>
+  </div>
+</footer>
+<script>const ro=new IntersectionObserver(e=>{e.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');ro.unobserve(e.target)}})},{threshold:0.08});document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));</script>
+<script>var _ls=Date.now();window.addEventListener("load",function(){var l=document.getElementById("page-loader");if(!l)return;var elapsed=Date.now()-_ls,first=0;try{first=!sessionStorage.getItem("hxl");sessionStorage.setItem("hxl","1")}catch(e){}var wait=Math.max(0,(first?1000:0)-elapsed);setTimeout(function(){l.classList.add("out");setTimeout(function(){l.remove()},520)},wait)});</script>
+</body></html>
